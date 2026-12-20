@@ -55,19 +55,19 @@ Sprite generati il 20 dicembre 2026: [`assets/sprites/lupo-rovente/`](../../asse
 
 ### Animazioni
 
-Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti piccoli, colori originali, arma sotto la testa. I frame sono gli stessi delle animazioni del Mastodonte, contando anche il primo frame (la posa di partenza), così i tempi nel gioco coincidono.
+Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti piccoli, colori originali, arma sotto la testa. PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame, come nelle animazioni del Mastodonte.
 
-- **Attesa** (5 frame, 8 direzioni):
+- **Attesa** (4 frame in PixelLab, 8 direzioni):
   `light bouncing ready stance, axe held low in both hands, embers drift from the hot blade, keeps original colors`
-- **Corsa** (7 frame, 8 direzioni):
+- **Corsa** (6 frame in PixelLab, 8 direzioni):
   `fast agile run, leaning forward, axe held low to the side, fur collar bouncing, keeps original colors`
-- **Attacco – Ascia termica** (9 frame, 8 direzioni):
+- **Attacco – Ascia termica** (8 frame in PixelLab, 8 direzioni):
   `quick diagonal axe slash at chest height, small orange spark only at the impact, armor and cloth keep their original colors`
-- **Colpo subito** (5 frame, 8 direzioni):
+- **Colpo subito** (4 frame in PixelLab, 8 direzioni):
   `takes a hit, flinches back one step, recovers to ready stance`
-- **K.O.** (7 frame, solo sud):
+- **K.O.** (6 frame in PixelLab, solo sud):
   `falls to his knees defeated, head bowed, axe on the ground`
-- **Vittoria** (7 frame, solo sud):
+- **Vittoria** (6 frame in PixelLab, solo sud):
   `spins the axe once at his side and howls at the crowd, keeps original colors`
-- **Balzo del lupo** (7 frame, 8 direzioni, facoltativa):
+- **Balzo del lupo** (6 frame in PixelLab, 8 direzioni, facoltativa):
   `short low forward leap, lands in a crouch, keeps original colors`

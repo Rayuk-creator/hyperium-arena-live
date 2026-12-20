@@ -15,6 +15,7 @@ Regole che usiamo per gli sprite PixelLab:
 - Se la vista ovest esce sbagliata, la saltiamo e nel gioco la ricaviamo specchiando l'est.
 - Nei testi delle animazioni: effetti piccoli solo all'impatto, "keeps original colors", arma sotto l'altezza della testa.
 - K.O. e Vittoria solo verso sud; le altre animazioni in 8 direzioni.
+- Frame in PixelLab (solo numeri pari, aggiunge da solo la posa di partenza): attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6.
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 
 Dammi la scheda completa e il prompt PixelLab del Cecchino, con le animazioni e i frame.
