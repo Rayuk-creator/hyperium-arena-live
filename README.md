@@ -14,4 +14,4 @@ In fase di design. Il codice non c'è ancora.
 
 - `docs/`: documento di design e schede dei campioni
 - `assets/sprites/`: sprite PixelLab dei campioni
-  - `mastodonte/`: 80 × 80, 8 direzioni (rotazioni fatte, animazioni da fare)
+  - `mastodonte/`: 80 × 80, 8 direzioni (rotazioni e prime animazioni, vedi `STATO.md`)

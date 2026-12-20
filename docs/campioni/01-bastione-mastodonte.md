@@ -46,7 +46,7 @@ Come tutti i Bastioni, in una zona conta come 2 campioni.
 hulking dark-skinned gladiator, cyberpunk arena champion, heavy armor of ivory bio-ceramic plates grown from lab creatures, two huge curved tusks rising from the shoulder guards, beast-skull helmet with a glowing yellow visor slit, brass trim engraved with circuit patterns, dark scale-mail underneath, black synthetic fur and feather mantle, torn crimson cape, heavy shock mace with a tusk-shaped head and a glowing yellow energy coil, faint yellow energy veins in the armor, wide steady stance, HD-2D pixel art
 ```
 
-Rotazioni generate il 20 dicembre 2026: [`assets/sprites/mastodonte/`](../../assets/sprites/mastodonte/). Nella vista ovest manca la mazza.
+Rotazioni e prime animazioni generate il 20 dicembre 2026: [`assets/sprites/mastodonte/`](../../assets/sprites/mastodonte/). Lo stato di ogni animazione è in [`STATO.md`](../../assets/sprites/mastodonte/STATO.md). La vista ovest si ottiene specchiando l'est.
 
 ### Animazioni
 
