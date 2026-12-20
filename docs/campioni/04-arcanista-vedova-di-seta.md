@@ -62,6 +62,8 @@ elegant tall woman, cyberpunk arena show diva inspired by a peacock spider, red 
 
 Una sola arma in mano, il bastone, tenuto basso: il filo giallo che parte dalla sfera lo disegna il motore 3D. Ventaglio e zampe restano sotto l'altezza della testa.
 
+Sprite generati il 20 dicembre 2026: [`assets/sprites/vedova-di-seta/`](../../assets/sprites/vedova-di-seta/), stato in [`STATO.md`](../../assets/sprites/vedova-di-seta/STATO.md). Da rifare solo la Vittoria (testo nuovo in fondo alla lista).
+
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame.
@@ -77,7 +79,8 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impost
 - **K.O.** (6 frame, solo sud):
   `sinks to her knees defeated, head bowed, cane on the ground, the fan collar droops and the yellow eyes go dark`
 - **Vittoria** (6 frame, solo sud):
-  `spreads the fan collar wide at shoulder height like a peacock spider display and bows to the crowd, keeps original colors`
+  `curtsies deeply to the crowd, bending her knees and lowering her head, then rises gracefully, no flash, keeps original colors`
+  (testo corretto dopo il primo export: con il ventaglio già aperto, la prima versione non si muoveva)
 - **Filo d'ascesa** (6 frame, 8 direzioni, facoltativa):
   `short high leap upward, the striped spider legs push off the ground, lands softly in a crouch, keeps original colors`
 

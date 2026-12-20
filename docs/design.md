@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. In corso: il primo Arcanista (Vesna Thale, la Vedova di Seta): scheda e prompt PixelLab fatti, sprite da generare.
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni; manca solo da rifare la Vittoria. Prossimo: il secondo Arcanista (strega dei fiori).

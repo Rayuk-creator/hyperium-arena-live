@@ -11,7 +11,7 @@ In fase di design. Il codice non c'è ancora.
   - [Okoro Varr, «il Mastodonte»](docs/campioni/01-bastione-mastodonte.md) (Bastione)
   - [Varek Sund, «il Lupo Rovente»](docs/campioni/02-lama-lupo-rovente.md) (Lama)
   - [Reel-9, «il Riavvolgitore»](docs/campioni/03-cecchino-riavvolgitore.md) (Cecchino)
-  - [Vesna Thale, «la Vedova di Seta»](docs/campioni/04-arcanista-vedova-di-seta.md) (Arcanista, sprite da fare)
+  - [Vesna Thale, «la Vedova di Seta»](docs/campioni/04-arcanista-vedova-di-seta.md) (Arcanista)
 
 ## Struttura prevista
 
@@ -20,3 +20,4 @@ In fase di design. Il codice non c'è ancora.
   - `mastodonte/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `lupo-rovente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `riavvolgitore/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
+  - `vedova-di-seta/`: 80 × 80, 8 direzioni (manca la Vittoria, vedi `STATO.md`)

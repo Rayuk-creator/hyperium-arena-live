@@ -9,7 +9,7 @@ Dove siamo (20 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
 - Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
 - Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni completi. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
-- Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda e prompt PixelLab fatti (ispirata al ragno pavone); sprite da generare.
+- Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda, sprite e animazioni fatti (ispirata al ragno pavone); da rifare solo la Vittoria con il testo nuovo in STATO.md.
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
