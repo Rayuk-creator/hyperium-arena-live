@@ -1,0 +1,36 @@
+{
+  "group_id": "357eb921-e0d8-4dd9-80d0-3c5af0e981ce",
+  "states": [
+    {
+      "character": {
+        "id": "db915758-c67a-45c5-b74c-441d2aa3b00e",
+        "name": "Idle",
+        "prompt": "hulking dark-skinned gladiator, cyberpunk arena champion, heavy armor of ivory bio-ceramic plates grown from lab creatures, two huge curved tusks rising from the shoulder guards, beast-skull helmet with a glowing yellow visor slit, brass trim engraved with circuit patterns, dark scale-mail underneath, black synthetic fur and feather mantle, torn crimson cape, heavy shock mace with a tusk-shaped head and a glowing yellow energy coil, faint yellow energy veins in the armor, wide steady stance, HD-2D pixel art",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-20T19:31:40.566457+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-20T19:33:49.034022"
+}

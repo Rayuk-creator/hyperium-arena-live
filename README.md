@@ -13,4 +13,5 @@ In fase di design. Il codice non c'è ancora.
 ## Struttura prevista
 
 - `docs/`: documento di design e schede dei campioni
-- `assets/sprites/`: sprite PixelLab dei campioni (da aggiungere)
+- `assets/sprites/`: sprite PixelLab dei campioni
+  - `mastodonte/`: 80 × 80, 8 direzioni (rotazioni fatte, animazioni da fare)
