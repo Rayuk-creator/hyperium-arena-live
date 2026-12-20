@@ -28,13 +28,66 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
+          "falls_to_his_knees_defeated_head_bowed_mace_on_the": {
+            "south": [
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_000.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_001.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_002.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_003.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_004.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_005.png",
+              "Idle/animations/falls_to_his_knees_defeated_head_bowed_mace_on_the/south/frame_006.png"
+            ]
+          },
           "takes_a_hit_turns_the_tusked_shoulder_guard_forwar": {
+            "south": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/east/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/east/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/east/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/east/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/east/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-east/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-east/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-east/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-east/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-east/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north/frame_004.png"
+            ],
             "south-east": [
               "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-east/frame_000.png",
               "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-east/frame_001.png",
               "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-east/frame_002.png",
               "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-east/frame_003.png",
               "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-east/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-west/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-west/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-west/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-west/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/south-west/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-west/frame_000.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-west/frame_001.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-west/frame_002.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-west/frame_003.png",
+              "Idle/animations/takes_a_hit_turns_the_tusked_shoulder_guard_forwar/north-west/frame_004.png"
             ]
           },
           "braces_in_a_wide_defensive_stance_raises_the_tuske": {
@@ -153,17 +206,6 @@
               "Idle/animations/heavy_armored_run_powerful_stomping_strides_mace_h/north-west/frame_006.png"
             ]
           },
-          "drops_to_one_knee_mace_falls_from_his_hand_the_yel": {
-            "south": [
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_000.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_001.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_002.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_003.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_004.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_005.png",
-              "Idle/animations/drops_to_one_knee_mace_falls_from_his_hand_the_yel/south/frame_006.png"
-            ]
-          },
           "lowers_his_head_and_charges_forward_shoulder_first": {
             "east": [
               "Idle/animations/lowers_his_head_and_charges_forward_shoulder_first/east/frame_000.png",
@@ -238,6 +280,41 @@
               "Idle/animations/plants_the_mace_on_the_ground_pounds_his_chest_wit/south/frame_004.png",
               "Idle/animations/plants_the_mace_on_the_ground_pounds_his_chest_wit/south/frame_005.png",
               "Idle/animations/plants_the_mace_on_the_ground_pounds_his_chest_wit/south/frame_006.png"
+            ]
+          },
+          "heavy_sideways_swing_of_the_shock_mace_at_shoulder": {
+            "south-east": [
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_000.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_001.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_002.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_003.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_004.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_005.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_006.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_007.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_000.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_001.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_002.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_003.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_004.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_005.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_006.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_007.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north-east/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_000.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_001.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_002.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_003.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_004.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_005.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_006.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_007.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_008.png"
             ]
           },
           "slow_heavy_breathing_idle_shoulders_rise_and_fall": {
@@ -393,5 +470,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-20T19:58:55.440601"
+  "export_date": "2026-12-20T20:06:39.606792"
 }
