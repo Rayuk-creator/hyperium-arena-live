@@ -134,7 +134,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore; più magro e agile del riferimento | [Varek Sund, «il Lupo Rovente»](campioni/02-lama-lupo-rovente.md) |
 | Robot retro-audio | Cecchino | Automa da studio di registrazione, fucile a bobina, riavvolge la propria attivazione | [Reel-9, «il Riavvolgitore»](campioni/03-cecchino-riavvolgitore.md) |
 | Dama ragno | Arcanista | Diva ispirata al ragno pavone, fili che tirano i nemici, salti sui livelli alti, doppione olografico | [Vesna Thale, «la Vedova di Seta»](campioni/04-arcanista-vedova-di-seta.md) |
-| Strega dei fiori | Arcanista | Fiori ibridi bioluminescenti, rampicanti che bloccano e rallentano | da fare |
+| Strega dei fiori | Arcanista | Botanica con serra portatile, lanciasemi che rallenta, siepi di fiori come coperture | [Nerine Valk, «la Serra Viva»](campioni/05-arcanista-serra-viva.md) |
 | Guaritrice della palude | Tecnico | Zaino con gel curativo, drone-lanterna di vapore medico | da fare |
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | da fare |
 | Tuta koi | Corridore | Tuta fluida con casco a bolla, scivola nei portali, porta il Nucleo | da fare |
@@ -253,7 +253,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
-- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (4 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore e la Vedova di Seta); grandezza degli sprite (proposta 80 × 80).
+- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (5 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta e la Serra Viva); grandezza degli sprite (proposta 80 × 80).
 - [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
 - [ ] Ambientazione della prima arena.
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Prossimo: il secondo Arcanista (strega dei fiori).
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Il secondo Arcanista (Nerine Valk, la Serra Viva, strega dei fiori) ha la scheda e il prompt PixelLab: prossimo passo, generare sprite e animazioni.

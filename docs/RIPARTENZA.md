@@ -10,7 +10,7 @@ Dove siamo (20 dicembre 2026):
 - Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
 - Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni completi. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
 - Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda, sprite e animazioni completi (ispirata al ragno pavone).
-- Prossimo: campione 5, il secondo Arcanista (strega dei fiori). Ti mando l'immagine di riferimento.
+- Campione 5, Arcanista: Nerine Valk «la Serra Viva» (strega dei fiori, disegno originale). Scheda e prompt PixelLab pronti; sprite e animazioni da generare.
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -21,5 +21,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Dammi la scheda completa e il prompt PixelLab della strega dei fiori, con le animazioni e i frame.
+Ti mando gli zip PixelLab della Serra Viva da controllare.
 ```
