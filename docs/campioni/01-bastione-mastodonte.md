@@ -1,0 +1,58 @@
+# Okoro Varr, «il Mastodonte»
+
+- **Ruolo:** Bastione
+- **Concept di riferimento:** guerriero delle zanne
+- **Sponsor di provenienza:** BioForge (inventato), laboratorio che coltiva creature sintetiche. Le sue piastre sono ossa e zanne di quelle creature, rinforzate con la Vis.
+- **Frase di presentazione dello show:** «Undici stagioni, e nessuno l'ha mai spostato da una zona!»
+
+> Nome e frase sono proposte, da confermare.
+
+## Statistiche
+
+| Passo | Guardia | Integrità | Vis |
+|---|---|---|---|
+| 3 | 3 | 12 | 3 |
+
+Come tutti i Bastioni, in una zona conta come 2 campioni.
+
+## Attacco: Mazza d'urto
+
+- **Dadi:** 4
+- **Gittata:** 1 (mischia)
+- **Effetto:** se almeno un critico non viene annullato, il bersaglio viene spinto di 1 esagono lontano dal Mastodonte. Se finisce giù da un bordo, valgono le normali regole di caduta (1 danno per ogni livello oltre il primo).
+
+## Abilità base: Muro di zanne
+
+- **Costo:** 1 azione, una volta per attivazione
+- **Effetto:** fino alla sua prossima attivazione, gli alleati adiacenti hanno +1 dado di difesa contro gli attacchi a distanza.
+
+## Abilità tecnomagica: Carica del Mastodonte
+
+- **Costo:** 1 azione + 2 Vis, una volta per attivazione
+- **Effetto:** si muove fino a 3 esagoni in linea retta, poi attacca con la Mazza d'urto. L'attacco conta come uno dei 2 attacchi dell'attivazione. Se il bersaglio è dietro una copertura, la copertura perde 1 punto di resistenza prima che si tirino i dadi.
+
+## Conti (dalla tabella «Danno atteso» del documento di design)
+
+- **Contro Guardia 1 (Lama):** 1,58 danni medi, 84% di probabilità di fare almeno 1 danno; circa 6 colpi per un K.O. È un difensore, non uno che elimina gli avversari.
+- **Contro Guardia 3 (altro Bastione):** 0,94 danni medi (60%).
+- **Per lui:** con 12 di Integrità e 4 dadi quando usa l'azione Guardia, è il campione più difficile da mettere K.O.
+- **Vis:** parte con 1 e ne guadagna 1 a ogni attivazione, quindi può usare la Carica circa un'attivazione sì e una no, più spesso se finisce le attivazioni su un Nodus Resonans.
+
+## Sprite PixelLab
+
+**Impostazioni consigliate:** 80 × 80 (misura proposta, da confermare), 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
+
+```
+hulking dark-skinned gladiator, cyberpunk arena champion, heavy armor of ivory bio-ceramic plates grown from lab creatures, two huge curved tusks rising from the shoulder guards, beast-skull helmet with a glowing yellow visor slit, brass trim engraved with circuit patterns, dark scale-mail underneath, black synthetic fur and feather mantle, torn crimson cape, heavy shock mace with a tusk-shaped head and a glowing yellow energy coil, faint yellow energy veins in the armor, wide steady stance, HD-2D pixel art
+```
+
+### Animazioni
+
+- **Attesa:** respira lento, il nucleo giallo della mazza pulsa.
+- **Corsa:** passo pesante, il mantello ondeggia.
+- **Attacco:** colpo dall'alto con la mazza, lampo giallo all'impatto.
+- **Colpo subito:** arretra mettendosi di spalla, così le zanne parano.
+- **K.O.:** cade in ginocchio e il visore si spegne.
+- **Vittoria:** alza la mazza verso il pubblico.
+
+Il colore della squadra non va nello sprite: è un anello luminoso sotto i piedi disegnato dal motore 3D, così lo stesso sprite vale per tutte e due le squadre.

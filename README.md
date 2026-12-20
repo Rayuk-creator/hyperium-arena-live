@@ -1,1 +1,16 @@
-# hyperium-arena-live
+# Hyperium: Arena Live
+
+Gioco tattico a turni a squadre in stile HD-2D pixel art: due squadre di 4 campioni si sfidano in arene a esagoni su più piani, in un torneo-spettacolo televisivo del futuro, con dadi, obiettivi e il favore del pubblico.
+
+## Stato
+
+In fase di design. Il codice non c'è ancora.
+
+- [Documento di design](docs/design.md)
+- Schede dei campioni: [docs/campioni/](docs/campioni/)
+  - [Okoro Varr, «il Mastodonte»](docs/campioni/01-bastione-mastodonte.md) (Bastione)
+
+## Struttura prevista
+
+- `docs/`: documento di design e schede dei campioni
+- `assets/sprites/`: sprite PixelLab dei campioni (da aggiungere)

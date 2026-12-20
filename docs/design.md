@@ -1,0 +1,264 @@
+# Hyperium: Arena Live — Documento di design
+
+Copia del documento di design su Claude (versione del 20 dicembre 2026):
+https://claude.ai/artifact/4rW8Q1oMdFjj5DbpBfwRLP
+
+## Visione
+
+Un torneo-spettacolo televisivo del futuro: due squadre di 4 campioni si sfidano in arene a più piani per fare punti con gli obiettivi, davanti a un pubblico che premia le giocate spettacolari. Il gioco si chiama Hyperium: Arena Live.
+
+- **Genere:** tattico a turni a squadre in arene verticali, dove il pubblico in sala cambia l'andamento della partita.
+- **Mondo:** città quasi cyberpunk (neon, ologrammi, megacorporazioni sponsor) con un pizzico di scienza e magia: la Vis, una forza tecnomagica che alimenta portali, campi di forza e alcune abilità.
+- **Stile:** HD-2D pixel art, con personaggi sprite 2D in un'arena 3D illuminata (neon, bloom, ombre, profondità di campo).
+- **Modalità:** contro l'IA e online contro un altro giocatore.
+- **Piattaforme:** browser e app installabile, giocabile su smartphone e tablet.
+- **Durata di una partita:** 5 round, circa 20–30 minuti.
+- **Gioco nuovo**, non legato a Smokestack Symphony.
+
+## L'arena
+
+L'arena è una griglia di esagoni su 4 livelli d'altezza, con coperture che si rompono ed elementi tecnomagici che cambiano il campo durante la partita. Dimensione di partenza: 16 × 16 esagoni, da verificare con le prime partite di prova.
+
+### Livelli
+
+| Livello | Esempi | Note |
+|---|---|---|
+| 0 – Terra | Pavimento, strada | Zone di schieramento qui |
+| 1 – Rialzo | Pedane, casse grandi | Si sale direttamente |
+| 2 – Passerella | Ponti sospesi, balconi | Scale o rampe |
+| 3 – Tetto | Torri, insegne giganti | Solo scale o ascensori |
+
+- Salire di 1 livello costa 1 esagono di movimento in più. Più di 1 livello in un colpo solo richiede scale, rampe o ascensori.
+- Scendere di 1 livello è gratis. Saltare giù di 2 o più livelli è possibile, ma il personaggio subisce 1 danno per ogni livello oltre il primo.
+- Chi è più in alto del bersaglio di almeno 1 livello tira 1 dado d'attacco in più.
+
+### Linea di vista
+
+Si traccia dal centro dell'esagono di chi attacca al centro di quello del bersaglio. La bloccano muri, coperture pesanti, campi di forza attivi e i bordi dei livelli più alti. I personaggi non bloccano la vista ma possono dare copertura leggera.
+
+### Coperture distruttibili
+
+| Copertura | Bonus a chi si ripara | Resistenza | Quando si rompe |
+|---|---|---|---|
+| Vetrata, pannello olografico | +1 dado difesa | 1 | Sparisce |
+| Cassa, distributore | +1 dado difesa | 3 | Diventa macerie (terreno difficile) |
+| Muretto blindato | +2 dadi difesa | 5 | Diventa macerie |
+
+Un attacco che manca il bersaglio dietro copertura toglie comunque 1 punto di resistenza alla copertura, se almeno un dado è un 6.
+
+### Elementi tecnomagici
+
+- **Portali:** coppie collegate. Entrare costa 1 esagono di movimento e si esce dall'altro portale.
+- **Campi di forza:** muri di luce che bloccano passaggio e vista. Si accendono nei round pari e si spengono in quelli dispari.
+- **Piattaforme mobili:** a fine round si spostano lungo un percorso fisso e portano con sé chi ci sta sopra.
+- **Ascensori:** collegano livello 0 e livello 3 al costo di 2 esagoni di movimento.
+
+## Sistema di dadi
+
+Chi attacca e chi difende tirano un pool di d6: ogni successo d'attacco non annullato è 1 danno. Il gioco mostra sempre i dadi tirati e la probabilità prima di confermare un attacco.
+
+### Risultati di ogni dado
+
+| Faccia | In attacco | In difesa |
+|---|---|---|
+| 1–3 | Mancato | Niente |
+| 4–5 | Successo | Annulla 1 successo normale |
+| 6 | Critico | Annulla 1 critico, oppure 1 successo normale |
+
+Un critico si annulla solo con un 6 in difesa. I 6 in difesa annullano prima i critici, poi i successi normali rimasti.
+
+### Modificatori
+
+- Altezza: +1 dado d'attacco a chi è più in alto di almeno 1 livello.
+- Copertura: +1 o +2 dadi di difesa (vedi L'arena).
+- Accerchiamento in mischia: +1 dado d'attacco per ogni altro alleato adiacente al bersaglio, massimo +2.
+- Gittata lunga (oltre la gittata dell'arma, fino al doppio): −1 dado d'attacco.
+- Guardia: +1 dado di difesa fino alla prossima attivazione del personaggio.
+- Limiti: i modificatori sommati valgono al massimo ±3 dadi; si tira sempre almeno 1 dado d'attacco.
+
+### Danno atteso
+
+Danno medio per attacco e probabilità di fare almeno 1 danno, calcolati con le regole sopra.
+
+| Dadi attacco | Difesa 0 | Difesa 1 | Difesa 2 | Difesa 3 | Difesa 4 |
+|---|---|---|---|---|---|
+| 2 | 1,00 (75%) | 0,69 (56%) | 0,48 (41%) | 0,34 (30%) | 0,25 (22%) |
+| 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) | 0,46 (36%) |
+| 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) | 0,72 (49%) |
+| 5 | 2,50 (97%) | 2,05 (91%) | 1,65 (82%) | 1,31 (72%) | 1,03 (61%) |
+| 6 | 3,00 (98%) | 2,53 (95%) | 2,10 (89%) | 1,72 (81%) | 1,39 (71%) |
+
+Con vite tra 6 e 12, servono in media 3–5 attacchi per mettere K.O. un personaggio: abbastanza da far contare le scelte tattiche.
+
+## Statistiche e ruoli
+
+Ogni campione ha 4 statistiche, 1 o 2 attacchi e 2 abilità: una base e una che consuma Vis, l'energia tecnomagica di colore giallo.
+
+### Statistiche
+
+| Statistica | Cosa misura | Valori tipici |
+|---|---|---|
+| Passo | Esagoni di movimento per azione | 3–6 |
+| Guardia | Dadi di difesa | 0–3 |
+| Integrità | Punti vita | 6–12 |
+| Vis | Energia massima per le abilità tecnomagiche | 2–5 |
+
+Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
+
+### Vis
+
+- Ogni campione inizia la partita con 1 Vis.
+- Guadagna 1 Vis all'inizio di ogni sua attivazione, senza superare il massimo.
+- Chi finisce l'attivazione su un **Nodus Resonans** dell'arena guadagna 1 Vis in più. I Nodus sono punti luminosi viola, contesi, sparsi sulla mappa.
+
+### Ruoli
+
+| Ruolo | Compito | Profilo |
+|---|---|---|
+| Bastione | Tiene le zone e protegge gli alleati | Passo 3, Guardia 3, Integrità 12 |
+| Lama | Assalto in mischia, mette K.O. | Passo 5, Guardia 1, Integrità 9 |
+| Cecchino | Colpisce da lontano, meglio se in alto | Passo 4, Guardia 1, Integrità 7 |
+| Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 8 |
+| Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
+| Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 0, Integrità 6 |
+
+I profili sono punti di partenza, da ritoccare con le partite di prova. Una squadra può avere al massimo 2 campioni dello stesso ruolo.
+
+### Campioni del lancio
+
+Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferimento, adattati al mondo di Hyperium. Le schede complete sono in [`campioni/`](campioni/).
+
+| Campione (provvisorio) | Ruolo | Idea | Scheda |
+|---|---|---|---|
+| Guerriero delle zanne | Bastione | Piastre di bio-ceramica da creature di laboratorio, mazza con generatore d'urto | [Okoro Varr, «il Mastodonte»](campioni/01-bastione-mastodonte.md) |
+| Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore | da fare |
+| Guerriera rossa | Cecchino | Scettro-fucile ottico a Vis, spadone per la difesa ravvicinata | da fare |
+| Dama ragno | Arcanista | Diva dello show, droni-illusione, salti sui livelli alti, doppione olografico | da fare |
+| Strega dei fiori | Arcanista | Fiori ibridi bioluminescenti, rampicanti che bloccano e rallentano | da fare |
+| Guaritrice della palude | Tecnico | Zaino con gel curativo, drone-lanterna di vapore medico | da fare |
+| Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | da fare |
+| Tuta koi | Corridore | Tuta fluida con casco a bolla, scivola nei portali, porta il Nucleo | da fare |
+
+Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa**.
+
+## Struttura del round
+
+Una partita è una puntata dello show divisa in 5 round. In ogni round ogni campione si attiva una volta, alternando le squadre.
+
+1. **Regia:** la squadra con meno punti sceglie chi attiva per primo (in parità, chi ha meno Hype; poi a caso).
+2. **Attivazioni:** le squadre si alternano e attivano un campione a testa. Ogni campione attivato ha 3 azioni.
+3. **Fine round:** si contano i punti delle zone, l'arena cambia (campi di forza, piattaforme mobili) e rientrano i campioni K.O.
+
+### Hype
+
+L'Hype è il favore del pubblico. Ogni squadra ne accumula fino a 10, partendo da 0.
+
+| Come si guadagna | Hype |
+|---|---|
+| Critico non annullato | +1 |
+| Attacco dall'alto di 2 o più livelli | +1 |
+| Mettere K.O. un avversario | +2 |
+| Conquistare una console o consegnare l'oggetto | +2 |
+| Rompere una copertura con un avversario dietro | +1 |
+
+| Come si spende | Costo |
+|---|---|
+| Ritirare fino a 2 dadi propri (attacco o difesa) | 2 |
+| Un'azione in più per il campione attivo | 3 |
+| Colpo di scena dello sponsor | 4 |
+
+### Sponsor e colpi di scena
+
+Prima della partita ogni squadra sceglie uno sponsor tra quelli disponibili. Lo sponsor dà un colpo di scena unico, usabile una volta a partita, per esempio una pioggia di droni che dà copertura leggera a un'area, oppure un blackout che spegne i campi di forza per un round. Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate.
+
+## Azioni
+
+Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si può ripetere, tranne l'attacco, che si fa al massimo 2 volte per attivazione.
+
+| Azione | Costo | Effetto |
+|---|---|---|
+| Muovi | 1 | Fino a Passo esagoni |
+| Attacca | 1 | Un attacco con un'arma; massimo 2 per attivazione |
+| Abilità base | 1 | Effetto dell'abilità; una volta per attivazione |
+| Abilità tecnomagica | 1 + Vis | Spende la Vis indicata; una volta per attivazione |
+| Interagisci | 1 | Raccogliere o passare l'oggetto, hackerare una console, usare un ascensore |
+| Guardia | 1 | +1 dado di difesa fino alla prossima attivazione |
+
+### Reazione
+
+Una volta per round, quando un nemico entra in un esagono adiacente, un campione non ancora attivato può fare un attacco in mischia gratuito con 1 dado in meno. Dopo la reazione, quel campione si attiva con 2 azioni invece di 3.
+
+### K.O. e rientro
+
+- A Integrità 0 il campione va K.O.: lascia l'arena e l'oggetto che portava cade nel suo esagono.
+- L'avversario guadagna 1 punto e 2 Hype.
+- A fine round il campione rientra in una zona di schieramento della sua squadra con Integrità piena e Vis 1.
+- Un campione andato K.O. prima di attivarsi perde l'attivazione di quel round.
+
+## Punti e obiettivi
+
+Vince chi ha più punti dopo 5 round; chi arriva a 15 punti vince subito. In caso di parità vince chi ha più Hype, poi è pareggio.
+
+| Obiettivo | Come si fanno punti | Punti |
+|---|---|---|
+| Zona | A fine round, per ogni zona controllata | 1 |
+| Console | Quando la si hackera con successo | 2 |
+| Nucleo | Quando lo si consegna alla porta di trasmissione avversaria | 3 |
+| K.O. | Per ogni avversario messo K.O. | 1 |
+
+### Zone
+
+Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra con più campioni dentro; un Bastione conta come 2. In parità nessuno la controlla.
+
+### Console
+
+- Hackerare costa 1 azione da un esagono adiacente: si tirano 3 dadi e servono almeno 2 successi (probabilità 50%).
+- Il Tecnico tira 4 dadi (probabilità 69%).
+- Una console hackerata passa al colore della squadra e dà i punti una volta sola. L'avversario può riprenderla, e prende i punti a sua volta.
+
+### Nucleo
+
+- Il Nucleo è un cristallo tecnomagico che compare al centro dell'arena.
+- Chi lo porta ha Passo −1 e non può usare portali.
+- Si può passare a un alleato entro 3 esagoni con un'azione Interagisci.
+- Dopo la consegna, ricompare al centro alla fine del round.
+
+## Primi scenari
+
+Quattro scenari di partenza, dal più semplice al più completo. Ogni puntata ne sorteggia uno, o lo sceglie il giocatore.
+
+| Scenario | Obiettivi | Elementi dell'arena | Ruolo |
+|---|---|---|---|
+| Prima serata | 3 zone + K.O. | Solo livelli e coperture | Tutorial, impara movimento e dadi |
+| Furto in diretta | Nucleo + K.O. | Portali | Corsa e intercettazioni |
+| Segnale disturbato | 4 console + 1 zona centrale | Campi di forza | Controllo e hackeraggio |
+| Gran finale | 2 zone + Nucleo + 2 console | Portali, campi di forza, piattaforme mobili | Tutto insieme |
+
+In ogni scenario i Nodus Resonans sono 2–4, sempre in posizioni simmetriche per le due squadre.
+
+## Tecnica
+
+Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
+
+- **Arena:** esagoni come prismi 3D generati dal codice, con texture pixel disegnate con PixelLab; i livelli sono prismi più alti.
+- **Personaggi:** sprite 2D PixelLab sempre rivolti alla telecamera, con animazioni di attesa, corsa, attacco, colpo subito, K.O. e vittoria.
+- **Effetto HD-2D:** luci colorate dei neon, ombre, bloom, profondità di campo e particelle (scintille, ologrammi, energia tecnomagica).
+- **Telecamera:** vista dall'alto a 3/4, rotazione a scatti di 60° e zoom; il tocco su un esagono mostra percorso e probabilità.
+- **IA:** valuta ogni azione possibile con le probabilità dei dadi già calcolate, i punti attesi e il rischio di K.O.; tre livelli di difficoltà.
+- **Online:** PeerJS come in Smokestack. Essendo a turni basta inviare le azioni; i dadi li tira chi ospita la partita e li invia all'altro, così i risultati sono uguali per entrambi.
+- **Qualità Bassa** per i tablet più vecchi: senza profondità di campo, meno particelle, ombre semplici.
+- **Repository:** nuovo, separato dagli altri giochi (questo).
+
+## Domande aperte
+
+- [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
+- [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
+- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (1 di 8 proposto: il Mastodonte); grandezza degli sprite (proposta 80 × 80).
+- [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
+- [ ] Ambientazione della prima arena.
+- [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
+- [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.
+
+## Prossimo passo
+
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatto il Bastione (il Mastodonte); il prossimo è il Lama (barbaro dell'ascia).
