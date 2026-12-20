@@ -5,13 +5,14 @@ Frase da incollare in una nuova chat per riprendere il lavoro:
 ```
 Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, le schede in docs/campioni/ e i file STATO.md in assets/sprites/.
 
-Dove siamo (20 dicembre 2026):
+Dove siamo (21 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
 - Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
 - Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni completi. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
 - Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda, sprite e animazioni completi (ispirata al ragno pavone).
 - Campione 5, Arcanista: Nerine Valk «la Serra Viva» (strega dei fiori, disegno originale). Scheda, sprite e animazioni completi.
-- Prossimo: campione 6, il primo Tecnico (guaritrice della palude). Ti mando l'immagine di riferimento.
+- Campione 6, Tecnico: Ilka Moor «la Lanterna della Palude» (guaritrice della palude, disegno originale). Scheda e prompt definitivo pronti (seconda versione: donna con il viso scoperto, giacca terracotta, lancia a gel). Ti mando lo zip dello sprite e poi quelli delle animazioni: controllali frame per frame e salvali.
+- Dopo: campione 7, il secondo Tecnico (medusa pompiere), poi il Corridore (tuta koi).
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -22,5 +23,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Dammi la scheda completa e il prompt PixelLab della guaritrice della palude, con le animazioni e i frame.
+Ti mando lo zip delle rotazioni della Lanterna della Palude.
 ```

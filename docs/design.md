@@ -135,7 +135,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Robot retro-audio | Cecchino | Automa da studio di registrazione, fucile a bobina, riavvolge la propria attivazione | [Reel-9, «il Riavvolgitore»](campioni/03-cecchino-riavvolgitore.md) |
 | Dama ragno | Arcanista | Diva ispirata al ragno pavone, fili che tirano i nemici, salti sui livelli alti, doppione olografico | [Vesna Thale, «la Vedova di Seta»](campioni/04-arcanista-vedova-di-seta.md) |
 | Strega dei fiori | Arcanista | Botanica con serra portatile, lanciasemi che rallenta, siepi di fiori come coperture | [Nerine Valk, «la Serra Viva»](campioni/05-arcanista-serra-viva.md) |
-| Guaritrice della palude | Tecnico | Serbatoio di gel curativo, pistola a gel, drone-lanterna di vapore medico, ripara coperture | [Ilka Moor, «la Lanterna della Palude»](campioni/06-tecnico-lanterna-palude.md) |
+| Guaritrice della palude | Tecnico | Serbatoio di gel curativo, lancia a gel, drone-lanterna di vapore medico, ripara coperture | [Ilka Moor, «la Lanterna della Palude»](campioni/06-tecnico-lanterna-palude.md) |
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | da fare |
 | Tuta koi | Corridore | Tuta fluida con casco a bolla, scivola nei portali, porta il Nucleo | da fare |
 
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Anche il secondo Arcanista (Nerine Valk, la Serra Viva, strega dei fiori) ha scheda, sprite e animazioni completi. Il primo Tecnico (Ilka Moor, la Lanterna della Palude, guaritrice della palude) ha la scheda; sprite e animazioni da fare.
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Anche il secondo Arcanista (Nerine Valk, la Serra Viva, strega dei fiori) ha scheda, sprite e animazioni completi. Il primo Tecnico (Ilka Moor, la Lanterna della Palude, guaritrice della palude) ha scheda e prompt definitivo; prossimo passo: sprite e animazioni.

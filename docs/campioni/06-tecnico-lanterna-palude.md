@@ -1,8 +1,8 @@
 # Ilka Moor, «la Lanterna della Palude»
 
 - **Ruolo:** Tecnico
-- **Concept di riferimento:** guaritrice della palude, da un'immagine di un altro artista (@conceptonaut, «The Salamander»). Del riferimento restano solo le idee generali: una guaritrice robusta della palude, un grosso contenitore di vetro pieno di rimedio verde sulla schiena e una lanterna che sparge vapore curativo. Il disegno del gioco è originale: niente bastone, niente maschera e niente sfera gigante. La lanterna diventa un drone, il rimedio un gel che si spara con una pistola collegata al serbatoio.
-- **Sponsor di provenienza:** Mirevita (inventato), clinica biotecnologica costruita sulle paludi fuori città, che distilla un gel curativo dalle alghe cariche di Vis. Ilka raccoglieva le alghe nei canali; ora rimette in piedi i campioni in diretta. Il serbatoio sulla schiena è collegato con un tubo alla pistola a gel; il drone-lanterna riposa in un supporto sulla spallina dello zaino.
+- **Concept di riferimento:** guaritrice della palude, da un'immagine di un altro artista (@conceptonaut, «The Salamander»). Del riferimento restano solo le idee generali: una guaritrice robusta della palude, un grosso contenitore di vetro pieno di rimedio verde sulla schiena e una lanterna che sparge vapore curativo. Il disegno del gioco è originale: niente bastone, niente maschera e niente sfera gigante. La lanterna diventa un drone, il rimedio un gel che si spara con una lancia a spruzzo collegata al serbatoio.
+- **Sponsor di provenienza:** Mirevita (inventato), clinica biotecnologica costruita sulle paludi fuori città, che distilla un gel curativo dalle alghe cariche di Vis. Ilka raccoglieva le alghe nei canali; ora rimette in piedi i campioni in diretta. Il serbatoio sulla schiena è collegato con un tubo alla lancia a gel; il drone-lanterna riposa in un supporto sulla spallina dello zaino.
 - **Frase di presentazione dello show:** «Fango, vapore e un sorriso: la palude rimette tutti in piedi!»
 
 > Nome e frase sono proposte, da confermare.
@@ -15,7 +15,7 @@
 
 Il profilo è quello del Tecnico nel documento di design. Come ogni Tecnico, quando hackera una console tira 4 dadi invece di 3 (69% invece di 50%).
 
-## Attacco: Pistola a gel
+## Attacco: Lancia a gel
 
 - **Dadi:** 3
 - **Gittata:** 4
@@ -43,8 +43,8 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno.
 
 | Attacco | Dadi | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|---|
-| Pistola a gel | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
-| Pistola a gel dall'alto | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Lancia a gel | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
+| Lancia a gel dall'alto | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
 
 - **Il suo lavoro non è il danno:** tiene in piedi la squadra e prende le console. Il Gel curativo ridà 2 Integrità a ogni attivazione: più di quanto un colpo medio di quasi tutti i campioni toglie a un bersaglio con Guardia 1.
 - **Cura nella partita:** in 5 attivazioni il Gel ridà fino a 10 Integrità. La Lanterna di vapore, usata 2–3 volte, ridà di solito 2–4 Integrità ogni volta (1 subito a 2 alleati vicini, più 1 a chi finisce l'attivazione nell'area).
@@ -58,32 +58,32 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno.
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-Scelte del disegno: niente viola (riservato ai Nodus Resonans) e niente giallo acceso (è il colore della Vis); il gel curativo è verde menta, per non confondersi con il ciano e il bianco dei fiori della Serra Viva. Nessuna croce sul bracciale: il simbolo medico è una goccia con una foglia. Il drone-lanterna non è nello sprite (sulla spallina c'è solo il supporto vuoto): è un oggetto a parte, disegnato e mosso dal motore 3D.
+Scelte del disegno: niente viola (riservato ai Nodus Resonans) e niente giallo acceso (è il colore della Vis); il gel curativo è verde menta, per non confondersi con il ciano e il bianco dei fiori della Serra Viva. Nessuna croce sul bracciale: il simbolo medico è una goccia con una foglia. Prima prova (21 dicembre 2026) scartata: sembrava un uomo tozzo con la maschera antigas sul viso, tutto oliva; ora è una donna con il viso scoperto, il cappuccio abbassato e la giacca terracotta (non verde acqua, che è il colore della Serra Viva). Il drone-lanterna non è nello sprite (sulla spallina c'è solo il supporto vuoto): è un oggetto a parte, disegnato e mosso dal motore 3D.
 
 ```
-sturdy middle-aged swamp healer medic of a cyberpunk arena show, stocky build, weathered warm brown skin, long dark braid with small brass beads, hooded olive-brown oilskin rain cape with round brass goggles resting on the hood, rust-red chest-high rubber waders with patches over a grey work shirt, white armband with a green drop-and-leaf symbol, large rounded glass-and-brass backpack tank full of glowing mint-green healing gel, rubber hose running from the tank to a stubby brass gel pistol in her right hand held at hip height, respirator mask hanging around her neck, empty round brass cradle on her left shoulder strap, muddy boots, calm caring stance, HD-2D pixel art
+middle-aged swamp healer woman of a cyberpunk arena show, broad-shouldered, average height, warm brown skin, kind face clearly visible with a gentle smile, thick dark braid over her left shoulder with small brass beads, hood pulled down on her back, round brass goggles on her forehead, short terracotta-orange oilskin jacket with rolled-up sleeves, dark olive-green rubber waders with patches, white armband with a green drop-and-leaf symbol, large rounded glass-and-brass backpack tank full of glowing mint-green healing gel, coiled rubber hose from the tank to a short brass spray wand with a mint-green nozzle in her right hand held at hip height, empty round brass cradle on her left shoulder strap, muddy brown boots, calm caring stance, HD-2D pixel art
 ```
 
-L'arma è la pistola a gel nella mano destra, tenuta all'altezza dei fianchi. Nessuna arma sopra la testa. Il colpo in volo, il vapore e il drone-lanterna li disegna il motore 3D.
+L'arma è la lancia a gel (una lancia a spruzzo d'ottone) nella mano destra, tenuta all'altezza dei fianchi. Nessuna arma sopra la testa. Il colpo in volo, il vapore e il drone-lanterna li disegna il motore 3D.
 
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame.
 
 - **Attesa** (4 frame, 8 direzioni):
-  `calm idle, breathing softly, the green gel in the backpack tank glows gently, the cape sways slightly, keeps original colors`
+  `calm idle, breathing softly, the green gel in the backpack tank glows gently, the braid sways slightly, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `steady run, leaning forward, gel pistol held low at her side, cape swinging, keeps original colors`
-- **Attacco – Pistola a gel** (8 frame, 8 direzioni):
-  `raises the brass gel pistol forward at chest height and fires a short shot, small recoil, small green splash only at the muzzle, then lowers the arm, keeps original colors`
+  `steady run, leaning forward, spray wand held low at her side, braid swinging, keeps original colors`
+- **Attacco – Lancia a gel** (8 frame, 8 direzioni):
+  `raises the brass spray wand forward at chest height and sprays a short jet, small recoil, small green splash only at the nozzle, then lowers the arm, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to calm stance, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `drops to her knees and slumps forward, the hood falls over her face, the gel tank stops glowing`
+  `drops to her knees and slumps forward, the gel tank stops glowing`
 - **Vittoria** (6 frame, solo sud):
-  `holds the gel pistol at her hip and waves to the crowd with her left hand at shoulder height, then gives a small nod, no flash, keeps original colors`
+  `holds the spray wand at her hip and waves to the crowd with her left hand at shoulder height, then gives a small nod, no flash, keeps original colors`
 - **Gel curativo** (6 frame, 8 direzioni, facoltativa):
-  `bends forward and points the gel pistol down at waist height, a small green drop at the muzzle, then straightens up, keeps original colors`
+  `bends forward and points the spray wand down at waist height, a small green drop at the nozzle, then straightens up, keeps original colors`
 
 La Lanterna di vapore usa l'animazione del Gel curativo (o l'attacco, se il Gel non viene bene): il drone che vola via e il vapore li disegna il motore 3D. Il colore della squadra non va nello sprite: è un anello luminoso sotto i piedi disegnato dal motore 3D.
 
