@@ -132,14 +132,14 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 |---|---|---|---|
 | Guerriero delle zanne | Bastione | Piastre di bio-ceramica da creature di laboratorio, mazza con generatore d'urto | [Okoro Varr, «il Mastodonte»](campioni/01-bastione-mastodonte.md) |
 | Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore; più magro e agile del riferimento | [Varek Sund, «il Lupo Rovente»](campioni/02-lama-lupo-rovente.md) |
-| Guerriera rossa | Cecchino | Scettro-fucile ottico a Vis, spadone per la difesa ravvicinata | [Ysolde Kray, «l'Occhio Cremisi»](campioni/03-cecchino-occhio-cremisi.md) |
+| Robot retro-audio | Cecchino | Automa da studio di registrazione, fucile a bobina, riavvolge la propria attivazione | [Reel-9, «il Riavvolgitore»](campioni/03-cecchino-riavvolgitore.md) |
 | Dama ragno | Arcanista | Diva dello show, droni-illusione, salti sui livelli alti, doppione olografico | da fare |
 | Strega dei fiori | Arcanista | Fiori ibridi bioluminescenti, rampicanti che bloccano e rallentano | da fare |
 | Guaritrice della palude | Tecnico | Zaino con gel curativo, drone-lanterna di vapore medico | da fare |
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | da fare |
 | Tuta koi | Corridore | Tuta fluida con casco a bolla, scivola nei portali, porta il Nucleo | da fare |
 
-Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa**.
+Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
 ## Struttura del round
 
@@ -253,7 +253,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
-- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (3 di 8 proposti: il Mastodonte, il Lupo Rovente e l'Occhio Cremisi); grandezza degli sprite (proposta 80 × 80).
+- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (3 di 8 proposti: il Mastodonte, il Lupo Rovente e il Riavvolgitore); grandezza degli sprite (proposta 80 × 80).
 - [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
 - [ ] Ambientazione della prima arena.
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte) e il Lama (il Lupo Rovente), con sprite e animazioni, e la scheda del Cecchino (l'Occhio Cremisi). Da fare: sprite e animazioni del Cecchino, poi il primo Arcanista (dama ragno).
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte) e il Lama (il Lupo Rovente), con sprite e animazioni, e la scheda del Cecchino (Reel-9, il Riavvolgitore). Da fare: sprite e animazioni del Cecchino, poi il primo Arcanista (dama ragno).

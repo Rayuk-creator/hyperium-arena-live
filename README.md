@@ -10,7 +10,7 @@ In fase di design. Il codice non c'è ancora.
 - Schede dei campioni: [docs/campioni/](docs/campioni/)
   - [Okoro Varr, «il Mastodonte»](docs/campioni/01-bastione-mastodonte.md) (Bastione)
   - [Varek Sund, «il Lupo Rovente»](docs/campioni/02-lama-lupo-rovente.md) (Lama)
-  - [Ysolde Kray, «l'Occhio Cremisi»](docs/campioni/03-cecchino-occhio-cremisi.md) (Cecchino)
+  - [Reel-9, «il Riavvolgitore»](docs/campioni/03-cecchino-riavvolgitore.md) (Cecchino)
 
 ## Struttura prevista
 
@@ -18,4 +18,4 @@ In fase di design. Il codice non c'è ancora.
 - `assets/sprites/`: sprite PixelLab dei campioni
   - `mastodonte/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `lupo-rovente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
-  - `occhio-cremisi/`: da generare (vedi `STATO.md`)
+  - `riavvolgitore/`: da generare (vedi `STATO.md`)
