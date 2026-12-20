@@ -8,7 +8,7 @@ Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-a
 Dove siamo (20 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
 - Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
-- Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda e prompt fatti; sprite e animazioni da generare. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
+- Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni fatti; da rifare solo la Vittoria. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono a 112 × 112.
@@ -18,5 +18,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Frame in PixelLab (solo numeri pari, aggiunge da solo la posa di partenza): attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6.
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 
-Controlliamo gli sprite del Cecchino che ti mando, poi passiamo al campione 4 (dama ragno).
+Controlliamo la nuova Vittoria del Cecchino, poi passiamo al campione 4 (dama ragno).
 ```

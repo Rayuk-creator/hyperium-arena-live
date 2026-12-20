@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte) e il Lama (il Lupo Rovente), con sprite e animazioni, e la scheda del Cecchino (Reel-9, il Riavvolgitore). Da fare: sprite e animazioni del Cecchino, poi il primo Arcanista (dama ragno).
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte) e il Lama (il Lupo Rovente), con sprite e animazioni, e il Cecchino (Reel-9, il Riavvolgitore), a cui manca solo l'animazione di Vittoria. Da fare: poi il primo Arcanista (dama ragno).

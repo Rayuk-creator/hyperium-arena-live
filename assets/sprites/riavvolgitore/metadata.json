@@ -1,0 +1,413 @@
+{
+  "group_id": "06a073eb-673c-40db-94fb-167443db9cc9",
+  "states": [
+    {
+      "character": {
+        "id": "1938e9d0-8211-4c9b-b2dc-c8c57eaa30b6",
+        "name": "Idle",
+        "prompt": "lanky retro-futuristic automaton sniper, cyberpunk arena champion, boxy head shaped like a small reel-to-reel tape recorder with two tape reels behind a glass window as eyes, the right reel glowing yellow, cream and teal enamel body panels with orange trim, slim jointed metal limbs, thick coiled black audio cable along the spine, small analog VU meter dial on the chest, long slim rifle with a round tape-reel magazine, held low in both hands, calm alert stance, HD-2D pixel art",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-20T20:55:35.101517+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "calm_idle_rifle_held_low_in_both_hands_the_tape_re": {
+            "south-east": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-east/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-east/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-east/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-east/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-east/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/west/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/west/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/west/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/west/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/west/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-east/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-east/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-east/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-east/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-east/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-west/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-west/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-west/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-west/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/north-west/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/east/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/east/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/east/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/east/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/east/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-west/frame_000.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-west/frame_001.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-west/frame_002.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-west/frame_003.png",
+              "Idle/animations/calm_idle_rifle_held_low_in_both_hands_the_tape_re/south-west/frame_004.png"
+            ]
+          },
+          "collapses_to_his_knees_head_drooping_the_reels_sto": {
+            "south": [
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_000.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_001.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_002.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_003.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_004.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_005.png",
+              "Idle/animations/collapses_to_his_knees_head_drooping_the_reels_sto/south/frame_006.png"
+            ]
+          },
+          "quick_forward_jab_with_the_rifle_stock_at_chest_he": {
+            "north-west": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-west/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/west/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-west/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_000.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_001.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_002.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_003.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_004.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_005.png",
+              "Idle/animations/quick_forward_jab_with_the_rifle_stock_at_chest_he/north-east/frame_006.png"
+            ]
+          },
+          "holds_the_rifle_across_his_chest_and_bows_to_the_c": {
+            "south": [
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_000.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_001.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_002.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_003.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_004.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_005.png",
+              "Idle/animations/holds_the_rifle_across_his_chest_and_bows_to_the_c/south/frame_006.png"
+            ]
+          },
+          "light_fast_mechanical_run_rifle_held_low_across_th": {
+            "south-west": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-west/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/west/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-east/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/east/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/north-west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_000.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_001.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_002.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_003.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_004.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_005.png",
+              "Idle/animations/light_fast_mechanical_run_rifle_held_low_across_th/south-east/frame_006.png"
+            ]
+          },
+          "takes_a_hit_flinches_back_one_step_recovers_to_rea": {
+            "south": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_004.png"
+            ]
+          },
+          "raises_the_rifle_to_chest_height_and_fires_small_y": {
+            "south-west": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-west/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/west/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-east/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/south-east/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_000.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_001.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_002.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_003.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_004.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_005.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_006.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_007.png",
+              "Idle/animations/raises_the_rifle_to_chest_height_and_fires_small_y/north-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-20T21:06:17.976302"
+}

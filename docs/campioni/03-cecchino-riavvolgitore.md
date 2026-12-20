@@ -63,6 +63,8 @@ lanky retro-futuristic automaton sniper, cyberpunk arena champion, boxy head sha
 
 Il fucile è l'unica arma in mano: niente seconda arma, così PixelLab non ha niente da mescolare tra le direzioni.
 
+Sprite generati il 20 dicembre 2026: [`assets/sprites/riavvolgitore/`](../../assets/sprites/riavvolgitore/), stato in [`STATO.md`](../../assets/sprites/riavvolgitore/STATO.md).
+
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame.
@@ -79,8 +81,8 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impost
   `takes a hit, flinches back one step, recovers to ready stance, keeps original colors`
 - **K.O.** (6 frame, solo sud):
   `collapses to his knees, head drooping, the reels stop spinning and the yellow light goes dark, rifle on the ground`
-- **Vittoria** (6 frame, solo sud):
-  `holds the rifle across his chest and bows to the crowd, the reels spin fast, keeps original colors`
+- **Vittoria** (6 frame, solo sud), testo corretto dopo il primo export:
+  `lowers the rifle to his side and bows deeply to the crowd, upper body bending forward, then straightens up, no flash, keeps original colors`
 
 Riavvolgi non ha un'animazione sua: nel gioco si fa scorrere al contrario la Corsa, con una scia gialla disegnata dal motore 3D. Anche il colpo del fucile (proiettile o raggio giallo) lo disegna il motore.
 
