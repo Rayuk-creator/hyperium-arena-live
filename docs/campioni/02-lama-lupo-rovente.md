@@ -53,19 +53,19 @@ lean athletic barbarian duelist, cyberpunk arena champion, wolf-head helmet of d
 
 ### Animazioni
 
-Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti piccoli, colori originali, arma sotto la testa.
+Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti piccoli, colori originali, arma sotto la testa. I frame sono gli stessi delle animazioni del Mastodonte, contando anche il primo frame (la posa di partenza), così i tempi nel gioco coincidono.
 
-- **Attesa** (8 direzioni):
+- **Attesa** (5 frame, 8 direzioni):
   `light bouncing ready stance, axe held low in both hands, embers drift from the hot blade, keeps original colors`
-- **Corsa** (8 direzioni):
+- **Corsa** (7 frame, 8 direzioni):
   `fast agile run, leaning forward, axe held low to the side, fur collar bouncing, keeps original colors`
-- **Attacco – Ascia termica** (8 direzioni):
+- **Attacco – Ascia termica** (9 frame, 8 direzioni):
   `quick diagonal axe slash at chest height, small orange spark only at the impact, armor and cloth keep their original colors`
-- **Colpo subito** (8 direzioni):
+- **Colpo subito** (5 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to ready stance`
-- **K.O.** (solo sud):
+- **K.O.** (7 frame, solo sud):
   `falls to his knees defeated, head bowed, axe on the ground`
-- **Vittoria** (solo sud):
+- **Vittoria** (7 frame, solo sud):
   `spins the axe once at his side and howls at the crowd, keeps original colors`
-- **Balzo del lupo** (8 direzioni, facoltativa):
+- **Balzo del lupo** (7 frame, 8 direzioni, facoltativa):
   `short low forward leap, lands in a crouch, keeps original colors`
