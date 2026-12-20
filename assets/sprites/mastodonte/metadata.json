@@ -315,6 +315,28 @@
               "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_006.png",
               "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_007.png",
               "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_000.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_001.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_002.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_003.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_004.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_005.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_006.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_007.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/north/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_000.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_001.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_002.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_003.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_004.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_005.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_006.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_007.png",
+              "Idle/animations/heavy_sideways_swing_of_the_shock_mace_at_shoulder/south/frame_008.png"
             ]
           },
           "slow_heavy_breathing_idle_shoulders_rise_and_fall": {
