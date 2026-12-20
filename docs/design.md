@@ -131,7 +131,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Campione (provvisorio) | Ruolo | Idea | Scheda |
 |---|---|---|---|
 | Guerriero delle zanne | Bastione | Piastre di bio-ceramica da creature di laboratorio, mazza con generatore d'urto | [Okoro Varr, «il Mastodonte»](campioni/01-bastione-mastodonte.md) |
-| Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore | da fare |
+| Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore; più magro e agile del riferimento | [Varek Sund, «il Lupo Rovente»](campioni/02-lama-lupo-rovente.md) |
 | Guerriera rossa | Cecchino | Scettro-fucile ottico a Vis, spadone per la difesa ravvicinata | da fare |
 | Dama ragno | Arcanista | Diva dello show, droni-illusione, salti sui livelli alti, doppione olografico | da fare |
 | Strega dei fiori | Arcanista | Fiori ibridi bioluminescenti, rampicanti che bloccano e rallentano | da fare |
@@ -253,7 +253,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
-- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (1 di 8 proposto: il Mastodonte); grandezza degli sprite (proposta 80 × 80).
+- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (2 di 8 proposti: il Mastodonte e il Lupo Rovente); grandezza degli sprite (proposta 80 × 80).
 - [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
 - [ ] Ambientazione della prima arena.
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatto il Bastione (il Mastodonte); il prossimo è il Lama (barbaro dell'ascia).
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte, con sprite e animazioni) e la scheda del Lama (il Lupo Rovente); il prossimo è il Cecchino (guerriera rossa).

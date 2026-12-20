@@ -9,6 +9,7 @@ In fase di design. Il codice non c'è ancora.
 - [Documento di design](docs/design.md)
 - Schede dei campioni: [docs/campioni/](docs/campioni/)
   - [Okoro Varr, «il Mastodonte»](docs/campioni/01-bastione-mastodonte.md) (Bastione)
+  - [Varek Sund, «il Lupo Rovente»](docs/campioni/02-lama-lupo-rovente.md) (Lama)
 
 ## Struttura prevista
 
