@@ -51,6 +51,8 @@ Danno medio per attacco, tra parentesi la probabilità di fare almeno 1 danno.
 lean athletic barbarian duelist, cyberpunk arena champion, wolf-head helmet of dark gunmetal plates with a glowing orange visor slit, black synthetic fur collar, light armor: one gunmetal shoulder guard, clawed bracers, plated greaves, bare wiry torso with leather straps and a small red gem chest clasp, crimson waist cloth, two-handed double-bladed axe with a red grip and orange-hot glowing blade edges, small embers, crouched ready stance, HD-2D pixel art
 ```
 
+Sprite generati il 20 dicembre 2026: [`assets/sprites/lupo-rovente/`](../../assets/sprites/lupo-rovente/), stato in [`STATO.md`](../../assets/sprites/lupo-rovente/STATO.md). Da decidere: due asce a una mano o un'ascia a due mani (PixelLab le ha mescolate tra le direzioni).
+
 ### Animazioni
 
 Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti piccoli, colori originali, arma sotto la testa. I frame sono gli stessi delle animazioni del Mastodonte, contando anche il primo frame (la posa di partenza), così i tempi nel gioco coincidono.
