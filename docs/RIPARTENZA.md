@@ -7,7 +7,7 @@ Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-a
 
 Dove siamo (20 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
-- Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda e sprite fatti. Da decidere: due asce a una mano o un'ascia a due mani, perché PixelLab le ha mescolate tra le direzioni.
+- Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
 - Prossimo: campione 3, il Cecchino (guerriera rossa). Ti mando l'immagine di riferimento.
 
 Regole che usiamo per gli sprite PixelLab:

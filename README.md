@@ -16,4 +16,4 @@ In fase di design. Il codice non c'è ancora.
 - `docs/`: documento di design e schede dei campioni
 - `assets/sprites/`: sprite PixelLab dei campioni
   - `mastodonte/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
-  - `lupo-rovente/`: 80 × 80, 8 direzioni (arma da sistemare, vedi `STATO.md`)
+  - `lupo-rovente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
