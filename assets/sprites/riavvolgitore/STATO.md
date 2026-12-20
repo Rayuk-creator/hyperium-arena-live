@@ -1,4 +1,4 @@
-# Riavvolgitore – stato degli sprite (20 dicembre 2026, primo export)
+# Riavvolgitore – stato degli sprite (20 dicembre 2026, completo)
 
 Export PixelLab: rotazioni 80 × 80. I frame delle animazioni hanno misure diverse a seconda della direzione: 104 × 104 per est, ovest, nord-est, nord-ovest e sud-ovest; 108 × 108 per sud e sud-est; 112 × 112 per nord. Controllato: il primo frame di ogni animazione coincide con la rotazione centrata, quindi nel gioco basta centrare ogni frame sul punto del personaggio.
 
@@ -14,8 +14,5 @@ La testa è uscita più simile a una cassetta che a un registratore a bobine: va
 | Attacco – Calcio del fucile (`quick_forward_jab_…`) | 7 | 8 | Non è un colpo col calcio: in quasi tutte le direzioni spara di nuovo, con lampi grandi. Usabile come secondo sparo; per la mischia nel gioco si usa l'attacco col fucile |
 | Colpo subito (`takes_a_hit_…`) | 5 | 8 | OK, movimento leggero; a est l'ultimo frame ha una raggiera di linee intorno: usare i frame 0–3 |
 | K.O. (`collapses_to_his_knees_…`) | 7 | sud | OK: si accascia fino a terra, il fucile resta davanti |
-| Vittoria (`holds_the_rifle_across_his_chest_…`) | 7 | sud | Da rifare: non fa l'inchino, si muove pochissimo e al frame 3 spara un lampo giallo |
+| Vittoria (`lowers_the_rifle_to_his_side_…`) | 7 | sud | OK: china la testa e il busto in un inchino (frame 1–4) e torna in posizione; nessun lampo. Il fucile resta davanti al petto invece di scendere al fianco. Sostituisce la prima versione (`holds_the_rifle_across_his_chest_…`), che non faceva l'inchino ed è stata tolta |
 | Riavvolgi | – | – | Nessuna animazione: Corsa al contrario + scia gialla dal codice |
-
-Testo proposto per rifare la Vittoria (6 frame, solo sud):
-`lowers the rifle to his side and bows deeply to the crowd, upper body bending forward, then straightens up, no flash, keeps original colors`

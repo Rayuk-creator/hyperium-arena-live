@@ -8,15 +8,16 @@ Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-a
 Dove siamo (20 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
 - Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda, sprite (due asce a una mano) e animazioni completi.
-- Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni fatti; da rifare solo la Vittoria. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
+- Campione 3, Cecchino: Reel-9 «il Riavvolgitore» (robot retro a tema audio e cassette, disegno originale). Scheda, sprite e animazioni completi. La guerriera rossa (Occhio Cremisi) è in riserva per un aggiornamento.
+- Prossimo: campione 4, il primo Arcanista (dama ragno). Ti mando l'immagine di riferimento.
 
 Regole che usiamo per gli sprite PixelLab:
-- 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono a 112 × 112.
+- 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
 - Se la vista ovest esce sbagliata, la saltiamo e nel gioco la ricaviamo specchiando l'est.
 - Nei testi delle animazioni: effetti piccoli solo all'impatto, "keeps original colors", arma sotto l'altezza della testa.
 - K.O. e Vittoria solo verso sud; le altre animazioni in 8 direzioni.
 - Frame in PixelLab (solo numeri pari, aggiunge da solo la posa di partenza): attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6.
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 
-Controlliamo la nuova Vittoria del Cecchino, poi passiamo al campione 4 (dama ragno).
+Dammi la scheda completa e il prompt PixelLab della dama ragno, con le animazioni e i frame.
 ```
