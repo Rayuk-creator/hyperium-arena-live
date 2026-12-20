@@ -1,5 +1,7 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
+> **In riserva (20 dicembre 2026):** sostituita come Cecchino del lancio da [Reel-9, «il Riavvolgitore»](../03-cecchino-riavvolgitore.md). Scheda tenuta per un aggiornamento; sprite mai generati.
+
 - **Ruolo:** Cecchino
 - **Concept di riferimento:** guerriera dai capelli rossi, con lo scettro con l'occhio e lo spadone
 - **Sponsor di provenienza:** Iridal Optics (inventato), fabbrica di lenti caricate di Vis. Lo scettro è un loro prototipo: l'«occhio» in cima è una lente che concentra la Vis in un raggio.
