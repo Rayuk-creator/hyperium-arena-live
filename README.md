@@ -12,6 +12,8 @@ In fase di design. Il codice non c'è ancora.
   - [Varek Sund, «il Lupo Rovente»](docs/campioni/02-lama-lupo-rovente.md) (Lama)
   - [Reel-9, «il Riavvolgitore»](docs/campioni/03-cecchino-riavvolgitore.md) (Cecchino)
   - [Vesna Thale, «la Vedova di Seta»](docs/campioni/04-arcanista-vedova-di-seta.md) (Arcanista)
+  - [Nerine Valk, «la Serra Viva»](docs/campioni/05-arcanista-serra-viva.md) (Arcanista)
+  - [Ilka Moor, «la Lanterna della Palude»](docs/campioni/06-tecnico-lanterna-palude.md) (Tecnico)
 
 ## Struttura prevista
 
@@ -21,3 +23,4 @@ In fase di design. Il codice non c'è ancora.
   - `lupo-rovente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `riavvolgitore/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `vedova-di-seta/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
+  - `serra-viva/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
