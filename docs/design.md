@@ -133,7 +133,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Guerriero delle zanne | Bastione | Piastre di bio-ceramica da creature di laboratorio, mazza con generatore d'urto | [Okoro Varr, «il Mastodonte»](campioni/01-bastione-mastodonte.md) |
 | Barbaro dell'ascia | Lama | Ascia a lama termica, pelliccia sintetica, elmo-lupo con visore; più magro e agile del riferimento | [Varek Sund, «il Lupo Rovente»](campioni/02-lama-lupo-rovente.md) |
 | Robot retro-audio | Cecchino | Automa da studio di registrazione, fucile a bobina, riavvolge la propria attivazione | [Reel-9, «il Riavvolgitore»](campioni/03-cecchino-riavvolgitore.md) |
-| Dama ragno | Arcanista | Diva dello show, fili che tirano i nemici, salti sui livelli alti, doppione olografico | [Vesna Thale, «la Vedova di Seta»](campioni/04-arcanista-vedova-di-seta.md) (aspetto provvisorio) |
+| Dama ragno | Arcanista | Diva ispirata al ragno pavone, fili che tirano i nemici, salti sui livelli alti, doppione olografico | [Vesna Thale, «la Vedova di Seta»](campioni/04-arcanista-vedova-di-seta.md) |
 | Strega dei fiori | Arcanista | Fiori ibridi bioluminescenti, rampicanti che bloccano e rallentano | da fare |
 | Guaritrice della palude | Tecnico | Zaino con gel curativo, drone-lanterna di vapore medico | da fare |
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | da fare |
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. In corso: il primo Arcanista (Vesna Thale, la Vedova di Seta): scheda fatta, aspetto e prompt PixelLab da confermare sull'immagine di riferimento, poi sprite.
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. In corso: il primo Arcanista (Vesna Thale, la Vedova di Seta): scheda e prompt PixelLab fatti, sprite da generare.

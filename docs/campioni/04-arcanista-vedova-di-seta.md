@@ -1,11 +1,11 @@
 # Vesna Thale, «la Vedova di Seta»
 
 - **Ruolo:** Arcanista
-- **Concept di riferimento:** dama ragno
-- **Sponsor di provenienza:** Filamenta (inventato), azienda di fibre intelligenti caricate di Vis. Vesna era il volto delle loro pubblicità; ora è la diva dello show. I fili che lancia e le zampe meccaniche sulla schiena sono prototipi Filamenta, e i suoi piccoli droni proiettano il doppione olografico.
+- **Concept di riferimento:** dama ragno ispirata al ragno pavone (*Maratus*), da un'immagine di un altro artista (@onihimius); il disegno del gioco è reinterpretato e originale. Come il ragno pavone, è una saltatrice che «danza» aprendo un ventaglio colorato: perfetta per una diva dello show.
+- **Sponsor di provenienza:** Filamenta (inventato), azienda di fibre intelligenti caricate di Vis. Vesna era il volto delle loro pubblicità; ora è la diva dello show. Il bastone d'oro che lancia i fili e le zampe meccaniche sui fianchi sono prototipi Filamenta; il ventaglio del colletto nasconde i piccoli droni che proiettano il doppione olografico.
 - **Frase di presentazione dello show:** «Sorridete, siete già nella sua tela!»
 
-> Nome e frase sono proposte, da confermare. L'aspetto (e quindi il prompt PixelLab) è **provvisorio**: va controllato sull'immagine di riferimento.
+> Nome e frase sono proposte, da confermare. Aspetto aggiornato sull'immagine di riferimento il 20 dicembre 2026.
 
 ## Statistiche
 
@@ -54,33 +54,33 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno (=
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-Prompt **provvisorio**, da correggere sull'immagine di riferimento:
+Differenze volute dal riferimento: il colletto è un ventaglio rigido di placche (non pelliccia), la sfera del bastone è gialla come la Vis (il viola è riservato ai Nodus Resonans), le zampe sono meccaniche e piegate dietro i fianchi.
 
 ```
-slender elegant woman, cyberpunk arena show diva, sleek black bodysuit with thin silver web-pattern lines, short dark bob haircut, black half-mask with a cluster of small glowing yellow eyes, four slim black mechanical spider legs folded up behind her shoulders from a small backpack, silver thread-spool gauntlet on the right wrist, short asymmetric black skirt with silver trim, high heeled boots, empty hands, poised confident stance, HD-2D pixel art
+elegant tall woman, cyberpunk arena show diva inspired by a peacock spider, red hair in a high updo, silver tiara with a cluster of small glowing yellow eyes, large shoulder-high fan collar of iridescent blue plates with red stripes and white eye-spot markings, long white and silver gown, gold jewelry with small yellow gems, two pairs of slim black-and-white striped mechanical spider legs folded behind her hips, golden cane with a glowing yellow orb held low in her right hand, red heeled boots, poised confident stance, HD-2D pixel art
 ```
 
-Niente arma in mano: l'attacco è un filo che parte dal guanto, e il filo lo disegna il motore 3D. Così PixelLab non ha niente da mescolare tra le direzioni. Le zampe meccaniche restano piegate dietro le spalle, sotto l'altezza della testa.
+Una sola arma in mano, il bastone, tenuto basso: il filo giallo che parte dalla sfera lo disegna il motore 3D. Ventaglio e zampe restano sotto l'altezza della testa.
 
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame.
 
 - **Attesa** (4 frame, 8 direzioni):
-  `elegant idle, weight shifting slightly, the mechanical spider legs twitch softly behind her shoulders, keeps original colors`
+  `elegant idle, cane held low, the fan collar ripples softly, the striped spider legs twitch behind her hips, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `light graceful run, leaning forward, spider legs folded behind her back, keeps original colors`
+  `light graceful run, leaning forward, cane held low to the side, gown flowing, spider legs folded, keeps original colors`
 - **Attacco – Filo uncinato** (8 frame, 8 direzioni):
-  `flicks her right hand forward at chest height, then pulls it back toward herself, small yellow spark only at the gauntlet, spider legs stay folded, keeps original colors`
+  `points the golden cane forward at chest height, then pulls it back toward herself, small yellow spark only at the orb tip, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to poised stance, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `sinks to her knees defeated, head bowed, the spider legs droop to the ground and the yellow eyes go dark`
+  `sinks to her knees defeated, head bowed, cane on the ground, the fan collar droops and the yellow eyes go dark`
 - **Vittoria** (6 frame, solo sud):
-  `takes a graceful theatrical bow to the crowd, one arm extended to the side, spider legs open slightly behind her, keeps original colors`
+  `spreads the fan collar wide at shoulder height like a peacock spider display and bows to the crowd, keeps original colors`
 - **Filo d'ascesa** (6 frame, 8 direzioni, facoltativa):
-  `short high leap upward, the spider legs push off the ground, lands softly in a crouch, keeps original colors`
+  `short high leap upward, the striped spider legs push off the ground, lands softly in a crouch, keeps original colors`
 
-Il filo dell'attacco (linea gialla dal guanto al bersaglio) e il Doppione in scena non vanno nello sprite: il doppione è lo stesso sprite reso semitrasparente con un tremolio olografico dal motore 3D. Se il Filo d'ascesa esce confuso, si fa come il Balzo del lupo: corsa più un arco di salto disegnato dal codice.
+Il filo dell'attacco (linea gialla dalla sfera del bastone al bersaglio) e il Doppione in scena non vanno nello sprite: il doppione è lo stesso sprite reso semitrasparente con un tremolio olografico dal motore 3D. Se il Filo d'ascesa esce confuso, si fa come il Balzo del lupo: corsa più un arco di salto disegnato dal codice.
 
 Il colore della squadra non va nello sprite: è un anello luminoso sotto i piedi disegnato dal motore 3D.
