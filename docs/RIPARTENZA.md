@@ -1,0 +1,21 @@
+# Ripartenza – Hyperium: Arena Live
+
+Frase da incollare in una nuova chat per riprendere il lavoro:
+
+```
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, le schede in docs/campioni/ e i file STATO.md in assets/sprites/.
+
+Dove siamo (20 dicembre 2026):
+- Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
+- Campione 2, Lama: Varek Sund «il Lupo Rovente». Scheda e sprite fatti. Da decidere: due asce a una mano o un'ascia a due mani, perché PixelLab le ha mescolate tra le direzioni.
+- Prossimo: campione 3, il Cecchino (guerriera rossa). Ti mando l'immagine di riferimento.
+
+Regole che usiamo per gli sprite PixelLab:
+- 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono a 112 × 112.
+- Se la vista ovest esce sbagliata, la saltiamo e nel gioco la ricaviamo specchiando l'est.
+- Nei testi delle animazioni: effetti piccoli solo all'impatto, "keeps original colors", arma sotto l'altezza della testa.
+- K.O. e Vittoria solo verso sud; le altre animazioni in 8 direzioni.
+- Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
+
+Dammi la scheda completa e il prompt PixelLab del Cecchino, con le animazioni e i frame.
+```
