@@ -80,6 +80,8 @@ young botanist witch of a cyberpunk arena show, light brown skin, short asymmetr
 
 L'arma è il lanciasemi sull'avambraccio destro, tenuto all'altezza dei fianchi. Nessuna arma sopra la testa (il cappello non è un'arma). Il seme in volo, le siepi e la fioritura li disegna il motore 3D.
 
+Sprite generati il 20 dicembre 2026: [`assets/sprites/serra-viva/`](../../assets/sprites/serra-viva/), stato in [`STATO.md`](../../assets/sprites/serra-viva/STATO.md). Tutte le animazioni sono complete; la corsa verso sud-ovest si ricava specchiando il sud-est.
+
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impostando 4, 6 e 8 escono 5, 7 e 9 frame.

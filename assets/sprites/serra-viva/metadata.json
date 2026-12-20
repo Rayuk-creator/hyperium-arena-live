@@ -1,0 +1,413 @@
+{
+  "group_id": "345abd4b-6562-4127-a1d9-cc2e2527d337",
+  "states": [
+    {
+      "character": {
+        "id": "61341e89-5198-4f00-82da-9e7f791d8400",
+        "name": "Idle",
+        "prompt": "young botanist witch of a cyberpunk arena show, light brown skin, short asymmetric black bob hair, wide-brimmed dark green witch hat with a short bent tip and a ring of glowing cyan and white flowers with yellow centers on the brim, long dark teal coat with copper buttons and rolled-up sleeves, brown leather gardener apron with seed pouches, glass terrarium canister on her back full of small glowing cyan flowers, copper seed-launcher gauntlet on her right forearm with a small glowing yellow nozzle, thin green vines curling around her left arm, tall dark rubber boots with copper toe caps, calm confident stance, HD-2D pixel art",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-20T21:41:53.538841+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "touches_the_brim_of_her_hat_with_her_left_hand_and": {
+            "south": [
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_000.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_001.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_002.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_003.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_004.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_005.png",
+              "Idle/animations/touches_the_brim_of_her_hat_with_her_left_hand_and/south/frame_006.png"
+            ]
+          },
+          "takes_a_hit_flinches_back_one_step_recovers_to_cal": {
+            "south": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_004.png"
+            ]
+          },
+          "calm_idle_breathing_softly_the_flowers_on_the_hat": {
+            "north": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/east/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-west/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/west/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-west/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/north-east/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_flowers_on_the_hat/south-east/frame_004.png"
+            ]
+          },
+          "kneels_and_presses_her_left_palm_to_the_ground_sma": {
+            "north": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-west/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-east/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/north-east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_000.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_001.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_002.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_003.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_004.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_005.png",
+              "Idle/animations/kneels_and_presses_her_left_palm_to_the_ground_sma/south-west/frame_006.png"
+            ]
+          },
+          "drops_to_her_knees_and_slumps_forward_the_hat_tilt": {
+            "south": [
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_000.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_001.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_002.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_003.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_004.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_005.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_hat_tilt/south/frame_006.png"
+            ]
+          },
+          "raises_the_copper_gauntlet_forward_at_chest_height": {
+            "south": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north/frame_008.png"
+            ],
+            "south-west": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/south-west/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/north-west/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/east/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_000.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_001.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_002.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_003.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_004.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_005.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_006.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_007.png",
+              "Idle/animations/raises_the_copper_gauntlet_forward_at_chest_height/west/frame_008.png"
+            ]
+          },
+          "steady_run_leaning_forward_gauntlet_arm_held_low_a": {
+            "west": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/west/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-west/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north-east/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-west/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/north/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south-east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_gauntlet_arm_held_low_a/south/frame_006.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-20T22:55:28.503646"
+}
