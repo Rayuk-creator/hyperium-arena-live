@@ -27,7 +27,7 @@
 ## Abilità tecnomagica: Fendente rovente
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione
-- **Effetto:** attacca con l'Ascia termica tirando 2 dadi in più (6 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Se il bersaglio è dietro una copertura, la copertura non gli dà dadi di difesa.
+- **Effetto:** attacca con le Asce termiche tirando 2 dadi in più (6 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Se il bersaglio è dietro una copertura, la copertura non gli dà dadi di difesa.
 
 ## Conti (calcolati con le regole dei dadi del documento di design)
 
@@ -35,7 +35,7 @@ Danno medio per attacco, tra parentesi la probabilità di fare almeno 1 danno.
 
 | Attacco | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|
-| Ascia termica (4 dadi, critico = 2) | 2,67 (94%) | 2,16 (84%) | 1,73 (72%) | 1,38 (60%) |
+| Asce termiche (4 dadi, critico = 2) | 2,67 (94%) | 2,16 (84%) | 1,73 (72%) | 1,38 (60%) |
 | Fendente rovente (6 dadi, critico = 2) | 4,00 (98%) | 3,42 (95%) | 2,89 (89%) | 2,42 (81%) |
 
 - **Contro il Corridore (Guardia 0, Integrità 6):** con 2 colpi d'ascia fa in media 5,3 danni, quindi lo mette K.O. quasi in una sola attivazione.
@@ -61,7 +61,7 @@ Testi già corretti con quello che abbiamo imparato dal Mastodonte: effetti picc
   `light bouncing ready stance, axe held low in both hands, embers drift from the hot blade, keeps original colors`
 - **Corsa** (6 frame in PixelLab, 8 direzioni):
   `fast agile run, leaning forward, axe held low to the side, fur collar bouncing, keeps original colors`
-- **Attacco – Ascia termica** (8 frame in PixelLab, 8 direzioni):
+- **Attacco – Asce termiche** (8 frame in PixelLab, 8 direzioni):
   `quick diagonal axe slash at chest height, small orange spark only at the impact, armor and cloth keep their original colors`
 - **Colpo subito** (4 frame in PixelLab, 8 direzioni):
   `takes a hit, flinches back one step, recovers to ready stance`
