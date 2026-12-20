@@ -15,7 +15,7 @@ Dove siamo (20 dicembre 2026):
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
-- Se la vista ovest esce sbagliata, la saltiamo e nel gioco la ricaviamo specchiando l'est.
+- Se una direzione esce sbagliata (di solito l'ovest), nel gioco la ricaviamo specchiando quella opposta (ovest da est, sud-ovest da sud-est e così via).
 - Nei testi delle animazioni: effetti piccoli solo all'impatto, "keeps original colors", arma sotto l'altezza della testa.
 - K.O. e Vittoria solo verso sud; le altre animazioni in 8 direzioni.
 - Frame in PixelLab (solo numeri pari, aggiunge da solo la posa di partenza): attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6.
