@@ -62,7 +62,7 @@ elegant tall woman, cyberpunk arena show diva inspired by a peacock spider, red 
 
 Una sola arma in mano, il bastone, tenuto basso: il filo giallo che parte dalla sfera lo disegna il motore 3D. Ventaglio e zampe restano sotto l'altezza della testa.
 
-Sprite generati il 20 dicembre 2026: [`assets/sprites/vedova-di-seta/`](../../assets/sprites/vedova-di-seta/), stato in [`STATO.md`](../../assets/sprites/vedova-di-seta/STATO.md). Da rifare solo la Vittoria (testo nuovo in fondo alla lista).
+Sprite generati il 20 dicembre 2026: [`assets/sprites/vedova-di-seta/`](../../assets/sprites/vedova-di-seta/), stato in [`STATO.md`](../../assets/sprites/vedova-di-seta/STATO.md). Tutte le animazioni sono complete.
 
 ### Animazioni
 

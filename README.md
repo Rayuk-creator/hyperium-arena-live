@@ -20,4 +20,4 @@ In fase di design. Il codice non c'è ancora.
   - `mastodonte/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `lupo-rovente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `riavvolgitore/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
-  - `vedova-di-seta/`: 80 × 80, 8 direzioni (manca la Vittoria, vedi `STATO.md`)
+  - `vedova-di-seta/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
