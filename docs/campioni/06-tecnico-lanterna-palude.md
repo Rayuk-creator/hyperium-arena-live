@@ -1,11 +1,11 @@
 # Ilka Moor, «la Lanterna della Palude»
 
 - **Ruolo:** Tecnico
-- **Concept di riferimento:** guaritrice della palude, da un'immagine di un altro artista. Del riferimento resta solo l'idea della guaritrice che viene dalla palude: il disegno del gioco è originale. Ilka è la medica di squadra dello show, con un serbatoio di gel curativo sulla schiena e un drone-lanterna che sparge vapore medico.
+- **Concept di riferimento:** guaritrice della palude, da un'immagine di un altro artista (@conceptonaut, «The Salamander»). Del riferimento restano solo le idee generali: una guaritrice robusta della palude, un grosso contenitore di vetro pieno di rimedio verde sulla schiena e una lanterna che sparge vapore curativo. Il disegno del gioco è originale: niente bastone, niente maschera e niente sfera gigante. La lanterna diventa un drone, il rimedio un gel che si spara con una pistola collegata al serbatoio.
 - **Sponsor di provenienza:** Mirevita (inventato), clinica biotecnologica costruita sulle paludi fuori città, che distilla un gel curativo dalle alghe cariche di Vis. Ilka raccoglieva le alghe nei canali; ora rimette in piedi i campioni in diretta. Il serbatoio sulla schiena è collegato con un tubo alla pistola a gel; il drone-lanterna riposa in un supporto sulla spallina dello zaino.
 - **Frase di presentazione dello show:** «Fango, vapore e un sorriso: la palude rimette tutti in piedi!»
 
-> Nome e frase sono proposte, da confermare. L'aspetto dello sprite è provvisorio: va adattato all'immagine di riferimento.
+> Nome e frase sono proposte, da confermare.
 
 ## Statistiche
 
@@ -61,7 +61,7 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno.
 Scelte del disegno: niente viola (riservato ai Nodus Resonans) e niente giallo acceso (è il colore della Vis); il gel curativo è verde menta, per non confondersi con il ciano e il bianco dei fiori della Serra Viva. Nessuna croce sul bracciale: il simbolo medico è una goccia con una foglia. Il drone-lanterna non è nello sprite (sulla spallina c'è solo il supporto vuoto): è un oggetto a parte, disegnato e mosso dal motore 3D.
 
 ```
-young swamp healer medic of a cyberpunk arena show, weathered tan skin, long dark braid with small brass beads, hooded olive-brown oilskin rain cape, rust-red chest-high rubber waders with patches over a grey work shirt, white armband with a green drop-and-leaf symbol, large brass backpack tank with a glass window full of glowing mint-green healing gel, rubber hose running from the tank to a stubby brass gel pistol in her right hand held at hip height, respirator mask hanging around her neck, empty round brass cradle on her left shoulder strap, muddy boots, calm caring stance, HD-2D pixel art
+sturdy middle-aged swamp healer medic of a cyberpunk arena show, stocky build, weathered warm brown skin, long dark braid with small brass beads, hooded olive-brown oilskin rain cape with round brass goggles resting on the hood, rust-red chest-high rubber waders with patches over a grey work shirt, white armband with a green drop-and-leaf symbol, large rounded glass-and-brass backpack tank full of glowing mint-green healing gel, rubber hose running from the tank to a stubby brass gel pistol in her right hand held at hip height, respirator mask hanging around her neck, empty round brass cradle on her left shoulder strap, muddy boots, calm caring stance, HD-2D pixel art
 ```
 
 L'arma è la pistola a gel nella mano destra, tenuta all'altezza dei fianchi. Nessuna arma sopra la testa. Il colpo in volo, il vapore e il drone-lanterna li disegna il motore 3D.
