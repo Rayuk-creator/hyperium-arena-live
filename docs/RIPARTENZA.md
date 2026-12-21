@@ -12,7 +12,8 @@ Dove siamo (21 dicembre 2026):
 - Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda, sprite e animazioni completi (ispirata al ragno pavone).
 - Campione 5, Arcanista: Nerine Valk «la Serra Viva» (strega dei fiori, disegno originale). Scheda, sprite e animazioni completi.
 - Campione 6, Tecnico: Ilka Moor «la Lanterna della Palude» (guaritrice della palude, disegno originale). Scheda, sprite, animazioni e drone-lanterna completi (alcune direzioni si ricavano specchiando: vedi STATO.md).
-- Prossimo: campione 7, il secondo Tecnico (medusa pompiere), poi il Corridore (tuta koi).
+- Campione 7, Tecnico: Thessa Mord «la Campana di Schiuma» (medusa pompiere, disegno originale). Scheda e prompt pronti. Ti mando lo zip dello sprite e poi quelli delle animazioni: controllali frame per frame e salvali.
+- Dopo: campione 8, il Corridore (tuta koi).
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -23,5 +24,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Prepariamo la scheda e il prompt PixelLab della medusa pompiere.
+Ti mando lo zip delle rotazioni della Campana di Schiuma.
 ```
