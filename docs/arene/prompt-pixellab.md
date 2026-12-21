@@ -173,12 +173,14 @@ Impostazioni: quelle comuni dei tasselli esagonali (Create tiles (Pro), hex poin
 Voci: due per la cassa (è la copertura più frequente, circa 11 per arena), una per il distributore e una per il muretto.
 
 ```
-Top-down hexagonal floor tile, viewed straight from above, wreckage left on the floor of a futuristic TV game-show stage on a skyscraper rooftop at night, after a cover object was smashed. Dark slate-blue cracked metal floor (#2a3150) partly covered by a low pile of broken debris, no LED lines along the edges. Flat even lighting, no cast shadows, no text, no logos, no fire, no smoke, no sparks, no yellow, no purple, no red. The debris stays inside the hexagon and does not connect to neighbouring tiles.
-1) smashed equipment flight case: bent bright silver aluminium edge strips, broken dark charcoal panels, a few loose bolts
-2) smashed equipment flight case: torn silver aluminium corner protectors, cracked charcoal lid split in two, a cut black cable
-3) smashed vending machine: white plastic shards, dark broken glass pieces, a few dented silver drink cans, one small dim cyan light panel fragment
-4) smashed armored barrier: heavy dark gunmetal armor plate chunks with rivets, bent steel bars, grey concrete crumbs
+Top-down hexagonal floor tile, viewed straight from above, dark slate-blue metal floor (#2a3150) of a futuristic TV game-show stage on a skyscraper rooftop at night, covered with flat scattered debris lying on the floor after an object was smashed. Only small broken fragments seen from directly above, no intact objects, no boxes, no 3D shapes, no perspective, no LED lines along the edges. Flat even lighting, no cast shadows, no text, no logos, no fire, no smoke, no sparks, no yellow, no purple, no red. The debris stays inside the hexagon and does not connect to neighbouring tiles.
+1) scattered fragments: bent bright silver aluminium strips and broken dark charcoal panel pieces, loose bolts
+2) scattered fragments: small silver metal corner pieces, charcoal panel shards, a short cut black cable
+3) scattered fragments: white plastic shards, dark glass shards, a few flattened silver drink cans
+4) scattered fragments: chunks of light grey gunmetal armor plate with rivets, bent steel bars, light grey concrete crumbs
 ```
+
+Primo tentativo (21 dicembre 2026) scartato, vedi STATO.md: tasselli da 32 invece di 64 (era rimasto il tile size dei lati) e, nominando la cassa e il distributore, PixelLab li ha disegnati interi e in prospettiva. Nel secondo tentativo il testo chiede solo frammenti piatti e non nomina più gli oggetti; il muretto è chiesto più chiaro perché era uscito troppo scuro. **Prima di generare controllare che il tile size sia 64.**
 
 Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico CARTELLA/anteprima.png`. Rispetto al terreno la luminosità media può essere un po' più alta (i rottami chiari), indicativamente 60–85 su 255; giallo e viola sempre 0. A occhio: rottami dentro l'esagono, niente LED sul bordo, niente ombre da una parte, il tassello si distingue dal tetto e dalla pista anche rimpicciolito.
 

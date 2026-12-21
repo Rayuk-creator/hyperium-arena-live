@@ -156,9 +156,22 @@ Controllo automatico (`--lati`): 16 su 16 OK, quadrati pieni, zero gialli e viol
 
 | Pezzo | Voci | Stato |
 |---|---|---|
-| Macerie di cassa | voci 1 e 2 | Prompt pronto (`prompt-pixellab.md`, Famiglia 2), da generare |
-| Macerie di distributore | voce 3 | Prompt pronto, da generare |
-| Macerie di muretto | voce 4 | Prompt pronto, da generare |
+| Macerie di cassa | voci 1 e 2 | Primo tentativo scartato, prompt rifatto (`prompt-pixellab.md`, Famiglia 2) |
+| Macerie di distributore | voce 3 | Primo tentativo scartato, prompt rifatto |
+| Macerie di muretto | voce 4 | Primo tentativo scartato, prompt rifatto |
+
+### Macerie – primo tentativo (21 dicembre 2026, scartato)
+
+PixelLab ha dato un'immagine 131 × 131: 16 tasselli da **32 × 32** invece di 64 (era rimasto il tile size dei lati dei prismi). A quella grandezza l'esagono esce quasi tondo (lo script segnala 78–93 pixel fuori dall'esagono ideale e 34–37 vuoti dentro). Zero gialli e viola, luminosità 51–52 su 255. Una voce per riga.
+
+| Riga (voce) | Cosa si vede | Esito |
+|---|---|---|
+| 1 – cassa | Un baule intero con bordi argento, in prospettiva, e qualche pezzo accanto | **Scartato:** sembra una cassa intatta, non macerie; la prospettiva disegnata gira male con la telecamera |
+| 2 – cassa | Due metà di baule in piedi, in prospettiva | **Scartato:** come la riga 1 |
+| 3 – distributore | Il distributore intero sdraiato, con schegge bianche e luce ciano | **Scartato:** si legge come un oggetto, non come rottami |
+| 4 – muretto | Lastre scure e sbarre sparse | Idea giusta ma troppo scuro, si confonde col pavimento; scartato con il resto |
+
+Non salvati. Secondo tentativo: tile size 64 e testo con soli frammenti piatti (`prompt-pixellab.md`, Famiglia 2).
 
 Si salvano in `macerie/` come `macerie-RIGA-COLONNA.png`; se PixelLab mette una voce per riga o per colonna, annotarlo qui.
 
