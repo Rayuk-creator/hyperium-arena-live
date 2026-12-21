@@ -124,6 +124,8 @@ Top-down hexagonal floor tile, viewed straight from above, flat service roof on 
 4) sign roof, sheet metal with faint water stains and light scuffs
 ```
 
+Approvato al primo tentativo (16 tasselli su 16): vedi STATO.md.
+
 ### Prossimi pezzi del terreno
 
 I lati dei prismi (metallo e LED): da scrivere dopo aver controllato il tetto dell'insegna.

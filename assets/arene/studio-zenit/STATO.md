@@ -20,7 +20,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Palco | 1 | 8 tasselli | **OK** (vedi sotto) |
 | Pedana | 1 | 16 tasselli | **OK** (vedi sotto) |
 | Passerella a grata | 2 | 8 tasselli | **OK** (vedi sotto) |
-| Tetto dell'insegna | 3 | 4 voci | Da fare (prompt pronto) |
+| Tetto dell'insegna | 3 | 16 tasselli | **OK** (vedi sotto) |
 | Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
 
 ### Pista LED – primo tentativo (21 dicembre 2026, scartato)
@@ -117,6 +117,21 @@ Controllo automatico: 16 su 16 OK per forma (64 × 64, vista dall'alto) e colori
 | 4 – graffi e sbarre consumate | Grata con segni chiari di usura, in 4-4 macchie scure | 59–69 | OK (salvati) |
 
 Si distingue bene da pista, palco e pedana: grata a quadretti con il buio sotto, cornice piena senza LED.
+
+### Tetto dell'insegna (21 dicembre 2026, approvato: 16 tasselli su 16)
+
+Impostazioni: quelle comuni con le solite style reference; prompt di `prompt-pixellab.md` (1f). Una voce per riga. Mosaico: [`terreno/tetto-insegna/anteprima.png`](terreno/tetto-insegna/anteprima.png).
+
+Controllo automatico: 16 su 16 OK, 64 × 64, vista dall'alto, zero gialli e viola, luminosità 58–62 su 255 (la più uniforme finora, in linea con gli altri pezzi). Alcuni tasselli hanno 11–29 pixel fuori dall'esagono ideale ai vertici (li taglia il motore); in 3-4 c'è 1 pixel vuoto dentro, trascurabile.
+
+| Riga (voce) | Cosa si vede | Esito |
+|---|---|---|
+| 1 – lamiera con giunture | Lamiera liscia con bordino rialzato, giunture dritte o diagonali e rivetti | OK |
+| 2 – botola tonda | Botola tonda a filo al centro, senza maniglia (in 2-3 un po' più scura) | OK; l'anello ha un filo di luce a destra, lieve. Al centro del tassello può finire sotto il Nodus: se si confonde con la sua base, usare righe 1 e 4 sotto il Nodus |
+| 3 – griglia di aerazione | Griglietta quadrata e, in 3-1, 3-2 e 3-4, una lucina ciano di pochi pixel (in 3-3 assente) | OK; la lucina è minuscola, giusta per il livello 3 |
+| 4 – macchie e graffi | Lamiera con macchie d'acqua scure e qualche graffio chiaro (più marcati in 4-3 e 4-4) | OK |
+
+Si distingue bene dagli altri pezzi: lamiera liscia e pulita, senza LED sul bordo e senza grata. Con 3 esagoni per squadra bastano poche varianti: le 16 servono per variare tra un'arena e l'altra.
 
 ## Altre famiglie
 
