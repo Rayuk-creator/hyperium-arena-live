@@ -158,6 +158,8 @@ Flat square wall texture, viewed straight from the front, vertical side wall of 
 4) stage side wall panel, matte metal with one thin dim cyan LED line (#3ee0d0) running horizontally near the top edge from the left edge to the right edge, small bolts
 ```
 
+Approvati al secondo tentativo, con le style reference quadrate (16 su 16): vedi STATO.md.
+
 Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --lati --mosaico CARTELLA/anteprima.png` (niente pixel trasparenti, bordi che si ripetono, colori riservati, luminosità; l'anteprima è una parete di lati affiancati e impilati per 3 livelli, già stirati come nel motore).
 
 Le facce dell'insegna con le lettere dello show sono una texture a parte (famiglia dell'insegna gigante), come i lati sospesi della passerella se servirà una trave diversa.

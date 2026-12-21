@@ -21,7 +21,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Pedana | 1 | 16 tasselli | **OK** (vedi sotto) |
 | Passerella a grata | 2 | 8 tasselli | **OK** (vedi sotto) |
 | Tetto dell'insegna | 3 | 16 tasselli | **OK** (vedi sotto) |
-| Lati dei prismi (metallo e LED) | tutti | 2 + 2 voci, quadrati 32 × 32 | Da fare (prompt pronto; controllo con `--lati`) |
+| Lati dei prismi (metallo e LED) | tutti | 16 quadrati 32 × 32 | **OK** (secondo tentativo, vedi sotto) |
 
 ### Pista LED – primo tentativo (21 dicembre 2026, scartato)
 
@@ -136,6 +136,21 @@ Si distingue bene dagli altri pezzi: lamiera liscia e pulita, senza LED sul bord
 ### Lati dei prismi – primo tentativo (21 dicembre 2026, scartato)
 
 Shape square, ma con style reference i tasselli esagonali della pista: PixelLab ha fatto 16 esagoni 64 × 64 invece di quadrati. Lo stile andava bene (LED ciano dritti da bordo a bordo nelle voci 3 e 4, zero gialli e viola), la forma no: ritagliando il rettangolo centrale si perdono le giunture e la feritoia della voce 2 viene tagliata. Non salvati. Per il secondo tentativo le style reference sono ritagli quadrati 32 × 32 di tasselli approvati, in [`terreno/riferimenti-lati/`](terreno/riferimenti-lati/).
+
+### Lati dei prismi – secondo tentativo (21 dicembre 2026, approvato: 16 su 16)
+
+Impostazioni: shape square, 32, view angle 90°, thickness 0%, senza outline, style reference i ritagli quadrati di [`terreno/riferimenti-lati/`](terreno/riferimenti-lati/). PixelLab ha dato un'immagine 131 × 131 con 16 quadrati 32 × 32 separati da 1 pixel trasparente, una voce per riga; ritagliati come `lato-RIGA-COLONNA.png`. Anteprima: [`terreno/lati/anteprima.png`](terreno/lati/anteprima.png), tre pareti (metallo, LED al centro, LED in alto) di 6 lati × 3 livelli, già stirati a 37 pixel come nel motore.
+
+Controllo automatico (`--lati`): 16 su 16 OK, quadrati pieni, zero gialli e viola, luminosità 56–64 su 255. Bordi sinistro e destro quasi uguali (differenza 0–4): affiancati non si vedono salti e i LED continuano da un lato all'altro. Sopra e sotto la differenza è alta (45–65) perché c'è la giuntura voluta: filo chiaro in alto, riga scura in basso, così tra un livello e l'altro si vede un pannello nuovo.
+
+| Riga (voce) | Cosa si vede | Uso |
+|---|---|---|
+| 1 – metallo con bulloni | Pannello liscio, bulloni agli angoli, qualche graffio leggero | Pedane, passerella, insegna |
+| 2 – metallo con feritoia | Pannelli con feritoie di aerazione (in 2-3 doppia, più in basso) e graffi | Pedane, passerella, insegna; un po' più movimentati, mescolarli con la riga 1 |
+| 3 – LED al centro | Striscia ciano a metà altezza (righe di pixel 16–17), giunture dei pannelli; in 3-1 e 3-2 un segno scuro a griglia appena visibile, va bene | Palco |
+| 4 – LED in alto | Striscia ciano vicino al bordo alto (riga di pixel 6), bulloni | Palco (in alternativa alla riga 3) |
+
+**Regola per il motore:** sui lati di uno stesso prisma usare una sola riga LED (tutta 3 o tutta 4), perché la striscia è a un'altezza diversa e cambiando riga non continuerebbe. I tasselli di metallo (righe 1 e 2) si possono mescolare liberamente.
 
 ## Altre famiglie
 
