@@ -156,9 +156,9 @@ Controllo automatico (`--lati`): 16 su 16 OK, quadrati pieni, zero gialli e viol
 
 | Pezzo | Voci | Stato |
 |---|---|---|
-| Macerie di cassa | voci 1 e 2 | Primo tentativo scartato, prompt rifatto (`prompt-pixellab.md`, Famiglia 2) |
-| Macerie di distributore | voce 3 | Primo tentativo scartato, prompt rifatto |
-| Macerie di muretto | voce 4 | Primo tentativo scartato, prompt rifatto |
+| Macerie di cassa | righe 1 e 2 | **OK** (secondo tentativo, 8 tasselli) |
+| Macerie di distributore | riga 3 | **OK** (4 tasselli) |
+| Macerie di muretto | riga 4 | **OK** (4 tasselli) |
 
 ### Macerie – primo tentativo (21 dicembre 2026, scartato)
 
@@ -173,8 +173,21 @@ PixelLab ha dato un'immagine 131 × 131: 16 tasselli da **32 × 32** invece di 6
 
 Non salvati. Secondo tentativo: tile size 64 e testo con soli frammenti piatti (`prompt-pixellab.md`, Famiglia 2).
 
-Si salvano in `macerie/` come `macerie-RIGA-COLONNA.png`; se PixelLab mette una voce per riga o per colonna, annotarlo qui.
+### Macerie – secondo tentativo (21 dicembre 2026, approvato: 16 su 16)
+
+Impostazioni: Create tiles (Pro), hex pointy, **64**, view angle 90°, thickness 0%, senza outline, style reference `tetto-2-4`, `tetto-3-3`, `tetto-4-2` (64 × 64). Attenzione: con le reference quadrate 32 × 32 dei lati ancora caricate, PixelLab mette da solo il tile size a 32; vanno tolte. Una voce per riga; ritagliati come `macerie/macerie-RIGA-COLONNA.png`. Mosaico: [`macerie/anteprima.png`](macerie/anteprima.png).
+
+Controllo automatico: 16 su 16 OK, 64 × 64, esagono pieno (0 pixel fuori dall'esagono ideale, 1 in 4-4), zero gialli e viola, luminosità 51–69 su 255. Hanno il bordino rialzato con i bulloni del tetto e niente LED: dove si rompe una copertura sulla pista, l'esagono perde il LED e si capisce che è rovinato.
+
+| Riga (voce) | Cosa si vede | Esito |
+|---|---|---|
+| 1 – cassa | Strisce d'alluminio argento piegate, pannelli antracite rotti, bulloni | OK |
+| 2 – cassa | Angolari argento, schegge antracite; in 2-2 e 2-4 due cavi neri | OK; i cavi avevano la punta di rame rosso-arancio (2 pixel ciascuno, in 2-4 `#ea553d`, troppo vicino al rosso della squadra B): **ritoccati a mano** in grigio chiaro `#b0b6c2` |
+| 3 – distributore | 3-1 schegge bianche e una lattina, 3-4 due lattine e schegge; 3-2 e 3-3 solo vetri scuri | OK; 3-2 e 3-3 sono i più scuri (51–52) e si leggono meno come rottami: nel motore mescolarli con 3-1 e 3-4 |
+| 4 – muretto | Lastre di corazza grigie, sbarre piegate, briciole | OK |
+
+Nel mosaico i rottami si distinguono bene dal pavimento, i più leggibili sono righe 1 e 4.
 
 ## Altre famiglie
 
-Coperture, maxischermo, scala, insegna gigante, Nodus Resonans e decorazioni: da scrivere, dopo le macerie.
+Coperture, maxischermo, scala, insegna gigante, Nodus Resonans e decorazioni: da scrivere. Prossima: coperture.

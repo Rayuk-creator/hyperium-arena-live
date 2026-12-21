@@ -182,6 +182,8 @@ Top-down hexagonal floor tile, viewed straight from above, dark slate-blue metal
 
 Primo tentativo (21 dicembre 2026) scartato, vedi STATO.md: tasselli da 32 invece di 64 (era rimasto il tile size dei lati) e, nominando la cassa e il distributore, PixelLab li ha disegnati interi e in prospettiva. Nel secondo tentativo il testo chiede solo frammenti piatti e non nomina più gli oggetti; il muretto è chiesto più chiaro perché era uscito troppo scuro. **Prima di generare controllare che il tile size sia 64.**
 
+Approvato al secondo tentativo (16 su 16, due cavi ritoccati a mano): vedi STATO.md. Le reference da 32 × 32 dei lati, se restano caricate, fanno scattare il tile size a 32.
+
 Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico CARTELLA/anteprima.png`. Rispetto al terreno la luminosità media può essere un po' più alta (i rottami chiari), indicativamente 60–85 su 255; giallo e viola sempre 0. A occhio: rottami dentro l'esagono, niente LED sul bordo, niente ombre da una parte, il tassello si distingue dal tetto e dalla pista anche rimpicciolito.
 
 ### Prossimi pezzi
