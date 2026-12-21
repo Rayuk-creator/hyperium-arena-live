@@ -72,6 +72,8 @@ female jellyfish-hybrid firefighter of a cyberpunk arena show, average height, s
 
 L'arma è la lancia antincendio d'ottone nella mano destra, tenuta all'altezza dei fianchi. Nessuna arma sopra la testa. Il getto in volo, i blocchi di schiuma e la Schiuma ignifuga li disegna il motore 3D.
 
+Sprite generati il 21 dicembre 2026: [`assets/sprites/campana-di-schiuma/`](../../assets/sprites/campana-di-schiuma/), stato in [`STATO.md`](../../assets/sprites/campana-di-schiuma/STATO.md). Da rifare: il K.O. e la corsa verso nord-est e nord-ovest.
+
 Se la medusa esce viola o lilla, rifare la rotazione aggiungendo «warm coral-pink like a peach» al posto di «coral-pink and peach».
 
 ### Animazioni

@@ -1,0 +1,415 @@
+{
+  "group_id": "57c93285-cfea-4b4e-9ec0-3c36831a13f6",
+  "states": [
+    {
+      "character": {
+        "id": "0ff63409-f137-4454-a95f-99644d67d7f4",
+        "name": "Idle",
+        "prompt": "female jellyfish-hybrid firefighter of a cyberpunk arena show, average height, slim but sturdy, round clear glass bubble helmet filled with water, inside it a living translucent coral-pink jellyfish as her head with two small round glowing white eyes, short soft coral-pink and peach tentacles drifting under the bell down to her collar, dark navy-blue firefighter turnout coat with wide silver reflective stripes on chest, arms and hem, navy trousers, heavy black rubber boots, black gloves, red steel foam tank on her back with a small brass pressure gauge, thick red hose from the tank to a short brass fire nozzle in her right hand held at hip height, small coral-pink jellyfish emblem on the left shoulder, calm alert stance, HD-2D pixel art",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-21T08:35:06.780595+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "calm_idle_breathing_softly_the_jellyfish_inside_th": {
+            "north-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-west/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-west/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south-east/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north-east/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/east/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/south/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/west/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_004.png"
+            ]
+          },
+          "drops_to_her_knees_and_slumps_forward_the_jellyfis": {
+            "south": [
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_000.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_001.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_002.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_003.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_004.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_005.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_006.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_007.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_008.png"
+            ]
+          },
+          "holds_the_fire_nozzle_at_her_hip_and_raises_her_le": {
+            "south": [
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_000.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_001.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_002.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_003.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_004.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_005.png",
+              "Idle/animations/holds_the_fire_nozzle_at_her_hip_and_raises_her_le/south/frame_006.png"
+            ]
+          },
+          "crouches_and_points_the_fire_nozzle_down_at_the_gr": {
+            "south-west": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-west/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-east/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/east/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/north-west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south-east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/south/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_000.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_001.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_002.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_003.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_004.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_005.png",
+              "Idle/animations/crouches_and_points_the_fire_nozzle_down_at_the_gr/west/frame_006.png"
+            ]
+          },
+          "takes_a_hit_flinches_back_one_step_recovers_to_cal": {
+            "north-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_004.png"
+            ]
+          },
+          "steady_run_leaning_forward_fire_nozzle_held_low_at": {
+            "east": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/south-east/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/west/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-west/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_fire_nozzle_held_low_at/north-east/frame_006.png"
+            ]
+          },
+          "raises_the_brass_fire_nozzle_forward_at_chest_heig": {
+            "south": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south/frame_008.png"
+            ],
+            "south-west": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-west/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/south-east/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/west/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-west/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/north/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_000.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_001.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_002.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_003.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_004.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_005.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_006.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_007.png",
+              "Idle/animations/raises_the_brass_fire_nozzle_forward_at_chest_heig/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-21T08:56:26.692354"
+}
