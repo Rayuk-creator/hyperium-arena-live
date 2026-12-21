@@ -204,7 +204,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 
 Chiesto 40 × 32. PixelLab ha dato un'immagine 160 × 416: 49 celle 40 × 32 in 4 colonne × 13 righe (l'ultima riga ha solo la prima cella), senza pixel di separazione. In ogni cella il baule è un **quadrato pieno 32 × 32** (colonne di pixel 4–35) e gli angolari sporgono di 1 pixel ai lati: la faccia non riempie i 40 pixel. Si ritaglia il quadrato 32 × 32 e il motore lo stira a 36 × 32 (cassa ridotta a 36 × 36 × 32). Zero gialli e viola, luminosità 101–107 su 255 (la cassa si stacca bene dal pavimento, 55–68).
 
-Quasi tutte le celle sono uguali: pannello antracite, bordo d'alluminio argento, due chiusure in alto, maniglia al centro. Scartate: con pannello a righe diagonali (4-4, 7-4, 10-3: sembrano danneggiate o segnaletica; in 7-4 c’è anche un pixel viola), con pannello grigio chiaro (6-3, 10-1, 13-1), con buchi trasparenti dentro (1-4, 3-4, 9-2, 12-4), senza bordo in alto (6-4), con la maniglia vuota (12-1).
+Quasi tutte le celle sono uguali: pannello antracite, bordo d'alluminio argento, due chiusure in alto, maniglia al centro. Scartate: con pannello a righe diagonali (4-4, 7-4, 10-3: sembrano danneggiate o segnaletica; in 7-4 c’è anche un buco trasparente), con pannello grigio chiaro (6-3, 10-1, 13-1), con buchi trasparenti dentro (1-4, 3-4, 9-2, 12-4), senza bordo in alto (6-4), con la maniglia vuota (12-1).
 
 Salvati in `coperture/cassa/` come `cassa-lato-RIGA-COLONNA.png` (32 × 32, già ritagliati): 1-2 (senza maniglia), 2-3, 5-1, 11-3. Nel motore mescolarli sui 4 lati della stessa cassa.
 
