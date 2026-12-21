@@ -12,7 +12,7 @@ Dove siamo (21 dicembre 2026):
 - Campione 4, Arcanista: Vesna Thale «la Vedova di Seta» (dama ragno). Scheda, sprite e animazioni completi (ispirata al ragno pavone).
 - Campione 5, Arcanista: Nerine Valk «la Serra Viva» (strega dei fiori, disegno originale). Scheda, sprite e animazioni completi.
 - Campione 6, Tecnico: Ilka Moor «la Lanterna della Palude» (guaritrice della palude, disegno originale). Scheda, sprite, animazioni e drone-lanterna completi (alcune direzioni si ricavano specchiando: vedi STATO.md).
-- Campione 7, Tecnico: Thessa Mord «la Campana di Schiuma» (medusa pompiere, disegno originale). Scheda, sprite e animazioni completi (la corsa verso nord-est si ricava specchiando il nord-ovest: vedi STATO.md).
+- Campione 7, Tecnico: Thessa Mord «la Campana di Schiuma» (medusa pompiere, disegno originale). Scheda, sprite e animazioni completi (casco della corsa verso nord-est ritoccato a mano: vedi STATO.md).
 - Prossimo: campione 8, il Corridore (tuta koi). Scheda, prompt PixelLab e animazioni da fare.
 
 Regole che usiamo per gli sprite PixelLab:
