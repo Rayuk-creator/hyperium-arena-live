@@ -91,8 +91,8 @@ La Lanterna di vapore usa l'animazione del Gel curativo (o l'attacco, se il Gel 
 
 ### Oggetto: drone-lanterna
 
-Grandezza da decidere (proposta 32 × 32), una sola direzione perché è rotondo; il motore 3D lo fa ondeggiare in aria.
+32 × 32, una sola direzione perché è rotondo; il motore 3D lo fa ondeggiare in aria e aggiunge il vapore. Prompt usato (seconda versione, la prima sembrava un insetto d'ottone):
 
 ```
-small round brass lantern drone with a glass globe glowing soft mint green, four tiny propellers on the sides, thin wisps of white steam, floating, low top-down view, HD-2D pixel art
+big round glass globe on top glowing mint green, four small spinning propeller rings
 ```
