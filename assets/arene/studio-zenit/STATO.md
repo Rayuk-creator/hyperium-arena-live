@@ -21,7 +21,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Pedana | 1 | 16 tasselli | **OK** (vedi sotto) |
 | Passerella a grata | 2 | 8 tasselli | **OK** (vedi sotto) |
 | Tetto dell'insegna | 3 | 16 tasselli | **OK** (vedi sotto) |
-| Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
+| Lati dei prismi (metallo e LED) | tutti | 2 + 2 voci, quadrati 32 × 32 | Da fare (prompt pronto; controllo con `--lati`) |
 
 ### Pista LED – primo tentativo (21 dicembre 2026, scartato)
 

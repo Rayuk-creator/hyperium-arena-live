@@ -13,8 +13,14 @@ Con --mosaico FILE.png compone tutti i tasselli in un nido d'api 8 × 6
 (odd-r, come la griglia del gioco), ingrandito 2 volte, per vedere come stanno
 uno accanto all'altro e se si nota la ripetizione.
 
+Con --lati controlla invece i tasselli dei lati dei prismi (quadrati pieni visti
+di fronte): niente pixel trasparenti, differenza tra i bordi opposti (per vedere
+se si ripetono bene), colori riservati e luminosità; il --mosaico diventa una
+parete di lati affiancati e impilati (3 livelli), stirati in larghezza come nel
+motore (32 → 37 pixel).
+
 Uso:
-  python3 tools/arene/controlla_tasselli.py CARTELLA_O_ZIP_O_PNG [...] [--mosaico anteprima.png]
+  python3 tools/arene/controlla_tasselli.py CARTELLA_O_ZIP_O_PNG [...] [--lati] [--mosaico anteprima.png]
 """
 import colorsys
 import io
@@ -75,6 +81,54 @@ def tinte_riservate(rgb):
         elif VIOLA[0] <= gradi <= VIOLA[1]:
             conta["viola"] += 1
     return conta
+
+
+def analizza_lato(nome, img):
+    """Tassello per i lati dei prismi: quadrato pieno, visto di fronte."""
+    a = np.asarray(img)
+    opaco = a[:, :, 3] > 0
+    righe = [f"== {nome}", f"   immagine {img.width} × {img.height}"]
+    problemi = False
+    vuoti = int((~opaco).sum())
+    righe.append(f"   forma: {vuoti} pixel trasparenti (devono essere 0: il lato è un rettangolo pieno)")
+    if img.width != img.height:
+        righe.append("   ATTENZIONE: non è quadrato")
+        problemi = True
+    if vuoti > 0.01 * opaco.size:
+        righe.append("   ATTENZIONE: troppi pixel trasparenti (forma tagliata o esagono invece di quadrato?)")
+        problemi = True
+    rgb_img = a[:, :, :3].astype(int)
+    lr = np.abs(rgb_img[:, 0] - rgb_img[:, -1]).mean()
+    tb = np.abs(rgb_img[0] - rgb_img[-1]).mean()
+    righe.append(f"   bordi: differenza sinistra/destra {lr:.0f}, sopra/sotto {tb:.0f} "
+                 "(bassa = si ripete senza salti; alta va bene solo se sul bordo c'è una giuntura voluta)")
+    rgb = a[:, :, :3][opaco]
+    conta = tinte_riservate(rgb)
+    righe.append(f"   colori riservati: giallo {conta['giallo']}, viola {conta['viola']} pixel")
+    if conta["giallo"] or conta["viola"]:
+        righe.append("   ERRORE: ci sono pixel gialli o viola (riservati a Vis e Nodus)")
+        problemi = True
+    medio = rgb.mean(axis=0)
+    lum = (0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2]).mean()
+    righe.append("   colore medio #%02x%02x%02x, luminosità media %.0f / 255, %d colori diversi"
+                 % (*medio.astype(int), lum, len({tuple(p) for p in rgb})))
+    return righe, problemi
+
+
+def parete(tasselli, uscita, colonne=6, livelli=3, seme=1):
+    """Lati di prismi affiancati: ogni lato stirato in larghezza come nel motore
+    (lato dell'esagono 37 pixel su un esagono largo 64), un livello sopra l'altro."""
+    rng = random.Random(seme)
+    imgs = [t[1] for t in tasselli]
+    w0, h0 = imgs[0].size
+    w = round(w0 * RAPPORTO_IDEALE)
+    tela = Image.new("RGBA", (colonne * w + 8, livelli * h0 + 8), (12, 14, 24, 255))
+    for c in range(colonne):
+        for l in range(livelli):
+            t = rng.choice(imgs).resize((w, h0), Image.NEAREST)
+            tela.alpha_composite(t, (4 + c * w, 4 + l * h0))
+    tela = tela.resize((tela.width * 3, tela.height * 3), Image.NEAREST)
+    tela.save(uscita)
 
 
 def analizza(nome, img):
@@ -145,6 +199,9 @@ def mosaico(tasselli, uscita, colonne=8, righe=6, seme=1):
 
 def main(argv):
     uscita = None
+    lati = "--lati" in argv
+    if lati:
+        argv = [x for x in argv if x != "--lati"]
     if "--mosaico" in argv:
         i = argv.index("--mosaico")
         uscita = argv[i + 1]
@@ -158,12 +215,12 @@ def main(argv):
         return 2
     errori = 0
     for nome, img in tasselli:
-        righe, problemi = analizza(nome, img)
+        righe, problemi = (analizza_lato if lati else analizza)(nome, img)
         print("\n".join(righe))
         errori += problemi
     print(f"\n{len(tasselli)} tasselli controllati, {errori} con problemi.")
     if uscita:
-        mosaico(tasselli, uscita)
+        (parete if lati else mosaico)(tasselli, uscita)
     return 1 if errori else 0
 
 

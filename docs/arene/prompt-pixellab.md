@@ -126,6 +126,42 @@ Top-down hexagonal floor tile, viewed straight from above, flat service roof on 
 
 Approvato al primo tentativo (16 tasselli su 16): vedi STATO.md.
 
-### Prossimi pezzi del terreno
+### 1g. Lati dei prismi (tutti i livelli)
 
-I lati dei prismi (metallo e LED): da scrivere dopo aver controllato il tetto dell'insegna.
+Le facce verticali dei prismi esagonali: si vedono dove un esagono è più alto del vicino (palco, pedane, passerella, insegna). Ogni esagono ha 6 lati; ogni lato è un rettangolo largo quanto il lato dell'esagono e alto quanto il dislivello.
+
+**Misure (proposta del 21 dicembre 2026, da regolare con le prime prove nel motore):**
+
+- **Larghezza di un lato:** in un esagono regolare largo 64 pixel il lato è 64 / √3 ≈ **37 pixel**.
+- **Altezza di un livello:** **32 pixel**, cioè metà della larghezza dell'esagono. Un prisma di livello 3 ha i lati alti 96 pixel: il motore ci mette 3 tasselli uno sopra l'altro.
+- **Tassello PixelLab:** **quadrato 32 × 32**. Il motore lo stira in larghezza da 32 a 37 pixel (+15,5%, lo stesso stiramento della faccia superiore, solo in orizzontale) e lo ripete in verticale, uno per livello.
+- Per ripetersi bene il tassello deve avere le **giunture sui bordi**: una giuntura orizzontale sopra e sotto (così tra un livello e l'altro sembra un pannello nuovo) e una verticale a destra e a sinistra (cade sugli spigoli del prisma).
+- Ombre e luce sui lati le fa il motore (i lati girati dall'altra parte vengono più scuri): il tassello si chiede **piatto, visto di fronte**, con la solita luminosità (55–68 su 255).
+
+Due famiglie nella stessa richiesta: **metallo** (voci 1 e 2) per pedane, passerella e insegna; **LED** (voci 3 e 4) per il palco, con una striscia ciano orizzontale che corre da bordo a bordo e quindi continua da un lato all'altro e fa il giro del palco.
+
+| Impostazione in PixelLab | Valore | Perché |
+|---|---|---|
+| Strumento | **Create tiles (Pro)**, scheda **Tiles** | Come gli altri pezzi |
+| Shape | **square** (quadrato) | Il lato è un rettangolo, non un esagono |
+| Tile size | **32** (se non c'è, 64: lo rimpiccioliamo noi) | Un livello alto 32 pixel |
+| View angle | **90°** | Per una texture piatta «tutto dall'alto» e «di fronte» sono la stessa cosa: niente prospettiva |
+| Tile thickness | **0%** | Niente spessore disegnato |
+| Outline | **senza outline** | Le giunture sono nel disegno |
+| Style reference | `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png` | Stesso stile e stessi colori del terreno |
+
+```
+Flat square wall texture, viewed straight from the front, vertical side wall of a raised platform on a futuristic TV game-show stage on a skyscraper rooftop at night. Dark slate-blue matte metal (#2a3150). Thin horizontal seam along the top and bottom edges and thin vertical seam along the left and right edges, so the tiles can be stacked and repeated. Flat even lighting, no cast shadows, no perspective, no floor, no sky, no text, no logos, no yellow, no purple, no red.
+1) side wall panel, plain matte metal with small bolts near the four corners
+2) side wall panel, matte metal with a narrow recessed horizontal vent slot and light scuffs
+3) stage side wall panel, matte metal with one thin dim cyan LED line (#3ee0d0) running horizontally across the middle from the left edge to the right edge
+4) stage side wall panel, matte metal with one thin dim cyan LED line (#3ee0d0) running horizontally near the top edge from the left edge to the right edge, small bolts
+```
+
+Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --lati --mosaico CARTELLA/anteprima.png` (niente pixel trasparenti, bordi che si ripetono, colori riservati, luminosità; l'anteprima è una parete di lati affiancati e impilati per 3 livelli, già stirati come nel motore).
+
+Le facce dell'insegna con le lettere dello show sono una texture a parte (famiglia dell'insegna gigante), come i lati sospesi della passerella se servirà una trave diversa.
+
+### Prossimi pezzi
+
+Finito il terreno, le altre famiglie di `studio-zenit.md` (macerie, coperture, maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni).
