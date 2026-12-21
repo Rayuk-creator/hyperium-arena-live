@@ -194,8 +194,8 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 
 | Copertura | Faccia | Misura in PixelLab | Nel motore | Note |
 |---|---|---|---|---|
-| Cassa | Lato (4 uguali) | 40 × 32 (5:4) | 40 × 32 | Esatta |
-| Cassa | Coperchio | 40 × 40 | 40 × 40 | Esatta |
+| Cassa | Lato (4 uguali) | 40 × 32 chiesto; PixelLab disegna un quadrato pieno 32 × 32 al centro (più gli angolari che sporgono di 1 pixel), che si ritaglia | 36 × 32 | Stirato in larghezza del 12,5%, come i lati dei prismi |
+| Cassa | Coperchio | 32 × 32 | 36 × 36 | Stesso stiramento del lato |
 | Muretto | Davanti e dietro | 64 × 36 (16:9) | 56 × 32 | Rimpicciolito del 12% in tutte e due le direzioni, senza deformare |
 | Muretto | Testate e sopra | – | 20 × 32, 56 × 20 | Riusano i lati di metallo |
 | Distributore | Davanti | 36 × 54 (2:3) | 36 × 54 | Altezza ritoccata da 56 a 54 per stare nel rapporto 2:3 |
@@ -204,13 +204,15 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 
 **Metodo:** prima la faccia intatta; scelta la migliore, la faccia danneggiata si chiede con l'intatta come immagine di riferimento («same panel, dented and cracked»), così resta uguale e cambiano solo i danni. Impostazioni per tutte: senza «No background» (la faccia riempie tutta l'immagine), immagine di stile `terreno/lati/lato-1-1.png` copiando dettaglio, contorno e ombreggiatura ma **non i colori** (le coperture sono più chiare e più neutre del pavimento).
 
-### 3a. Cassa – lato intatto (40 × 32)
+### 3a. Cassa – lato intatto (40 × 32 chiesto, si usa il quadrato 32 × 32 al centro)
 
 ```
 Flat rectangular texture of one side face of a road flight case for TV show equipment, viewed straight from the front, no perspective. Dark charcoal grey panel filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, two silver butterfly latches near the top edge, a small recessed handle in the middle. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no yellow, no purple, no red, no orange.
 ```
 
-### 3b. Cassa – coperchio intatto (40 × 40)
+Approvato al primo tentativo (4 scelti su 49): vedi STATO.md.
+
+### 3b. Cassa – coperchio intatto (32 × 32)
 
 ```
 Flat square texture of the top lid of a road flight case for TV show equipment, viewed straight from above, no perspective. Dark charcoal grey lid filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, a few small rivets along the trim. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no yellow, no purple, no red, no orange.
