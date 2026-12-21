@@ -110,6 +110,19 @@ Solo quello che serve per le arene di «Prima serata», fisse e casuali. Le text
 
 Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal motore (verde per le zone, blu e rosso per gli schieramenti).
 
+### Coperture e macerie: aspetto (proposta del 21 dicembre 2026, da confermare)
+
+I colori dell'anteprima della pianta (cassa arancione, distributore rosa) servono solo a leggere la mappa: nel gioco l'arancione è troppo vicino al giallo della Vis e il rosa al rosso della squadra B. Le coperture restano quindi su colori neutri (argento, antracite, bianco, grigio canna di fucile) con qualche dettaglio ciano dello show, un po' più chiare del pavimento perché si stacchino; si distinguono tra loro per forma e materiale. Le misure delle forme 3D sono una proposta da regolare con le prime prove nel motore (un livello è alto 32 pixel, un campione circa 50–60).
+
+| Copertura | Forma 3D | Aspetto | Macerie |
+|---|---|---|---|
+| Vetrata olografica | Pannello sottile verticale, largo circa 52, alto circa 48, con una base di metallo | Pannello ciano semitrasparente che brilla, cornice e base di metallo scuro; danneggiato: incrinature e righe di disturbo | Nessuna: sparisce |
+| Cassa | Baule da tournée (flight case) quasi cubico, circa 40 × 40 × 32 | Pannelli antracite, bordi e angolari di alluminio argento chiaro, chiusure a scatto | Strisce d'alluminio piegate, pannelli antracite rotti, bulloni |
+| Distributore | Distributore automatico di bibite, circa 36 × 24 × 56 | Corpo bianco lucido, vetrina scura con lattine argento, pannello luminoso ciano | Schegge di plastica bianca, vetri scuri, lattine ammaccate |
+| Muretto blindato | Muro basso largo quanto l'esagono, circa 56 × 20 × 32 (singolo o doppio) | Piastre di corazza grigio canna di fucile con rivetti e segni di colpi | Pezzi di corazza, sbarre piegate, briciole di cemento |
+
+Le macerie sono una texture esagonale come il terreno (faccia superiore dell'esagono, al posto del pavimento): si vede il pavimento scuro rotto con sopra i rottami, che devono leggersi subito come terreno difficile. Le coperture stanno solo ai livelli 0 e 1 (generatore), quindi le macerie anche.
+
 ## Prossimo passo
 
 Prompt PixelLab del terreno pronti in [`prompt-pixellab.md`](prompt-pixellab.md): pista LED e tetto con «Create tiles (Pro)», tasselli «hex pointy» da 64 pixel visti esattamente dall'alto (spessore 0, senza outline), 4 varianti per pezzo. Lo stato dei pezzi e i controlli degli zip sono in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md); i PNG si controllano con `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico anteprima.png`.

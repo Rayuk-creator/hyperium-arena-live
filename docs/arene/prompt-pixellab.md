@@ -164,6 +164,24 @@ Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --lati --mosaico 
 
 Le facce dell'insegna con le lettere dello show sono una texture a parte (famiglia dell'insegna gigante), come i lati sospesi della passerella se servirà una trave diversa.
 
+## Famiglia 2 – Macerie
+
+Quello che resta quando si rompe una cassa, un distributore o un muretto (la vetrata sparisce e non lascia macerie). È **terreno difficile**: deve leggersi a colpo d'occhio come diverso dal pavimento, ma non come un effetto di gioco (niente fuoco, fumo o scintille). Va sulla faccia superiore dell'esagono al posto del pavimento, ai livelli 0 e 1. Materiali e colori delle coperture: `studio-zenit.md`, «Coperture e macerie: aspetto».
+
+Impostazioni: quelle comuni dei tasselli esagonali (Create tiles (Pro), hex pointy, 64, view angle 90°, thickness 0%, senza outline). **Style reference diverse dal terreno:** `tetto-2-4.png` (lastra sfondata), `tetto-3-3.png` (lastra liscia), `tetto-4-2.png` (crepe), in `assets/arene/studio-zenit/terreno/tetto/`: stessa forma esagonale, stesso colore, e **senza il LED sul bordo** della pista, che sulle macerie non deve esserci.
+
+Voci: due per la cassa (è la copertura più frequente, circa 11 per arena), una per il distributore e una per il muretto.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, wreckage left on the floor of a futuristic TV game-show stage on a skyscraper rooftop at night, after a cover object was smashed. Dark slate-blue cracked metal floor (#2a3150) partly covered by a low pile of broken debris, no LED lines along the edges. Flat even lighting, no cast shadows, no text, no logos, no fire, no smoke, no sparks, no yellow, no purple, no red. The debris stays inside the hexagon and does not connect to neighbouring tiles.
+1) smashed equipment flight case: bent bright silver aluminium edge strips, broken dark charcoal panels, a few loose bolts
+2) smashed equipment flight case: torn silver aluminium corner protectors, cracked charcoal lid split in two, a cut black cable
+3) smashed vending machine: white plastic shards, dark broken glass pieces, a few dented silver drink cans, one small dim cyan light panel fragment
+4) smashed armored barrier: heavy dark gunmetal armor plate chunks with rivets, bent steel bars, grey concrete crumbs
+```
+
+Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico CARTELLA/anteprima.png`. Rispetto al terreno la luminosità media può essere un po' più alta (i rottami chiari), indicativamente 60–85 su 255; giallo e viola sempre 0. A occhio: rottami dentro l'esagono, niente LED sul bordo, niente ombre da una parte, il tassello si distingue dal tetto e dalla pista anche rimpicciolito.
+
 ### Prossimi pezzi
 
-Finito il terreno, le altre famiglie di `studio-zenit.md` (macerie, coperture, maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni).
+Dopo le macerie: coperture (vetrata, cassa, distributore, muretto, intatte e danneggiate), maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.

@@ -152,6 +152,16 @@ Controllo automatico (`--lati`): 16 su 16 OK, quadrati pieni, zero gialli e viol
 
 **Regola per il motore:** sui lati di uno stesso prisma usare una sola riga LED (tutta 3 o tutta 4), perché la striscia è a un'altezza diversa e cambiando riga non continuerebbe. I tasselli di metallo (righe 1 e 2) si possono mescolare liberamente.
 
+## Macerie
+
+| Pezzo | Voci | Stato |
+|---|---|---|
+| Macerie di cassa | voci 1 e 2 | Prompt pronto (`prompt-pixellab.md`, Famiglia 2), da generare |
+| Macerie di distributore | voce 3 | Prompt pronto, da generare |
+| Macerie di muretto | voce 4 | Prompt pronto, da generare |
+
+Si salvano in `macerie/` come `macerie-RIGA-COLONNA.png`; se PixelLab mette una voce per riga o per colonna, annotarlo qui.
+
 ## Altre famiglie
 
-Macerie, coperture, maxischermo, scala, insegna gigante, Nodus Resonans e decorazioni: da scrivere, dopo il terreno.
+Coperture, maxischermo, scala, insegna gigante, Nodus Resonans e decorazioni: da scrivere, dopo le macerie.
