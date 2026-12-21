@@ -108,6 +108,22 @@ Top-down hexagonal floor tile, viewed straight from above, elevated metal catwal
 
 Approvata (8 tasselli su 16, righe 1 e 4; righe 2 e 3 scartate): vedi STATO.md. Se in futuro servono altre varianti, rigenerare solo le voci 1 e 4.
 
+### 1f. Tetto dell'insegna (livello 3)
+
+Il tetto dell'insegna gigante di ogni squadra (3 esagoni per squadra, nell'angolo dalla propria parte), dove salgono i cecchini con la scala e dove sta un Nodus Resonans. È il punto più alto dell'arena: un tetto di servizio in lamiera, liscio e pulito, che dall'alto deve leggersi come «la cima di una struttura» e non come pavimento dello show. Il motore lo schiarisce di più di tutti (×1,52 circa), quindi la texture si chiede con il solito colore del livello 0 e con LED quasi spenti.
+
+Cosa evitare, imparato dai pezzi precedenti: botole con maniglia (sembrano la valigetta, tetto 2-2), chiaroscuro e rilievi (sembrano casse, palco riga 3), pezzetti chiari sparsi (sembrano detriti, palco riga 4), sbarre o strisce in una sola direzione (spezzano il mosaico, passerella riga 2), un LED acceso lungo tutto il bordo (sembra un esagono selezionato, passerella riga 3). Le lettere dell'insegna stanno sulla facciata (texture a parte), non sul tetto.
+
+Impostazioni: quelle comuni, style reference `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png`.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, flat service roof on top of a giant illuminated billboard sign of a futuristic TV game-show on a skyscraper rooftop at night. Dark slate-blue sheet metal (#2a3150), matte and clean, thin raised metal rim along the six edges. Flat even lighting, no cast shadows, no relief, no text, no letters, no logos, no loose objects, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) sign roof, plain sheet metal with a few straight riveted seams
+2) sign roof, sheet metal with a small round flush access hatch in the center, no handle
+3) sign roof, sheet metal with a small square perforated vent panel and a tiny barely visible cyan status light
+4) sign roof, sheet metal with faint water stains and light scuffs
+```
+
 ### Prossimi pezzi del terreno
 
-Tetto dell'insegna (livello 3) e i lati dei prismi: da scrivere (la passerella è approvata).
+I lati dei prismi (metallo e LED): da scrivere dopo aver controllato il tetto dell'insegna.
