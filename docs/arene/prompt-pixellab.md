@@ -10,7 +10,7 @@ Le texture del terreno vanno sulla **faccia superiore** dei prismi esagonali 3D.
 |---|---|---|
 | Strumento | **Create tiles (Pro)**, scheda **Tiles** (variazioni) | Tasselli singoli, non un set di transizioni |
 | Shape | **hex pointy** | Esagoni con la punta in alto, come la griglia del gioco |
-| Tile size | **64** | Esagoni larghi 64 pixel (alti circa 74) |
+| Tile size | **64** | Esagoni larghi 64 pixel. PixelLab li fa 64 × 64 (l'esagono riempie un quadrato); il motore li stira in altezza fino all'esagono regolare 64 × 74 |
 | View angle | **90°** (scala da 0° a 90°: 90° è la vista tutta dall'alto; se l'anteprima esce più schiacciata, è il contrario e va messo 0°) | La prospettiva la dà la telecamera 3D |
 | Tile thickness | **0%** (scala da 0% a 100%) | Niente lati disegnati: i lati sono un'altra texture |
 | Outline | **senza outline** | Il bordo dell'esagono lo fanno i LED del tassello e il motore |
@@ -42,7 +42,7 @@ Top-down hexagonal floor tile, viewed straight from above, for a futuristic TV g
 4) LED floor panel, thin dim cyan LED line along the edges, light scuffs and scratches
 ```
 
-Se ne vengono bene 2–4, si salvano in `assets/arene/studio-zenit/terreno/pista-led/` e si usano come style reference per il tetto e per tutti i pezzi successivi.
+Approvata al secondo tentativo (view angle 90°, spessore 0%): i 16 tasselli sono in `assets/arene/studio-zenit/terreno/pista-led/`. Come style reference per il tetto e per i pezzi successivi si usano `pista-led-1-1.png`, `pista-led-3-1.png` e `pista-led-4-2.png` (pannelli, LED e graffi; la luce centrale della voce 2 no, per non farla ricopiare ovunque).
 
 ### 1b. Tetto (livello 0)
 

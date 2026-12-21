@@ -2,8 +2,10 @@
 
 Per ogni tassello dice:
 - grandezza dell'immagine e del tassello visibile (pixel non trasparenti);
-- quanto la forma assomiglia a un esagono con la punta in alto visto da sopra
-  (rapporto altezza/larghezza ideale 1,155: 64 × 74);
+- quanto la forma assomiglia a un esagono con la punta in alto visto da sopra:
+  esagono regolare (rapporto altezza/larghezza 1,155, cioè 64 × 74) oppure il
+  formato di PixelLab «hex pointy» (esagono che riempie un quadrato, 64 × 64:
+  il motore 3D lo stira in altezza del 15,5% sulla faccia del prisma);
 - pixel gialli o viola (colori riservati a Vis e Nodus: devono essere 0);
 - colore medio e luminosità media (per confrontare i pezzi tra loro).
 
@@ -25,7 +27,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-RAPPORTO_IDEALE = 2 / math.sqrt(3)  # altezza / larghezza di un esagono con la punta in alto
+RAPPORTO_IDEALE = 2 / math.sqrt(3)  # altezza / larghezza di un esagono regolare con la punta in alto
+RAPPORTO_PIXELLAB = 1.0  # «hex pointy» di PixelLab: l'esagono riempie un quadrato
 GIALLO = (40, 70)  # gradi di tinta
 VIOLA = (255, 320)
 
@@ -36,6 +39,8 @@ def carica(percorsi):
     for p in map(Path, percorsi):
         if p.is_dir():
             for f in sorted(p.rglob("*.png")):
+                if f.name.startswith("anteprima"):  # i mosaici non sono tasselli
+                    continue
                 tasselli.append((str(f), Image.open(f).convert("RGBA")))
         elif p.suffix.lower() == ".zip":
             with zipfile.ZipFile(p) as z:
@@ -84,14 +89,19 @@ def analizza(nome, img):
     w, h = x1 - x0 + 1, y1 - y0 + 1
     rapporto = h / w
     righe.append(f"   tassello visibile {w} × {h} (da x {x0}, y {y0}); "
-                 f"rapporto altezza/larghezza {rapporto:.3f} (ideale {RAPPORTO_IDEALE:.3f})")
+                 f"rapporto altezza/larghezza {rapporto:.3f} "
+                 f"(regolare {RAPPORTO_IDEALE:.3f}, PixelLab {RAPPORTO_PIXELLAB:.3f})")
     ritaglio = opaco[y0:y1 + 1, x0:x1 + 1]
     ideale = maschera_esagono(w, h)
     fuori = int((ritaglio & ~ideale).sum())
     buchi = int((~ritaglio & ideale).sum())
     righe.append(f"   forma: {fuori} pixel fuori dall'esagono ideale, {buchi} pixel vuoti dentro")
     problemi = False
-    if abs(rapporto - RAPPORTO_IDEALE) > 0.08:
+    if abs(rapporto - RAPPORTO_IDEALE) <= 0.03:
+        righe.append("   formato: esagono regolare")
+    elif abs(rapporto - RAPPORTO_PIXELLAB) <= 0.03:
+        righe.append("   formato: PixelLab (esagono in un quadrato, il motore lo stira in altezza)")
+    else:
         righe.append("   ATTENZIONE: non è un esagono visto da sopra (vista inclinata o lati visibili?)")
         problemi = True
     if (fuori + buchi) > 0.04 * ideale.sum():
