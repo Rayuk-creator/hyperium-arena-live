@@ -106,6 +106,8 @@ Top-down hexagonal floor tile, viewed straight from above, elevated metal catwal
 4) catwalk floor, square steel grating with light scuffs and a few worn bars
 ```
 
+Approvata (8 tasselli su 16, righe 1 e 4; righe 2 e 3 scartate): vedi STATO.md. Se in futuro servono altre varianti, rigenerare solo le voci 1 e 4.
+
 ### Prossimi pezzi del terreno
 
-Tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato la passerella.
+Tetto dell'insegna (livello 3) e i lati dei prismi: da scrivere (la passerella è approvata).

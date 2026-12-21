@@ -19,7 +19,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Tetto | 0 | 14 tasselli | **OK** (vedi sotto) |
 | Palco | 1 | 8 tasselli | **OK** (vedi sotto) |
 | Pedana | 1 | 16 tasselli | **OK** (vedi sotto) |
-| Passerella a grata | 2 | 4 | Da fare (prompt pronto) |
+| Passerella a grata | 2 | 8 tasselli | **OK** (vedi sotto) |
 | Tetto dell'insegna | 3 | – | Da scrivere |
 | Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
 
@@ -102,6 +102,21 @@ Controllo automatico: 16 su 16 OK, 64 × 64, vista dall'alto, zero gialli e viol
 | 4 – giunture e graffi | Pannelli con giunture dritte o in diagonale e graffi chiari, senza bordino | OK |
 
 Si distingue bene dal palco: niente LED sul bordo, superficie opaca.
+
+### Passerella a grata (21 dicembre 2026, approvata: 8 tasselli su 16)
+
+Impostazioni: quelle comuni con le solite style reference; prompt di `prompt-pixellab.md`. Una voce per riga. Mosaico (solo i tasselli salvati): [`terreno/passerella/anteprima.png`](terreno/passerella/anteprima.png).
+
+Controllo automatico: 16 su 16 OK per forma (64 × 64, vista dall'alto) e colori riservati (zero gialli e viola). Gli spazi della grata sono scuri e non trasparenti: solo in 1-3 e 1-4 c'è 1 pixel vuoto dentro l'esagono, trascurabile. Alcuni tasselli hanno fino a 35 pixel fuori dall'esagono ideale ai vertici: li taglia il motore.
+
+| Riga (voce) | Cosa si vede | Luminosità | Esito |
+|---|---|---|---|
+| 1 – grata fine con cornice e bulloni | Grata a quadretti fitta, cornice piena con bulloni; in 1-3 e 1-4 la cornice è più chiara, in 1-2 e 1-4 qualche macchia di ruggine (in 1-4 13 pixel marroni, non rosso squadra) | 58–67 | OK (salvati) |
+| 2 – sbarre parallele | Sbarre orizzontali (2-1), diagonali (2-2), verticali (2-3, 2-4 con sbarre rotte) | 39–44 | **Scartati:** molto più scuri degli altri pezzi, e le sbarre in direzioni diverse nel mosaico spezzano la passerella |
+| 3 – LED ciano sulla cornice | Grata con LED ciano lungo tutta la cornice (3-3 tratteggiato, 3-4 quasi spento) | 44–55 | **Scartati:** LED molto più accesi della pista (circa 100–165 pixel ciano vivi contro 21–76): il bordo luminoso sembra un esagono selezionato o il contorno di una zona |
+| 4 – graffi e sbarre consumate | Grata con segni chiari di usura, in 4-4 macchie scure | 59–69 | OK (salvati) |
+
+Si distingue bene da pista, palco e pedana: grata a quadretti con il buio sotto, cornice piena senza LED.
 
 ## Altre famiglie
 
