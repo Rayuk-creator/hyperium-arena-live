@@ -16,6 +16,7 @@ Dove siamo (21 dicembre 2026):
 - Campione 8, Corridore: Ren Kasuda «il Controcorrente» (tuta koi, disegno originale). Scheda, sprite e animazioni completi (attacco ritoccato a mano: vedi STATO.md).
 - Gli 8 campioni del lancio sono tutti pronti.
 - Prima arena: Studio Zenit, il set dello show sul tetto di un grattacielo (docs/arene/studio-zenit.md). Strutture 3D con texture pixel PixelLab; sprite solo campioni, Nucleo, Nodus, droni ed effetti. Pianta di «Prima serata» fatta e controllata (assets/arene/studio-zenit/prima-serata.json, script in tools/arene/, anteprima in docs/arene/prima-serata-anteprima.html). Giallo (Vis) e viola (Nodus) riservati: niente di questi colori nelle texture dell'arena.
+- Schieramento dei campioni manuale: a turno un campione per squadra, chi schiera per primo sceglie chi attiva per primo nel round 1; anche il rientro dopo il K.O. è a scelta del giocatore (vedi design.md, Schieramento).
 - Prossimo passo: prompt PixelLab del terreno (grandezza delle texture rispetto agli sprite 80 × 80, poi pista LED e tetto).
 
 Regole che usiamo per gli sprite PixelLab:

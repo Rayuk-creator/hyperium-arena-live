@@ -144,6 +144,22 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
+## Schieramento
+
+Lo schieramento è manuale: ogni giocatore sceglie dove mettere i propri campioni, dentro gli esagoni di schieramento della sua squadra (12 nella pianta «Prima serata»).
+
+1. **Chi comincia:** si tira a sorte la squadra che schiera per prima.
+2. **A turno:** le squadre piazzano un campione alla volta (A, B, A, B…), così ognuna può rispondere alle scelte dell'altra: un Cecchino davanti alla propria insegna, un Bastione verso la zona che l'avversario sembra voler prendere.
+3. **Compenso:** la squadra che ha schierato per prima sceglie chi attiva per primo nel round 1 (l'altra ha visto più cose, questa decide il ritmo).
+4. **Comandi:** si tocca un campione, poi un esagono di schieramento libero; finché non si conferma si può spostare. Online si invia solo la scelta, come per le altre azioni.
+5. **IA:** schiera in base ai ruoli e alla pianta, per esempio il Cecchino vicino alla scala dell'insegna, il Corridore verso il Nucleo, il Bastione verso la zona più contesa, e risponde ai campioni già piazzati dall'avversario. Ai livelli di difficoltà più bassi sceglie in modo più semplice.
+
+### Rientro dopo il K.O.
+
+- A fine round ogni giocatore rimette i propri campioni K.O. in un esagono libero del proprio schieramento, a scelta.
+- Se entrambe le squadre hanno campioni da far rientrare, piazza prima la squadra con più punti (in parità, quella con più Hype; poi a caso): l'altra, che è in svantaggio, vede la mossa e risponde.
+- Se nello schieramento non ci sono esagoni liberi (per esempio perché ci sono entrati gli avversari), il campione rientra nell'esagono libero più vicino allo schieramento, a scelta del giocatore.
+
 ## Struttura del round
 
 Una partita è una puntata dello show divisa in 5 round. In ogni round ogni campione si attiva una volta, alternando le squadre.
@@ -195,7 +211,7 @@ Una volta per round, quando un nemico entra in un esagono adiacente, un campione
 
 - A Integrità 0 il campione va K.O.: lascia l'arena e l'oggetto che portava cade nel suo esagono.
 - L'avversario guadagna 1 punto e 2 Hype.
-- A fine round il campione rientra in una zona di schieramento della sua squadra con Integrità piena e Vis 1.
+- A fine round il campione rientra in un esagono dello schieramento della sua squadra, scelto dal giocatore (vedi Schieramento), con Integrità piena e Vis 1.
 - Un campione andato K.O. prima di attivarsi perde l'attivazione di quel round.
 
 ## Punti e obiettivi
@@ -257,6 +273,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
+- [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
 - [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
