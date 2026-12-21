@@ -186,6 +186,36 @@ Approvato al secondo tentativo (16 su 16, due cavi ritoccati a mano): vedi STATO
 
 Controllo: `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico CARTELLA/anteprima.png`. Rispetto al terreno la luminosità media può essere un po' più alta (i rottami chiari), indicativamente 60–85 su 255; giallo e viola sempre 0. A occhio: rottami dentro l'esagono, niente LED sul bordo, niente ombre da una parte, il tassello si distingue dal tetto e dalla pista anche rimpicciolito.
 
+## Famiglia 3 – Coperture
+
+Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie: aspetto»): ogni faccia che si vede ha la sua texture, intatta e danneggiata. Le facce semplici riusano i lati di metallo già approvati (`terreno/lati/`, righe 1 e 2); si disegnano solo le facce che hanno un carattere.
+
+**Strumento:** **Create S-XL image (Pro)** (`create_image_pro`), non i tasselli, perché fa anche immagini rettangolari. Dalla documentazione di PixelLab: tela da 16 × 16 in su; per le tele non quadrate sceglie da solo il rapporto supportato più vicino (5:4, 4:3, 3:2, 16:9, 21:9 e i verticali), quindi le misure qui sotto sono già in quei rapporti. Il numero di varianti dipende dal lato più lungo: fino a 32 pixel 64 varianti (8 × 8), da 33 a 42 ancora 64, da 43 a 64 sono 16 (4 × 4). Accetta fino a 4 immagini di riferimento e una immagine di stile (si sceglie cosa copiare: colori, contorno, dettaglio, ombreggiatura).
+
+| Copertura | Faccia | Misura in PixelLab | Nel motore | Note |
+|---|---|---|---|---|
+| Cassa | Lato (4 uguali) | 40 × 32 (5:4) | 40 × 32 | Esatta |
+| Cassa | Coperchio | 40 × 40 | 40 × 40 | Esatta |
+| Muretto | Davanti e dietro | 64 × 36 (16:9) | 56 × 32 | Rimpicciolito del 12% in tutte e due le direzioni, senza deformare |
+| Muretto | Testate e sopra | – | 20 × 32, 56 × 20 | Riusano i lati di metallo |
+| Distributore | Davanti | 36 × 54 (2:3) | 36 × 54 | Altezza ritoccata da 56 a 54 per stare nel rapporto 2:3 |
+| Distributore | Fianchi, dietro e sopra | – | 24 × 54, 36 × 24 | Riusano i lati di metallo |
+| Vetrata | Pannello | – | 52 × 48 | Proposta: la fa il motore (piano ciano semitrasparente con righe di disturbo), base di metallo dai lati; da confermare |
+
+**Metodo:** prima la faccia intatta; scelta la migliore, la faccia danneggiata si chiede con l'intatta come immagine di riferimento («same panel, dented and cracked»), così resta uguale e cambiano solo i danni. Impostazioni per tutte: senza «No background» (la faccia riempie tutta l'immagine), immagine di stile `terreno/lati/lato-1-1.png` copiando dettaglio, contorno e ombreggiatura ma **non i colori** (le coperture sono più chiare e più neutre del pavimento).
+
+### 3a. Cassa – lato intatto (40 × 32)
+
+```
+Flat rectangular texture of one side face of a road flight case for TV show equipment, viewed straight from the front, no perspective. Dark charcoal grey panel filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, two silver butterfly latches near the top edge, a small recessed handle in the middle. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no yellow, no purple, no red, no orange.
+```
+
+### 3b. Cassa – coperchio intatto (40 × 40)
+
+```
+Flat square texture of the top lid of a road flight case for TV show equipment, viewed straight from above, no perspective. Dark charcoal grey lid filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, a few small rivets along the trim. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no yellow, no purple, no red, no orange.
+```
+
 ### Prossimi pezzi
 
-Dopo le macerie: coperture (vetrata, cassa, distributore, muretto, intatte e danneggiate), maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo la cassa: cassa danneggiata, muretto, distributore; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
