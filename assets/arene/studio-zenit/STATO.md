@@ -197,7 +197,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, lato intatto | **OK** (4 scelti) |
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
 | Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
-| Muretto, davanti intatto e danneggiato | **In corso:** prompt 3e e 3f pronti (21 dicembre 2026), si aspetta l'uscita di PixelLab |
+| Muretto, davanti intatto e danneggiato | **In corso:** primo tentativo dell'intatto scartato (piastre trasparenti o troppo lisce, vedi prompt-pixellab.md 3e); secondo tentativo a 64 × 40 |
 | Distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
