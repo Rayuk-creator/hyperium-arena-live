@@ -14,12 +14,14 @@ Decisioni del 21 dicembre 2026:
 
 | Uso | Colore | Note |
 |---|---|---|
-| Pavimento e strutture | blu ardesia, da `#2a3150` (livello 0) a `#6878b4` (livello 3) | Più è alto, più è chiaro: l'altezza si legge a colpo d'occhio |
+| Pavimento e strutture | blu ardesia, da `#2a3150` (livello 0) a `#6878b4` (livello 3) | Più è alto, più è chiaro: l'altezza si legge a colpo d'occhio. Lo schiarimento lo fa il motore (vedi sotto), le texture PixelLab hanno tutte la stessa luminosità |
 | Luci dello studio, LED, maxischermi | ciano `#3ee0d0` | Colore dello show |
 | Squadra A | blu `#2f7bff` | Schieramento, console conquistate |
 | Squadra B | rosso `#ff4a4a` | Schieramento, console conquistate |
 | Vis | giallo | **Riservato:** niente giallo nelle texture dell'arena |
 | Nodus Resonans | viola | **Riservato:** niente viola nelle texture dell'arena |
+
+**Schiarimento per livello (deciso il 21 dicembre 2026):** le texture del terreno escono da PixelLab tutte con la stessa luminosità (media circa 55–68 su 255), qualunque sia il livello. Il motore moltiplica il colore della faccia superiore per un fattore che cresce con il livello: proposta di partenza ×1,00 (livello 0), ×1,15 (livello 1), ×1,32 (livello 2), ×1,52 (livello 3), da regolare con le prime prove. Così la regola «più è alto, più è chiaro» è uguale in tutta l'arena e non dipende da quanto PixelLab rispetta il colore chiesto. I LED ciano si schiariscono insieme al resto: se al livello 3 risultano troppo accesi, il motore li può escludere usando una maschera dei pixel ciano.
 
 Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un Nodus o un'abilità tecnomagica non si devono confondere con una decorazione.
 

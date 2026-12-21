@@ -22,7 +22,7 @@ Nel testo:
 - Un **elenco numerato** dà un tassello per voce: chiediamo 4 varianti per pezzo, così la pista (188 esagoni su 256 nella pianta del tutorial) non sembra un timbro ripetuto.
 - Sempre: `flat even lighting, no cast shadows, no text`. Mai giallo e viola (Vis e Nodus) e niente rosso o blu acceso (colori delle squadre): `no yellow, no purple, no red`.
 - Il disegno deve restare **dentro** l'esagono e non deve collegarsi ai vicini (`pattern stays inside the hexagon`): le varianti si mescolano a caso.
-- I colori del livello 0: blu ardesia scuro `#2a3150`, LED ciano `#3ee0d0`. I LED devono essere **tenui**: sopra la pista il motore disegna i contorni delle zone (verde) e degli schieramenti (blu e rosso), che devono restare i più luminosi.
+- **Stessa luminosità per tutti i livelli:** ogni texture del terreno si chiede con il colore del livello 0, blu ardesia scuro `#2a3150`, e LED ciano `#3ee0d0`; lo schiarimento dei livelli alti lo fa il motore (deciso il 21 dicembre 2026, vedi `studio-zenit.md`, Colori). Lo script deve dare una luminosità media tra circa 55 e 68 su 255, come pista, tetto e palco. I LED devono essere **tenui**: sopra la pista il motore disegna i contorni delle zone (verde) e degli schieramenti (blu e rosso), che devono restare i più luminosi.
 
 Costo: 10–15 generazioni a richiesta (con i tasselli di riferimento fino a 25).
 
@@ -76,6 +76,20 @@ Top-down hexagonal floor tile, viewed straight from above, main stage deck of a 
 
 Risultato: righe 1 e 2 buone e salvate, righe 3 e 4 scartate; luminosità da decidere (vedi STATO.md).
 
+### 1d. Pedana (livello 1)
+
+Le pedane rialzate sparse per l'arena e i gradini per salire su palco e passerella (12 esagoni nella pianta del tutorial). Più semplici e «da cantiere di scena» del palco: devono distinguersi dal palco a colpo d'occhio, perché il palco ha la zona centrale e le pedane no. Niente strisce di pericolo gialle: gli angoli si segnano con piccoli segni ciano.
+
+Impostazioni: quelle comuni, style reference `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png`.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, raised stage riser platform for a futuristic TV game-show on a skyscraper rooftop at night. Dark slate-blue painted metal (#2a3150), matte, simpler than the main stage, no LED line along the edges. Flat even lighting, no cast shadows, no text, no logos, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) riser platform top, plain matte metal plate with a thin raised rim and small bolts in the six corners
+2) riser platform top, fine anti-slip diamond plate pattern, small bolts in the corners
+3) riser platform top, matte metal plate with six small dim cyan corner markers
+4) riser platform top, matte metal plate with two parallel seams and a few light scuffs
+```
+
 ### Prossimi pezzi del terreno
 
-Pedana (livello 1), passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato il palco.
+Passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato la pedana.

@@ -17,8 +17,8 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 |---|---|---|---|
 | Pista LED | 0 | 4 voci × 4 copie | **OK** (secondo tentativo, vedi sotto) |
 | Tetto | 0 | 14 tasselli | **OK** (vedi sotto) |
-| Palco | 1 | 8 tasselli | **OK con riserva**: forma e disegno buoni, luminosità da decidere (vedi sotto) |
-| Pedana | 1 | – | Da scrivere |
+| Palco | 1 | 8 tasselli | **OK** (vedi sotto) |
+| Pedana | 1 | 4 | Da fare (prompt pronto) |
 | Passerella a grata | 2 | – | Da scrivere |
 | Tetto dell'insegna | 3 | – | Da scrivere |
 | Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
@@ -73,7 +73,7 @@ Controllo automatico: 16 su 16 OK. Tutti 64 × 64, vista dall'alto, niente lati 
 | 4-3 | Griglia quadrata con crepe | OK |
 | 4-4 | Pannello storto con cerniere | **Scartato:** sembra un cartello o un oggetto appoggiato, non il pavimento |
 
-### Palco (21 dicembre 2026, 8 tasselli su 16; luminosità da decidere)
+### Palco (21 dicembre 2026, approvato: 8 tasselli su 16)
 
 Impostazioni: quelle del tetto, prompt di `prompt-pixellab.md` (colore chiesto `#3f4971`). PixelLab ha dato una riga per voce. Mosaico: [`terreno/palco/anteprima.png`](terreno/palco/anteprima.png).
 
@@ -86,7 +86,7 @@ Controllo automatico: 16 su 16 OK per forma (64 × 64, vista dall'alto) e colori
 | 3 – pannelli a spina di pesce | Pannelli chiari con la spina di pesce in ombra e luce | **Scartati:** il chiaroscuro fa sembrare il tassello un cubo in rilievo (si confonde con una cassa); in 3-3 c'è anche un pixel arancione |
 | 4 – nastri e graffi | Pezzi di nastro bianchi, azzurri e ciano sparsi | **Scartati:** sembrano coriandoli o detriti, si confondono con le macerie e con gli effetti |
 
-**Da decidere:** i tasselli salvati sono solo 2–7 punti più chiari della pista, quindi il palco non si distingue molto per luminosità. O si rigenera il palco più chiaro, o si lascia che sia il motore a schiarire i livelli alti (moltiplicando il colore della texture per livello), e allora tutte le texture del terreno si possono fare con la stessa luminosità.
+**Luminosità (decisa il 21 dicembre 2026):** i tasselli salvati sono solo 2–7 punti più chiari della pista. Scelta la strada A: tutte le texture del terreno con la stessa luminosità, i livelli alti li schiarisce il motore (vedi `docs/arene/studio-zenit.md`, Colori). Il palco quindi va bene così.
 
 ## Altre famiglie
 
