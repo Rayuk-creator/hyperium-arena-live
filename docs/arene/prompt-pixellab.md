@@ -200,7 +200,7 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 | Muretto | Testate e sopra | – | 20 × 32, 56 × 20 | Riusano i lati di metallo |
 | Distributore | Davanti | 36 × 54 (2:3) | 36 × 54 | Altezza ritoccata da 56 a 54 per stare nel rapporto 2:3 |
 | Distributore | Fianchi, dietro e sopra | – | 24 × 54, 36 × 24 | Riusano i lati di metallo |
-| Vetrata | Pannello | – | 52 × 48 | Proposta: la fa il motore (piano ciano semitrasparente con righe di disturbo), base di metallo dai lati; da confermare |
+| Vetrata | Pannello | da decidere (rapporto vicino a 52 × 48, con immagine di stile della stessa misura) | 52 × 48 | Deciso il 21 dicembre 2026: PixelLab disegna solo il pannello (cornice, trama a esagoni o a griglia; incrinature nello stato danneggiato), il motore lo rende trasparente con retinatura, 3–4 tonalità di ciano, bagliore e righe di disturbo che scorrono a scatti, alla risoluzione vera senza sfumare. Base di metallo dai lati |
 
 **La misura la decide l'immagine di stile:** PixelLab porta la tela alla grandezza dell'immagine di stile (con `lato-1-1.png`, 32 × 32, il lato della cassa chiesto 40 × 32 è uscito 32 × 32). Per ogni faccia si usa quindi un'immagine di stile **della stessa misura**: in [`assets/arene/studio-zenit/coperture/riferimenti-stile/`](../../assets/arene/studio-zenit/coperture/riferimenti-stile/) ci sono `lato-1-1.png` stirato a 64 × 36 (davanti del muretto) e a 36 × 54 (davanti del distributore); per la cassa (lato e coperchio 32 × 32) va bene `lato-1-1.png` così com'è.
 

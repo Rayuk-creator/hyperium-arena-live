@@ -198,7 +198,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, coperchio intatto | Prompt pronto (32 × 32) |
 | Cassa, lato e coperchio danneggiati | Da fare, con l'intatto come riferimento |
 | Muretto, distributore | Da fare |
-| Vetrata | Proposta: la fa il motore, da confermare |
+| Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
 
