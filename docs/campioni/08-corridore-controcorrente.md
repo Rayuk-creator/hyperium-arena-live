@@ -5,7 +5,7 @@
 - **Sponsor di provenienza:** Hydralis (inventato), fabbrica di tute fluide: tra due membrane scorre un liquido carico di Vis che si irrigidisce negli urti e si fa scivoloso nella corsa. Ren era il collaudatore delle tute nei canali sotto la città; ora porta il Nucleo davanti alle telecamere. Le lame a pinna sugli avambracci e le pinne a nastro sulla cintura sono parti della tuta.
 - **Frase di presentazione dello show:** «Contro la corrente, sopra i tetti: ecco il Controcorrente!»
 
-> Nome, frase e aspetto sono proposte, da confermare.
+> Nome e frase sono proposte, da confermare. Confermati il 21 dicembre 2026: è un uomo, il casco è a testa di carpa (non a bolla) e la koi è bianca e rossa (non dorata).
 
 ## Statistiche
 
