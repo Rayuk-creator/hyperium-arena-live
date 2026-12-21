@@ -94,6 +94,6 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impost
 - **Vittoria** (6 frame, solo sud):
   `gives a quick two-finger salute from the visor, then puts both hands on his hips, no flash, keeps original colors`
 - **Scivolata** (6 frame, 8 direzioni, facoltativa):
-  `low slide forward on one knee, leaning back, then springs up into a run, keeps original colors`
+  `drops into a low feet-first slide in place, one leg stretched forward and the other bent under him, leaning back with arms low, the ribbon tail fins trail behind, then springs back up to calm stance, keeps original colors`
 
 Il Salto della cascata usa la Corsa (o la Scivolata): l'arco del salto lo fa il motore 3D spostando lo sprite, con un piccolo spruzzo d'acqua all'atterraggio. Il colore della squadra non va nello sprite: è un anello luminoso sotto i piedi disegnato dal motore 3D.
