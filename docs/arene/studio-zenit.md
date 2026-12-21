@@ -8,7 +8,7 @@ Decisioni del 21 dicembre 2026:
 - **Strutture in 3D:** esagoni, muretti, casse, vetrate, maxischermi, console e portali sono forme 3D semplici rivestite di texture pixel fatte con PixelLab, così restano solide quando la telecamera ruota di 60°. Restano sprite 2D solo i campioni, il Nucleo, i Nodus, i droni e gli effetti.
 - **Ordine di lavoro:** prima la pianta (fatta, vedi sotto), poi gli asset PixelLab, una famiglia alla volta.
 
-## Colori (proposta)
+## Colori (confermati il 21 dicembre 2026)
 
 | Uso | Colore | Note |
 |---|---|---|
@@ -59,6 +59,8 @@ Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un No
 Con Passo 4–5 ogni zona si raggiunge con 2 azioni Muovi: nel primo round si arriva sugli obiettivi e si combatte dal secondo. La Lama e il Corridore ci arrivano in 2 azioni con margine, il Bastione (Passo 3) ne usa 3.
 
 ### Regole nuove della pianta
+
+Confermate il 21 dicembre 2026.
 
 - **Maxischermo:** muro indistruttibile. Blocca passaggio e linea di vista, non dà dadi di difesa a chi ci sta dietro (è un muro, non una copertura: non si può sparare da dietro senza uscire). È alto: nel motore 3D supera la testa dei campioni.
 - **Scala:** sta su un esagono e punta verso un esagono vicino di almeno 2 livelli più alto. Si sale solo da quella parte; salire costa come al solito 1 esagono in più per ogni livello. Scendere si può sempre (saltando giù valgono le solite regole di caduta).
