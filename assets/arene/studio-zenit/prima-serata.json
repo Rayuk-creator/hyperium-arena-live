@@ -1,0 +1,786 @@
+{
+ "nome": "Studio Zenit – Prima serata",
+ "scenario": "prima-serata",
+ "griglia": {
+  "colonne": 16,
+  "righe": 16,
+  "forma": "esagoni con la punta in alto (pointy-top)",
+  "coordinate": "odd-r: le righe dispari sono spostate di mezzo esagono a destra; riga 0 in alto",
+  "simmetria": "rotazione di 180°: (r, c) <-> (15 - r, 15 - c)",
+  "direzioni": "E, NE, NO, O, SO, SE"
+ },
+ "livelli": [
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000330",
+  "0200000000000130",
+  "0220011000000000",
+  "0021000000000000",
+  "0000000110011000",
+  "0000001110000000",
+  "0000000111000000",
+  "0001100110000000",
+  "0000000000001200",
+  "0000000001100220",
+  "0310000000000020",
+  "0330000000000000",
+  "0000000000000000",
+  "0000000000000000"
+ ],
+ "terreno": [
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto-insegna",
+   "tetto-insegna",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "passerella",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "tetto-insegna",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "passerella",
+   "passerella",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "passerella",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "palco",
+   "palco",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "palco",
+   "palco",
+   "palco",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "palco",
+   "palco",
+   "palco",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "palco",
+   "palco",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "passerella",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pedana",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "passerella",
+   "passerella",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "tetto-insegna",
+   "pedana",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "passerella",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "tetto-insegna",
+   "tetto-insegna",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ],
+  [
+   "tetto",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "pista-led",
+   "tetto"
+  ]
+ ],
+ "oggetti": [
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 5,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 10,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 6,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 9,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 7,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 8,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 8,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 7,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 9,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 6,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 0,
+   "c": 10,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 15,
+   "c": 5,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 5,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 10,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 6,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 9,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 7,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 8,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 8,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 7,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 9,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 6,
+   "squadra": "B"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 1,
+   "c": 10,
+   "squadra": "A"
+  },
+  {
+   "tipo": "schieramento",
+   "r": 14,
+   "c": 5,
+   "squadra": "B"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 6,
+   "zona": "centro"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 9,
+   "zona": "centro"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 7,
+   "zona": "centro"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 8,
+   "zona": "centro"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 8,
+   "zona": "centro"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 7,
+   "zona": "centro"
+  },
+  {
+   "tipo": "vetrata",
+   "r": 6,
+   "c": 7
+  },
+  {
+   "tipo": "vetrata",
+   "r": 9,
+   "c": 8
+  },
+  {
+   "tipo": "vetrata",
+   "r": 6,
+   "c": 8
+  },
+  {
+   "tipo": "vetrata",
+   "r": 9,
+   "c": 7
+  },
+  {
+   "tipo": "zona",
+   "r": 6,
+   "c": 1,
+   "zona": "lato-a"
+  },
+  {
+   "tipo": "zona",
+   "r": 9,
+   "c": 14,
+   "zona": "lato-b"
+  },
+  {
+   "tipo": "zona",
+   "r": 6,
+   "c": 2,
+   "zona": "lato-a"
+  },
+  {
+   "tipo": "zona",
+   "r": 9,
+   "c": 13,
+   "zona": "lato-b"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 1,
+   "zona": "lato-a"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 14,
+   "zona": "lato-b"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 2,
+   "zona": "lato-a"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 13,
+   "zona": "lato-b"
+  },
+  {
+   "tipo": "zona",
+   "r": 8,
+   "c": 2,
+   "zona": "lato-a"
+  },
+  {
+   "tipo": "zona",
+   "r": 7,
+   "c": 13,
+   "zona": "lato-b"
+  },
+  {
+   "tipo": "scala",
+   "r": 2,
+   "c": 1,
+   "verso": "SE"
+  },
+  {
+   "tipo": "scala",
+   "r": 13,
+   "c": 14,
+   "verso": "NO"
+  },
+  {
+   "tipo": "scala",
+   "r": 3,
+   "c": 13,
+   "verso": "NO"
+  },
+  {
+   "tipo": "scala",
+   "r": 12,
+   "c": 2,
+   "verso": "SE"
+  },
+  {
+   "tipo": "nodus",
+   "r": 2,
+   "c": 14
+  },
+  {
+   "tipo": "nodus",
+   "r": 13,
+   "c": 1
+  },
+  {
+   "tipo": "nodus",
+   "r": 7,
+   "c": 4
+  },
+  {
+   "tipo": "nodus",
+   "r": 8,
+   "c": 11
+  },
+  {
+   "tipo": "vetrata",
+   "r": 7,
+   "c": 5
+  },
+  {
+   "tipo": "vetrata",
+   "r": 8,
+   "c": 10
+  },
+  {
+   "tipo": "vetrata",
+   "r": 4,
+   "c": 8
+  },
+  {
+   "tipo": "vetrata",
+   "r": 11,
+   "c": 7
+  },
+  {
+   "tipo": "cassa",
+   "r": 2,
+   "c": 4
+  },
+  {
+   "tipo": "cassa",
+   "r": 13,
+   "c": 11
+  },
+  {
+   "tipo": "cassa",
+   "r": 2,
+   "c": 11
+  },
+  {
+   "tipo": "cassa",
+   "r": 13,
+   "c": 4
+  },
+  {
+   "tipo": "cassa",
+   "r": 3,
+   "c": 6
+  },
+  {
+   "tipo": "cassa",
+   "r": 12,
+   "c": 9
+  },
+  {
+   "tipo": "cassa",
+   "r": 3,
+   "c": 9
+  },
+  {
+   "tipo": "cassa",
+   "r": 12,
+   "c": 6
+  },
+  {
+   "tipo": "cassa",
+   "r": 8,
+   "c": 3
+  },
+  {
+   "tipo": "cassa",
+   "r": 7,
+   "c": 12
+  },
+  {
+   "tipo": "cassa",
+   "r": 5,
+   "c": 13
+  },
+  {
+   "tipo": "cassa",
+   "r": 10,
+   "c": 2
+  },
+  {
+   "tipo": "distributore",
+   "r": 5,
+   "c": 5
+  },
+  {
+   "tipo": "distributore",
+   "r": 10,
+   "c": 10
+  },
+  {
+   "tipo": "muretto",
+   "r": 6,
+   "c": 3
+  },
+  {
+   "tipo": "muretto",
+   "r": 9,
+   "c": 12
+  },
+  {
+   "tipo": "muretto",
+   "r": 4,
+   "c": 11
+  },
+  {
+   "tipo": "muretto",
+   "r": 11,
+   "c": 4
+  },
+  {
+   "tipo": "muretto",
+   "r": 4,
+   "c": 12
+  },
+  {
+   "tipo": "muretto",
+   "r": 11,
+   "c": 3
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 2,
+   "c": 7
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 13,
+   "c": 8
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 2,
+   "c": 8
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 13,
+   "c": 7
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 6,
+   "c": 10
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 9,
+   "c": 5
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 7,
+   "c": 10
+  },
+  {
+   "tipo": "maxischermo",
+   "r": 8,
+   "c": 5
+  }
+ ]
+}

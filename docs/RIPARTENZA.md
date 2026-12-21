@@ -14,7 +14,9 @@ Dove siamo (21 dicembre 2026):
 - Campione 6, Tecnico: Ilka Moor «la Lanterna della Palude» (guaritrice della palude, disegno originale). Scheda, sprite, animazioni e drone-lanterna completi (alcune direzioni si ricavano specchiando: vedi STATO.md).
 - Campione 7, Tecnico: Thessa Mord «la Campana di Schiuma» (medusa pompiere, disegno originale). Scheda, sprite e animazioni completi (casco della corsa verso nord-est ritoccato a mano: vedi STATO.md).
 - Campione 8, Corridore: Ren Kasuda «il Controcorrente» (tuta koi, disegno originale). Scheda, sprite e animazioni completi (attacco ritoccato a mano: vedi STATO.md).
-- Gli 8 campioni del lancio sono tutti pronti. Prossimo passo da decidere (per esempio: prima arena, sponsor, coperture o codice del gioco).
+- Gli 8 campioni del lancio sono tutti pronti.
+- Prima arena: Studio Zenit, il set dello show sul tetto di un grattacielo (docs/arene/studio-zenit.md). Strutture 3D con texture pixel PixelLab; sprite solo campioni, Nucleo, Nodus, droni ed effetti. Pianta di «Prima serata» fatta e controllata (assets/arene/studio-zenit/prima-serata.json, script in tools/arene/, anteprima in docs/arene/prima-serata-anteprima.html). Giallo (Vis) e viola (Nodus) riservati: niente di questi colori nelle texture dell'arena.
+- Prossimo passo: prompt PixelLab del terreno (grandezza delle texture rispetto agli sprite 80 × 80, poi pista LED e tetto).
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -25,5 +27,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Decidiamo insieme il prossimo passo.
+Continuiamo con il terreno dello Studio Zenit.
 ```
