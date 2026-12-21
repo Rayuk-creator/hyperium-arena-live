@@ -197,7 +197,8 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, lato intatto | **OK** (4 scelti) |
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
 | Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
-| Muretto, davanti intatto e danneggiato | **In corso:** primo tentativo dell'intatto scartato (piastre trasparenti o troppo lisce, vedi prompt-pixellab.md 3e); secondo tentativo a 64 × 40 |
+| Muretto, davanti intatto | **OK** (secondo tentativo, 4 scelti, cornice e giunture riempite) |
+| Muretto, davanti danneggiato | Da fare (prompt 3f) |
 | Distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
@@ -242,6 +243,23 @@ Salvati in `coperture/cassa/` (32 × 32, 0 pixel trasparenti, zero gialli, viola
 Luminosità come gli intatti (lati 101–106, coperchi 78–79). Anteprima: [`coperture/cassa/anteprima.png`](coperture/cassa/anteprima.png) (righe: lati intatti, lati danneggiati, coperchi intatti, coperchi danneggiati, già stirati a 36 come nel motore).
 
 **Regola per il motore (confermata il 21 dicembre 2026):** cassa con resistenza 3 → facce intatte; con resistenza 2 o 1 → facce danneggiate; a 0 diventa macerie. Sui 4 lati di una cassa danneggiata mescolare i 4 lati danneggiati. Vale per tutte le coperture: intatta a resistenza piena, danneggiata sotto (il muretto, resistenza 5, è danneggiato da 4 a 1).
+
+### Muretto, davanti intatto (21 dicembre 2026, approvato: 4 su 16, secondo tentativo)
+
+Primo tentativo (64 × 36 chiesto, dettaglio copiato dallo stile) scartato: vedi `prompt-pixellab.md`, 3e. Secondo tentativo: 64 × 40 (40 è il minimo di PixelLab), immagine di stile `stile-muretto-davanti-64x40.png` copiando solo contorno e ombreggiatura, prompt 3e. Uscita 256 × 160, 16 celle 64 × 40 senza separatori. Zero gialli, viola, rossi e arancioni in tutte le celle; led ciano minuscolo (0–11 pixel); luminosità 99–102 (sopra il pavimento, 55–68, vicina ai lati della cassa).
+
+**Difetto e correzione:** PixelLab ha lasciato **trasparenti** la cornice scura e le giunture tra le piastre (le parti scure chieste nel prompt): piastre «sospese» e file di rivetti sul vuoto. I pixel trasparenti e semitrasparenti sono stati riempiti (fusi, per i semitrasparenti) con l'acciaio scuro neutro `#2c3238`: cornice e giunture diventano linee scure, la faccia è piena 64 × 40 (0 pixel trasparenti). Scartate 1-2, 1-3, 1-4, 4-4 (quasi vuote: solo cornice e rivetti) e 2-2 (led di 11 pixel, troppo grande).
+
+Salvati in `coperture/muretto/` come `muretto-RIGA-COLONNA.png` (64 × 40):
+
+| File | Cosa si vede | Luminosità | Ciano |
+|---|---|---|---|
+| `muretto-3-1.png` | Tre piastre uguali, la più pulita, senza led | 102 | 0 |
+| `muretto-2-1.png` | Tre piastre più una stretta, led | 99 | 1 |
+| `muretto-4-2.png` | Quattro piastre, led | 102 | 7 |
+| `muretto-2-3.png` | Tre piastre, quella a destra divisa in due, led | 100 | 1 |
+
+Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (sopra 64 × 40, sotto 56 × 35 come nel motore). Rimpicciolendo a «pixel più vicino» le file di rivetti perdono qualche pixel: nel motore provare anche il filtro a media. Davanti e dietro dello stesso muretto: due varianti diverse, oppure la stessa specchiata.
 
 ## Altre famiglie
 
