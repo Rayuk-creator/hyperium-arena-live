@@ -15,13 +15,19 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 
 | Pezzo | Livello | Varianti | Stato |
 |---|---|---|---|
-| Pista LED | 0 | 4 | Da fare (prompt pronto) |
+| Pista LED | 0 | 4 | **Da rifare** (vedi sotto) |
 | Tetto | 0 | 4 | Da fare (prompt pronto, dopo la pista LED) |
 | Palco | 1 | – | Da scrivere |
 | Pedana | 1 | – | Da scrivere |
 | Passerella a grata | 2 | – | Da scrivere |
 | Tetto dell'insegna | 3 | – | Da scrivere |
 | Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
+
+### Pista LED – primo tentativo (21 dicembre 2026, scartato)
+
+PixelLab ha dato 16 tasselli (4 per ogni voce del prompt), ognuno 64 × 50. Colori giusti (colore medio circa `#2a394d`, niente giallo né viola), LED ciano tenui lungo il bordo, varianti della voce 2 con luci centrali diverse (rombo pieno, rombo piccolo, rombo vuoto, anello), voce 3 tratteggiata: lo stile va bene.
+
+Scartato per la forma: vista inclinata (la faccia superiore è schiacciata, circa 64 × 36 invece di 64 × 74), lati del prisma disegnati (circa 14 pixel) e contorno scuro. Così non si può mettere sulla faccia superiore del prisma 3D. Nella quarta voce c'è anche un riflesso in diagonale (luce da una parte). I PNG non sono salvati.
 
 ## Altre famiglie
 
