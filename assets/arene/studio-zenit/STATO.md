@@ -4,7 +4,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 
 ## Come si controlla uno zip
 
-1. I PNG vanno in una cartella per pezzo, con nomi `pezzo-VOCE-COPIA.png`: per esempio `assets/arene/studio-zenit/terreno/pista-led/pista-led-2-3.png` è la terza copia della voce 2 del prompt (PixelLab ne fa 4 per voce, in righe).
+1. PixelLab dà un'immagine 259 × 259 con 16 tasselli 64 × 64 in una griglia 4 × 4, separati da 1 pixel trasparente. Si ritagliano e si salvano in una cartella per pezzo con nomi `pezzo-RIGA-COLONNA.png` (posizione nell'immagine): per esempio `terreno/pista-led/pista-led-2-3.png` è il terzo tassello della seconda riga. Nella pista LED ogni riga era una voce del prompt; nel tetto le voci erano mescolate. I tasselli scartati non si salvano.
 2. Controllo automatico:
    `python3 tools/arene/controlla_tasselli.py assets/arene/studio-zenit/terreno/pista-led --mosaico assets/arene/studio-zenit/terreno/pista-led/anteprima.png`
    Dice grandezza e forma del tassello (esagono con la punta in alto visto da sopra: PixelLab lo fa 64 × 64, cioè l'esagono riempie un quadrato; un esagono regolare sarebbe 64 × 74), se ci sono pixel gialli o viola (devono essere 0), il colore medio e la luminosità; il mosaico mostra i tasselli mescolati in un nido d'api.
@@ -16,8 +16,8 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Pezzo | Livello | Varianti | Stato |
 |---|---|---|---|
 | Pista LED | 0 | 4 voci × 4 copie | **OK** (secondo tentativo, vedi sotto) |
-| Tetto | 0 | 4 | Da fare (prompt pronto, dopo la pista LED) |
-| Palco | 1 | – | Da scrivere |
+| Tetto | 0 | 14 tasselli | **OK** (vedi sotto) |
+| Palco | 1 | 4 | Da fare (prompt pronto) |
 | Pedana | 1 | – | Da scrivere |
 | Passerella a grata | 2 | – | Da scrivere |
 | Tetto dell'insegna | 3 | – | Da scrivere |
@@ -47,6 +47,31 @@ Controllo a occhio, voce per voce:
 | 4 – graffi | LED continuo, graffi chiari diversi in ogni copia | Ai vertici in alto e in basso la forma è un po' più tonda: 34–46 pixel fuori dall'esagono ideale, che il motore taglia via sulla faccia del prisma |
 
 Tutti hanno un bordino scuro di 1–2 pixel fuori dal LED (non è l'outline di PixelLab, fa parte del pannello): sulla pista disegna la griglia, va bene per leggere gli esagoni. Il primo tentativo (inclinato e con i lati) è descritto sopra ed è scartato.
+
+### Tetto (21 dicembre 2026, approvato con 2 scarti)
+
+Impostazioni: quelle della pista LED (view angle 90°, tile thickness 0%, senza outline), style reference `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png`; prompt di `prompt-pixellab.md`. Al primo tentativo: 16 tasselli, voci mescolate nelle righe. Mosaico: [`terreno/tetto/anteprima.png`](terreno/tetto/anteprima.png).
+
+Controllo automatico: 16 su 16 OK. Tutti 64 × 64, vista dall'alto, niente lati né ombre, zero pixel gialli e viola, colore medio da `#2e3545` a `#394354`, luminosità 53–66 su 255: un po' più scuro e più grigio della pista (60–65), senza LED sul bordo, quindi si distingue dalla pista come volevamo. Alcuni tasselli hanno 12–31 pixel fuori dall'esagono ideale ai vertici: li taglia il motore.
+
+| Tassello | Cosa si vede | Esito |
+|---|---|---|
+| 1-1 | Lastra con crepe e 4 bulloni | OK |
+| 1-2 | Griglia di scolo piccola | OK |
+| 1-3 | Botola grande chiara con rivetti | OK; è il più chiaro (66), usarlo di rado |
+| 1-4 | Canalina dal vertice in alto a una scatola con luce ciano | OK; la canalina finisce sul bordo e non continua nel vicino: usarlo di rado |
+| 2-1 | Griglia con macchia scura | OK |
+| 2-2 | Botola con maniglia e ruggine | **Scartato:** sembra una valigetta, si confonde con l'oggetto da portare |
+| 2-3 | Tubo dal bordo sinistro a una scatola con luce ciano | OK; tubo che esce dal bordo: usarlo di rado |
+| 2-4 | Lastra sfondata a raggiera | OK; sembra il segno di un impatto: usarlo di rado per non confonderlo con un effetto di gioco |
+| 3-1 | Botola scura con colature | OK |
+| 3-2 | Canalina in diagonale dal bordo a una scatola con luce ciano | OK; usarlo di rado (come 1-4) |
+| 3-3 | Lastra quasi liscia | OK, buona come base |
+| 3-4 | Griglia con colature | OK |
+| 4-1 | Scatola con tubi verso il basso e verso destra | OK; tubi che escono dal bordo: usarlo di rado |
+| 4-2 | Lastra con crepe e macchie | OK |
+| 4-3 | Griglia quadrata con crepe | OK |
+| 4-4 | Pannello storto con cerniere | **Scartato:** sembra un cartello o un oggetto appoggiato, non il pavimento |
 
 ## Altre famiglie
 

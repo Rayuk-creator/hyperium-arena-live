@@ -58,6 +58,22 @@ Top-down hexagonal floor tile, viewed straight from above, skyscraper rooftop ne
 4) rooftop concrete slab with a thin cable conduit and a tiny dim cyan status light
 ```
 
+Approvato (14 tasselli su 16): vedi STATO.md.
+
+### 1c. Palco (livello 1)
+
+Il palco centrale dello show, dove sta la zona centrale (10 esagoni nella pianta del tutorial). È il pezzo «da prima serata»: più curato e lucido della pista, con LED ciano un po' più presenti, ma sempre senza giallo e viola. Colore del livello 1: la tabella dei colori va da `#2a3150` (livello 0) a `#6878b4` (livello 3); a un terzo della scala il livello 1 è circa `#3f4971`, il livello 2 circa `#536093`.
+
+Impostazioni: quelle comuni, style reference `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png`.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, main stage deck of a futuristic TV game-show on a skyscraper rooftop at night. Polished slate-blue stage floor (#3f4971), slightly lighter than the dance floor, with dim cyan LED trim (#3ee0d0). Flat even lighting, no cast shadows, no text, no logos, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) polished stage deck, thin cyan LED line along all six edges, a second thinner inset LED line
+2) polished stage deck, cyan LED edge line, six thin lines from the corners to a small round metal plate in the center
+3) polished stage deck, cyan LED edge line, fine brushed-metal panels in a chevron pattern
+4) polished stage deck, cyan LED edge line, small tape marks and light scuffs
+```
+
 ### Prossimi pezzi del terreno
 
-Palco (livello 1), pedana (livello 1), passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato pista LED e tetto, con i colori dei rispettivi livelli.
+Pedana (livello 1), passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato il palco.
