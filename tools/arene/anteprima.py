@@ -1,7 +1,9 @@
-"""Crea la pagina di anteprima (HTML) di una pianta d'arena.
+"""Crea la pagina di anteprima (HTML) delle arene: la pianta fissa del tutorial
+più le arene casuali fatte con src/arene/generatore.js (incluso nella pagina).
 
 Uso: python3 tools/arene/anteprima.py assets/arene/studio-zenit/prima-serata.json docs/arene/prima-serata-anteprima.html
 """
+import os
 import json
 import sys
 
@@ -39,10 +41,15 @@ li i{flex:none;width:18px;height:18px;border-radius:4px;display:inline-block}
 .num div{background:#0e1322;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--dim)}
 .num b{display:block;font:700 22px "Chakra Petch",sans-serif;color:var(--ink)}
 </style>
-<header><h1>__TITOLO__</h1><p>Pianta di prova 16 × 16, simmetrica per le due squadre. Tocca un esagono per leggerne i dati.</p></header>
+<header><h1 id="titolo">__TITOLO__</h1><p id="sotto">Pianta 16 × 16, simmetrica per le due squadre. Tocca un esagono per leggerne i dati.</p></header>
 <main>
 <svg id="mappa" role="img" aria-label="Pianta dell'arena"></svg>
 <aside>
+<div class="bottoni" role="group" aria-label="Tipo di arena">
+<button id="tTut" aria-pressed="true">Tutorial</button><button id="tCas" aria-pressed="false">Arena casuale</button></div>
+<div class="bottoni" id="riga-seme" hidden><label for="seme" style="align-self:center">Seme</label>
+<input id="seme" type="number" min="1" max="999999" inputmode="numeric" style="font:16px Inter,sans-serif;width:110px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #2c3658;background:#0e1322;color:var(--ink)">
+<button id="nuova">Nuova arena</button></div>
 <div class="bottoni" role="group" aria-label="Lato della vista">
 <button id="vA" aria-pressed="true">Vista squadra A</button><button id="vB" aria-pressed="false">Vista squadra B</button></div>
 <div id="info">Tocca un esagono.</div>
@@ -51,9 +58,11 @@ li i{flex:none;width:18px;height:18px;border-radius:4px;display:inline-block}
 </aside>
 </main>
 <script id="dati" type="application/json">__DATI__</script>
+<script>__GENERATORE__</script>
 <script>
 {
-const M=JSON.parse(document.getElementById('dati').textContent);
+const TUT=JSON.parse(document.getElementById('dati').textContent);
+let M=TUT;
 const N=M.griglia.righe,S=22,W=Math.sqrt(3)*S,H=8; // H = pixel per livello
 const svg=document.getElementById('mappa');
 const LIV=['#2a3150','#3a4670','#4d5d92','#6878b4'];
@@ -61,8 +70,12 @@ const LATO=['#161b30','#1f2742','#29345a','#35447a'];
 const TER={'pista-led':'pista LED','tetto':'tetto','palco':'palco','pedana':'pedana','passerella':'passerella a grata','tetto-insegna':'tetto dell\u2019insegna'};
 const NOMI={vetrata:'Vetrata olografica (copertura +1, resistenza 1)',cassa:'Cassa (copertura +1, resistenza 3)',distributore:'Distributore (copertura +1, resistenza 3)',muretto:'Muretto blindato (copertura +2, resistenza 5)',maxischermo:'Maxischermo (muro indistruttibile: blocca passaggio e vista)',nodus:'Nodus Resonans (+1 Vis a fine attivazione)',scala:'Scala',zona:'Zona',schieramento:'Schieramento'};
 const VERSI={E:'est',O:'ovest',NE:'nord-est',NO:'nord-ovest',SE:'sud-est',SO:'sud-ovest'};
-const lv=M.livelli.map(r=>[...r].map(Number));
-const og={};M.oggetti.forEach(o=>(og[o.r+','+o.c]??=[]).push(o));
+let lv,og;
+function imposta(m){M=m;lv=M.livelli.map(r=>[...r].map(Number));og={};M.oggetti.forEach(o=>(og[o.r+','+o.c]??=[]).push(o));sel=null;
+ document.getElementById('titolo').textContent=M.nome;
+ const ctl=HyperiumArene.controllaArena(M),dz=ctl.distanze;
+ document.getElementById('sotto').textContent=(M.seme?'Arena casuale dal seme '+M.seme+'. ':'Pianta fissa del tutorial. ')+'Controllo: '+(ctl.ok?'nessun errore':ctl.errori.length+' errori')+'. Distanza delle zone dallo schieramento (A/B): '+Object.entries(dz).map(([z,[a,b]])=>z+' '+a+'/'+b).join(', ')+'.';
+ document.getElementById('info').textContent='Tocca un esagono.';conta();disegna()}
 let lato='A',sel=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function pos(r,c){if(lato==='B'){r=N-1-r;c=N-1-c}return[16+W/2+c*W+(r&1?W/2:0),16+S+3*H+r*1.5*S,r]}
@@ -105,11 +118,18 @@ function info(k){
 }
 svg.addEventListener('click',e=>{const k=e.target.dataset?.k;if(!k)return;sel=k;disegna();info(k)});
 for(const[id,v]of[['vA','A'],['vB','B']])document.getElementById(id).addEventListener('click',()=>{lato=v;document.getElementById('vA').setAttribute('aria-pressed',v==='A');document.getElementById('vB').setAttribute('aria-pressed',v==='B');disegna()});
-const cont={};M.oggetti.forEach(o=>cont[o.tipo]=(cont[o.tipo]||0)+1);
+function conta(){const cont={};M.oggetti.forEach(o=>cont[o.tipo]=(cont[o.tipo]||0)+1);
 const liv=[0,0,0,0];lv.flat().forEach(v=>liv[v]++);
-document.getElementById('num').innerHTML=[['Coperture',(cont.vetrata||0)+(cont.cassa||0)+(cont.distributore||0)+(cont.muretto||0)],['Maxischermi',cont.maxischermo||0],['Esagoni rialzati',liv[1]+liv[2]+liv[3]],['Nodus',cont.nodus||0]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+document.getElementById('num').innerHTML=[['Coperture',(cont.vetrata||0)+(cont.cassa||0)+(cont.distributore||0)+(cont.muretto||0)],['Maxischermi',cont.maxischermo||0],['Esagoni rialzati',liv[1]+liv[2]+liv[3]],['Nodus',cont.nodus||0]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
 document.getElementById('chiave').innerHTML=[['#2a3150','Livello 0 · pista e tetto'],['#3a4670','Livello 1 · palco e pedane'],['#4d5d92','Livello 2 · passerella'],['#6878b4','Livello 3 · insegna gigante'],['#5dff8a','Zona da controllare'],['#2f7bff','Schieramento A'],['#ff4a4a','Schieramento B'],['#7fe9ff','Vetrata olografica'],['#d98a2b','Cassa'],['#e0457a','Distributore'],['#7d8598','Muretto blindato'],['#3ee0d0','Maxischermo'],['#c77dff','Nodus Resonans'],['#ffffff','Scala (righe bianche)']].map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('');
-disegna();
+const tasti=v=>{document.getElementById('tTut').setAttribute('aria-pressed',v==='t');document.getElementById('tCas').setAttribute('aria-pressed',v==='c');document.getElementById('riga-seme').hidden=v!=='c'};
+const semeEl=document.getElementById('seme');
+function casuale(s){s=Math.max(1,Math.min(999999,Math.floor(+s)||1));semeEl.value=s;try{imposta(HyperiumArene.generaArena(s))}catch(e){document.getElementById('sotto').textContent='Nessuna arena valida per il seme '+s+'.'}}
+document.getElementById('tTut').addEventListener('click',()=>{tasti('t');imposta(TUT)});
+document.getElementById('tCas').addEventListener('click',()=>{tasti('c');casuale(semeEl.value||1+Math.floor(Math.random()*999999))});
+document.getElementById('nuova').addEventListener('click',()=>casuale(1+Math.floor(Math.random()*999999)));
+semeEl.addEventListener('change',()=>casuale(semeEl.value));
+imposta(TUT);
 }
 </script>
 </body></html>
@@ -118,7 +138,9 @@ disegna();
 if __name__ == "__main__":
     dati = json.load(open(sys.argv[1], encoding="utf-8"))
     testo = json.dumps(dati, ensure_ascii=False).replace("</", "<\\/")
-    html = PAGINA.replace("__TITOLO__", dati["nome"]).replace("__DATI__", testo)
+    qui = os.path.dirname(os.path.abspath(__file__))
+    gen = open(os.path.join(qui, "..", "..", "src", "arene", "generatore.js"), encoding="utf-8").read().replace("</", "<\\/")
+    html = PAGINA.replace("__TITOLO__", "Arene di Hyperium").replace("__DATI__", testo).replace("__GENERATORE__", gen)
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         f.write(html)
     print("scritto", sys.argv[2])

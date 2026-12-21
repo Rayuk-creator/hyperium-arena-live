@@ -19,6 +19,8 @@ Un torneo-spettacolo televisivo del futuro: due squadre di 4 campioni si sfidano
 
 L'arena è una griglia di esagoni su 4 livelli d'altezza, con coperture che si rompono ed elementi tecnomagici che cambiano il campo durante la partita. Dimensione di partenza: 16 × 16 esagoni, da verificare con le prime partite di prova.
 
+La disposizione di blocchi e oggetti è **casuale ma simmetrica** tra le squadre: ogni arena nasce da un seme, e online chi ospita invia solo quello. Fa eccezione il tutorial, che usa sempre la stessa pianta.
+
 La prima arena è lo **Studio Zenit**, il set dello show sul tetto di un grattacielo: ambientazione, colori, pianta di «Prima serata» e pezzi da disegnare sono in [`arene/studio-zenit.md`](arene/studio-zenit.md). Le strutture (esagoni, coperture, maxischermi, console, portali) sono forme 3D con texture pixel; sono sprite solo campioni, Nucleo, Nodus, droni ed effetti.
 
 ### Livelli
@@ -278,9 +280,10 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
 - [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.
+- [x] Disposizione dell'arena: casuale ma simmetrica, con palco centrale e insegne giganti sempre presenti; tutorial con pianta fissa (21 dicembre 2026).
 
 ## Prossimo passo
 
 Gli 8 campioni del lancio sono tutti pronti (schede, sprite e animazioni: vedi [`campioni/`](campioni/) e gli STATO.md in `assets/sprites/`).
 
-Ora si lavora sulla prima arena, lo Studio Zenit ([`arene/studio-zenit.md`](arene/studio-zenit.md)): la pianta di «Prima serata» è fatta e controllata; il prossimo passo sono i prompt PixelLab del terreno, partendo dalla grandezza delle texture rispetto agli sprite 80 × 80.
+Ora si lavora sulla prima arena, lo Studio Zenit ([`arene/studio-zenit.md`](arene/studio-zenit.md)): la pianta fissa del tutorial e il generatore di arene casuali simmetriche sono fatti e controllati; il prossimo passo sono i prompt PixelLab del terreno, partendo dalla grandezza delle texture rispetto agli sprite 80 × 80.

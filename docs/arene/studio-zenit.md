@@ -7,6 +7,8 @@ Decisioni del 21 dicembre 2026:
 - **Ambientazione:** Studio Zenit (set televisivo su un tetto), scelta tra Studio Zenit, Mercato dei Canali, Fonderia Thermacore e Svincolo Neon. Le altre tre restano idee per le arene successive.
 - **Strutture in 3D:** esagoni, muretti, casse, vetrate, maxischermi, console e portali sono forme 3D semplici rivestite di texture pixel fatte con PixelLab, così restano solide quando la telecamera ruota di 60°. Restano sprite 2D solo i campioni, il Nucleo, i Nodus, i droni e gli effetti.
 - **Ordine di lavoro:** prima la pianta (fatta, vedi sotto), poi gli asset PixelLab, una famiglia alla volta.
+- **Arene casuali:** la disposizione di blocchi e oggetti è casuale ma simmetrica tra le squadre; la pianta fatta a mano di «Prima serata» resta fissa solo per il tutorial (vedi Arene casuali).
+- **Grandezza degli esagoni:** larghi 64 pixel, rispetto agli sprite 80 × 80 dei campioni.
 
 ## Colori (confermati il 21 dicembre 2026)
 
@@ -21,11 +23,11 @@ Decisioni del 21 dicembre 2026:
 
 Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un Nodus o un'abilità tecnomagica non si devono confondere con una decorazione.
 
-## Pianta di «Prima serata»
+## Pianta di «Prima serata» (tutorial)
 
 - **File di dati:** [`assets/arene/studio-zenit/prima-serata.json`](../../assets/arene/studio-zenit/prima-serata.json), generato da [`tools/arene/genera_prima_serata.py`](../../tools/arene/genera_prima_serata.py).
 - **Controllo automatico:** `python3 tools/arene/controlla_pianta.py assets/arene/studio-zenit/prima-serata.json` (simmetria, sovrapposizioni, scale, esagoni raggiungibili, distanze).
-- **Anteprima:** [`docs/arene/prima-serata-anteprima.html`](prima-serata-anteprima.html), rifatta con `python3 tools/arene/anteprima.py assets/arene/studio-zenit/prima-serata.json docs/arene/prima-serata-anteprima.html`. Si tocca un esagono per leggerne i dati e si gira la vista dal lato della squadra A o B.
+- **Anteprima:** [`docs/arene/anteprima-arene.html`](anteprima-arene.html), rifatta con `python3 tools/arene/anteprima.py assets/arene/studio-zenit/prima-serata.json docs/arene/anteprima-arene.html`. Mostra la pianta del tutorial e le arene casuali (con il seme); si tocca un esagono per leggerne i dati e si gira la vista dal lato della squadra A o B.
 
 ### Griglia
 
@@ -68,9 +70,30 @@ Confermate il 21 dicembre 2026.
 
 Da verificare con le prime partite: se il palco centrale è troppo esposto (4 vetrate da 1 di resistenza) e se l'insegna gigante è troppo forte per il Cecchino.
 
+## Arene casuali
+
+Decisione del 21 dicembre 2026: fuori dal tutorial la disposizione di blocchi e oggetti è casuale, ma sempre simmetrica, così nessuna squadra parte avvantaggiata.
+
+- **Codice:** [`src/arene/generatore.js`](../../src/arene/generatore.js), già nella forma che userà il gioco nel browser (`HyperiumArene.generaArena(seme)`), e funziona anche in Node.
+- **Seme:** ogni arena nasce da un numero. Stesso seme, stessa arena: online chi ospita invia solo il seme.
+- **Come funziona:** sceglie a caso una metà dell'arena e la copia ruotata di 180° per l'altra squadra; poi la controlla (`controllaArena`) e, se non passa, la rifà.
+- **Sempre presenti:** il palco centrale con la zona centrale (le 2 vetrate sul palco ci sono nel 60% dei casi, ognuna per conto suo) e un'insegna gigante per squadra (3 esagoni a livello 3, pedana con scala, Nodus in cima).
+- **Casuali:** la posizione degli schieramenti lungo il proprio bordo (sempre 12 esagoni nelle ultime 2 righe), dove stanno le insegne, le zone laterali, una passerella (nel 70% delle arene), da 2 a 4 gruppi di pedane, un Nodus a terra per squadra, e le coperture: 1–2 coppie di maxischermi, 1–2 muretti (singoli o doppi), 1–2 distributori, 2–4 vetrate e 4–7 casse per squadra.
+- **Regole d'equilibrio controllate:**
+  - nessun esagono irraggiungibile, scale giuste, nessuna copertura sopra obiettivi, scale o schieramenti;
+  - ogni zona a una distanza di movimento tra 5 e 10 dallo schieramento di ciascuna squadra;
+  - ogni zona ha almeno una copertura o un muro entro 2 esagoni;
+  - le zone laterali stanno ad almeno 3 esagoni dalla zona centrale e dagli schieramenti;
+  - l'insegna sta ad almeno 4 esagoni dalla zona centrale (dall'insegna non si deve dominare il palco) e ad almeno 2 dallo schieramento;
+  - nessuna passerella (livello 2) accanto a un'insegna (livello 3): sul tetto si sale solo con la scala.
+- **Prova:** `node tools/arene/prova_generatore.js 2000` genera 2000 arene e controlla che siano tutte valide e che lo stesso seme dia sempre la stessa arena. Risultato del 21 dicembre 2026: 2000 valide su 2000, in media 1,5 tentativi (massimo 8). Le prime 20 sono state ricontrollate anche con lo script Python, che è scritto a parte: nessun errore.
+- **In media un'arena ha:** 33 tra coperture e muri (8,4 vetrate, 10,9 casse, 3 distributori, 4,4 muretti, 5,9 maxischermi), 4 Nodus e 36 esagoni rialzati. Distanza media dallo schieramento: 7,1 per la zona centrale, 6,8 e 7,5 per le due zone laterali.
+
+Per ora il generatore fa le arene dello scenario «Prima serata» (3 zone). Per gli altri scenari andranno aggiunti Nucleo, console, portali, campi di forza e piattaforme mobili.
+
 ## Pezzi da disegnare con PixelLab
 
-Solo quello che serve per «Prima serata». Le texture vanno sulle facce delle forme 3D (sopra e lati), gli sprite sono girati verso la telecamera come i campioni.
+Solo quello che serve per le arene di «Prima serata», fisse e casuali. Le texture vanno sulle facce delle forme 3D (sopra e lati), gli sprite sono girati verso la telecamera come i campioni.
 
 | Famiglia | Pezzi | Stati |
 |---|---|---|
@@ -87,4 +110,4 @@ Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal m
 
 ## Prossimo passo
 
-Prompt PixelLab per la prima famiglia, il terreno: decidere la grandezza delle texture rispetto agli sprite 80 × 80 dei campioni (proposta: un esagono largo circa 64 pixel, quanto le spalle di un campione più un po' di spazio), poi pista LED e tetto.
+Prompt PixelLab per la prima famiglia, il terreno. Per gli esagoni c'è lo strumento «Create tiles (Pro)» di PixelLab, che fa tasselli esagonali con la punta in alto («hex pointy»), con angolo di vista e spessore dei lati regolabili, da 16 a 128 pixel (costo 10–15 generazioni a richiesta). Partiamo da pista LED e tetto.

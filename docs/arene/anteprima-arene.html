@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arene di Hyperium</title>
+<meta name="claude:search" content="Anteprima della pianta di un'arena a esagoni per un gioco tattico a turni futuristico. Mostra livelli d'altezza, coperture, maxischermi, zone da conquistare, Nodus e zone di schieramento delle due squadre. Si tocca un esagono per leggerne i dati e si gira la vista dal lato di una squadra o dell'altra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e1a;--ink:#e9edf8;--dim:#9aa4c2;--panel:#141a2c;--acc:#3ee0d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(28px,5vw,44px)/1.05 "Chakra Petch",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:20px 16px 8px;max-width:1240px;margin:auto}
+header p{margin:6px 0 0;color:var(--dim)}
+main{max-width:1240px;margin:auto;padding:0 16px 32px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 300px}}
+#mappa{width:100%;height:auto;display:block;background:radial-gradient(ellipse at center,#1a2240,#0b0e1a 75%);border-radius:14px}
+aside{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:14px;align-content:start}
+.bottoni{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #2c3658;background:#1c2440;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#04211e;border-color:var(--acc)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#info{min-height:72px;background:#0e1322;border-radius:10px;padding:12px;font-size:15px}
+#info b{font-family:"Chakra Petch",sans-serif}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+li{display:flex;gap:10px;align-items:center}
+li i{flex:none;width:18px;height:18px;border-radius:4px;display:inline-block}
+.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.num div{background:#0e1322;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--dim)}
+.num b{display:block;font:700 22px "Chakra Petch",sans-serif;color:var(--ink)}
+</style>
+<header><h1 id="titolo">Arene di Hyperium</h1><p id="sotto">Pianta 16 × 16, simmetrica per le due squadre. Tocca un esagono per leggerne i dati.</p></header>
+<main>
+<svg id="mappa" role="img" aria-label="Pianta dell'arena"></svg>
+<aside>
+<div class="bottoni" role="group" aria-label="Tipo di arena">
+<button id="tTut" aria-pressed="true">Tutorial</button><button id="tCas" aria-pressed="false">Arena casuale</button></div>
+<div class="bottoni" id="riga-seme" hidden><label for="seme" style="align-self:center">Seme</label>
+<input id="seme" type="number" min="1" max="999999" inputmode="numeric" style="font:16px Inter,sans-serif;width:110px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #2c3658;background:#0e1322;color:var(--ink)">
+<button id="nuova">Nuova arena</button></div>
+<div class="bottoni" role="group" aria-label="Lato della vista">
+<button id="vA" aria-pressed="true">Vista squadra A</button><button id="vB" aria-pressed="false">Vista squadra B</button></div>
+<div id="info">Tocca un esagono.</div>
+<div class="num" id="num"></div>
+<ul id="chiave"></ul>
+</aside>
+</main>
+<script id="dati" type="application/json">{"nome": "Studio Zenit – Prima serata", "scenario": "prima-serata", "griglia": {"colonne": 16, "righe": 16, "forma": "esagoni con la punta in alto (pointy-top)", "coordinate": "odd-r: le righe dispari sono spostate di mezzo esagono a destra; riga 0 in alto", "simmetria": "rotazione di 180°: (r, c) <-> (15 - r, 15 - c)", "direzioni": "E, NE, NO, O, SO, SE"}, "livelli": ["0000000000000000", "0000000000000000", "0000000000000330", "0200000000000130", "0220011000000000", "0021000000000000", "0000000110011000", "0000001110000000", "0000000111000000", "0001100110000000", "0000000000001200", "0000000001100220", "0310000000000020", "0330000000000000", "0000000000000000", "0000000000000000"], "terreno": [["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto-insegna", "tetto-insegna", "tetto"], ["tetto", "passerella", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pedana", "tetto-insegna", "tetto"], ["tetto", "passerella", "passerella", "pista-led", "pista-led", "pedana", "pedana", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "passerella", "pedana", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "palco", "palco", "pista-led", "pista-led", "pedana", "pedana", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "palco", "palco", "palco", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "palco", "palco", "palco", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pedana", "pedana", "pista-led", "pista-led", "palco", "palco", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pedana", "passerella", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pedana", "pedana", "pista-led", "pista-led", "passerella", "passerella", "tetto"], ["tetto", "tetto-insegna", "pedana", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "passerella", "tetto"], ["tetto", "tetto-insegna", "tetto-insegna", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"], ["tetto", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "pista-led", "tetto"]], "oggetti": [{"tipo": "schieramento", "r": 0, "c": 5, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 10, "squadra": "B"}, {"tipo": "schieramento", "r": 0, "c": 6, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 9, "squadra": "B"}, {"tipo": "schieramento", "r": 0, "c": 7, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 8, "squadra": "B"}, {"tipo": "schieramento", "r": 0, "c": 8, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 7, "squadra": "B"}, {"tipo": "schieramento", "r": 0, "c": 9, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 6, "squadra": "B"}, {"tipo": "schieramento", "r": 0, "c": 10, "squadra": "A"}, {"tipo": "schieramento", "r": 15, "c": 5, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 5, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 10, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 6, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 9, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 7, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 8, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 8, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 7, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 9, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 6, "squadra": "B"}, {"tipo": "schieramento", "r": 1, "c": 10, "squadra": "A"}, {"tipo": "schieramento", "r": 14, "c": 5, "squadra": "B"}, {"tipo": "zona", "r": 7, "c": 6, "zona": "centro"}, {"tipo": "zona", "r": 8, "c": 9, "zona": "centro"}, {"tipo": "zona", "r": 7, "c": 7, "zona": "centro"}, {"tipo": "zona", "r": 8, "c": 8, "zona": "centro"}, {"tipo": "zona", "r": 7, "c": 8, "zona": "centro"}, {"tipo": "zona", "r": 8, "c": 7, "zona": "centro"}, {"tipo": "vetrata", "r": 6, "c": 7}, {"tipo": "vetrata", "r": 9, "c": 8}, {"tipo": "vetrata", "r": 6, "c": 8}, {"tipo": "vetrata", "r": 9, "c": 7}, {"tipo": "zona", "r": 6, "c": 1, "zona": "lato-a"}, {"tipo": "zona", "r": 9, "c": 14, "zona": "lato-b"}, {"tipo": "zona", "r": 6, "c": 2, "zona": "lato-a"}, {"tipo": "zona", "r": 9, "c": 13, "zona": "lato-b"}, {"tipo": "zona", "r": 7, "c": 1, "zona": "lato-a"}, {"tipo": "zona", "r": 8, "c": 14, "zona": "lato-b"}, {"tipo": "zona", "r": 7, "c": 2, "zona": "lato-a"}, {"tipo": "zona", "r": 8, "c": 13, "zona": "lato-b"}, {"tipo": "zona", "r": 8, "c": 2, "zona": "lato-a"}, {"tipo": "zona", "r": 7, "c": 13, "zona": "lato-b"}, {"tipo": "scala", "r": 2, "c": 1, "verso": "SE"}, {"tipo": "scala", "r": 13, "c": 14, "verso": "NO"}, {"tipo": "scala", "r": 3, "c": 13, "verso": "NO"}, {"tipo": "scala", "r": 12, "c": 2, "verso": "SE"}, {"tipo": "nodus", "r": 2, "c": 14}, {"tipo": "nodus", "r": 13, "c": 1}, {"tipo": "nodus", "r": 7, "c": 4}, {"tipo": "nodus", "r": 8, "c": 11}, {"tipo": "vetrata", "r": 7, "c": 5}, {"tipo": "vetrata", "r": 8, "c": 10}, {"tipo": "vetrata", "r": 4, "c": 8}, {"tipo": "vetrata", "r": 11, "c": 7}, {"tipo": "cassa", "r": 2, "c": 4}, {"tipo": "cassa", "r": 13, "c": 11}, {"tipo": "cassa", "r": 2, "c": 11}, {"tipo": "cassa", "r": 13, "c": 4}, {"tipo": "cassa", "r": 3, "c": 6}, {"tipo": "cassa", "r": 12, "c": 9}, {"tipo": "cassa", "r": 3, "c": 9}, {"tipo": "cassa", "r": 12, "c": 6}, {"tipo": "cassa", "r": 8, "c": 3}, {"tipo": "cassa", "r": 7, "c": 12}, {"tipo": "cassa", "r": 5, "c": 13}, {"tipo": "cassa", "r": 10, "c": 2}, {"tipo": "distributore", "r": 5, "c": 5}, {"tipo": "distributore", "r": 10, "c": 10}, {"tipo": "muretto", "r": 6, "c": 3}, {"tipo": "muretto", "r": 9, "c": 12}, {"tipo": "muretto", "r": 4, "c": 11}, {"tipo": "muretto", "r": 11, "c": 4}, {"tipo": "muretto", "r": 4, "c": 12}, {"tipo": "muretto", "r": 11, "c": 3}, {"tipo": "maxischermo", "r": 2, "c": 7}, {"tipo": "maxischermo", "r": 13, "c": 8}, {"tipo": "maxischermo", "r": 2, "c": 8}, {"tipo": "maxischermo", "r": 13, "c": 7}, {"tipo": "maxischermo", "r": 6, "c": 10}, {"tipo": "maxischermo", "r": 9, "c": 5}, {"tipo": "maxischermo", "r": 7, "c": 10}, {"tipo": "maxischermo", "r": 8, "c": 5}]}</script>
+<script>/*
+ * Hyperium: Arena Live – generatore di arene casuali (Studio Zenit).
+ *
+ * Le mappe sono casuali ma simmetriche: si sceglie a caso una metà e la si
+ * copia ruotata di 180° per l'altra squadra, (r, c) <-> (15 - r, 15 - c).
+ * Ogni mappa nasce da un "seme" (numero intero): stesso seme, stessa mappa.
+ * Online chi ospita invia solo il seme.
+ *
+ * Sempre presenti: palco centrale con la zona centrale, un'insegna gigante
+ * per squadra (livello 3, scala, Nodus in cima), schieramenti nelle ultime
+ * due righe di ogni squadra. Tutto il resto è casuale. Ogni mappa viene
+ * controllata (controllaArena) e, se non passa, rifatta con lo stesso
+ * generatore di numeri, quindi il risultato resta deterministico.
+ *
+ * Formato di uscita: lo stesso di assets/arene/studio-zenit/prima-serata.json.
+ * Funziona nel browser (window.HyperiumArene) e in Node (require).
+ */
+(function (radice) {
+  'use strict';
+
+  const N = 16;
+  const DIREZIONI = ['E', 'NE', 'NO', 'O', 'SO', 'SE'];
+  const OPPOSTA = { E: 'O', O: 'E', NE: 'SO', SO: 'NE', NO: 'SE', SE: 'NO' };
+  const VICINI = [
+    { E: [0, 1], O: [0, -1], NE: [-1, 0], NO: [-1, -1], SE: [1, 0], SO: [1, -1] }, // righe pari
+    { E: [0, 1], O: [0, -1], NE: [-1, 1], NO: [-1, 0], SE: [1, 1], SO: [1, 0] },   // righe dispari
+  ];
+  const COPERTURE = { vetrata: 1, cassa: 3, distributore: 3, muretto: 5 };
+  const MURI = { maxischermo: true };
+  const CENTRO = [[7, 6], [7, 7], [7, 8], [8, 7], [8, 8], [8, 9]]; // zona centrale sul palco
+
+  // ---------- utilità esagoni ----------
+  const dentro = (r, c) => r >= 0 && r < N && c >= 0 && c < N;
+  const vicino = (r, c, d) => { const v = VICINI[r & 1][d]; return [r + v[0], c + v[1]]; };
+  const specchio = (r, c) => [N - 1 - r, N - 1 - c];
+  const chiave = (r, c) => r + ',' + c;
+  function vicini(r, c) {
+    const out = [];
+    for (const d of DIREZIONI) { const [rr, cc] = vicino(r, c, d); if (dentro(rr, cc)) out.push([rr, cc, d]); }
+    return out;
+  }
+  function cubo(r, c) { const x = c - (r - (r & 1)) / 2; return [x, r, -x - r]; }
+  function distanza(a, b) {
+    const p = cubo(a[0], a[1]), q = cubo(b[0], b[1]);
+    return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2]));
+  }
+
+  // generatore di numeri casuali con seme (mulberry32)
+  function casuale(seme) {
+    let a = seme >>> 0;
+    const f = function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    f.intero = (min, max) => min + Math.floor(f() * (max - min + 1));
+    f.scegli = (lista) => lista[Math.floor(f() * lista.length)];
+    f.mescola = (lista) => { const l = lista.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+    return f;
+  }
+
+  // ---------- costruzione di una mappa ----------
+  function nuovaBozza() {
+    const b = {
+      lv: Array.from({ length: N }, () => Array(N).fill(0)),
+      ter: Array.from({ length: N }, () => Array(N).fill('pista-led')),
+      oggetti: [],
+      uso: new Map(), // esagono -> cosa lo occupa ("palco", "zona", "copertura", ...)
+    };
+    for (let r = 0; r < N; r++) { b.ter[r][0] = 'tetto'; b.ter[r][N - 1] = 'tetto'; }
+    return b;
+  }
+  const libero = (b, r, c) => dentro(r, c) && !b.uso.has(chiave(r, c)) && !b.uso.has(chiave(...specchio(r, c)));
+  function occupa(b, r, c, cosa) { b.uso.set(chiave(r, c), cosa); b.uso.set(chiave(...specchio(r, c)), cosa); }
+  function livello(b, r, c, liv, ter) {
+    for (const [rr, cc] of [[r, c], specchio(r, c)]) { b.lv[rr][cc] = liv; b.ter[rr][cc] = ter; }
+  }
+  function oggetto(b, tipo, r, c, extra) {
+    extra = extra || {};
+    const a = Object.assign({ tipo, r, c }, extra);
+    const [rr, cc] = specchio(r, c);
+    const s = { tipo, r: rr, c: cc };
+    for (const k in extra) {
+      let v = extra[k];
+      if (k === 'verso') v = OPPOSTA[v];
+      else if (k === 'squadra') v = v === 'A' ? 'B' : 'A';
+      else if (k === 'zona' && v.endsWith('-a')) v = v.slice(0, -2) + '-b';
+      s[k] = v;
+    }
+    b.oggetti.push(a, s);
+  }
+  // un esagono vicino a uno con livello 3 non può stare a livello 2 (al tetto si sale solo con le scale)
+  function vicinoA(b, r, c, liv) { return vicini(r, c).some(([rr, cc]) => b.lv[rr][cc] === liv); }
+
+  function prova(rng) {
+    const b = nuovaBozza();
+
+    // 1. Palco centrale fisso (livello 1) con la zona centrale
+    const palco = [[6, 7], [6, 8], [7, 6], [7, 7], [7, 8]];
+    for (const [r, c] of palco) { livello(b, r, c, 1, 'palco'); occupa(b, r, c, 'palco'); }
+    for (const [r, c] of [[7, 6], [7, 7], [7, 8]]) oggetto(b, 'zona', r, c, { zona: 'centro' });
+    for (const [r, c] of [[6, 7], [6, 8]]) if (rng() < 0.6) { oggetto(b, 'vetrata', r, c); occupa(b, r, c, 'copertura'); }
+    // il palco resta riservato: niente altro sopra (le vetrate sono già messe)
+
+    // 2. Schieramento della squadra A: righe 0-1, 6 colonne a caso lungo il bordo
+    const s0 = rng.intero(2, 8);
+    const schieramento = [];
+    for (const r of [0, 1]) for (let c = s0; c < s0 + 6; c++) { oggetto(b, 'schieramento', r, c, { squadra: 'A' }); occupa(b, r, c, 'schieramento'); schieramento.push([r, c]); }
+    const lontanoDaSchieramento = (r, c, d) => schieramento.every((p) => distanza(p, [r, c]) >= d);
+
+    // 3. Insegna gigante della squadra A (3 esagoni a livello 3) con pedana, scala e Nodus
+    let insegna = null;
+    for (let t = 0; t < 60 && !insegna; t++) {
+      const r = rng.intero(1, 5), c = rng.intero(0, N - 1);
+      const i = rng.intero(0, 5);
+      const d1 = DIREZIONI[i], d2 = DIREZIONI[(i + 1) % 6];
+      const celle = [[r, c], vicino(r, c, d1), vicino(r, c, d2)];
+      if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] === 0 && lontanoDaSchieramento(rr, cc, 2))) continue;
+      // lontana dalla zona centrale: dall'insegna non si deve dominare il palco
+      if (celle.some((p) => CENTRO.some((q) => distanza(p, q) < 4))) continue;
+      // la pedana con la scala: un vicino libero dell'insegna
+      const intorno = [];
+      for (const [rr, cc] of celle) for (const [r2, c2, d] of vicini(rr, cc)) {
+        if (celle.some(([a, bb]) => a === r2 && bb === c2)) continue;
+        if (libero(b, r2, c2) && b.lv[r2][c2] === 0 && lontanoDaSchieramento(r2, c2, 1)) intorno.push([r2, c2, OPPOSTA[d]]);
+      }
+      if (!intorno.length) continue;
+      insegna = { celle, pedana: rng.scegli(intorno) };
+    }
+    if (!insegna) return null;
+    for (const [r, c] of insegna.celle) { livello(b, r, c, 3, 'tetto-insegna'); occupa(b, r, c, 'insegna'); }
+    const [pr, pc, verso] = insegna.pedana;
+    livello(b, pr, pc, 1, 'pedana'); occupa(b, pr, pc, 'scala');
+    oggetto(b, 'scala', pr, pc, { verso });
+    const cima = rng.scegli(insegna.celle);
+    oggetto(b, 'nodus', cima[0], cima[1]);
+
+    // 4. Zone laterali: 5 esagoni a livello 0, su un lato, righe 5-8
+    let zona = null;
+    for (let t = 0; t < 80 && !zona; t++) {
+      const r = rng.intero(5, 8);
+      const c = rng() < 0.5 ? rng.intero(1, 4) : rng.intero(11, 14);
+      const vic = rng.mescola(vicini(r, c)).slice(0, 4).map(([a, bb]) => [a, bb]);
+      if (vic.length < 4) continue;
+      const celle = [[r, c]].concat(vic);
+      if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] === 0)) continue;
+      // almeno 2 esagoni di spazio dalla zona centrale e dagli schieramenti
+      if (celle.some((p) => CENTRO.some((q) => distanza(p, q) < 3))) continue;
+      if (celle.some(([rr, cc]) => !lontanoDaSchieramento(rr, cc, 3) || !lontanoDaSchieramento(...specchio(rr, cc), 3))) continue;
+      // la zona e la sua copia non si toccano
+      const copia = celle.map(([rr, cc]) => specchio(rr, cc));
+      if (celle.some((p) => copia.some((q) => distanza(p, q) < 3))) continue;
+      zona = celle;
+    }
+    if (!zona) return null;
+    for (const [r, c] of zona) { oggetto(b, 'zona', r, c, { zona: 'lato-a' }); occupa(b, r, c, 'zona'); }
+
+    // 5. Passerella (livello 2) nel 70% delle mappe: 3-5 esagoni, scala dal livello 0, a volte un gradino
+    if (rng() < 0.7) {
+      for (let t = 0; t < 40; t++) {
+        const lung = rng.intero(3, 5);
+        let p = [rng.intero(2, 9), rng.intero(1, 14)];
+        const celle = [];
+        const ok = (r, c) => libero(b, r, c) && b.lv[r][c] === 0 && !vicinoA(b, r, c, 3) && lontanoDaSchieramento(r, c, 2) &&
+          !celle.some(([a, bb]) => a === r && bb === c) && !celle.some(([a, bb]) => { const [x, y] = specchio(a, bb); return x === r && y === c; });
+        if (!ok(p[0], p[1])) continue;
+        celle.push(p);
+        while (celle.length < lung) {
+          const ult = celle[celle.length - 1];
+          const avanti = rng.mescola(vicini(ult[0], ult[1])).filter(([r, c]) => ok(r, c));
+          if (!avanti.length) break;
+          celle.push([avanti[0][0], avanti[0][1]]);
+        }
+        if (celle.length < 3) continue;
+        // la passerella non deve toccare la propria copia
+        if (celle.some((a) => celle.some((q) => distanza(a, specchio(q[0], q[1])) < 2))) continue;
+        // accesso con una scala da un esagono libero a livello 0
+        const accessi = [];
+        for (const [rr, cc] of celle) for (const [r2, c2, d] of vicini(rr, cc)) {
+          if (celle.some(([a, bb]) => a === r2 && bb === c2)) continue;
+          if (libero(b, r2, c2) && b.lv[r2][c2] === 0) accessi.push([r2, c2, OPPOSTA[d]]);
+        }
+        if (accessi.length < 2) continue;
+        for (const [r, c] of celle) { livello(b, r, c, 2, 'passerella'); occupa(b, r, c, 'passerella'); }
+        const acc = rng.scegli(accessi);
+        oggetto(b, 'scala', acc[0], acc[1], { verso: acc[2] }); occupa(b, acc[0], acc[1], 'scala');
+        if (rng() < 0.5) {
+          const altri = accessi.filter(([r, c]) => libero(b, r, c));
+          if (altri.length) { const g = rng.scegli(altri); livello(b, g[0], g[1], 1, 'pedana'); occupa(b, g[0], g[1], 'gradino'); }
+        }
+        break;
+      }
+    }
+
+    // 6. Pedane basse (livello 1): da 2 a 4 gruppi di 1-3 esagoni
+    const nPedane = rng.intero(2, 4);
+    for (let g = 0, t = 0; g < nPedane && t < 60; t++) {
+      const r = rng.intero(2, 9), c = rng.intero(0, N - 1);
+      if (!libero(b, r, c) || b.lv[r][c] !== 0) continue;
+      const celle = [[r, c]];
+      const lung = rng.intero(1, 3);
+      while (celle.length < lung) {
+        const ult = celle[celle.length - 1];
+        const av = rng.mescola(vicini(ult[0], ult[1])).filter(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] === 0 && !celle.some(([a, bb]) => a === rr && bb === cc));
+        if (!av.length) break;
+        celle.push([av[0][0], av[0][1]]);
+      }
+      if (celle.some((p) => celle.some((q) => distanza(p, specchio(q[0], q[1])) < 1))) continue;
+      for (const [rr, cc] of celle) livello(b, rr, cc, 1, 'pedana'); // le pedane restano libere: ci si può mettere sopra una copertura
+      g++;
+    }
+
+    // 7. Nodus a terra: uno per metà, righe 4-7, fuori dalle zone
+    for (let t = 0; t < 60; t++) {
+      const r = rng.intero(4, 7), c = rng.intero(1, 14);
+      if (!libero(b, r, c) || b.lv[r][c] !== 0) continue;
+      oggetto(b, 'nodus', r, c); occupa(b, r, c, 'nodus');
+      break;
+    }
+
+    // 8. Coperture e maxischermi
+    const posa = (tipo, quanti, gruppo) => {
+      for (let g = 0, t = 0; g < quanti && t < 120; t++) {
+        const r = rng.intero(1, 10), c = rng.intero(0, N - 1);
+        const celle = [[r, c]];
+        if (gruppo === 2) { const v = rng.scegli(vicini(r, c)); celle.push([v[0], v[1]]); }
+        if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] <= 1)) continue;
+        if (celle.some((p) => celle.some((q) => distanza(p, specchio(q[0], q[1])) < 1))) continue;
+        // niente coperture davanti a una scala né sul suo arrivo
+        if (celle.some(([rr, cc]) => b.oggetti.some((o) => o.tipo === 'scala' && ((o.r === rr && o.c === cc) || (() => { const [x, y] = vicino(o.r, o.c, o.verso); return x === rr && y === cc; })())))) continue;
+        for (const [rr, cc] of celle) { oggetto(b, tipo, rr, cc); occupa(b, rr, cc, 'copertura'); }
+        g++;
+      }
+    };
+    posa('maxischermo', rng.intero(1, 2), 2);
+    posa('muretto', rng.intero(1, 2), rng() < 0.5 ? 2 : 1);
+    posa('distributore', rng.intero(1, 2), 1);
+    posa('vetrata', rng.intero(2, 4), 1);
+    posa('cassa', rng.intero(4, 7), 1);
+
+    return b;
+  }
+
+  function comeMappa(b, seme, tentativo) {
+    return {
+      nome: 'Studio Zenit – arena casuale ' + seme,
+      scenario: 'prima-serata',
+      seme,
+      tentativo,
+      griglia: {
+        colonne: N, righe: N,
+        forma: 'esagoni con la punta in alto (pointy-top)',
+        coordinate: 'odd-r: le righe dispari sono spostate di mezzo esagono a destra; riga 0 in alto',
+        simmetria: 'rotazione di 180°: (r, c) <-> (15 - r, 15 - c)',
+        direzioni: 'E, NE, NO, O, SO, SE',
+      },
+      livelli: b.lv.map((riga) => riga.join('')),
+      terreno: b.ter.map((riga) => riga.slice()),
+      oggetti: b.oggetti,
+    };
+  }
+
+  // ---------- controllo (stesse regole di tools/arene/controlla_pianta.py, più quelle d'equilibrio) ----------
+  function controllaArena(m, opzioni) {
+    opzioni = Object.assign({ distanzaZonaMin: 5, distanzaZonaMax: 10 }, opzioni || {});
+    const lv = m.livelli.map((riga) => Array.from(riga, Number));
+    const errori = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const [rr, cc] = specchio(r, c);
+      if (lv[r][c] !== lv[rr][cc] || m.terreno[r][c] !== m.terreno[rr][cc]) errori.push('asimmetria in ' + chiave(r, c));
+    }
+    const tutti = new Set(m.oggetti.map((o) => o.tipo + '@' + chiave(o.r, o.c)));
+    for (const o of m.oggetti) if (!tutti.has(o.tipo + '@' + chiave(...specchio(o.r, o.c)))) errori.push(o.tipo + ' senza copia in ' + chiave(o.r, o.c));
+
+    const per = new Map();
+    for (const o of m.oggetti) { const k = chiave(o.r, o.c); if (!per.has(k)) per.set(k, []); per.get(k).push(o.tipo); }
+    const bloccati = new Set();
+    for (const [k, tipi] of per) {
+      const cop = tipi.filter((t) => COPERTURE[t] || MURI[t]);
+      if (cop.length > 1) errori.push('due coperture in ' + k);
+      if (cop.length) { bloccati.add(k); if (tipi.length > cop.length) errori.push('copertura sopra ' + tipi.join('+') + ' in ' + k); }
+    }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
+      if (lv[r][c] === 3) for (const [rr, cc] of vicini(r, c)) if (lv[rr][cc] === 2) errori.push('passerella accanto al tetto in ' + chiave(rr, cc));
+
+    const scale = new Map();
+    for (const o of m.oggetti) if (o.tipo === 'scala') {
+      const [rr, cc] = vicino(o.r, o.c, o.verso);
+      if (!dentro(rr, cc) || lv[rr][cc] - lv[o.r][o.c] < 2) errori.push('scala inutile in ' + chiave(o.r, o.c));
+      else if (bloccati.has(chiave(rr, cc)) || bloccati.has(chiave(o.r, o.c))) errori.push('scala bloccata in ' + chiave(o.r, o.c));
+      scale.set(chiave(o.r, o.c), o.verso);
+    }
+
+    function costi(partenze) {
+      const dist = new Map(partenze.map((p) => [chiave(...p), 0]));
+      const coda = partenze.map((p) => [0, p[0], p[1]]);
+      while (coda.length) {
+        coda.sort((a, b2) => a[0] - b2[0]);
+        const [d, r, c] = coda.shift();
+        if (d > dist.get(chiave(r, c))) continue;
+        for (const [rr, cc, dir] of vicini(r, c)) {
+          if (bloccati.has(chiave(rr, cc))) continue;
+          const su = lv[rr][cc] - lv[r][c];
+          if (su >= 2 && scale.get(chiave(r, c)) !== dir) continue;
+          const nd = d + 1 + Math.max(su, 0);
+          if (nd < (dist.has(chiave(rr, cc)) ? dist.get(chiave(rr, cc)) : 1e9)) { dist.set(chiave(rr, cc), nd); coda.push([nd, rr, cc]); }
+        }
+      }
+      return dist;
+    }
+    const sch = { A: [], B: [] };
+    for (const o of m.oggetti) if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]);
+    if (sch.A.length !== 12 || sch.B.length !== 12) errori.push('schieramenti incompleti');
+    const dist = { A: costi(sch.A), B: costi(sch.B) };
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      if (bloccati.has(chiave(r, c))) continue;
+      for (const s of ['A', 'B']) if (!dist[s].has(chiave(r, c))) { errori.push('squadra ' + s + ': ' + chiave(r, c) + ' irraggiungibile'); }
+    }
+    const zone = {};
+    for (const o of m.oggetti) if (o.tipo === 'zona') (zone[o.zona] = zone[o.zona] || []).push([o.r, o.c]);
+    const distanze = {};
+    for (const nome in zone) {
+      const a = Math.min(...zone[nome].map((p) => dist.A.get(chiave(...p)) ?? 99));
+      const b2 = Math.min(...zone[nome].map((p) => dist.B.get(chiave(...p)) ?? 99));
+      distanze[nome] = [a, b2];
+      if (a < opzioni.distanzaZonaMin || a > opzioni.distanzaZonaMax || b2 < opzioni.distanzaZonaMin || b2 > opzioni.distanzaZonaMax)
+        errori.push('zona ' + nome + ' a distanza ' + a + '/' + b2);
+      // ogni zona ha almeno una copertura o un muro entro 2 esagoni
+      const ripari = [...bloccati].filter((k) => zone[nome].some((p) => distanza(p, k.split(',').map(Number)) <= 2));
+      if (!ripari.length) errori.push('zona ' + nome + ' senza ripari vicini');
+    }
+    return { ok: errori.length === 0, errori, distanze };
+  }
+
+  function generaArena(seme, opzioni) {
+    seme = (seme >>> 0) || 1;
+    const rng = casuale(seme);
+    for (let t = 1; t <= 300; t++) {
+      const b = prova(rng);
+      if (!b) continue;
+      const m = comeMappa(b, seme, t);
+      if (controllaArena(m, opzioni).ok) return m;
+    }
+    throw new Error('nessuna arena valida per il seme ' + seme);
+  }
+
+  const api = { generaArena, controllaArena, casuale, N };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else radice.HyperiumArene = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+{
+const TUT=JSON.parse(document.getElementById('dati').textContent);
+let M=TUT;
+const N=M.griglia.righe,S=22,W=Math.sqrt(3)*S,H=8; // H = pixel per livello
+const svg=document.getElementById('mappa');
+const LIV=['#2a3150','#3a4670','#4d5d92','#6878b4'];
+const LATO=['#161b30','#1f2742','#29345a','#35447a'];
+const TER={'pista-led':'pista LED','tetto':'tetto','palco':'palco','pedana':'pedana','passerella':'passerella a grata','tetto-insegna':'tetto dell\u2019insegna'};
+const NOMI={vetrata:'Vetrata olografica (copertura +1, resistenza 1)',cassa:'Cassa (copertura +1, resistenza 3)',distributore:'Distributore (copertura +1, resistenza 3)',muretto:'Muretto blindato (copertura +2, resistenza 5)',maxischermo:'Maxischermo (muro indistruttibile: blocca passaggio e vista)',nodus:'Nodus Resonans (+1 Vis a fine attivazione)',scala:'Scala',zona:'Zona',schieramento:'Schieramento'};
+const VERSI={E:'est',O:'ovest',NE:'nord-est',NO:'nord-ovest',SE:'sud-est',SO:'sud-ovest'};
+let lv,og;
+function imposta(m){M=m;lv=M.livelli.map(r=>[...r].map(Number));og={};M.oggetti.forEach(o=>(og[o.r+','+o.c]??=[]).push(o));sel=null;
+ document.getElementById('titolo').textContent=M.nome;
+ const ctl=HyperiumArene.controllaArena(M),dz=ctl.distanze;
+ document.getElementById('sotto').textContent=(M.seme?'Arena casuale dal seme '+M.seme+'. ':'Pianta fissa del tutorial. ')+'Controllo: '+(ctl.ok?'nessun errore':ctl.errori.length+' errori')+'. Distanza delle zone dallo schieramento (A/B): '+Object.entries(dz).map(([z,[a,b]])=>z+' '+a+'/'+b).join(', ')+'.';
+ document.getElementById('info').textContent='Tocca un esagono.';conta();disegna()}
+let lato='A',sel=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function pos(r,c){if(lato==='B'){r=N-1-r;c=N-1-c}return[16+W/2+c*W+(r&1?W/2:0),16+S+3*H+r*1.5*S,r]}
+function hexp(x,y,s){let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);p.push((x+s*Math.cos(a)).toFixed(1)+','+(y+s*Math.sin(a)).toFixed(1))}return p}
+function disegna(){
+ const celle=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const[x,y,vr]=pos(r,c);celle.push({r,c,x,y,vr})}
+ celle.sort((a,b)=>a.vr-b.vr||a.x-b.x);
+ let s='';
+ for(const k of celle){
+  const L=lv[k.r][k.c],y=k.y-L*H,p=hexp(k.x,y,S-.6);
+  if(L>0){const b=hexp(k.x,k.y,S-.6);s+=`<polygon points="${p[0]} ${p[1]} ${p[2]} ${p[3]} ${b[3]} ${b[2]} ${b[1]} ${b[0]}" fill="${LATO[L]}"/>`}
+  const o=og[k.r+','+k.c]||[];
+  const sch=o.find(q=>q.tipo==='schieramento'),zo=o.find(q=>q.tipo==='zona');
+  s+=`<polygon class="h" data-k="${k.r},${k.c}" points="${p.join(' ')}" fill="${LIV[L]}" stroke="${sel===k.r+','+k.c?'#fff':'#0b0e1a'}" stroke-width="${sel===k.r+','+k.c?2.5:1}"/>`;
+  if(sch)s+=`<polygon points="${hexp(k.x,y,S-4).join(' ')}" fill="${sch.squadra==='A'?'#2f7bff':'#ff4a4a'}" opacity=".45" pointer-events="none"/>`;
+  if(zo)s+=`<polygon points="${hexp(k.x,y,S-4).join(' ')}" fill="none" stroke="#5dff8a" stroke-width="2.5" pointer-events="none"/>`;
+  for(const q of o){
+   const X=k.x,Y=y;
+   if(q.tipo==='vetrata')s+=`<rect x="${X-12}" y="${Y-14}" width="24" height="16" rx="2" fill="#7fe9ff" opacity=".7" stroke="#d8fbff" pointer-events="none"/>`;
+   if(q.tipo==='cassa')s+=`<rect x="${X-10}" y="${Y-14}" width="20" height="18" fill="#d98a2b" stroke="#ffd29a" pointer-events="none"/><path d="M${X-10} ${Y-14}L${X+10} ${Y+4}M${X+10} ${Y-14}L${X-10} ${Y+4}" stroke="#8a5212" pointer-events="none"/>`;
+   if(q.tipo==='distributore')s+=`<rect x="${X-8}" y="${Y-22}" width="16" height="26" rx="2" fill="#e0457a" stroke="#ffc2d6" pointer-events="none"/><rect x="${X-5}" y="${Y-19}" width="10" height="9" fill="#ffe7ef" pointer-events="none"/>`;
+   if(q.tipo==='muretto')s+=`<rect x="${X-14}" y="${Y-12}" width="28" height="15" fill="#7d8598" stroke="#c9cfdc" pointer-events="none"/><path d="M${X-14} ${Y-5}H${X+14}M${X} ${Y-12}V${Y+3}" stroke="#4d5466" pointer-events="none"/>`;
+   if(q.tipo==='maxischermo')s+=`<rect x="${X-15}" y="${Y-34}" width="30" height="34" fill="#0d2a33" stroke="#3ee0d0" stroke-width="2" pointer-events="none"/><rect x="${X-11}" y="${Y-30}" width="22" height="16" fill="#3ee0d0" opacity=".55" pointer-events="none"/>`;
+   if(q.tipo==='nodus')s+=`<circle cx="${X}" cy="${Y}" r="11" fill="#a23bff" opacity=".35" pointer-events="none"/><path d="M${X} ${Y-8}L${X+6} ${Y}L${X} ${Y+8}L${X-6} ${Y}Z" fill="#c77dff" stroke="#f0dcff" pointer-events="none"/>`;
+  }
+ }
+ for(const k of celle){const y=k.y-lv[k.r][k.c]*H,X=k.x,Y=y;for(const q of og[k.r+','+k.c]||[]){
+   if(q.tipo==='scala'){const a={E:0,NE:-60,NO:-120,O:180,SO:120,SE:60}[q.verso]+(lato==='B'?180:0),rad=a*Math.PI/180;
+    for(let i=1;i<=3;i++){const d=i*5,cx=X+Math.cos(rad)*d,cy=Y+Math.sin(rad)*d,nx=-Math.sin(rad)*5,ny=Math.cos(rad)*5;s+=`<line x1="${cx+nx}" y1="${cy+ny}" x2="${cx-nx}" y2="${cy-ny}" stroke="#fff" stroke-width="2" pointer-events="none"/>`}}
+ }}
+ const w=16*W+W/2+32,h=15*1.5*S+2*S+3*H+32;
+ svg.setAttribute('viewBox',`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`);svg.innerHTML=s;
+}
+function info(k){
+ const[r,c]=k.split(',').map(Number),o=og[k]||[],L=lv[r][c];
+ let t=`<b>Esagono ${r}, ${c}</b> · livello ${L} · ${esc(TER[M.terreno[r][c]]||M.terreno[r][c])}`;
+ for(const q of o){let n=NOMI[q.tipo]||q.tipo;if(q.tipo==='scala')n+=' verso '+VERSI[q.verso]+' (sale di 2 livelli)';if(q.tipo==='zona')n+=' «'+q.zona+'»';if(q.tipo==='schieramento')n+=' squadra '+q.squadra;t+='<br>'+esc(n)}
+ document.getElementById('info').innerHTML=t;
+}
+svg.addEventListener('click',e=>{const k=e.target.dataset?.k;if(!k)return;sel=k;disegna();info(k)});
+for(const[id,v]of[['vA','A'],['vB','B']])document.getElementById(id).addEventListener('click',()=>{lato=v;document.getElementById('vA').setAttribute('aria-pressed',v==='A');document.getElementById('vB').setAttribute('aria-pressed',v==='B');disegna()});
+function conta(){const cont={};M.oggetti.forEach(o=>cont[o.tipo]=(cont[o.tipo]||0)+1);
+const liv=[0,0,0,0];lv.flat().forEach(v=>liv[v]++);
+document.getElementById('num').innerHTML=[['Coperture',(cont.vetrata||0)+(cont.cassa||0)+(cont.distributore||0)+(cont.muretto||0)],['Maxischermi',cont.maxischermo||0],['Esagoni rialzati',liv[1]+liv[2]+liv[3]],['Nodus',cont.nodus||0]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+document.getElementById('chiave').innerHTML=[['#2a3150','Livello 0 · pista e tetto'],['#3a4670','Livello 1 · palco e pedane'],['#4d5d92','Livello 2 · passerella'],['#6878b4','Livello 3 · insegna gigante'],['#5dff8a','Zona da controllare'],['#2f7bff','Schieramento A'],['#ff4a4a','Schieramento B'],['#7fe9ff','Vetrata olografica'],['#d98a2b','Cassa'],['#e0457a','Distributore'],['#7d8598','Muretto blindato'],['#3ee0d0','Maxischermo'],['#c77dff','Nodus Resonans'],['#ffffff','Scala (righe bianche)']].map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('');
+const tasti=v=>{document.getElementById('tTut').setAttribute('aria-pressed',v==='t');document.getElementById('tCas').setAttribute('aria-pressed',v==='c');document.getElementById('riga-seme').hidden=v!=='c'};
+const semeEl=document.getElementById('seme');
+function casuale(s){s=Math.max(1,Math.min(999999,Math.floor(+s)||1));semeEl.value=s;try{imposta(HyperiumArene.generaArena(s))}catch(e){document.getElementById('sotto').textContent='Nessuna arena valida per il seme '+s+'.'}}
+document.getElementById('tTut').addEventListener('click',()=>{tasti('t');imposta(TUT)});
+document.getElementById('tCas').addEventListener('click',()=>{tasti('c');casuale(semeEl.value||1+Math.floor(Math.random()*999999))});
+document.getElementById('nuova').addEventListener('click',()=>casuale(1+Math.floor(Math.random()*999999)));
+semeEl.addEventListener('change',()=>casuale(semeEl.value));
+imposta(TUT);
+}
+</script>
+</body></html>
