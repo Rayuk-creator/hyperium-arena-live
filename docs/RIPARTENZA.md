@@ -3,7 +3,7 @@
 Frase da incollare in una nuova chat per riprendere il lavoro:
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, le schede in docs/campioni/ e i file STATO.md in assets/sprites/.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, docs/arene/studio-zenit.md, le schede in docs/campioni/ e i file STATO.md in assets/sprites/.
 
 Dove siamo (21 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
@@ -17,7 +17,7 @@ Dove siamo (21 dicembre 2026):
 - Gli 8 campioni del lancio sono tutti pronti.
 - Prima arena: Studio Zenit, il set dello show sul tetto di un grattacielo (docs/arene/studio-zenit.md). Strutture 3D con texture pixel PixelLab; sprite solo campioni, Nucleo, Nodus, droni ed effetti. Esagoni larghi 64 pixel. Disposizione casuale ma simmetrica (generatore con seme in src/arene/generatore.js, sempre presenti palco centrale e insegne giganti); la pianta fatta a mano di «Prima serata» resta fissa per il tutorial (assets/arene/studio-zenit/prima-serata.json, script in tools/arene/, anteprima di tutte e due in docs/arene/anteprima-arene.html). Giallo (Vis) e viola (Nodus) riservati: niente di questi colori nelle texture dell'arena.
 - Schieramento dei campioni manuale: a turno un campione per squadra, chi schiera per primo sceglie chi attiva per primo nel round 1; anche il rientro dopo il K.O. è a scelta del giocatore (vedi design.md, Schieramento).
-- Prossimo passo: prompt PixelLab del terreno (grandezza delle texture rispetto agli sprite 80 × 80, poi pista LED e tetto).
+- Prossimo passo: prompt PixelLab dei pezzi dell'arena, una famiglia alla volta, in un file nuovo docs/arene/prompt-pixellab.md (strumento, impostazioni e testo in inglese), con uno STATO.md delle arene per i controlli degli zip. Si parte dal terreno (pista LED e tetto) con «Create tiles (Pro)» di PixelLab, tasselli esagonali con la punta in alto (hex pointy) da 64 pixel. L'elenco dei pezzi è in docs/arene/studio-zenit.md, sezione «Pezzi da disegnare con PixelLab».
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
