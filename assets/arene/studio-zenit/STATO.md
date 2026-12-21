@@ -198,7 +198,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
 | Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
 | Muretto, davanti intatto | **OK** (secondo tentativo, 4 scelti, cornice e giunture riempite) |
-| Muretto, davanti danneggiato | Da fare (prompt 3f) |
+| Muretto, davanti danneggiato | **OK** (4, danni trapiantati sull'intatto 3-1) |
 | Distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
@@ -260,6 +260,25 @@ Salvati in `coperture/muretto/` come `muretto-RIGA-COLONNA.png` (64 × 40):
 | `muretto-2-3.png` | Tre piastre, quella a destra divisa in due, led | 100 | 1 |
 
 Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (sopra 64 × 40, sotto 56 × 35 come nel motore). Rimpicciolendo a «pixel più vicino» le file di rivetti perdono qualche pixel: nel motore provare anche il filtro a media. Davanti e dietro dello stesso muretto: due varianti diverse, oppure la stessa specchiata.
+
+### Muretto, davanti danneggiato (21 dicembre 2026, approvato: 4, ricostruiti)
+
+Prompt 3f di `prompt-pixellab.md`, riferimento `muretto-3-1.png`. Uscita 256 × 160, 16 celle 64 × 40: tre piastre come l'intatto, cornice e giunture di nuovo trasparenti, zero gialli, viola, rossi, arancioni. Danni vari: buchi di proiettile con bordo chiaro, crepe a stella, crepe a X, graffi, ammaccature.
+
+**Trapianto** con `tools/arene/trapianta_danni_muretto.py` (nuovo, per le celle 64 × 40): allinea la sagoma delle piastre dell'uscita su quella della cella intatta com'era uscita da PixelLab (`coperture/muretto/sorgenti/muretto-3-1-pixellab.png`, con cornice e giunture trasparenti), copia solo i pixel di danno e solo sul colore della piastra dell'intatto approvato `muretto-3-1.png`: cornice, giunture, rivetti e filo chiaro restano identici. Comando:
+
+`python3 tools/arene/trapianta_danni_muretto.py FOGLIO.png assets/arene/studio-zenit/coperture/muretto/muretto-3-1.png assets/arene/studio-zenit/coperture/muretto/sorgenti/muretto-3-1-pixellab.png assets/arene/studio-zenit/coperture/muretto/muretto-danneggiato 1-4 2-4 3-3 4-2`
+
+Scelte le celle con danni su tutte e tre le piastre; scartate 2-1 e 4-3 (una o due piastre intatte); 2-2 e 3-1 buone ma più leggere, non salvate.
+
+| File | Danno | Luminosità |
+|---|---|---|
+| `muretto-danneggiato-1-4.png` | Buchi a sinistra e a destra, crepa a X al centro | 101 |
+| `muretto-danneggiato-2-4.png` | Buchi con bordo chiaro su tutte le piastre | 102 |
+| `muretto-danneggiato-3-3.png` | Ammaccatura a sinistra, crepa a stella al centro, fila di buchi a destra | 97 |
+| `muretto-danneggiato-4-2.png` | Buchi, crepa a stella al centro, due buchi grandi a destra | 99 |
+
+0 pixel trasparenti, zero gialli, viola, rossi. Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (righe: intatti, danneggiati; ognuna a 64 × 40 e a 56 × 35). **Regola per il motore:** resistenza 5 → facce intatte; da 4 a 1 → danneggiate; a 0 macerie (riga 4).
 
 ## Altre famiglie
 

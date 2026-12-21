@@ -278,6 +278,28 @@ Flat rectangular texture of the front face of a battered low armored barrier wal
 
 **Controlli:** quelli della cassa danneggiata (contorno identico all'intatto dopo il trapianto, luminosità vicina all'intatto, niente pixel trasparenti, zero gialli, viola, rossi e arancioni), più: danni ben distribuiti sulle tre piastre, perché il muretto resta danneggiato da resistenza 4 a 1 ed è la copertura che si vede di più così.
 
+**Risultato (21 dicembre 2026): approvati 4**, cornice e giunture di nuovo trasparenti, danni trapiantati sull'intatto `muretto-3-1.png` con `tools/arene/trapianta_danni_muretto.py`: vedi STATO.md.
+
+### 3g. Distributore – davanti intatto (40 × 60)
+
+Il distributore automatico di bibite (nel motore 36 × 24 × 54): solo il davanti ha un carattere, fianchi, dietro e sopra riusano i lati di metallo. Resistenza 3. Deve distinguersi a colpo d'occhio dalla cassa (antracite e alluminio) e dal muretto (grigio canna di fucile con piastre): **corpo bianco**, vetrina scura con lattine argento, pannello ciano. Niente lattine o marchi colorati: le bibite reali sono spesso rosse, gialle o arancioni.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **40 × 60** (2:3; 40 è il minimo) |
+| No background | **spento** |
+| Immagine di stile | `coperture/riferimenti-stile/stile-distributore-davanti-40x60.png`, copiando solo **contorno e ombreggiatura** (non il dettaglio, non i colori) |
+| Immagini di riferimento | nessuna |
+
+Uscita attesa: lato lungo 60, quindi 16 varianti (4 × 4), probabilmente **160 × 240** con celle 40 × 60.
+
+```
+Flat rectangular texture of the front face of a futuristic drink vending machine on a TV game-show stage, viewed straight from the front, no perspective. Glossy white plastic body filling the whole image, a large dark glass window in the upper part showing three rows of plain silver drink cans, a narrow glowing cyan display panel with small buttons on the right side, a dark dispensing slot near the bottom, thin light grey trim along the four borders. Solid opaque, no transparent areas. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no brand colors, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** faccia piena 40 × 60 (0 pixel trasparenti; se la cornice esce trasparente come nel muretto, si riempie); corpo bianco ma non abbagliante (luminosità media indicativamente 110–150, la più chiara delle coperture va bene ma non deve sembrare una luce); lattine solo argento o grigie; pannello ciano piccolo e tenue; zero gialli e viola, niente rossi e arancioni; leggibile a 36 × 54. Poi il danneggiato con il metodo del trapianto.
+
 ### Prossimi pezzi
 
-Dopo il muretto: distributore (davanti 40 × 60), vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo il distributore: vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
