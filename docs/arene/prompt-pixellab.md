@@ -11,8 +11,8 @@ Le texture del terreno vanno sulla **faccia superiore** dei prismi esagonali 3D.
 | Strumento | **Create tiles (Pro)**, scheda **Tiles** (variazioni) | Tasselli singoli, non un set di transizioni |
 | Shape | **hex pointy** | Esagoni con la punta in alto, come la griglia del gioco |
 | Tile size | **64** | Esagoni larghi 64 pixel (alti circa 74) |
-| View angle | **tutto dall'alto** (il valore più verticale che c'è) | La prospettiva la dà la telecamera 3D |
-| Tile thickness | **0** (o il minimo possibile) | Niente lati disegnati: i lati sono un'altra texture |
+| View angle | **90°** (scala da 0° a 90°: 90° è la vista tutta dall'alto; se l'anteprima esce più schiacciata, è il contrario e va messo 0°) | La prospettiva la dà la telecamera 3D |
+| Tile thickness | **0%** (scala da 0% a 100%) | Niente lati disegnati: i lati sono un'altra texture |
 | Outline | **senza outline** | Il bordo dell'esagono lo fanno i LED del tassello e il motore |
 | Style reference | nessuno per la pista LED; poi 2–4 tasselli della pista LED approvati per tutti gli altri pezzi | Stesso stile in tutta l'arena |
 | Seed | quello proposto; se un risultato è buono, scriverlo in STATO.md | Per poterlo rifare uguale |
@@ -32,14 +32,14 @@ Costo: 10–15 generazioni a richiesta (con i tasselli di riferimento fino a 25)
 
 Il pavimento della pista dello show: è quasi tutta l'arena.
 
-Impostazioni: quelle comuni, senza style reference.
+Impostazioni: quelle comuni, senza style reference. Il primo tentativo (view angle e spessore lasciati di default, con outline) è uscito inclinato e con i lati disegnati: vedi STATO.md.
 
 ```
 Top-down hexagonal floor tile, viewed straight from above, for a futuristic TV game-show stage on a skyscraper rooftop at night. Dark slate-blue glossy floor panel (#2a3150) with dim cyan LED strips (#3ee0d0). Flat even lighting, no cast shadows, no text, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
 1) LED floor panel, thin dim cyan LED line inset along all six edges, faint metal panel seams
 2) LED floor panel, thin dim cyan LED line along the edges, small round cyan light in the center
 3) LED floor panel, dashed dim cyan LED line along the edges, fine metal seams
-4) LED floor panel, thin dim cyan LED line along the edges, light scuffs and scratches on the glossy surface
+4) LED floor panel, thin dim cyan LED line along the edges, light scuffs and scratches
 ```
 
 Se ne vengono bene 2–4, si salvano in `assets/arene/studio-zenit/terreno/pista-led/` e si usano come style reference per il tetto e per tutti i pezzi successivi.
