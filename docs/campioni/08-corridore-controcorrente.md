@@ -75,6 +75,8 @@ male koi-themed runner of a cyberpunk arena show, slim athletic build, sleek whi
 
 Le armi sono le due lame a pinna d'argento sugli avambracci, sempre sotto l'altezza della testa.
 
+Sprite generati il 21 dicembre 2026: [`assets/sprites/controcorrente/`](../../assets/sprites/controcorrente/), stato in [`STATO.md`](../../assets/sprites/controcorrente/STATO.md). L'attacco è stato ritoccato a mano (scie tolte; est, nord-est e sud-est ricavati specchiando).
+
 Se la tuta esce arancione o con macchie gialle, rifare la rotazione scrivendo «deep crimson-red koi patches» al posto di «vermilion-red koi patches».
 
 ### Animazioni
