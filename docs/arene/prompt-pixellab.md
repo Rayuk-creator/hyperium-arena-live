@@ -242,6 +242,8 @@ Flat square texture of the top lid of a battered road flight case for TV show eq
 
 **Controlli per tutti e due (oltre a quelli del lato intatto):** contorno nella stessa posizione dell'intatto (bordo d'alluminio sui 4 lati, angolari agli angoli), così nel motore il passaggio intatto → danneggiato non fa saltare la forma; luminosità vicina all'intatto (lato 101–107, coperchio 79–80: i danni non devono farla scura come il pavimento, 55–68); zero gialli e viola e niente pixel rossi o arancioni (ruggine, rame dei cavi: vedi i cavi delle macerie); niente pixel trasparenti (i buchi devono essere grigio scuro pieno); danni ben leggibili anche a 32 pixel, ma che non sembrino un effetto di gioco.
 
+**Risultato (21 dicembre 2026):** approvati 4 lati e 4 coperchi, ma **ricostruiti**: il lato è uscito rettangolare (circa 37 × 31) e molti coperchi con il bordo rotto, quindi i danni sono stati trapiantati sulla faccia intatta con `tools/arene/trapianta_danni.py` (vedi STATO.md). Bordo piegato e chiusura rotta non sono usciti: i danni sono buchi, crepe e graffi sul pannello. **Per le prossime coperture danneggiate (muretto, distributore) conviene questo metodo dall'inizio:** si genera il danneggiato, si sceglie dove sono belli i danni e si trapiantano sull'intatto approvato.
+
 ### Prossimi pezzi
 
-Dopo la cassa intatta: cassa danneggiata (lato e coperchio, con l'intatto come riferimento), muretto, distributore, vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo la cassa: muretto, distributore, vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.

@@ -196,7 +196,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 |---|---|
 | Cassa, lato intatto | **OK** (4 scelti) |
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
-| Cassa, lato e coperchio danneggiati | Prompt pronti (`prompt-pixellab.md`, 3c e 3d), da generare |
+| Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
 | Muretto, distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
@@ -215,6 +215,32 @@ Stessa griglia del lato: immagine 160 × 416, 49 celle 40 × 32. I coperchi sono
 Scelti i tre lisci più puliti (1-2, 3-1, 3-2) e **ricostruiti a mano** a 32 × 32: preso il quarto in alto a sinistra (16 × 16, con angolare, bordo sopra e bordo a sinistra) e specchiato nei quattro quarti. Il coperchio viene perfettamente simmetrico, quadrato e pieno (0 pixel trasparenti); la luce di PixelLab (un po' più chiara in alto a sinistra) va persa, ma tanto la luce la fa il motore. Salvati come `coperture/cassa/cassa-coperchio-RIGA-COLONNA.png`.
 
 Luminosità 79–80 su 255, più scuri dei lati (101–106): nel motore la faccia sopra di solito è la più illuminata, quindi va schiarita lì; da regolare con le prime prove.
+
+### Cassa, lato e coperchio danneggiati (21 dicembre 2026, approvati: 4 + 4, ricostruiti)
+
+Prompt 3c e 3d di `prompt-pixellab.md`, con l'intatto come immagine di riferimento. Tutte e due le uscite 160 × 416, 49 celle 40 × 32. Zero gialli e niente rosso o arancione in tutte le celle; qualche pixel viola nei coperchi 11-4, 12-1, 12-3, 13-1 (spariscono col trapianto).
+
+- **Lati:** questa volta la cassa è uscita **rettangolare**, circa 37 × 31 (colonne 1–38), non il quadrato 32 × 32 dell'intatto. Danni presenti ma piccoli: buchi scuri, crepe a raggiera, graffi chiari; il bordo piegato e la chiusura rotta chiesti nel prompt non ci sono. Alcune celle quasi senza danni (4-1, 4-4, 9-2, 9-3, 13-1); in 1-2, 6-4, 9-4, 12-3 buchi trasparenti o bordo rotto.
+- **Coperchi:** circa 33 × 32, molte varianti buone (buchi, crepe a raggiera, graffi, ammaccature tonde), ma spesso con il bordo d'alluminio interrotto o spostato e alcune celle rimpicciolite (2-3, 3-4) o vuote (1-3).
+
+**Ricostruzione (`tools/arene/trapianta_danni.py`):** per avere il contorno identico all'intatto (niente salto di forma quando la cassa si danneggia) i danni sono stati **trapiantati sulla faccia intatta**: lo script allinea l'uscita sull'intatto (sulla maniglia per il lato, sul centro per il coperchio), prende solo i pixel che si staccano dal pannello e li copia solo dove l'intatto ha il colore del pannello. Bordo, angolari, chiusure e maniglia restano quelli approvati. Base: lato `cassa-lato-2-3.png`, coperchio `cassa-coperchio-1-2.png`.
+
+Salvati in `coperture/cassa/` (32 × 32, 0 pixel trasparenti, zero gialli, viola, rossi):
+
+| File | Danno | Luminosità |
+|---|---|---|
+| `cassa-lato-danneggiato-2-4.png` | Buco grande con crepe a destra della maniglia | 105 |
+| `cassa-lato-danneggiato-5-3.png` | Buco grande con crepe in basso a sinistra, buco piccolo in alto a destra | 105 |
+| `cassa-lato-danneggiato-8-2.png` | Due buchi (in alto a destra, in basso a sinistra) | 106 |
+| `cassa-lato-danneggiato-12-2.png` | Graffi chiari e un buco in alto a destra | 110 |
+| `cassa-coperchio-danneggiato-2-2.png` | Sei buchi | 77 |
+| `cassa-coperchio-danneggiato-6-2.png` | Crepa a stella chiara | 85 |
+| `cassa-coperchio-danneggiato-7-4.png` | Tre graffi chiari | 84 |
+| `cassa-coperchio-danneggiato-12-1.png` | Buco scuro con crepe a raggiera | 75 |
+
+Luminosità come gli intatti (lati 101–106, coperchi 78–79). Anteprima: [`coperture/cassa/anteprima.png`](coperture/cassa/anteprima.png) (righe: lati intatti, lati danneggiati, coperchi intatti, coperchi danneggiati, già stirati a 36 come nel motore).
+
+**Regola per il motore (confermata il 21 dicembre 2026):** cassa con resistenza 3 → facce intatte; con resistenza 2 o 1 → facce danneggiate; a 0 diventa macerie. Sui 4 lati di una cassa danneggiata mescolare i 4 lati danneggiati.
 
 ## Altre famiglie
 
