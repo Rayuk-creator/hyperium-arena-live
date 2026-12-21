@@ -1,7 +1,7 @@
 """Crea la pagina di anteprima (HTML) delle arene: la pianta fissa del tutorial
 più le arene casuali fatte con src/arene/generatore.js (incluso nella pagina).
 
-Uso: python3 tools/arene/anteprima.py assets/arene/studio-zenit/prima-serata.json docs/arene/prima-serata-anteprima.html
+Uso: python3 tools/arene/anteprima.py assets/arene/studio-zenit/prima-serata.json docs/arene/anteprima-arene.html
 """
 import os
 import json
