@@ -110,4 +110,4 @@ Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal m
 
 ## Prossimo passo
 
-Prompt PixelLab per la prima famiglia, il terreno. Per gli esagoni c'è lo strumento «Create tiles (Pro)» di PixelLab, che fa tasselli esagonali con la punta in alto («hex pointy»), con angolo di vista e spessore dei lati regolabili, da 16 a 128 pixel (costo 10–15 generazioni a richiesta). Partiamo da pista LED e tetto.
+Prompt PixelLab del terreno pronti in [`prompt-pixellab.md`](prompt-pixellab.md): pista LED e tetto con «Create tiles (Pro)», tasselli «hex pointy» da 64 pixel visti esattamente dall'alto (spessore 0, senza outline), 4 varianti per pezzo. Lo stato dei pezzi e i controlli degli zip sono in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md); i PNG si controllano con `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico anteprima.png`.

@@ -286,4 +286,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 Gli 8 campioni del lancio sono tutti pronti (schede, sprite e animazioni: vedi [`campioni/`](campioni/) e gli STATO.md in `assets/sprites/`).
 
-Ora si lavora sulla prima arena, lo Studio Zenit ([`arene/studio-zenit.md`](arene/studio-zenit.md)): la pianta fissa del tutorial e il generatore di arene casuali simmetriche sono fatti e controllati; il prossimo passo sono i prompt PixelLab del terreno, partendo dalla grandezza delle texture rispetto agli sprite 80 × 80.
+Ora si lavora sulla prima arena, lo Studio Zenit ([`arene/studio-zenit.md`](arene/studio-zenit.md)): la pianta fissa del tutorial e il generatore di arene casuali simmetriche sono fatti e controllati; i prompt PixelLab del terreno (pista LED e tetto) sono in [`arene/prompt-pixellab.md`](arene/prompt-pixellab.md), da generare e controllare.

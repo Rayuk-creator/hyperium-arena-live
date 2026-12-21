@@ -1,0 +1,63 @@
+# Prompt PixelLab – Studio Zenit
+
+Prompt per i pezzi dell'arena, una famiglia alla volta (elenco in [`studio-zenit.md`](studio-zenit.md), sezione «Pezzi da disegnare con PixelLab»). Lo stato dei pezzi fatti e i controlli degli zip sono in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md).
+
+## Regole comuni per le texture del terreno
+
+Le texture del terreno vanno sulla **faccia superiore** dei prismi esagonali 3D. Prospettiva, altezza dei livelli e ombre le fa il motore 3D, quindi il tassello deve essere **piatto, visto esattamente dall'alto**: se PixelLab disegna anche i lati o la luce da una parte, rotando la telecamera di 60° si vedrebbe un lato «dipinto» nel posto sbagliato. I lati dei prismi sono una texture a parte (famiglia successiva).
+
+| Impostazione in PixelLab | Valore | Perché |
+|---|---|---|
+| Strumento | **Create tiles (Pro)**, scheda **Tiles** (variazioni) | Tasselli singoli, non un set di transizioni |
+| Shape | **hex pointy** | Esagoni con la punta in alto, come la griglia del gioco |
+| Tile size | **64** | Esagoni larghi 64 pixel (alti circa 74) |
+| View angle | **tutto dall'alto** (il valore più verticale che c'è) | La prospettiva la dà la telecamera 3D |
+| Tile thickness | **0** (o il minimo possibile) | Niente lati disegnati: i lati sono un'altra texture |
+| Outline | **senza outline** | Il bordo dell'esagono lo fanno i LED del tassello e il motore |
+| Style reference | nessuno per la pista LED; poi 2–4 tasselli della pista LED approvati per tutti gli altri pezzi | Stesso stile in tutta l'arena |
+| Seed | quello proposto; se un risultato è buono, scriverlo in STATO.md | Per poterlo rifare uguale |
+
+Nel testo:
+
+- Un **elenco numerato** dà un tassello per voce: chiediamo 4 varianti per pezzo, così la pista (188 esagoni su 256 nella pianta del tutorial) non sembra un timbro ripetuto.
+- Sempre: `flat even lighting, no cast shadows, no text`. Mai giallo e viola (Vis e Nodus) e niente rosso o blu acceso (colori delle squadre): `no yellow, no purple, no red`.
+- Il disegno deve restare **dentro** l'esagono e non deve collegarsi ai vicini (`pattern stays inside the hexagon`): le varianti si mescolano a caso.
+- I colori del livello 0: blu ardesia scuro `#2a3150`, LED ciano `#3ee0d0`. I LED devono essere **tenui**: sopra la pista il motore disegna i contorni delle zone (verde) e degli schieramenti (blu e rosso), che devono restare i più luminosi.
+
+Costo: 10–15 generazioni a richiesta (con i tasselli di riferimento fino a 25).
+
+## Famiglia 1 – Terreno
+
+### 1a. Pista LED (livello 0)
+
+Il pavimento della pista dello show: è quasi tutta l'arena.
+
+Impostazioni: quelle comuni, senza style reference.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, for a futuristic TV game-show stage on a skyscraper rooftop at night. Dark slate-blue glossy floor panel (#2a3150) with dim cyan LED strips (#3ee0d0). Flat even lighting, no cast shadows, no text, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) LED floor panel, thin dim cyan LED line inset along all six edges, faint metal panel seams
+2) LED floor panel, thin dim cyan LED line along the edges, small round cyan light in the center
+3) LED floor panel, dashed dim cyan LED line along the edges, fine metal seams
+4) LED floor panel, thin dim cyan LED line along the edges, light scuffs and scratches on the glossy surface
+```
+
+Se ne vengono bene 2–4, si salvano in `assets/arene/studio-zenit/terreno/pista-led/` e si usano come style reference per il tetto e per tutti i pezzi successivi.
+
+### 1b. Tetto (livello 0)
+
+Il bordo del tetto del grattacielo, ai lati sinistro e destro dell'arena (32 esagoni nella pianta del tutorial): cemento e metallo tecnici, senza LED della pista, così si capisce dove finisce il set.
+
+Impostazioni: quelle comuni, con **style reference** 2–4 tasselli della pista LED approvati.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, skyscraper rooftop next to a futuristic TV game-show stage at night. Dark slate-blue concrete and metal (#2a3150), slightly rougher and duller than the stage floor, no LED lines. Flat even lighting, no cast shadows, no text, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) plain rooftop concrete slab, faint cracks and small bolts
+2) rooftop concrete slab with a small square metal drain grate
+3) rooftop concrete slab with a closed metal maintenance hatch
+4) rooftop concrete slab with a thin cable conduit and a tiny dim cyan status light
+```
+
+### Prossimi pezzi del terreno
+
+Palco (livello 1), pedana (livello 1), passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato pista LED e tetto, con i colori dei rispettivi livelli.
