@@ -202,6 +202,8 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 | Distributore | Fianchi, dietro e sopra | – | 24 × 54, 36 × 24 | Riusano i lati di metallo |
 | Vetrata | Pannello | – | 52 × 48 | Proposta: la fa il motore (piano ciano semitrasparente con righe di disturbo), base di metallo dai lati; da confermare |
 
+**La misura la decide l'immagine di stile:** PixelLab porta la tela alla grandezza dell'immagine di stile (con `lato-1-1.png`, 32 × 32, il lato della cassa chiesto 40 × 32 è uscito 32 × 32). Per ogni faccia si usa quindi un'immagine di stile **della stessa misura**: in [`assets/arene/studio-zenit/coperture/riferimenti-stile/`](../../assets/arene/studio-zenit/coperture/riferimenti-stile/) ci sono `lato-1-1.png` stirato a 64 × 36 (davanti del muretto) e a 36 × 54 (davanti del distributore); per la cassa (lato e coperchio 32 × 32) va bene `lato-1-1.png` così com'è.
+
 **Metodo:** prima la faccia intatta; scelta la migliore, la faccia danneggiata si chiede con l'intatta come immagine di riferimento («same panel, dented and cracked»), così resta uguale e cambiano solo i danni. Impostazioni per tutte: senza «No background» (la faccia riempie tutta l'immagine), immagine di stile `terreno/lati/lato-1-1.png` copiando dettaglio, contorno e ombreggiatura ma **non i colori** (le coperture sono più chiare e più neutre del pavimento).
 
 ### 3a. Cassa – lato intatto (40 × 32 chiesto, si usa il quadrato 32 × 32 al centro)
