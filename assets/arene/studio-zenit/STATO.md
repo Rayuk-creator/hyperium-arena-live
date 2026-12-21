@@ -18,8 +18,8 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 | Pista LED | 0 | 4 voci × 4 copie | **OK** (secondo tentativo, vedi sotto) |
 | Tetto | 0 | 14 tasselli | **OK** (vedi sotto) |
 | Palco | 1 | 8 tasselli | **OK** (vedi sotto) |
-| Pedana | 1 | 4 | Da fare (prompt pronto) |
-| Passerella a grata | 2 | – | Da scrivere |
+| Pedana | 1 | 16 tasselli | **OK** (vedi sotto) |
+| Passerella a grata | 2 | 4 | Da fare (prompt pronto) |
 | Tetto dell'insegna | 3 | – | Da scrivere |
 | Lati dei prismi (metallo e LED) | tutti | – | Da scrivere |
 
@@ -87,6 +87,21 @@ Controllo automatico: 16 su 16 OK per forma (64 × 64, vista dall'alto) e colori
 | 4 – nastri e graffi | Pezzi di nastro bianchi, azzurri e ciano sparsi | **Scartati:** sembrano coriandoli o detriti, si confondono con le macerie e con gli effetti |
 
 **Luminosità (decisa il 21 dicembre 2026):** i tasselli salvati sono solo 2–7 punti più chiari della pista. Scelta la strada A: tutte le texture del terreno con la stessa luminosità, i livelli alti li schiarisce il motore (vedi `docs/arene/studio-zenit.md`, Colori). Il palco quindi va bene così.
+
+### Pedana (21 dicembre 2026, approvata: 16 tasselli su 16)
+
+Impostazioni: quelle comuni con le solite style reference; prompt di `prompt-pixellab.md`. Questa volta PixelLab ha messo una voce per **colonna**. Mosaico: [`terreno/pedana/anteprima.png`](terreno/pedana/anteprima.png).
+
+Controllo automatico: 16 su 16 OK, 64 × 64, vista dall'alto, zero gialli e viola, luminosità 57–60 su 255 (in linea con pista, tetto e palco, come deciso). Alcuni tasselli hanno 33–36 pixel fuori dall'esagono ideale ai vertici: li taglia il motore.
+
+| Colonna (voce) | Cosa si vede | Esito |
+|---|---|---|
+| 1 – lastra con bordino | Lastra liscia opaca con bordino rialzato e bulloni agli angoli | OK |
+| 2 – lamiera antiscivolo | Trama fitta a rombi con bordino e bulloni, qualche segno chiaro sul bordo | OK |
+| 3 – segni ciano agli angoli | Piccoli quadratini ciano agli angoli (in 3-3 e 4-3 quasi spenti), in 2-3 pannelli con giunture | OK |
+| 4 – giunture e graffi | Pannelli con giunture dritte o in diagonale e graffi chiari, senza bordino | OK |
+
+Si distingue bene dal palco: niente LED sul bordo, superficie opaca.
 
 ## Altre famiglie
 

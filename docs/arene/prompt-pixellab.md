@@ -90,6 +90,22 @@ Top-down hexagonal floor tile, viewed straight from above, raised stage riser pl
 4) riser platform top, matte metal plate with two parallel seams and a few light scuffs
 ```
 
+Approvata (16 tasselli su 16): vedi STATO.md.
+
+### 1e. Passerella a grata (livello 2)
+
+La passerella sopraelevata sopra le zone laterali (8 esagoni nella pianta del tutorial, 4 per squadra), dove si sale con le scale. È l'unico pavimento a grata dell'arena: si deve capire subito che è una struttura sospesa e leggera. Sotto la grata si vede solo buio (niente terreno disegnato sotto, lo darebbe il motore 3D). Niente strisce di pericolo gialle.
+
+Impostazioni: quelle comuni, style reference `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png`.
+
+```
+Top-down hexagonal floor tile, viewed straight from above, elevated metal catwalk of a futuristic TV game-show stage on a skyscraper rooftop at night. Dark slate-blue steel (#2a3150) open grating with deep dark gaps between the bars, solid metal frame along the six edges. Flat even lighting, no cast shadows, no text, no logos, no yellow, no purple, no red. The pattern stays inside the hexagon and does not connect to neighbouring tiles.
+1) catwalk floor, fine square steel grating inside a solid edge frame with small bolts
+2) catwalk floor, parallel steel bars grating inside a solid edge frame
+3) catwalk floor, square steel grating with a thin dim cyan LED strip along the frame
+4) catwalk floor, square steel grating with light scuffs and a few worn bars
+```
+
 ### Prossimi pezzi del terreno
 
-Passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato la pedana.
+Tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato la passerella.
