@@ -197,7 +197,8 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, lato intatto | **OK** (4 scelti) |
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
 | Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
-| Muretto, distributore | Da fare |
+| Muretto, davanti intatto e danneggiato | **In corso:** prompt 3e e 3f pronti (21 dicembre 2026), si aspetta l'uscita di PixelLab |
+| Distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
@@ -240,7 +241,7 @@ Salvati in `coperture/cassa/` (32 × 32, 0 pixel trasparenti, zero gialli, viola
 
 Luminosità come gli intatti (lati 101–106, coperchi 78–79). Anteprima: [`coperture/cassa/anteprima.png`](coperture/cassa/anteprima.png) (righe: lati intatti, lati danneggiati, coperchi intatti, coperchi danneggiati, già stirati a 36 come nel motore).
 
-**Regola per il motore (confermata il 21 dicembre 2026):** cassa con resistenza 3 → facce intatte; con resistenza 2 o 1 → facce danneggiate; a 0 diventa macerie. Sui 4 lati di una cassa danneggiata mescolare i 4 lati danneggiati.
+**Regola per il motore (confermata il 21 dicembre 2026):** cassa con resistenza 3 → facce intatte; con resistenza 2 o 1 → facce danneggiate; a 0 diventa macerie. Sui 4 lati di una cassa danneggiata mescolare i 4 lati danneggiati. Vale per tutte le coperture: intatta a resistenza piena, danneggiata sotto (il muretto, resistenza 5, è danneggiato da 4 a 1).
 
 ## Altre famiglie
 

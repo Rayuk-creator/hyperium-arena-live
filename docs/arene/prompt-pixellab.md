@@ -244,6 +244,36 @@ Flat square texture of the top lid of a battered road flight case for TV show eq
 
 **Risultato (21 dicembre 2026):** approvati 4 lati e 4 coperchi, ma **ricostruiti**: il lato è uscito rettangolare (circa 37 × 31) e molti coperchi con il bordo rotto, quindi i danni sono stati trapiantati sulla faccia intatta con `tools/arene/trapianta_danni.py` (vedi STATO.md). Bordo piegato e chiusura rotta non sono usciti: i danni sono buchi, crepe e graffi sul pannello. **Per le prossime coperture danneggiate (muretto, distributore) conviene questo metodo dall'inizio:** si genera il danneggiato, si sceglie dove sono belli i danni e si trapiantano sull'intatto approvato.
 
+### 3e. Muretto – davanti intatto (64 × 36)
+
+Il muretto blindato è un muro basso largo quanto l'esagono (nel motore 56 × 20 × 32): davanti e dietro hanno questa texture (dietro specchiata in orizzontale), testate e sopra riusano i lati di metallo. Resistenza 5, la più alta: deve sembrare **pesante e corazzato**, diverso a colpo d'occhio dalla cassa (antracite e alluminio lucido) e dal distributore (bianco).
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **64 × 36** (16:9) |
+| No background | **spento** (la faccia riempie tutta l'immagine) |
+| Immagine di stile | `coperture/riferimenti-stile/stile-muretto-davanti-64x36.png`, copiando **dettaglio, contorno e ombreggiatura**, **non i colori** |
+| Immagini di riferimento | nessuna |
+
+Uscita attesa: con il lato lungo 64 sono **16 varianti (4 × 4)**, quindi probabilmente un'immagine **256 × 144** con celle 64 × 36 (da verificare: se esce diversa, me lo dici e la ritagliamo in base a quella).
+
+```
+Flat rectangular texture of the front face of a low armored barrier wall on a futuristic TV game-show stage, viewed straight from the front, no perspective. Neutral gunmetal grey steel armor filling the whole image: three heavy armor plates bolted side by side with thin dark seams between them, a row of round rivets along the top and bottom edge of each plate, a thicker darker steel frame along all four borders, light scuffs and small scratches. One tiny dim cyan indicator light near the top edge. Flat even lighting, no cast shadows, no background, no floor, no sky, no text, no logos, no hazard stripes, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** faccia piena 64 × 36 con cornice sui 4 lati (0 pixel trasparenti; se la faccia esce più piccola della cella, come la cassa, si guarda se ritagliarla o ricostruirla); grigio **neutro**, non blu ardesia come il pavimento; luminosità più alta del pavimento (55–68), indicativamente 75–105; zero gialli e viola, niente rosso o arancione (ruggine) e **niente strisce di pericolo**; il led ciano piccolo e tenue (non deve sembrare un obiettivo); piastre e rivetti leggibili anche rimpiccioliti a 56 × 32. Si scelgono 2–4 varianti; se piastre e cornice sono quasi simmetriche, si può ricostruire la variante migliore specchiando la metà sinistra (come i coperchi della cassa), ma il led va rimesso da una parte sola.
+
+### 3f. Muretto – davanti danneggiato (64 × 36)
+
+Metodo deciso con la cassa: si genera il danneggiato con il **muretto intatto approvato come immagine di riferimento** (uno solo), si scelgono le celle con i danni migliori e i danni si **trapiantano sull'intatto** (`tools/arene/trapianta_danni.py`, da adattare alle celle 64 × 36), così il contorno resta identico. Stesse impostazioni del 3e.
+
+```
+Flat rectangular texture of the front face of a battered low armored barrier wall on a futuristic TV game-show stage, viewed straight from the front, no perspective. The same wall as the reference image: neutral gunmetal grey steel armor filling the whole image, three heavy armor plates bolted side by side, rows of round rivets, a thicker darker steel frame along all four borders. Now damaged in a fight: dented armor plates, several small solid dark bullet impact craters with bright bare-metal rims, a few deep bright scratches, one plate cracked, one or two rivets missing. The damage stays inside the face, the outer shape of the wall does not change. Flat even lighting, no cast shadows, no background, no floor, no see-through holes, no text, no logos, no hazard stripes, no fire, no smoke, no sparks, no rust, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** quelli della cassa danneggiata (contorno identico all'intatto dopo il trapianto, luminosità vicina all'intatto, niente pixel trasparenti, zero gialli, viola, rossi e arancioni), più: danni ben distribuiti sulle tre piastre, perché il muretto resta danneggiato da resistenza 4 a 1 ed è la copertura che si vede di più così.
+
 ### Prossimi pezzi
 
-Dopo la cassa: muretto, distributore, vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo il muretto: distributore (davanti 36 × 54), vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
