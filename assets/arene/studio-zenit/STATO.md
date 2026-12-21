@@ -196,7 +196,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 |---|---|
 | Cassa, lato intatto | **OK** (4 scelti) |
 | Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
-| Cassa, lato e coperchio danneggiati | Da fare, con l'intatto come riferimento |
+| Cassa, lato e coperchio danneggiati | Prompt pronti (`prompt-pixellab.md`, 3c e 3d), da generare |
 | Muretto, distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 

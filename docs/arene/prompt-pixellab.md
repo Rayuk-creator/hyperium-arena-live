@@ -222,6 +222,26 @@ Flat square texture of the top lid of a road flight case for TV show equipment, 
 
 Approvato (3 coperchi ricostruiti a mano dal quarto in alto a sinistra, perché PixelLab li ha fatti rettangolari): vedi STATO.md. Per i pezzi simmetrici questo metodo (un quarto buono specchiato) è più sicuro che sperare in un'uscita già quadrata.
 
+### 3c. Cassa – lato danneggiato (40 × 32 chiesto, si usa il quadrato 32 × 32 al centro)
+
+Stesse impostazioni del lato intatto (Create S-XL image (Pro), 40 × 32, senza «No background», immagine di stile `terreno/lati/lato-1-1.png` copiando dettaglio, contorno e ombreggiatura, non i colori), più **un'immagine di riferimento**: il lato intatto `coperture/cassa/cassa-lato-2-3.png` (con maniglia e chiusure, il più completo). Una sola reference, così PixelLab non mescola varianti diverse.
+
+```
+Flat rectangular texture of one side face of a battered road flight case for TV show equipment, viewed straight from the front, no perspective. The same case as the reference image: dark charcoal grey panel filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, two silver butterfly latches near the top edge, a small recessed handle in the middle. Now damaged in a fight: dented and cracked charcoal panel, two or three small solid dark impact holes, bright scratches showing bare silver metal, the aluminium trim bent at one corner, one latch broken open. The damage stays inside the face, the outer shape of the case does not change. Flat even lighting, no cast shadows, no background, no floor, no see-through holes, no text, no logos, no fire, no smoke, no sparks, no rust, no yellow, no purple, no red, no orange.
+```
+
+### 3d. Cassa – coperchio danneggiato (32 × 32)
+
+Stesse impostazioni del coperchio intatto, con immagine di riferimento il coperchio intatto ricostruito `coperture/cassa/cassa-coperchio-1-2.png` (quadrato e simmetrico: aiuta PixelLab a non farlo rettangolare).
+
+```
+Flat square texture of the top lid of a battered road flight case for TV show equipment, viewed straight from above, no perspective. The same lid as the reference image: square dark charcoal grey lid filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, a few small rivets along the trim. Now damaged in a fight: dented and cracked charcoal lid, two or three small solid dark impact holes, bright scratches showing bare silver metal, the aluminium trim bent at one corner. The damage stays inside the lid, the outer shape does not change. Flat even lighting, no cast shadows, no background, no floor, no see-through holes, no text, no logos, no fire, no smoke, no sparks, no rust, no yellow, no purple, no red, no orange.
+```
+
+**Se il coperchio esce di nuovo rettangolare** (come l'intatto, circa 38 × 29): i danni non sono simmetrici, quindi il quarto specchiato non basta. Si prende il coperchio intatto ricostruito (bordo e angolari giusti) e ci si incolla sopra la parte interna danneggiata ritagliata dall'uscita (circa 24 × 24 al centro), più a mano l'angolo del bordo piegato.
+
+**Controlli per tutti e due (oltre a quelli del lato intatto):** contorno nella stessa posizione dell'intatto (bordo d'alluminio sui 4 lati, angolari agli angoli), così nel motore il passaggio intatto → danneggiato non fa saltare la forma; luminosità vicina all'intatto (lato 101–107, coperchio 79–80: i danni non devono farla scura come il pavimento, 55–68); zero gialli e viola e niente pixel rossi o arancioni (ruggine, rame dei cavi: vedi i cavi delle macerie); niente pixel trasparenti (i buchi devono essere grigio scuro pieno); danni ben leggibili anche a 32 pixel, ma che non sembrino un effetto di gioco.
+
 ### Prossimi pezzi
 
 Dopo la cassa intatta: cassa danneggiata (lato e coperchio, con l'intatto come riferimento), muretto, distributore, vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
