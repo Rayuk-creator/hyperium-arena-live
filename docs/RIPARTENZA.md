@@ -3,7 +3,7 @@
 Frase da incollare in una nuova chat per riprendere il lavoro:
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, docs/arene/studio-zenit.md, le schede in docs/campioni/ i file STATO.md in assets/sprites/ e assets/arene/studio-zenit/, e docs/arene/prompt-pixellab.md.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/design.md, docs/arene/studio-zenit.md, le schede in docs/campioni/, i file STATO.md in assets/sprites/ e assets/arene/studio-zenit/, e docs/arene/prompt-pixellab.md.
 
 Dove siamo (21 dicembre 2026):
 - Campione 1, Bastione: Okoro Varr «il Mastodonte». Scheda, sprite e animazioni completi.
@@ -17,7 +17,7 @@ Dove siamo (21 dicembre 2026):
 - Gli 8 campioni del lancio sono tutti pronti.
 - Prima arena: Studio Zenit, il set dello show sul tetto di un grattacielo (docs/arene/studio-zenit.md). Strutture 3D con texture pixel PixelLab; sprite solo campioni, Nucleo, Nodus, droni ed effetti. Esagoni larghi 64 pixel. Disposizione casuale ma simmetrica (generatore con seme in src/arene/generatore.js, sempre presenti palco centrale e insegne giganti); la pianta fatta a mano di «Prima serata» resta fissa per il tutorial (assets/arene/studio-zenit/prima-serata.json, script in tools/arene/, anteprima di tutte e due in docs/arene/anteprima-arene.html). Giallo (Vis) e viola (Nodus) riservati: niente di questi colori nelle texture dell'arena.
 - Schieramento dei campioni manuale: a turno un campione per squadra, chi schiera per primo sceglie chi attiva per primo nel round 1; anche il rientro dopo il K.O. è a scelta del giocatore (vedi design.md, Schieramento).
-- Arena, pezzi PixelLab: prompt in docs/arene/prompt-pixellab.md, stato e controlli in assets/arene/studio-zenit/STATO.md, script tools/arene/controlla_tasselli.py (forma, colori riservati, luminosità, mosaico). Impostazioni dei tasselli: «Create tiles (Pro)», hex pointy, 64 (escono 64 × 64, il motore li stira in altezza), view angle 90°, thickness 0%, senza outline, style reference pista-led-1-1, 3-1, 4-2. Terreno approvato: pista LED (16), tetto (14), palco (8), pedana (16). Tutte le texture del terreno con la stessa luminosità: i livelli alti li schiarisce il motore. Prossimo: passerella a grata (prompt pronto), poi tetto dell'insegna e lati dei prismi.
+- Arena, pezzi PixelLab: prompt in docs/arene/prompt-pixellab.md, stato e controlli in assets/arene/studio-zenit/STATO.md, script tools/arene/controlla_tasselli.py (forma, colori riservati, luminosità, mosaico). Impostazioni dei tasselli: «Create tiles (Pro)», hex pointy, 64 (escono 64 × 64, il motore li stira in altezza), view angle 90°, thickness 0%, senza outline, style reference pista-led-1-1, 3-1, 4-2. Terreno approvato: pista LED (16), tetto (14), palco (8), pedana (16). Tutte le texture del terreno con la stessa luminosità: i livelli alti li schiarisce il motore. Ti mando in chat l'immagine 259 × 259 di PixelLab (16 tasselli 4 × 4): ritagliala, controllala con lo script e guardala tassello per tassello. Prossimo: passerella a grata (prompt pronto), poi tetto dell'insegna e lati dei prismi.
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -28,5 +28,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Continuiamo con il terreno dello Studio Zenit: ho gli zip di PixelLab da controllare.
+Continuiamo con il terreno dello Studio Zenit: passerella a grata.
 ```
