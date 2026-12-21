@@ -148,7 +148,7 @@ Due famiglie nella stessa richiesta: **metallo** (voci 1 e 2) per pedane, passer
 | View angle | **90°** | Per una texture piatta «tutto dall'alto» e «di fronte» sono la stessa cosa: niente prospettiva |
 | Tile thickness | **0%** | Niente spessore disegnato |
 | Outline | **senza outline** | Le giunture sono nel disegno |
-| Style reference | `pista-led-1-1.png`, `pista-led-3-1.png`, `pista-led-4-2.png` | Stesso stile e stessi colori del terreno |
+| Style reference | `tetto-insegna-1-1-quadrato.png`, `tetto-insegna-1-4-quadrato.png`, `tetto-insegna-4-1-quadrato.png` (in `assets/arene/studio-zenit/terreno/riferimenti-lati/`) | Ritagli quadrati 32 × 32 dal centro di tasselli approvati: stesso stile e colori, ma senza la forma a esagono. Con i tasselli esagonali della pista come riferimento PixelLab ha fatto esagoni anche con shape square (primo tentativo, 21 dicembre 2026) |
 
 ```
 Flat square wall texture, viewed straight from the front, vertical side wall of a raised platform on a futuristic TV game-show stage on a skyscraper rooftop at night. Dark slate-blue matte metal (#2a3150). Thin horizontal seam along the top and bottom edges and thin vertical seam along the left and right edges, so the tiles can be stacked and repeated. Flat even lighting, no cast shadows, no perspective, no floor, no sky, no text, no logos, no yellow, no purple, no red.

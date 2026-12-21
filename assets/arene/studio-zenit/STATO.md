@@ -133,6 +133,10 @@ Controllo automatico: 16 su 16 OK, 64 × 64, vista dall'alto, zero gialli e viol
 
 Si distingue bene dagli altri pezzi: lamiera liscia e pulita, senza LED sul bordo e senza grata. Con 3 esagoni per squadra bastano poche varianti: le 16 servono per variare tra un'arena e l'altra.
 
+### Lati dei prismi – primo tentativo (21 dicembre 2026, scartato)
+
+Shape square, ma con style reference i tasselli esagonali della pista: PixelLab ha fatto 16 esagoni 64 × 64 invece di quadrati. Lo stile andava bene (LED ciano dritti da bordo a bordo nelle voci 3 e 4, zero gialli e viola), la forma no: ritagliando il rettangolo centrale si perdono le giunture e la feritoia della voce 2 viene tagliata. Non salvati. Per il secondo tentativo le style reference sono ritagli quadrati 32 × 32 di tasselli approvati, in [`terreno/riferimenti-lati/`](terreno/riferimenti-lati/).
+
 ## Altre famiglie
 
 Macerie, coperture, maxischermo, scala, insegna gigante, Nodus Resonans e decorazioni: da scrivere, dopo il terreno.
