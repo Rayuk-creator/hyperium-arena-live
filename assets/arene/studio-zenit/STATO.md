@@ -17,7 +17,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
 |---|---|---|---|
 | Pista LED | 0 | 4 voci × 4 copie | **OK** (secondo tentativo, vedi sotto) |
 | Tetto | 0 | 14 tasselli | **OK** (vedi sotto) |
-| Palco | 1 | 4 | Da fare (prompt pronto) |
+| Palco | 1 | 8 tasselli | **OK con riserva**: forma e disegno buoni, luminosità da decidere (vedi sotto) |
 | Pedana | 1 | – | Da scrivere |
 | Passerella a grata | 2 | – | Da scrivere |
 | Tetto dell'insegna | 3 | – | Da scrivere |
@@ -72,6 +72,21 @@ Controllo automatico: 16 su 16 OK. Tutti 64 × 64, vista dall'alto, niente lati 
 | 4-2 | Lastra con crepe e macchie | OK |
 | 4-3 | Griglia quadrata con crepe | OK |
 | 4-4 | Pannello storto con cerniere | **Scartato:** sembra un cartello o un oggetto appoggiato, non il pavimento |
+
+### Palco (21 dicembre 2026, 8 tasselli su 16; luminosità da decidere)
+
+Impostazioni: quelle del tetto, prompt di `prompt-pixellab.md` (colore chiesto `#3f4971`). PixelLab ha dato una riga per voce. Mosaico: [`terreno/palco/anteprima.png`](terreno/palco/anteprima.png).
+
+Controllo automatico: 16 su 16 OK per forma (64 × 64, vista dall'alto) e colori riservati (zero gialli e viola). Luminosità media: righe 1, 2 e 4 tra 63 e 68 su 255, riga 3 tra 82 e 83. Per confronto la pista LED è 60–65; il colore chiesto `#3f4971` vale 74 e `#2a3150` vale 50, quindi PixelLab non segue il codice del colore alla lettera (la pista è uscita più chiara del chiesto, il palco più scuro).
+
+| Riga (voce) | Cosa si vede | Esito |
+|---|---|---|
+| 1 – doppio LED | Due linee LED ciano lungo il bordo; in 1-3 qualche graffio, in 1-4 centro un po' più scuro | OK (salvati) |
+| 2 – raggi e piastra | Sei linee dagli angoli a una piastra tonda al centro (in 2-2 grigia, nelle altre blu) | OK (salvati) |
+| 3 – pannelli a spina di pesce | Pannelli chiari con la spina di pesce in ombra e luce | **Scartati:** il chiaroscuro fa sembrare il tassello un cubo in rilievo (si confonde con una cassa); in 3-3 c'è anche un pixel arancione |
+| 4 – nastri e graffi | Pezzi di nastro bianchi, azzurri e ciano sparsi | **Scartati:** sembrano coriandoli o detriti, si confondono con le macerie e con gli effetti |
+
+**Da decidere:** i tasselli salvati sono solo 2–7 punti più chiari della pista, quindi il palco non si distingue molto per luminosità. O si rigenera il palco più chiaro, o si lascia che sia il motore a schiarire i livelli alti (moltiplicando il colore della texture per livello), e allora tutte le texture del terreno si possono fare con la stessa luminosità.
 
 ## Altre famiglie
 

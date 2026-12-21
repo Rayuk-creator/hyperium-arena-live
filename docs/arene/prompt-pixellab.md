@@ -74,6 +74,8 @@ Top-down hexagonal floor tile, viewed straight from above, main stage deck of a 
 4) polished stage deck, cyan LED edge line, small tape marks and light scuffs
 ```
 
+Risultato: righe 1 e 2 buone e salvate, righe 3 e 4 scartate; luminosità da decidere (vedi STATO.md).
+
 ### Prossimi pezzi del terreno
 
 Pedana (livello 1), passerella a grata (livello 2), tetto dell'insegna (livello 3) e i lati dei prismi: si scrivono dopo aver controllato il palco.
