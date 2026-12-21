@@ -9,7 +9,7 @@ Prompt e impostazioni: [`docs/arene/prompt-pixellab.md`](../../../docs/arene/pro
    `python3 tools/arene/controlla_tasselli.py assets/arene/studio-zenit/terreno/pista-led --mosaico assets/arene/studio-zenit/terreno/pista-led/anteprima.png`
    Dice grandezza e forma del tassello (esagono con la punta in alto visto da sopra: PixelLab lo fa 64 × 64, cioè l'esagono riempie un quadrato; un esagono regolare sarebbe 64 × 74), se ci sono pixel gialli o viola (devono essere 0), il colore medio e la luminosità; il mosaico mostra i tasselli mescolati in un nido d'api.
 3. Controllo a occhio, tassello per tassello: niente lati disegnati, niente ombre o luce da una parte, niente testo, LED tenui, disegno che resta dentro l'esagono.
-4. Si scrive qui sotto il risultato (seed compreso, se il tassello è buono).
+4. Si scrive qui sotto il risultato.
 
 ## Terreno
 

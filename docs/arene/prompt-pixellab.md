@@ -15,7 +15,7 @@ Le texture del terreno vanno sulla **faccia superiore** dei prismi esagonali 3D.
 | Tile thickness | **0%** (scala da 0% a 100%) | Niente lati disegnati: i lati sono un'altra texture |
 | Outline | **senza outline** | Il bordo dell'esagono lo fanno i LED del tassello e il motore |
 | Style reference | nessuno per la pista LED; poi 2–4 tasselli della pista LED approvati per tutti gli altri pezzi | Stesso stile in tutta l'arena |
-| Seed | quello proposto; se un risultato è buono, scriverlo in STATO.md | Per poterlo rifare uguale |
+| Seed | quello proposto, non si annota | Nei tileset di PixelLab il seed non si vede (controllato il 21 dicembre 2026); i tasselli buoni sono comunque salvati nel repository |
 
 Nel testo:
 
