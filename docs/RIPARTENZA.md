@@ -13,7 +13,7 @@ Dove siamo (21 dicembre 2026):
 - Campione 5, Arcanista: Nerine Valk «la Serra Viva» (strega dei fiori, disegno originale). Scheda, sprite e animazioni completi.
 - Campione 6, Tecnico: Ilka Moor «la Lanterna della Palude» (guaritrice della palude, disegno originale). Scheda, sprite, animazioni e drone-lanterna completi (alcune direzioni si ricavano specchiando: vedi STATO.md).
 - Campione 7, Tecnico: Thessa Mord «la Campana di Schiuma» (medusa pompiere, disegno originale). Scheda, sprite e animazioni completi (casco della corsa verso nord-est ritoccato a mano: vedi STATO.md).
-- Prossimo: campione 8, il Corridore (tuta koi). Scheda, prompt PixelLab e animazioni da fare.
+- Campione 8, Corridore: Ren Kasuda «il Controcorrente» (tuta koi, disegno originale). Scheda e prompt PixelLab pronti; sprite e animazioni da fare.
 
 Regole che usiamo per gli sprite PixelLab:
 - 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down); i frame delle animazioni escono tra 104 × 104 e 112 × 112 a seconda della direzione (il primo frame coincide con la rotazione centrata).
@@ -24,5 +24,5 @@ Regole che usiamo per gli sprite PixelLab:
 - Controlla ogni zip frame per frame, salva tutto nel repository e aggiorna STATO.md.
 - Le immagini di riferimento di altri artisti si reinterpretano in un disegno originale e non si salvano nel repository.
 
-Partiamo con la scheda del Corridore.
+Ti mando lo zip PixelLab del Controcorrente (rotazioni e animazioni).
 ```

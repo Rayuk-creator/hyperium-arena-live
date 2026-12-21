@@ -137,7 +137,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Strega dei fiori | Arcanista | Botanica con serra portatile, lanciasemi che rallenta, siepi di fiori come coperture | [Nerine Valk, «la Serra Viva»](campioni/05-arcanista-serra-viva.md) |
 | Guaritrice della palude | Tecnico | Serbatoio di gel curativo, lancia a gel, drone-lanterna di vapore medico, ripara coperture | [Ilka Moor, «la Lanterna della Palude»](campioni/06-tecnico-lanterna-palude.md) |
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | [Thessa Mord, «la Campana di Schiuma»](campioni/07-tecnico-campana-di-schiuma.md) |
-| Tuta koi | Corridore | Tuta fluida con casco a bolla, scivola nei portali, porta il Nucleo | da fare |
+| Tuta koi | Corridore | Tuta fluida bianca e rossa, casco a testa di carpa, scivola tra gli avversari, salta sui tetti, porta il Nucleo nei portali | [Ren Kasuda, «il Controcorrente»](campioni/08-corridore-controcorrente.md) |
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
@@ -253,7 +253,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
-- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (7 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude e la Campana di Schiuma); grandezza degli sprite (proposta 80 × 80).
+- [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
 - [ ] Ambientazione della prima arena.
 - [ ] Nomi e colpi di scena dei primi 3–4 sponsor.
@@ -261,4 +261,4 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Prossimo passo
 
-Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Anche il secondo Arcanista (Nerine Valk, la Serra Viva, strega dei fiori) ha scheda, sprite e animazioni completi. Anche il primo Tecnico (Ilka Moor, la Lanterna della Palude, guaritrice della palude) ha scheda, sprite, animazioni e drone-lanterna completi. Anche il secondo Tecnico (Thessa Mord, la Campana di Schiuma, medusa pompiere) ha scheda, sprite e animazioni completi. Prossimo: il Corridore (tuta koi).
+Schede complete e prompt PixelLab degli 8 campioni, uno alla volta. Fatti il Bastione (il Mastodonte), il Lama (il Lupo Rovente) e il Cecchino (Reel-9, il Riavvolgitore), tutti con sprite e animazioni. Anche il primo Arcanista (Vesna Thale, la Vedova di Seta) ha scheda, sprite e animazioni completi. Anche il secondo Arcanista (Nerine Valk, la Serra Viva, strega dei fiori) ha scheda, sprite e animazioni completi. Anche il primo Tecnico (Ilka Moor, la Lanterna della Palude, guaritrice della palude) ha scheda, sprite, animazioni e drone-lanterna completi. Anche il secondo Tecnico (Thessa Mord, la Campana di Schiuma, medusa pompiere) ha scheda, sprite e animazioni completi. Il Corridore (Ren Kasuda, il Controcorrente, tuta koi) ha la scheda e il prompt PixelLab; sprite e animazioni da fare.
