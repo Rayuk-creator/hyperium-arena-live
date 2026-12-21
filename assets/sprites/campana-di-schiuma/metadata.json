@@ -86,17 +86,15 @@
               "Idle/animations/calm_idle_breathing_softly_the_jellyfish_inside_th/north/frame_004.png"
             ]
           },
-          "drops_to_her_knees_and_slumps_forward_the_jellyfis": {
+          "collapses_drops_to_both_knees_then_falls_forward_f": {
             "south": [
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_000.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_001.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_002.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_003.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_004.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_005.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_006.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_007.png",
-              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_jellyfis/south/frame_008.png"
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_000.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_001.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_002.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_003.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_004.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_005.png",
+              "Idle/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_006.png"
             ]
           },
           "holds_the_fire_nozzle_at_her_hip_and_raises_her_le": {
