@@ -110,9 +110,9 @@ Solo quello che serve per le arene di «Prima serata», fisse e casuali. Le text
 
 Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal motore (verde per le zone, blu e rosso per gli schieramenti).
 
-### Coperture e macerie: aspetto (proposta del 21 dicembre 2026, da confermare)
+### Coperture e macerie: aspetto (confermato il 21 dicembre 2026)
 
-I colori dell'anteprima della pianta (cassa arancione, distributore rosa) servono solo a leggere la mappa: nel gioco l'arancione è troppo vicino al giallo della Vis e il rosa al rosso della squadra B. Le coperture restano quindi su colori neutri (argento, antracite, bianco, grigio canna di fucile) con qualche dettaglio ciano dello show, un po' più chiare del pavimento perché si stacchino; si distinguono tra loro per forma e materiale. Le misure delle forme 3D sono una proposta da regolare con le prime prove nel motore (un livello è alto 32 pixel, un campione circa 50–60).
+I colori dell'anteprima della pianta (cassa arancione, distributore rosa) servono solo a leggere la mappa: nel gioco l'arancione è troppo vicino al giallo della Vis e il rosa al rosso della squadra B. Le coperture restano quindi su colori neutri (argento, antracite, bianco, grigio canna di fucile) con qualche dettaglio ciano dello show, un po' più chiare del pavimento perché si stacchino; si distinguono tra loro per forma e materiale. Aspetto e materiali sono confermati; le misure delle forme 3D sono una proposta da regolare con le prime prove nel motore (un livello è alto 32 pixel, un campione circa 50–60).
 
 | Copertura | Forma 3D | Aspetto | Macerie |
 |---|---|---|---|
