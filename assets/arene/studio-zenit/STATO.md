@@ -147,8 +147,8 @@ Controllo automatico (`--lati`): 16 su 16 OK, quadrati pieni, zero gialli e viol
 |---|---|---|
 | 1 – metallo con bulloni | Pannello liscio, bulloni agli angoli, qualche graffio leggero | Pedane, passerella, insegna |
 | 2 – metallo con feritoia | Pannelli con feritoie di aerazione (in 2-3 doppia, più in basso) e graffi | Pedane, passerella, insegna; un po' più movimentati, mescolarli con la riga 1 |
-| 3 – LED al centro | Striscia ciano a metà altezza (righe di pixel 16–17), giunture dei pannelli; in 3-1 e 3-2 un segno scuro a griglia appena visibile, va bene | Palco |
-| 4 – LED in alto | Striscia ciano vicino al bordo alto (riga di pixel 6), bulloni | Palco (in alternativa alla riga 3) |
+| 3 – LED al centro | Striscia ciano a metà altezza (riga di pixel 15, contando da 0), giunture dei pannelli; in 3-1 e 3-2 un segno scuro a griglia appena visibile, va bene | Palco |
+| 4 – LED in alto | Striscia ciano vicino al bordo alto (riga di pixel 7, contando da 0), bulloni | Palco (in alternativa alla riga 3) |
 
 **Regola per il motore:** sui lati di uno stesso prisma usare una sola riga LED (tutta 3 o tutta 4), perché la striscia è a un'altezza diversa e cambiando riga non continuerebbe. I tasselli di metallo (righe 1 e 2) si possono mescolare liberamente.
 
