@@ -87,6 +87,8 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza: impost
 
 La Lanterna di vapore usa l'animazione del Gel curativo (o l'attacco, se il Gel non viene bene): il drone che vola via e il vapore li disegna il motore 3D. Il colore della squadra non va nello sprite: è un anello luminoso sotto i piedi disegnato dal motore 3D.
 
+**Stato:** sprite, animazioni e drone completi (21 dicembre 2026); controllo frame per frame in [assets/sprites/lanterna-palude/STATO.md](../../assets/sprites/lanterna-palude/STATO.md).
+
 ### Oggetto: drone-lanterna
 
 Grandezza da decidere (proposta 32 × 32), una sola direzione perché è rotondo; il motore 3D lo fa ondeggiare in aria.

@@ -1,0 +1,22 @@
+{
+  "group_id": "0bfe9cd7-7cc5-4340-a340-58bf3bdd4a7e",
+  "objects": [
+    {
+      "id": "060459e3-ceba-49f6-ac50-1e9377fd89a2",
+      "name": "base",
+      "prompt": "small round brass lantern drone with a glass globe glowing soft mint green, four tiny propellers on the sides, thin wisps of white steam, floating, low top-down view, HD-2D pixel art",
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "directions": 1,
+      "view": "low top-down",
+      "rotations": {
+        "unknown": "rotations/small_round_brass_lantern_dron.png"
+      },
+      "animations": {}
+    }
+  ],
+  "export_version": "1.1",
+  "export_date": "2026-12-21T08:21:10.807000"
+}

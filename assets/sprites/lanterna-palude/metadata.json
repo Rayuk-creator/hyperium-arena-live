@@ -1,0 +1,413 @@
+{
+  "group_id": "214a7cc4-8643-4b7a-8e4d-7f622c4e9562",
+  "states": [
+    {
+      "character": {
+        "id": "77a6402c-38f5-4c47-8b73-908630a69062",
+        "name": "Idle",
+        "prompt": "middle-aged swamp healer woman of a cyberpunk arena show, broad-shouldered, average height, warm brown skin, kind face clearly visible with a gentle smile, thick dark braid over her left shoulder with small brass beads, hood pulled down on her back, round brass goggles on her forehead, short terracotta-orange oilskin jacket with rolled-up sleeves, dark olive-green rubber waders with patches, white armband with a green drop-and-leaf symbol, large rounded glass-and-brass backpack tank full of glowing mint-green healing gel, coiled rubber hose from the tank to a short brass spray wand with a mint-green nozzle in her right hand held at hip height, empty round brass cradle on her left shoulder strap, muddy brown boots, calm caring stance, HD-2D pixel art",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-20T23:05:54.746109+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "drops_to_her_knees_and_slumps_forward_the_gel_tank": {
+            "south": [
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_000.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_001.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_002.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_003.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_004.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_005.png",
+              "Idle/animations/drops_to_her_knees_and_slumps_forward_the_gel_tank/south/frame_006.png"
+            ]
+          },
+          "calm_idle_breathing_softly_the_green_gel_in_the_ba": {
+            "east": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/east/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-west/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/west/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-east/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-east/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-east/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-east/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-east/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/south-east/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-west/frame_000.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-west/frame_001.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-west/frame_002.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-west/frame_003.png",
+              "Idle/animations/calm_idle_breathing_softly_the_green_gel_in_the_ba/north-west/frame_004.png"
+            ]
+          },
+          "raises_the_brass_spray_wand_forward_at_chest_heigh": {
+            "south-east": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-east/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-west/frame_008.png"
+            ],
+            "south-west": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/south-west/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north-east/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/west/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/north/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_000.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_001.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_002.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_003.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_004.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_005.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_006.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_007.png",
+              "Idle/animations/raises_the_brass_spray_wand_forward_at_chest_heigh/east/frame_008.png"
+            ]
+          },
+          "bends_forward_and_points_the_spray_wand_down_at_wa": {
+            "north": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/south-east/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-east/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/west/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_000.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_001.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_002.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_003.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_004.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_005.png",
+              "Idle/animations/bends_forward_and_points_the_spray_wand_down_at_wa/north-west/frame_006.png"
+            ]
+          },
+          "takes_a_hit_flinches_back_one_step_recovers_to_cal": {
+            "south": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/west/frame_004.png"
+            ],
+            "north-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-east/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/east/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-east/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/south-west/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_000.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_001.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_002.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_003.png",
+              "Idle/animations/takes_a_hit_flinches_back_one_step_recovers_to_cal/north-west/frame_004.png"
+            ]
+          },
+          "steady_run_leaning_forward_spray_wand_held_low_at": {
+            "east": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/east/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-east/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/west/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north-east/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south/frame_006.png"
+            ],
+            "south-west": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/south-west/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_000.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_001.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_002.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_003.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_004.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_005.png",
+              "Idle/animations/steady_run_leaning_forward_spray_wand_held_low_at/north/frame_006.png"
+            ]
+          },
+          "holds_the_spray_wand_at_her_hip_and_waves_to_the_c": {
+            "south": [
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_000.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_001.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_002.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_003.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_004.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_005.png",
+              "Idle/animations/holds_the_spray_wand_at_her_hip_and_waves_to_the_c/south/frame_006.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-21T08:18:43.021892"
+}
