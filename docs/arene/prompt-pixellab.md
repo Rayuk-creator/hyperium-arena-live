@@ -220,6 +220,8 @@ Approvato al primo tentativo (4 scelti su 49): vedi STATO.md.
 Flat square texture of the top lid of a road flight case for TV show equipment, viewed straight from above, no perspective. Dark charcoal grey lid filling the whole image, bright silver aluminium edge trim along all four borders, small silver ball corner protectors in the four corners, a few small rivets along the trim. Flat even lighting, no cast shadows, no background, no floor, no text, no logos, no yellow, no purple, no red, no orange.
 ```
 
+Approvato (3 coperchi ricostruiti a mano dal quarto in alto a sinistra, perché PixelLab li ha fatti rettangolari): vedi STATO.md. Per i pezzi simmetrici questo metodo (un quarto buono specchiato) è più sicuro che sperare in un'uscita già quadrata.
+
 ### Prossimi pezzi
 
-Dopo la cassa: cassa danneggiata, muretto, distributore; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo la cassa intatta: cassa danneggiata (lato e coperchio, con l'intatto come riferimento), muretto, distributore, vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.

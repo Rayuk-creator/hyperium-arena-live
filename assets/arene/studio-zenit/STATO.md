@@ -195,7 +195,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Pezzo | Stato |
 |---|---|
 | Cassa, lato intatto | **OK** (4 scelti) |
-| Cassa, coperchio intatto | Prompt pronto (32 × 32) |
+| Cassa, coperchio intatto | **OK** (3, ricostruiti a mano a 32 × 32) |
 | Cassa, lato e coperchio danneggiati | Da fare, con l'intatto come riferimento |
 | Muretto, distributore | Da fare |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
@@ -207,6 +207,14 @@ Chiesto 40 × 32. PixelLab ha dato un'immagine 160 × 416: 49 celle 40 × 32 in 
 Quasi tutte le celle sono uguali: pannello antracite, bordo d'alluminio argento, due chiusure in alto, maniglia al centro. Scartate: con pannello a righe diagonali (4-4, 7-4, 10-3: sembrano danneggiate o segnaletica; in 7-4 c’è anche un buco trasparente), con pannello grigio chiaro (6-3, 10-1, 13-1), con buchi trasparenti dentro (1-4, 3-4, 9-2, 12-4), senza bordo in alto (6-4), con la maniglia vuota (12-1).
 
 Salvati in `coperture/cassa/` come `cassa-lato-RIGA-COLONNA.png` (32 × 32, già ritagliati): 1-2 (senza maniglia), 2-3, 5-1, 11-3. Nel motore mescolarli sui 4 lati della stessa cassa.
+
+### Cassa, coperchio intatto (21 dicembre 2026, approvato: 3, ricostruiti)
+
+Stessa griglia del lato: immagine 160 × 416, 49 celle 40 × 32. I coperchi sono usciti **rettangolari** (circa 38 × 29, non quadrati), con le righe in basso tagliate dalla cella (bordo sotto di 2 pixel invece di 3) e in molte celle il disegno che sconfina nella vicina. Zero gialli e viola. Varianti: lisci, con rivetti, divisi in due pannelli, con graffi chiari, con un pannellino in un angolo.
+
+Scelti i tre lisci più puliti (1-2, 3-1, 3-2) e **ricostruiti a mano** a 32 × 32: preso il quarto in alto a sinistra (16 × 16, con angolare, bordo sopra e bordo a sinistra) e specchiato nei quattro quarti. Il coperchio viene perfettamente simmetrico, quadrato e pieno (0 pixel trasparenti); la luce di PixelLab (un po' più chiara in alto a sinistra) va persa, ma tanto la luce la fa il motore. Salvati come `coperture/cassa/cassa-coperchio-RIGA-COLONNA.png`.
+
+Luminosità 79–80 su 255, più scuri dei lati (101–106): nel motore la faccia sopra di solito è la più illuminata, quindi va schiarita lì; da regolare con le prime prove.
 
 ## Altre famiglie
 
