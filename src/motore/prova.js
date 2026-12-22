@@ -296,11 +296,11 @@ function vai(r, c) {
   percorri(k, celle); mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
 }
 // come si muove ogni abilità: secondi a esagono, altezza dell'arco, animazione, colore della scia
-const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, indietro: true } };
+const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
 // salto diretto da dove si trova a un altro esagono
 function salta(k, a, modo) {
   const [r, c] = [Math.floor(a / 16), a % 16], [x, z] = G.centro(r, c), q = v3(x, pianta.y(r, c), z), m = MODI[modo], d = q.clone().sub(k.pos).setY(0).normalize(), v = m.indietro ? -1 : 1; k.azione = null; k.tp = 0;
-  k.via = [{ da: k.pos.clone(), a: q, t: m.t, arco: m.arco + Math.max(0, q.y - k.pos.y) * 0.25, dir: [d.x * v, d.z * v], anim: m.anim, scia: m.scia, indietro: m.indietro, r, c }];
+  k.via = [{ da: k.pos.clone(), a: q, t: m.t, arco: m.arco + Math.max(0, q.y - k.pos.y) * 0.25, dir: [d.x * v, d.z * v], anim: m.anim, scia: m.scia, copia: m.copia, indietro: m.indietro, r, c }];
 }
 // il pavimento sotto è cambiato (blocco di schiuma sciolto): il campione scende
 function assesta() { for (const k of pedine) if (!k.via.length && k.s.gruppo.visible) { const y = pianta.y(k.r, k.c); if (Math.abs(y - k.pos.y) > 1) { k.tp = 0; k.via = [{ da: k.pos.clone(), a: k.pos.clone().setY(y), t: 0.22, arco: 0, dir: k.dir, anim: 'attesa', r: k.r, c: k.c }]; } } }
@@ -319,7 +319,7 @@ function percorri(k, celle, modo) {
     else passo(p, q, (m ? m.t : 0.3) + Math.abs(su) * 0.06, su ? 10 + Math.abs(su) * 4 : 0);
     p = q;
   }
-  if (m) k.via.forEach((v) => { v.scia = m.scia; }); k.tp = 0;
+  if (m) k.via.forEach((v) => { v.scia = m.scia; v.copia = m.copia; }); k.tp = 0;
 }
 // spinto o tirato: scivola senza girarsi; giù da un bordo fa un arco
 function spingi(k, celle) {
@@ -333,6 +333,16 @@ function mostraPercorso(celle) {
   if (!celle || !celle.length) return;
   segnoPercorso = new THREE.Mesh(G.contorno(pianta, [[Math.floor(celle.at(-1) / 16), celle.at(-1) % 16]], 3, 7), M.materialeLuce(0xffffff, 0.9)); segnoPercorso.renderOrder = 2; scena.add(segnoPercorso);
 }
+// copie del campione che restano indietro nei movimenti delle abilità tecnomagiche
+let copie = [];
+function copia(k, colore) {
+  const g = new THREE.Group(), m = new THREE.Mesh(k.s.geo.clone(), M.materialeFantasma(k.foglio.t, k.foglio.W, k.foglio.H, colore)); m.position.set(0, k.s.alza, k.s.avanti - 1.5); m.renderOrder = 5; g.position.copy(k.pos); g.rotation.y = vista.az; g.scale.y = 1 / cosI(); g.add(m); scena.add(g); copie.push({ g, m, t: 0 });
+}
+function passoCopie(dt) { copie = copie.filter((x) => { x.t += dt; const f = x.t / 0.5; if (f >= 1) { scena.remove(x.g); x.m.geometry.dispose(); x.m.material.dispose(); return false; } x.m.material.uniforms.forza.value = 0.6 * (1 - f); return true; }); }
+// scossa della telecamera, in pixel dello schermo: breve, e mai per chi ha chiesto al dispositivo meno movimento
+let scossaForza = 0, scossaT = 0; const calmo = matchMedia('(prefers-reduced-motion:reduce)');
+function scossa(px) { if (calmo.matches) return; scossaForza = Math.max(scossaForza * Math.max(0, 1 - scossaT / 0.32), px); scossaT = 0; }
+function lampo(k, colore = 0xffffff, forza = 0.85, d = 0.2) { const c = new THREE.Color(colore), u = k.m.uniforms.lampo.value; u.set(c.r, c.g, c.b, forza); k.lampo = { forza, d, t: 0 }; }
 const raggio = new THREE.Raycaster();
 function luceIn(p) { raggio.set(v3(p.x, p.y + 26, p.z), VERSO_SOLE); raggio.far = 600; return raggio.intersectObject(arena).length ? 0 : 1; }
 function muoviPedina(k, dt, t) {
@@ -341,7 +351,7 @@ function muoviPedina(k, dt, t) {
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
     while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
-    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
+    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); if (v.copia && (k.tCopia = (k.tCopia || 0) + dt) > (st.qualita === 'alta' ? 0.05 : 0.09)) { k.tCopia = 0; copia(k, v.copia); } } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
   const j = lato(k), lista = (k.info[anim] || k.info.corsa)[j], v0 = k.via[0], n = Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length; mostraFrame(k, lista[anim === 'abilita' ? Math.min(4, lista.length - 1) : v0?.indietro ? lista.length - 1 - n : n], j); luceSprite(k, dt);
 }
@@ -360,6 +370,7 @@ function azioneSprite(k, dt) {
 }
 function anima(k, nome, { fps = 12, colpo = null } = {}) { return new Promise((fine) => { k.azione = { nome, t: 0, fps, colpo, fine }; }); }
 function luceSprite(k, dt) {
+  if (k.lampo) { const l = k.lampo; l.t += dt; const f = Math.min(1, l.t / l.d); k.m.uniforms.lampo.value.w = l.forza * (1 - f); if (f === 1) k.lampo = null; }
   k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1.2; k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
   if (!k.lucePos || k.lucePos.distanceToSquared(k.pos) > 9) { k.lucePos = k.pos.clone(); k.luceMeta = luceIn(k.pos); }
   k.luce += (k.luceMeta - k.luce) * Math.min(1, dt * 10); k.m.uniforms.luce.value.setScalar((val.ombra + (1.06 - val.ombra) * k.luce) * (k.spento ? 0.5 : 1) * (1 - 0.22 * buio));
@@ -401,7 +412,8 @@ function mettiCam() {
   const i = val.inclina * Math.PI / 180, d = altoF() / (2 * Math.tan(10 * Math.PI / 180) * vista.zoom), o = Math.cos(i) * d;
   // in partita il centro dell'inquadratura sta nella parte libera, sopra il pannello
   const giu = st.gioco ? ($('basso').offsetHeight - 60) / 2 : 0; vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12;
-  if (vista.giu > 0.5) cam.setViewOffset(largo(), altoF(), 0, vista.giu, largo(), altoF()); else cam.clearViewOffset();
+  const q = scossaT < 0.32 ? scossaForza * (1 - scossaT / 0.32) ** 2 * Math.min(1.4, Math.max(0.7, vista.zoom)) : 0, sx = Math.sin(scossaT * 95) * q, sy = Math.cos(scossaT * 77) * q * 0.8;
+  if (vista.giu > 0.5 || q) cam.setViewOffset(largo(), altoF(), sx, (vista.giu > 0.5 ? vista.giu : 0) + sy, largo(), altoF()); else cam.clearViewOffset();
   cam.near = Math.max(50, d - 1800); cam.far = d + 6500; cam.updateProjectionMatrix();
   cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z);
 }
@@ -431,7 +443,7 @@ function disegna(t, dt = 0.016) {
   vista.zoom += (vista.zoomA - vista.zoom) * k; vista.x += (vista.xA - vista.x) * Math.min(1, k * 2); vista.z += (vista.zA - vista.z) * Math.min(1, k * 2);
   for (const k of pedine) muoviPedina(k, dt, t);
   if (buio !== buioMeta) { buio = Math.abs(buioMeta - buio) < 0.02 ? buioMeta : buio + (buioMeta - buio) * Math.min(1, dt * 7); luciScena(); }
-  passoConsegne(dt); gioco?.aggiorna(t); opere.passo(dt, t); fx.passo(dt, cam);
+  passoConsegne(dt); passoCopie(dt); scossaT += dt; gioco?.aggiorna(t); opere.passo(dt, t); fx.passo(dt, cam);
   const bx = Math.sin(vista.az), bz = Math.cos(vista.az), sy = 1 / cosI();
   for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s.pedina) m.position.z = s.avanti; s.m.position.z = s.avanti; }
   const fr = Math.floor(t / 0.15);
@@ -561,7 +573,7 @@ function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, 
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

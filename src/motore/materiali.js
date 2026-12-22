@@ -61,9 +61,23 @@ export function textura(img) {
 
 // Sprite: colore del disegno per la luce del punto in cui sta; contorni netti
 export const materialeSprite = (tex, w, h, extra = {}) => base({ vertexShader: VERT_SPRITE,
-  uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, luce: { value: new THREE.Color(1, 1, 1) } },
-  fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 luce; varying vec2 vUv; ${NITIDO}
-    void main(){ vec4 c=texture2D(map,nitido(vUv,mis)); if(c.a<.5) discard; gl_FragColor=vec4(c.rgb/c.a*luce,1.); ${FINE} }`, side: THREE.DoubleSide, ...extra });
+  uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, luce: { value: new THREE.Color(1, 1, 1) }, lampo: { value: new THREE.Vector4(1, 1, 1, 0) } }, // lampo: colore e forza del lampo quando il campione viene colpito, curato o si carica di Vis
+  fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 luce; uniform vec4 lampo; varying vec2 vUv; ${NITIDO}
+    void main(){ vec4 c=texture2D(map,nitido(vUv,mis)); if(c.a<.5) discard; gl_FragColor=vec4(mix(c.rgb/c.a*luce,lampo.rgb,lampo.a),1.); ${FINE} }`, side: THREE.DoubleSide, ...extra });
+// Copia del campione che resta indietro e svanisce, a righe
+export const materialeFantasma = (tex, w, h, colore) => base({ vertexShader: VERT_SPRITE,
+  uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, colore: { value: new THREE.Color(colore) }, forza: { value: 0.6 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 colore; uniform float forza; varying vec2 vUv;
+    void main(){ vec2 p=floor(vUv*mis); vec4 c=texture2D(map,(p+.5)/mis); if(c.a<.5) discard; float l=dot(c.rgb,vec3(.3,.6,.1)); gl_FragColor=vec4(colore*(.45+l),forza*(mod(p.y,2.)<.5?.55:1.)); ${FINE} }` });
+// Colonna di luce, a gradini di pixel: piena in basso, svanisce in alto e ai lati. forza da 0 a 1
+export const materialeFascio = (colore, largo, alto) => base({ uniforms: { colore: { value: new THREE.Color(colore) }, forza: { value: 0 }, mis: { value: new THREE.Vector2(largo / 3, alto / 3) } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  fragmentShader: `uniform vec3 colore; uniform float forza; uniform vec2 mis; varying vec2 vUv;
+    void main(){ vec2 p=(floor(vUv*mis)+.5)/mis; float x=clamp(1.-abs(p.x-.5)*2.,.001,1.), r=step(.35,fract(sin(floor(p.x*mis.x)*91.7)*437.5)); float a=floor(pow(x,1.3)*clamp(1.-p.y,0.,1.)*(.6+.4*r)*6.+.5)/6.; gl_FragColor=vec4(mix(colore,vec3(1.),x*x*.45),a*forza); ${FINE} }` });
+// Falce del fendente: un arco che si apre e si consuma, a pixel. giro da 0 a 1
+export const materialeFalce = (colore) => base({ uniforms: { colore: { value: new THREE.Color(colore) }, giro: { value: 0 } }, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
+  fragmentShader: `uniform vec3 colore; uniform float giro; varying vec2 vUv;
+    void main(){ vec2 p=(floor(vUv*44.)+.5)/44.*2.-1.; float r=length(p), a=(atan(p.y,p.x)+2.6)/5.2; float testa=min(1.,giro*2.2), coda=max(0.,giro*2.2-1.05); if(a<coda||a>testa) discard;
+      float w=.34*sin(3.1416*clamp((a-coda)/max(.01,testa-coda),0.,1.)); float d=abs(r-.76); if(d>w*.5) discard; float c=1.-d/(w*.5); gl_FragColor=vec4(c>.55?vec3(1.):c>.25?mix(colore,vec3(1.),.45):colore,1.); ${FINE} }` });
 // Sagoma del campione dietro un ostacolo
 export const materialeSagoma = (tex, w, h, colore) => base({ vertexShader: VERT_SPRITE,
   uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, colore: { value: new THREE.Color(colore) } }, transparent: true, depthWrite: false, depthFunc: THREE.GreaterDepth, side: THREE.DoubleSide,

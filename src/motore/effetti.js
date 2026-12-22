@@ -1,6 +1,7 @@
 // Effetti di combattimento: scintille e schegge (quadratini di pixel), colpi a distanza, linea di mira.
 import * as THREE from 'three';
-const v3 = (x, y, z) => new THREE.Vector3(x, y, z), QUANTE = 260;
+import * as M from './materiali.js';
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z), QUANTE = 420;
 // come viaggia il colpo di ogni campione a distanza: raggio (linea), getto (spruzzo continuo), seme (a parabola)
 const COLPI = {
   riavvolgitore: { tipo: 'raggio', colore: 0xfff1cf, spesso: 2, va: 0.05, resta: 0.12 }, 'vedova-di-seta': { tipo: 'raggio', colore: 0xf2f4ff, spesso: 1.2, va: 0.16, resta: 0.34 },
@@ -29,6 +30,15 @@ export function creaEffetti(scena) {
     const c = COLPI[id]; if (!c) return Promise.resolve();
     return new Promise((arriva) => { if (c.tipo === 'raggio') { const b = barra(c.colore, c.spesso); b.material.color.multiplyScalar(1.6); linee.push({ b, da, a, c, t: 0, arriva }); } else semi.push({ da, a, c, t: 0, arriva }); });
   }
+  // effetti a tempo: ognuno è una mesh con la sua durata e una funzione che la muove, f da 0 a 1
+  const tempi = [], ESAGONO = new THREE.RingGeometry(0.84, 1, 6, 1, Math.PI / 6).rotateX(-Math.PI / 2);
+  const aTempo = (mesh, d, muovi, { t = 0, geo = false } = {}) => { mesh.visible = false; mesh.renderOrder = 6; scena.add(mesh); tempi.push({ mesh, d, muovi, t: -t, geo }); };
+  // esagono di luce a terra che si allarga (da < a) o si stringe (da > a)
+  function anello(p, colore, { da = 12, a = 90, d = 0.5, t = 0, forza = 0.95 } = {}) { const x = new THREE.Mesh(ESAGONO, M.materialeLuce(colore, forza, { blending: THREE.AdditiveBlending })); x.position.copy(p).setY(p.y + 3); aTempo(x, d, (f) => { const e = 1 - (1 - f) ** 2.4; x.scale.setScalar(Math.max(0.1, da + (a - da) * e)); x.material.opacity = forza * (a > da ? 1 - f : Math.min(1, f * 4) * (1 - f * f)); }, { t }); }
+  function fascio(p, colore, { largo = 60, alto = 170, d = 0.8, t = 0, forza = 0.9 } = {}) { const x = new THREE.Mesh(new THREE.PlaneGeometry(largo, alto).translate(0, alto / 2, 0), M.materialeFascio(colore, largo, alto)); x.position.copy(p); aTempo(x, d, (f, cam) => { const e = cam.matrixWorld.elements; x.rotation.y = Math.atan2(e[8], e[10]); x.scale.set(1 - f * 0.45, Math.min(1, f * 6), 1); x.material.uniforms.forza.value = forza * Math.min(1, f * 8) * (1 - f) ** 1.2; }, { t, geo: true }); }
+  function falce(p, colore, { lato = 130, d = 0.34, specchia = false, gira = 0 } = {}) { const x = new THREE.Mesh(new THREE.PlaneGeometry(lato, lato), M.materialeFalce(colore)); x.position.copy(p); aTempo(x, d, (f, cam) => { x.quaternion.copy(cam.quaternion); x.rotateZ(gira); x.scale.x = specchia ? -1 : 1; x.material.uniforms.giro.value = f; }, { geo: true }); }
+  // petali, fiocchi o gocce: salgono piano e ricadono ondeggiando
+  function pioggia(p, colori, n = 14, { largo = 28, su = 60, peso = 70, lato = 4, vita = 1.1 } = {}) { for (let i = 0; i < n; i++) pezzo(p.clone().add(v3((Math.random() - 0.5) * largo * 2, Math.random() * 6, (Math.random() - 0.5) * largo * 2)), v3((Math.random() - 0.5) * 34, su * (0.6 + Math.random() * 0.7), (Math.random() - 0.5) * 34), vita * (0.7 + Math.random() * 0.5), lato * (0.7 + Math.random() * 0.6), colori[i % colori.length], peso); }
   let mira = [];
   function linea(da, a, colore) { mira.forEach(via); mira = []; if (!da) return; const n = Math.max(2, Math.round(da.distanceTo(a) / 14)); for (let i = 0; i < n; i++) { const b = barra(colore, 1.8, { depthTest: false, opacity: 0.85 }); stendi(b, da.clone().lerp(a, (i + 0.2) / n), da.clone().lerp(a, (i + 0.75) / n)); mira.push(b); } }
   function passo(dt, cam) {
@@ -39,9 +49,10 @@ export function creaEffetti(scena) {
       else for (let n = 0; n < 4; n++) pezzo(s.da.clone(), dir.clone().divideScalar(s.c.va).add(v3((Math.random() - 0.5) * 34, (Math.random() - 0.5) * 34 + 12, (Math.random() - 0.5) * 34)), s.c.va, 3 + Math.random() * 3, n ? s.c.colore : 0xffffff, 90);
       if (f === 1) { s.arriva(); semi.splice(i, 1); }
     }
+    for (let i = tempi.length - 1; i >= 0; i--) { const x = tempi[i]; x.t += dt; if (x.t < 0) continue; const f = x.t / x.d; if (f >= 1) { scena.remove(x.mesh); if (x.geo) x.mesh.geometry.dispose(); x.mesh.material.dispose(); tempi.splice(i, 1); continue; } x.mesh.visible = true; x.muovi(f, cam); }
     for (let i = pezzi.length - 1; i >= 0; i--) { const p = pezzi[i]; p.vita -= dt; if (p.vita <= 0) { pezzi.splice(i, 1); continue; } p.v.y -= p.peso * dt; p.p.addScaledVector(p.v, dt); }
     m.count = pezzi.length; if (!pezzi.length) return;
     pezzi.forEach((p, i) => { const l = p.lato * Math.min(1, p.vita / p.tutta * 2); scala.set(l, l, 1); t.compose(p.p, cam.quaternion, scala); m.setMatrixAt(i, t); m.setColorAt(i, col.set(p.colore)); }); m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;
   }
-  return { passo, scintille, sbuffo, scia, onda, colpo, linea, spegni: () => linea(null) };
+  return { passo, scintille, sbuffo, scia, onda, anello, fascio, falce, pioggia, colpo, linea, spegni: () => linea(null) };
 }

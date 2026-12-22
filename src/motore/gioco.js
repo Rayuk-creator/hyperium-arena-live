@@ -123,11 +123,12 @@ export function avviaGioco(E) {
     if (e.tipo === 'schierato' || e.tipo === 'rientrato') { vita[e.i] = x.massimo; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.posa(k, x.r, x.c); if (e.tipo === 'rientrato') { E.avviso(`${x.nome} torna in arena`); await sfarfalla(k, true); } await attesa(150); }
     else if (e.tipo === 'attivato') { carica = false; E.primoPiano(k); if (x.sq === computer) { guarda(k.pos.x, k.pos.z); await attesa(350); } }
     else if (e.tipo === 'mosso') {
-      const [r, c] = rc(e.celle.at(-1)); if (x.sq === computer) centraCella(r, c); if (e.modo && e.modo !== 'passo' && e.modo !== 'muovi') suona(e.modo);
+      const [r, c] = rc(e.celle.at(-1)); if (x.sq === computer) centraCella(r, c); if (e.modo === 'carica') { E.fx.anello(k.pos, 0xfff3b8, { a: 70, d: 0.35 }); E.fx.onda(petto(k, -40), [0xb9c2d0, 0xffffff], 14, 80); } if (e.modo && e.modo !== 'passo' && e.modo !== 'muovi') suona(e.modo);
       await new Promise((f) => { k.arrivo = f; E.percorri(k, e.celle, e.modo); if (!k.via.length) f(); }); Object.assign(k, { r, c });
-      if (e.danno) { suona('caduta'); vita[e.i] -= e.danno; scritta(k, `−${e.danno}`, 'danno'); E.avviso(`${x.nome} salta giù e perde ${e.danno} Integrità`); } if (e.modo === 'balzo' || e.modo === 'filo') E.fx.onda(petto(k, -40), IMPATTO[x.id], 16, 70); coloraZone();
+      if (e.danno) { suona('caduta'); E.scossa(3); E.lampo(k); vita[e.i] -= e.danno; scritta(k, `−${e.danno}`, 'danno'); E.avviso(`${x.nome} salta giù e perde ${e.danno} Integrità`); } if (e.modo === 'balzo' || e.modo === 'filo') E.fx.onda(petto(k, -40), IMPATTO[x.id], 16, 70); if (e.modo === 'carica') { E.scossa(3.5); E.fx.anello(k.pos, 0xfff3b8, { a: 95, d: 0.4 }); } coloraZone();
     } else if (e.tipo === 'salta') {
-      const [r, c] = rc(e.k); suona(e.modo); await new Promise((f) => { k.arrivo = f; E.salta(k, e.k, e.modo); }); suona('atterra'); Object.assign(k, { r, c }); E.fx.onda(petto(k, -40), e.modo === 'salto' ? IMPATTO[x.id] : VIS, 26, 110); coloraZone(); await attesa(200);
+      const [r, c] = rc(e.k), acqua = [0x8fd6ff, 0xffffff, 0xbfe9ff], qui = k.pos.clone(); suona(e.modo);
+      if (e.modo === 'salto') { E.fx.fascio(qui, 0x5fb8ff, { largo: 70, alto: 200, d: 0.7 }); E.fx.pioggia(qui, acqua, 22, { su: 150, peso: 260 }); } else if (e.modo === 'riavvolgi') for (const t of [0, 0.1, 0.2]) E.fx.anello(qui, 0xfff1cf, { da: 80, a: 10, d: 0.4, t }); await new Promise((f) => { k.arrivo = f; E.salta(k, e.k, e.modo); }); suona('atterra'); if (e.modo === 'salto') { E.scossa(3); E.fx.pioggia(k.pos, acqua, 30, { su: 120, peso: 280, largo: 20 }); for (const t of [0, 0.12]) E.fx.anello(k.pos, 0x8fd6ff, { a: 100, d: 0.5, t }); } else if (e.modo === 'riavvolgi') { E.lampo(k, 0xfff1cf, 0.8, 0.35); for (const t of [0, 0.1]) E.fx.anello(k.pos, 0xfff1cf, { a: 80, d: 0.45, t }); } Object.assign(k, { r, c }); E.fx.onda(petto(k, -40), e.modo === 'salto' ? IMPATTO[x.id] : VIS, 26, 110); coloraZone(); await attesa(200);
     } else if (e.tipo === 'abilita') await abilita(e);
     else if (EFFETTI[e.tipo]) await EFFETTI[e.tipo](e, k, x);
     else if (e.tipo === 'attacco') await attacco(e);
@@ -138,10 +139,10 @@ export function avviaGioco(E) {
     else if (e.tipo === 'copertura') await copertura(e);
     else if (e.tipo === 'spinto') {
       suona(e.tirato ? 'tirato' : 'spinto'); await new Promise((f) => { k.arrivo = f; E.spingi(k, e.celle); }); const [r, c] = rc(e.celle.at(-1)); Object.assign(k, { r, c });
-      if (e.danno) { suona('caduta'); vita[e.i] = Math.max(0, vita[e.i] - e.danno); scritta(k, `−${e.danno} caduta`, 'danno'); } else scritta(k, e.tirato ? 'Tirato' : 'Spinto'); coloraZone(); await attesa(300);
+      if (e.danno) { suona('caduta'); E.scossa(3); E.lampo(k); vita[e.i] = Math.max(0, vita[e.i] - e.danno); scritta(k, `−${e.danno} caduta`, 'danno'); } else scritta(k, e.tirato ? 'Tirato' : 'Spinto'); coloraZone(); await attesa(300);
     } else if (e.tipo === 'radicato') { scritta(k, 'Radicato', 'verde'); E.fx.scintille(petto(k, -30), [0x9fe6ff, 0x7ed28a], 12, 50); await attesa(350); }
     else if (e.tipo === 'ko') {
-      vita[e.i] = 0; const s = altra(x.sq); scritta(k, 'K.O.', 'ko'); await E.anima(k, 'ko', { fps: 9 }); punti[s] += e.punti; tabellone(); festa(s); E.avviso(`${x.nome} è K.O.: ${e.punti > 1 ? `${e.punti} punti, con il premio Tutelior,` : '1 punto'} alla squadra ${NOME[s]}. Rientra a fine round`); await attesa(700); await sfarfalla(k, false); k.azione = null; coloraZone();
+      vita[e.i] = 0; const s = altra(x.sq); scritta(k, 'K.O.', 'ko'); E.scossa(6); E.lampo(k, 0xffffff, 1, 0.35); E.fx.anello(k.pos, E.COLORI[s], { a: 120, d: 0.6 }); await E.anima(k, 'ko', { fps: 9 }); punti[s] += e.punti; tabellone(); festa(s); E.avviso(`${x.nome} è K.O.: ${e.punti > 1 ? `${e.punti} punti, con il premio Tutelior,` : '1 punto'} alla squadra ${NOME[s]}. Rientra a fine round`); await attesa(700); await sfarfalla(k, false); k.azione = null; coloraZone();
     } else if (e.tipo === 'guardia') { if (x.sq === computer) E.avviso(`${x.nome} si mette in guardia`); }
     else if (e.tipo === 'nodus') E.avviso(`${x.nome} assorbe 1 Vis dal Nodus`);
     else if (e.tipo === 'round') { round = e.n; tabellone(); ped.forEach((y) => { y.spento = false; }); E.avviso(`Round ${e.n} di ${ROUND}. Comincia ${e.sq === computer ? lui() : `la squadra ${NOME[e.sq]}`}`); await attesa(1100); }
@@ -155,7 +156,7 @@ export function avviaGioco(E) {
   async function abilita(e) {
     if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
     $('cosa').textContent = `${x.nome}: ${e.nome}`; $('cosa').className = x.sq; if (x.sq === computer) { guarda((k.pos.x + a.x) / 2, (k.pos.z + a.z) / 2); E.avviso(`${x.nome} usa ${e.nome}: ${TESTI[e.id]}`); }
-    if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, e.nome, e.quale === 'tecno' ? 'vis' : ''); suona(e.quale === 'tecno' ? 'vis' : 'abilita'); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); await attesa(280); }
+    if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, e.nome, e.quale === 'tecno' ? 'vis' : ''); suona(e.quale === 'tecno' ? 'vis' : 'abilita'); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); E.fx.anello(k.pos, 0xffd84a, { da: 74, a: 14, d: 0.4 }); E.lampo(k, 0xffe27a, 0.6, 0.5); await attesa(320); }
     if (gesto) await E.anima(k, gesto, { fps: e.id === 'filo' ? 16 : 11 }); else await attesa(220);
   }
   const mostraOpere = async () => { E.sincronizza(p); await attesa(380); };
@@ -175,9 +176,22 @@ export function avviaGioco(E) {
     premio: async (e, k) => { guarda(k.pos.x, k.pos.z); scritta(k, 'Vale 2 punti', 'ko'); E.fx.onda(petto(k, -36), LUCE_SPONSOR.tutelior, 30, 130); await attesa(1100); torna(); },
     muro: async (e, k) => { E.fx.onda(petto(k, -36), [0xfff3b8, 0xffffff], 30, 150); await attesa(350); },
     registrato: async (e, k) => { scritta(k, 'Registrato'); E.fx.scintille(petto(k), IMPATTO.riavvolgitore, 12, 50); await attesa(400); },
-    creata: mostraOpere, sciolta: mostraOpere, area: mostraOpere, doppione: mostraOpere,
+    creata: mostraOpere, sciolta: mostraOpere,
+    // Vesna tende un filo fino al punto, e lì si accende l'ologramma
+    doppione: async (e, k) => { const c = E.centro(e.k); await E.fx.colpo('vedova-di-seta', petto(k, 6), c.clone().setY(c.y + 40)); E.fx.fascio(c, 0x3ee0d0, { largo: 54, alto: 150, d: 0.9 }); for (const t of [0, 0.14, 0.28]) E.fx.anello(c, 0x3ee0d0, { a: 46, d: 0.5, t }); await mostraOpere(); },
+    area: async (e, k) => {
+      const c = E.centro(e.k), giro = e.celle.filter((x) => x !== e.k).map((x) => E.centro(x));
+      if (e.cosa === 'fioritura') { // sboccia dal centro verso fuori
+        const fiori = [0x9fe6ff, 0xffffff, 0x7ed28a]; E.fx.fascio(c, 0x7ed28a, { largo: 80, alto: 170, d: 1 }); E.fx.anello(c, 0x7ed28a, { a: 118, d: 0.7 }); E.fx.pioggia(c, fiori, 16, { su: 95 }); await attesa(160); for (const x of giro) { E.fx.pioggia(x, fiori, 9, { su: 80 }); E.fx.anello(x, 0x9fe6ff, { da: 6, a: 32, d: 0.4 }); }
+      } else if (e.cosa === 'lanterna') { // la lanterna si accende in alto e il vapore sale da tutta l'area
+        E.fx.fascio(c, 0x7dffc4, { largo: 130, alto: 190, d: 1.2, forza: 0.7 }); for (const t of [0, 0.2]) E.fx.anello(c, 0x7dffc4, { a: 118, d: 0.8, t }); for (const x of [c, ...giro]) E.fx.pioggia(x, [0x7dffc4, 0xd8ffee], 7, { su: 45, peso: -12, vita: 1.3, lato: 5 });
+      } else { // il getto di Thessa arriva al centro e la schiuma si spande
+        const neve = [0xffffff, 0xd3f1ff, 0xa9c9dc]; await E.fx.colpo('campana-di-schiuma', petto(k), c.clone().setY(c.y + 6)); E.scossa(1.5); E.fx.anello(c, 0xd3f1ff, { a: 118, d: 0.55 }); E.fx.onda(c.clone().setY(c.y + 6), neve, 34, 190); for (const x of [c, ...giro]) E.fx.pioggia(x, neve, 9, { su: 70, peso: 150, lato: 6, vita: 0.9 });
+      }
+      await mostraOpere(); await attesa(200);
+    },
     riparata: async (e) => { const c = E.centro(e.k); if (!p.pianta.aggiunte.has(e.k)) E.rovina(e.k, e.resta); E.sincronizza(p); E.fx.scintille(c.setY(c.y + 24), IMPATTO['lanterna-palude'], 18, 60); E.avviso(`Riparata: ${COPERTURE[e.cosa]}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`); await attesa(450); },
-    curato: async (e, k, x) => { vita[e.i] = Math.min(x.massimo, vita[e.i] + e.n); scritta(k, `+${e.n}`, 'verde cura'); E.fx.scintille(petto(k, -20), IMPATTO['lanterna-palude'], 14, 45, 3, -40); await attesa(400); },
+    curato: async (e, k, x) => { vita[e.i] = Math.min(x.massimo, vita[e.i] + e.n); scritta(k, `+${e.n}`, 'verde cura'); E.lampo(k, 0x7dffc4, 0.55, 0.45); E.fx.scintille(petto(k, -20), IMPATTO['lanterna-palude'], 14, 45, 3, -40); await attesa(400); },
     liberato: async (e, k) => { scritta(k, 'Libero', 'verde'); await attesa(350); },
     spento: async (e, k) => { E.sincronizza(p); if (k.s.gruppo.visible) scritta(k, DIVIETI[e.cosa]); await attesa(400); },
     chiede: async () => {},
@@ -206,8 +220,9 @@ export function avviaGioco(E) {
     const testo = e.danno ? (b ? danni(e.danno) : `Resistenza −${Math.min(e.danno, E.pianta.resta(...rc(e.k)))}`) : e.A.some((d) => d > 3) ? 'Parato' : 'Mancato'; E.fx.linea(null); E.evidenzia('mira', null);
     await new Promise((fatto, no) => {
       const mio = giro, vai = setTimeout(() => { if (mio !== giro) no(FERMA); }, 6000), colpo = async () => {
+        if (e.arma.nome === 'Fendente rovente') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xff8a2a, { specchia: lato, gira: lato ? 0.35 : -0.35 }); E.fx.pioggia(segno.clone().setY(segno.y - 20), [0xffa24a, 0xffd9a0, 0xffffff], 20, { su: 90, peso: 120, lato: 3 }); E.scossa(2.5); }
         sparo(e, x); await E.fx.colpo(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, segno), segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === 'Parato' ? 'parato' : 'mancato'); // sulle coperture suona la copertura tiro.esito(testo, e.danno);
-        const colori = IMPATTO[x.id]; if (b && e.danno) { vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, colori, 6, 55, 2.5); }
+        const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, colori, 6, 55, 2.5); }
         clearTimeout(vai); fatto();
       };
       E.anima(a, 'attacco', { fps: 12, colpo });
@@ -217,7 +232,7 @@ export function avviaGioco(E) {
   async function copertura(e) {
     const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = e.cosa === 'siepe' || e.cosa === 'schiuma', mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
     if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(`Danneggiata ${COPERTURE[e.cosa].replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco)/, 'Danneggiato $1')); }
-    else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); mostra(); const n = COPERTURE[e.cosa]; E.avviso(`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : ': restano macerie'}`); }
+    else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); E.scossa(2.5); mostra(); const n = COPERTURE[e.cosa]; E.avviso(`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : ': restano macerie'}`); }
     await attesa(e.sfondata ? 90 : 650);
   }
   async function sfarfalla(k, si) { for (const v of [!si, si, !si, si]) { E.mostraPedina(k, v); await attesa(90); } }

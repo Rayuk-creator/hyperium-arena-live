@@ -381,10 +381,18 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
 
+### Effetti visivi (23 dicembre 2026, da valutare insieme)
+
+- **Scossa della telecamera:** breve (0,3 secondi) e di pochi pixel su critici, cadute, coperture rotte, Carica, Fendente e Salto; più forte sul K.O. Spenta se il dispositivo chiede meno movimento.
+- **Lampo sul campione:** bianco quando è colpito, verde quando è curato, giallo quando si carica di Vis.
+- **Vis:** prima di ogni abilità tecnomagica un esagono giallo si stringe intorno al campione.
+- **Le 8 abilità tecnomagiche:** Carica (copie che restano indietro e onda all'arrivo), Fendente (falce di fuoco), Riavvolgi (cerchi che si stringono dove parte e si allargano dove arriva), Doppione (filo e colonna ciano), Fioritura (sboccia dal centro verso fuori), Lanterna (luce e vapore verdi), Schiuma ignifuga (getto e onda bianca), Salto della cascata (colonna d'acqua e schizzo all'arrivo).
+- **Tecnica:** `fx.anello`, `fx.fascio`, `fx.falce`, `fx.pioggia` in `src/motore/effetti.js`; `lampo`, `scossa` e copie in `src/motore/prova.js`; quando partono, in `src/motore/gioco.js`. In qualità Bassa le copie sono la metà.
+
 ## Domande aperte
 
 - [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
-- [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
+- [ ] Effetti visivi dei Nodus Resonans (viola). Quelli della Vis (gialla) sono fatti: vedi «Effetti visivi».
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
 - [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).

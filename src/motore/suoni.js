@@ -11,7 +11,7 @@ function pronti(c) {
     mani: crea(3.2, (d) => {
       const L = d.length;
       for (let k = 0; k < 260; k++) {
-        const passo = n / caso(3, 5.2), v = caso(0.35, 1) * (k < 8 ? 1.5 : 1), f = 2 * Math.PI * caso(750, 2300) / n, r = Math.exp(-1 / (n * caso(0.0022, 0.005))), a1 = 2 * r * Math.cos(f), a2 = -r * r, lungo = Math.floor(n * 0.02);
+        const passo = n / caso(3, 5.2), v = caso(0.35, 1) * (k < 8 ? 1.5 : 1), f = 2 * Math.PI * (k % 3 ? caso(800, 2300) : caso(2300, 4800)) / n, r = Math.exp(-1 / (n * caso(0.0022, 0.005))), a1 = 2 * r * Math.cos(f), a2 = -r * r, lungo = Math.floor(n * 0.02);
         for (let x = Math.random() * passo; x < L; x += passo * caso(0.9, 1.1)) {
           const da = Math.floor(x), eco = [0, Math.floor(n * caso(0.011, 0.03)), Math.floor(n * caso(0.032, 0.07))], forza = v * caso(0.7, 1); let y1 = 0, y2 = 0;
           for (let i = 0; i < lungo; i++) { const y = (i < n * 0.0025 ? Math.random() * 2 - 1 : 0) + a1 * y1 + a2 * y2; y2 = y1; y1 = y; const w = y * forza; d[(da + i) % L] += w; d[(da + eco[1] + i) % L] += w * 0.6; d[(da + eco[2] + i) % L] += w * 0.4; }
@@ -44,7 +44,7 @@ function kit(c, verso, t0, s = 1) {
   function metallo(f, { d = 0.5, t = 0, v = 0.4, parti = [1, 2.76, 5.4, 8.93] } = {}) { parti.forEach((k, i) => { if (f * k * s < 16000) tono(f * k, { d: d / (1 + i * 0.6), t, v: v / (1 + i * 0.9), att: 0.002 }); }); }
   const accordo = (l, o = {}) => l.forEach((f) => tono(f, o)), scala = (l, passo, o = {}) => l.forEach((f, i) => tono(f, { ...o, t: (o.t || 0) + i * passo }));
   // il pubblico comincia a battere le mani un po' alla volta e smette piano
-  const applausi = (v, d = 2.4, t = 0) => { const o = c.createBufferSource(), w = c.createBiquadFilter(), g = c.createGain(), x = t0 + t; o.buffer = m.mani; o.loop = true; o.playbackRate.value = caso(0.94, 1.06); w.type = 'lowpass'; w.frequency.value = 5200; w.Q.value = 0.4; g.gain.setValueAtTime(0, x); g.gain.linearRampToValueAtTime(v, x + Math.min(0.35, d * 0.25)); g.gain.setValueAtTime(v, x + d * 0.45); g.gain.setTargetAtTime(0, x + d * 0.45, d * 0.16); o.connect(w).connect(g).connect(verso); o.start(x, Math.random() * 3); o.stop(x + d + 0.1); };
+  const applausi = (v, d = 2.4, t = 0) => { const o = c.createBufferSource(), w = c.createBiquadFilter(), g = c.createGain(), x = t0 + t; o.buffer = m.mani; o.loop = true; o.playbackRate.value = caso(0.94, 1.06); w.type = 'lowpass'; w.frequency.value = 8000; w.Q.value = 0.4; g.gain.setValueAtTime(0, x); g.gain.linearRampToValueAtTime(v, x + Math.min(0.35, d * 0.25)); g.gain.setValueAtTime(v, x + d * 0.45); g.gain.setTargetAtTime(0, x + d * 0.45, d * 0.16); o.connect(w).connect(g).connect(verso); o.start(x, Math.random() * 3); o.stop(x + d + 0.1); };
   // folla che fa «oooh»: tante voci stonate dentro due risonanze della bocca. su: quanto sale
   const folla = (v, { d = 1.5, t = 0, su = 1.25, n = 9, bocca = [520, 980] } = {}) => {
     const x = t0 + t, g = c.createGain(); g.gain.setValueAtTime(0, x); g.gain.linearRampToValueAtTime(v, x + d * 0.22); g.gain.setValueAtTime(v, x + d * 0.45); g.gain.linearRampToValueAtTime(0, x + d); g.connect(verso);
@@ -73,52 +73,52 @@ export const SUONI = {
   scivolata: [0.57, (k) => { k.rumore(2600, { a: 700, d: 0.5, v: 0.5, q: 0.9, att: 0.05 }); k.tono(500, { a: 260, d: 0.4, v: 0.18, trema: 0.12, fr: 17 }); }],
   carica: [0.86, (k) => { for (let i = 0; i < 5; i++) k.tono(88 + i * 7, { a: 44, d: 0.12, t: i * 0.09, v: 0.8 }); k.rumore(260, { a: 1100, d: 0.5, v: 0.45, q: 0.9, att: 0.3 }); }],
   salto: [0.53, (k) => { k.rumore(500, { a: 2400, d: 0.34, v: 0.5, q: 0.8, att: 0.1 }); k.rumore(2600, { a: 500, d: 0.45, t: 0.32, v: 0.5, q: 0.7, att: 0.06 }); k.tono(240, { a: 620, d: 0.32, v: 0.25 }); }],
-  riavvolgi: [0.8, (k) => { k.tono(260, { a: 1900, d: 0.5, tipo: 'sawtooth', v: 0.2, taglio: 2600, trema: 0.25, fr: 27 }); k.rumore(900, { a: 4200, d: 0.5, v: 0.35, q: 2.5, att: 0.03 }); k.rumore(1200, { d: 0.04, t: 0.52, v: 0.8 }); }],
+  riavvolgi: [0.81, (k) => { k.tono(260, { a: 1900, d: 0.5, tipo: 'sawtooth', v: 0.2, taglio: 2600, trema: 0.25, fr: 27 }); k.rumore(900, { a: 4200, d: 0.5, v: 0.35, q: 2.5, att: 0.03 }); k.rumore(1200, { d: 0.04, t: 0.52, v: 0.8 }); }],
   // ---------- dadi ----------
   dado: [0.45, (k) => { k.rumore(caso(1500, 2700), { d: 0.03, q: 2.2, v: 0.9 }); k.tono(caso(380, 560), { d: 0.03, v: 0.35, tipo: 'triangle' }); }],
-  dadiFermi: [0.42, (k) => { for (const t of [0, 0.045, 0.1]) { k.rumore(caso(1100, 1700), { d: 0.045, t, q: 1.8, v: 0.8 - t * 3 }); k.tono(caso(230, 300), { a: 150, d: 0.05, t, v: 0.5, tipo: 'triangle' }); } }],
+  dadiFermi: [0.41, (k) => { for (const t of [0, 0.045, 0.1]) { k.rumore(caso(1100, 1700), { d: 0.045, t, q: 1.8, v: 0.8 - t * 3 }); k.tono(caso(230, 300), { a: 150, d: 0.05, t, v: 0.5, tipo: 'triangle' }); } }],
   critico: [0.37, (k) => { k.metallo(1318, { d: 0.6, v: 0.35 }); k.metallo(1976, { d: 0.7, t: 0.09, v: 0.35 }); }],
   // ---------- armi: il colpo che parte ----------
-  'arma-mastodonte': [0.32, (k) => { k.rumore(260, { a: 700, d: 0.16, v: 0.6, q: 1 }); k.tono(150, { a: 38, d: 0.42, v: 1 }); k.metallo(190, { d: 0.35, v: 0.25 }); }],
+  'arma-mastodonte': [0.31, (k) => { k.rumore(260, { a: 700, d: 0.16, v: 0.6, q: 1 }); k.tono(150, { a: 38, d: 0.42, v: 1 }); k.metallo(190, { d: 0.35, v: 0.25 }); }],
   'arma-lupo-rovente': [0.55, (k) => { for (const t of [0, 0.09]) { k.rumore(2800, { a: 900, d: 0.13, t, v: 0.6, q: 1.6 }); k.metallo(620, { d: 0.22, t, v: 0.22 }); } k.rumore(5200, { d: 0.42, t: 0.06, v: 0.18, q: 0.8, att: 0.05 }); }],
-  'arma-riavvolgitore': [0.44, (k) => { k.tono(1900, { a: 120, d: 0.2, tipo: 'sawtooth', v: 0.4, taglio: 4200 }); k.rumore(1800, { a: 300, d: 0.22, v: 0.8, q: 0.7 }); k.tono(85, { a: 45, d: 0.2, v: 0.7 }); }],
+  'arma-riavvolgitore': [0.45, (k) => { k.tono(1900, { a: 120, d: 0.2, tipo: 'sawtooth', v: 0.4, taglio: 4200 }); k.rumore(1800, { a: 300, d: 0.22, v: 0.8, q: 0.7 }); k.tono(85, { a: 45, d: 0.2, v: 0.7 }); }],
   'arma-vedova-di-seta': [0.56, (k) => { k.rumore(3000, { a: 7000, d: 0.16, v: 0.5, q: 3 }); k.tono(1200, { a: 420, d: 0.22, tipo: 'triangle', v: 0.35, trema: 0.06, fr: 38 }); k.metallo(1500, { d: 0.16, t: 0.13, v: 0.2 }); }],
   'arma-serra-viva': [0.32, (k) => { k.tono(320, { a: 780, d: 0.1, v: 0.6 }); k.rumore(1200, { d: 0.06, v: 0.5, q: 2 }); k.scala([1568, 1865, 2349], 0.06, { t: 0.08, d: 0.14, v: 0.12 }); }],
   'arma-lanterna-palude': [0.73, (k) => { k.rumore(900, { a: 1900, d: 0.36, v: 0.5, q: 1.1, att: 0.03 }); for (let i = 0; i < 6; i++) { const f = caso(260, 620); k.tono(f, { a: f * 1.9, d: 0.06, t: i * 0.05, v: 0.28 }); } }],
-  'arma-campana-di-schiuma': [0.48, (k) => { k.rumore(3400, { a: 1700, d: 0.42, v: 0.6, q: 0.6, att: 0.02 }); k.tono(180, { a: 110, d: 0.16, v: 0.4 }); }],
-  'arma-controcorrente': [0.62, (k) => { for (const t of [0, 0.07, 0.15]) k.rumore(4200, { a: 1400, d: 0.1, t, v: 0.55, q: 2 }); k.metallo(1050, { d: 0.3, t: 0.05, v: 0.2 }); }],
-  'arma-calcio': [0.56, (k) => { k.rumore(700, { a: 300, d: 0.12, v: 0.7 }); k.tono(170, { a: 75, d: 0.14, tipo: 'triangle', v: 0.8 }); }],
+  'arma-campana-di-schiuma': [0.47, (k) => { k.rumore(3400, { a: 1700, d: 0.42, v: 0.6, q: 0.6, att: 0.02 }); k.tono(180, { a: 110, d: 0.16, v: 0.4 }); }],
+  'arma-controcorrente': [0.61, (k) => { for (const t of [0, 0.07, 0.15]) k.rumore(4200, { a: 1400, d: 0.1, t, v: 0.55, q: 2 }); k.metallo(1050, { d: 0.3, t: 0.05, v: 0.2 }); }],
+  'arma-calcio': [0.55, (k) => { k.rumore(700, { a: 300, d: 0.12, v: 0.7 }); k.tono(170, { a: 75, d: 0.14, tipo: 'triangle', v: 0.8 }); }],
   // ---------- esito ----------
   colpito: [0.39, (k) => { k.tono(190, { a: 55, d: 0.2, v: 0.9 }); k.rumore(1300, { a: 380, d: 0.14, v: 0.7, q: 0.8 }); }],
   colpitoForte: [0.36, (k) => { k.tono(170, { a: 34, d: 0.42, v: 1 }); k.rumore(2200, { a: 280, d: 0.3, v: 0.8, q: 0.6 }); k.metallo(740, { d: 0.4, v: 0.22 }); }],
   parato: [0.23, (k) => { k.metallo(520, { d: 0.35, v: 0.4 }); k.rumore(3200, { d: 0.05, v: 0.4 }); }],
-  mancato: [1, (k) => { k.rumore(1500, { a: 500, d: 0.24, v: 0.6, q: 1.6, att: 0.06 }); }],
-  ko: [0.52, (k) => { k.tono(440, { a: 55, d: 0.75, tipo: 'sawtooth', v: 0.35, taglio: 1200 }); k.tono(82, { a: 36, d: 0.6, t: 0.42, v: 1 }); k.rumore(300, { a: 120, d: 0.35, t: 0.42, v: 0.6, q: 0.7 }); }],
+  mancato: [0.94, (k) => { k.rumore(1500, { a: 500, d: 0.24, v: 0.6, q: 1.6, att: 0.06 }); }],
+  ko: [0.51, (k) => { k.tono(440, { a: 55, d: 0.75, tipo: 'sawtooth', v: 0.35, taglio: 1200 }); k.tono(82, { a: 36, d: 0.6, t: 0.42, v: 1 }); k.rumore(300, { a: 120, d: 0.35, t: 0.42, v: 0.6, q: 0.7 }); }],
   rientro: [0.3, (k) => { k.scala([392, 523, 784], 0.08, { d: 0.24, tipo: 'triangle', v: 0.4 }); k.rumore(1500, { a: 4800, d: 0.36, v: 0.2, q: 2, att: 0.1 }); }],
   // ---------- coperture ----------
   crepaMetallo: [0.18, (k) => { k.metallo(280, { d: 0.32, v: 0.5 }); k.rumore(900, { a: 400, d: 0.14, v: 0.6 }); }],
-  rompeMetallo: [0.48, (k) => { k.tono(120, { a: 42, d: 0.35, v: 0.8 }); for (let i = 0; i < 5; i++) k.metallo(caso(220, 760), { d: 0.3, t: i * caso(0.05, 0.09), v: 0.3 }); k.rumore(1400, { a: 300, d: 0.5, v: 0.6, q: 0.6 }); }],
-  crepaPietra: [0.64, (k) => { k.rumore(620, { a: 240, d: 0.18, v: 0.9, q: 0.8 }); k.tono(130, { a: 65, d: 0.14, v: 0.6 }); }],
+  rompeMetallo: [0.5, (k) => { k.tono(120, { a: 42, d: 0.35, v: 0.8 }); for (let i = 0; i < 5; i++) k.metallo(caso(220, 760), { d: 0.3, t: i * caso(0.05, 0.09), v: 0.3 }); k.rumore(1400, { a: 300, d: 0.5, v: 0.6, q: 0.6 }); }],
+  crepaPietra: [0.62, (k) => { k.rumore(620, { a: 240, d: 0.18, v: 0.9, q: 0.8 }); k.tono(130, { a: 65, d: 0.14, v: 0.6 }); }],
   rompePietra: [0.54, (k) => { k.tono(95, { a: 34, d: 0.5, v: 1 }); for (let i = 0; i < 7; i++) k.rumore(caso(240, 900), { a: 180, d: 0.13, t: i * caso(0.04, 0.09), v: 0.65, q: 1 }); }],
-  crepaVetro: [0.48, (k) => { for (let i = 0; i < 4; i++) k.metallo(caso(2100, 3600), { d: 0.12, t: i * 0.035, v: 0.24 }); k.rumore(5200, { d: 0.05, v: 0.5 }); }],
-  rompeVetro: [0.68, (k) => { k.rumore(5200, { a: 2800, d: 0.34, v: 0.7, q: 0.7 }); for (let i = 0; i < 12; i++) k.metallo(caso(1900, 5200), { d: caso(0.12, 0.34), t: caso(0, 0.42), v: 0.17, parti: [1, 2.3] }); }],
+  crepaVetro: [0.49, (k) => { for (let i = 0; i < 4; i++) k.metallo(caso(2100, 3600), { d: 0.12, t: i * 0.035, v: 0.24 }); k.rumore(5200, { d: 0.05, v: 0.5 }); }],
+  rompeVetro: [0.72, (k) => { k.rumore(5200, { a: 2800, d: 0.34, v: 0.7, q: 0.7 }); for (let i = 0; i < 12; i++) k.metallo(caso(1900, 5200), { d: caso(0.12, 0.34), t: caso(0, 0.42), v: 0.17, parti: [1, 2.3] }); }],
   crepaFoglie: [1.2, (k) => { for (let i = 0; i < 5; i++) k.rumore(caso(2400, 4600), { d: 0.05, t: i * 0.035, v: 0.5, q: 1.5 }); }],
-  rompeFoglie: [0.84, (k) => { for (let i = 0; i < 11; i++) k.rumore(caso(1500, 5000), { d: 0.07, t: i * 0.04, v: 0.55, q: 1.4 }); k.tono(210, { a: 90, d: 0.2, v: 0.4 }); }],
-  crepaSchiuma: [1, (k) => { k.rumore(700, { a: 300, d: 0.16, v: 0.7, q: 0.9, att: 0.02 }); }],
-  rompeSchiuma: [0.93, (k) => { k.rumore(1200, { a: 260, d: 0.4, v: 0.8, q: 0.7, att: 0.02 }); for (let i = 0; i < 6; i++) { const f = caso(200, 460); k.tono(f, { a: f * 1.7, d: 0.05, t: 0.06 + i * 0.05, v: 0.3 }); } }],
+  rompeFoglie: [0.83, (k) => { for (let i = 0; i < 11; i++) k.rumore(caso(1500, 5000), { d: 0.07, t: i * 0.04, v: 0.55, q: 1.4 }); k.tono(210, { a: 90, d: 0.2, v: 0.4 }); }],
+  crepaSchiuma: [0.99, (k) => { k.rumore(700, { a: 300, d: 0.16, v: 0.7, q: 0.9, att: 0.02 }); }],
+  rompeSchiuma: [0.92, (k) => { k.rumore(1200, { a: 260, d: 0.4, v: 0.8, q: 0.7, att: 0.02 }); for (let i = 0; i < 6; i++) { const f = caso(200, 460); k.tono(f, { a: f * 1.7, d: 0.05, t: 0.06 + i * 0.05, v: 0.3 }); } }],
   // ---------- energia, stati, abilità ----------
   vis: [0.55, (k) => { k.tono(196, { a: 784, d: 0.42, tipo: 'sawtooth', v: 0.16, taglio: 1800, att: 0.08 }); k.scala([784, 988, 1175, 1568], 0.065, { d: 0.3, v: 0.2 }); }],
   abilita: [0.34, (k) => { k.scala([523, 784], 0.07, { d: 0.2, tipo: 'triangle', v: 0.4 }); k.rumore(1800, { a: 3600, d: 0.18, v: 0.2, q: 2, att: 0.04 }); }],
   nodus: [0.23, (k) => { k.metallo(660, { d: 0.9, v: 0.3, parti: [1, 1.5, 2.67, 4] }); k.tono(165, { a: 330, d: 0.7, v: 0.3, att: 0.15 }); }],
   guardia: [0.22, (k) => { k.metallo(330, { d: 0.3, v: 0.35 }); k.tono(150, { d: 0.12, v: 0.5 }); }],
   muro: [0.31, (k) => { k.tono(98, { a: 65, d: 0.5, v: 0.9 }); k.metallo(220, { d: 0.6, v: 0.35 }); k.rumore(420, { d: 0.16, v: 0.5 }); }],
-  radicato: [0.61, (k) => { for (let i = 0; i < 6; i++) k.rumore(caso(500, 1500), { d: 0.06, t: i * 0.04, v: 0.55, q: 2.4 }); k.tono(180, { a: 105, d: 0.32, tipo: 'triangle', v: 0.45, trema: 0.05, fr: 14 }); }],
+  radicato: [0.6, (k) => { for (let i = 0; i < 6; i++) k.rumore(caso(500, 1500), { d: 0.06, t: i * 0.04, v: 0.55, q: 2.4 }); k.tono(180, { a: 105, d: 0.32, tipo: 'triangle', v: 0.45, trema: 0.05, fr: 14 }); }],
   registrato: [0.38, (k) => { k.rumore(1300, { d: 0.035, v: 0.9 }); k.tono(1000, { d: 0.16, t: 0.08, v: 0.35 }); k.rumore(1300, { d: 0.035, t: 0.27, v: 0.7 }); }],
   cura: [0.47, (k) => { k.scala([523, 659, 784, 1047], 0.075, { d: 0.4, v: 0.26 }); }],
   libero: [0.32, (k) => { k.scala([494, 740], 0.08, { d: 0.22, tipo: 'triangle', v: 0.4 }); }],
   spento: [0.25, (k) => { k.tono(620, { a: 140, d: 0.34, tipo: 'triangle', v: 0.45 }); k.rumore(2200, { a: 600, d: 0.28, v: 0.25 }); }],
   crescono: [0.66, (k) => { for (let i = 0; i < 8; i++) k.rumore(1200 + i * 260, { d: 0.06, t: i * 0.045, v: 0.4, q: 2 }); k.scala([392, 494, 587, 784], 0.08, { d: 0.26, v: 0.2 }); }],
-  schiuma: [0.59, (k) => { k.rumore(2800, { a: 900, d: 0.55, v: 0.55, q: 0.6, att: 0.06 }); for (let i = 0; i < 7; i++) { const f = caso(240, 520); k.tono(f, { a: f * 1.8, d: 0.05, t: 0.1 + i * 0.06, v: 0.22 }); } }],
+  schiuma: [0.6, (k) => { k.rumore(2800, { a: 900, d: 0.55, v: 0.55, q: 0.6, att: 0.06 }); for (let i = 0; i < 7; i++) { const f = caso(240, 520); k.tono(f, { a: f * 1.8, d: 0.05, t: 0.1 + i * 0.06, v: 0.22 }); } }],
   vapore: [0.45, (k) => { k.rumore(4200, { a: 2000, d: 0.8, v: 0.45, q: 0.5, att: 0.15 }); k.scala([523, 659], 0.14, { d: 0.5, v: 0.18, t: 0.1 }); }],
   ologramma: [0.28, (k) => { k.tono(740, { a: 1480, d: 0.4, v: 0.25, trema: 0.03, fr: 31 }); k.tono(746, { a: 1470, d: 0.4, v: 0.25 }); k.rumore(6000, { d: 0.3, v: 0.12, q: 3, att: 0.1 }); }],
   scambio: [0.32, (k) => { k.tono(1480, { a: 370, d: 0.3, v: 0.3, trema: 0.04, fr: 33 }); k.tono(370, { a: 1480, d: 0.3, v: 0.3 }); }],
@@ -126,14 +126,14 @@ export const SUONI = {
   // ---------- pubblico e show ----------
   hype: [0.44, (k) => { k.scala([659, 831, 988], 0.055, { d: 0.18, tipo: 'triangle', v: 0.35 }); k.applausi(0.8, 1.5); }],
   azione: [0.67, (k) => { k.scala([523, 659, 784, 1047], 0.06, { d: 0.2, tipo: 'square', v: 0.2 }); }],
-  boato: [0.43, (k) => { k.folla(0.6); k.applausi(1.2, 3, 0.1); }],
+  boato: [0.45, (k) => { k.folla(0.6); k.applausi(1.2, 3, 0.1); }],
   sigla: [0.74, (k) => { k.scala([392, 392, 523], 0.13, { d: 0.17, tipo: 'sawtooth', v: 0.3, taglio: 2200 }); k.accordo([523, 659, 784], { t: 0.4, d: 0.75, tipo: 'sawtooth', v: 0.17, taglio: 2600 }); k.tono(131, { t: 0.4, d: 0.7, v: 0.5, tipo: 'triangle' }); k.rumore(6000, { t: 0.4, d: 0.5, v: 0.16, q: 0.5 }); }],
   fineRound: [0.38, (k) => { for (const t of [0, 0.3]) { k.metallo(784, { t, d: 0.7, v: 0.32 }); k.metallo(392, { t, d: 0.8, v: 0.25 }); } }],
   sponsor: [1.1, (k) => { k.rumore(400, { a: 5000, d: 0.35, v: 0.3, q: 1.4, att: 0.2 }); k.scala([523, 659, 784, 1047, 1319], 0.07, { t: 0.22, d: 0.22, tipo: 'square', v: 0.18 }); k.accordo([523, 784, 1047], { t: 0.6, d: 0.8, tipo: 'sawtooth', v: 0.14, taglio: 2800 }); }],
   buio: [0.43, (k) => { k.tono(330, { a: 36, d: 1, tipo: 'sawtooth', v: 0.4, taglio: 900 }); k.rumore(1500, { d: 0.05, v: 0.8 }); k.rumore(900, { a: 120, d: 0.8, v: 0.3 }); }],
   droni: [0.58, (k) => { for (const f of [142, 149, 213]) k.tono(f, { a: f * 0.8, d: 1, tipo: 'sawtooth', v: 0.2, taglio: 1100, att: 0.25, trema: 0.02, fr: 22 }); }],
   cassa: [0.35, (k) => { k.tono(140, { a: 60, d: 0.18, v: 0.9 }); k.metallo(300, { d: 0.22, v: 0.3 }); k.rumore(800, { d: 0.09, v: 0.5 }); }],
-  bibita: [0.72, (k) => { k.rumore(2500, { d: 0.04, v: 0.9 }); k.rumore(6500, { a: 4200, d: 0.6, t: 0.03, v: 0.4, q: 0.6 }); for (let i = 0; i < 5; i++) { const f = caso(500, 1100); k.tono(f, { a: f * 1.6, d: 0.04, t: 0.1 + i * 0.07, v: 0.2 }); } }],
+  bibita: [0.74, (k) => { k.rumore(2500, { d: 0.04, v: 0.9 }); k.rumore(6500, { a: 4200, d: 0.6, t: 0.03, v: 0.4, q: 0.6 }); for (let i = 0; i < 5; i++) { const f = caso(500, 1100); k.tono(f, { a: f * 1.6, d: 0.04, t: 0.1 + i * 0.07, v: 0.2 }); } }],
   premio: [0.32, (k) => { k.metallo(1047, { d: 0.5, v: 0.3 }); k.metallo(1397, { d: 0.8, t: 0.13, v: 0.32 }); }],
   vittoria: [0.6, (k) => { const l = { tipo: 'sawtooth', taglio: 2600 }; k.scala([523, 523, 523, 659], 0.14, { ...l, d: 0.17, v: 0.28 }); k.scala([784, 659], 0.2, { ...l, t: 0.6, d: 0.22, v: 0.28 }); k.accordo([523, 659, 784, 1047], { ...l, t: 1.02, d: 1.5, v: 0.15 }); k.tono(131, { t: 1.02, d: 1.4, tipo: 'triangle', v: 0.5 }); k.rumore(6500, { t: 1.02, d: 0.9, v: 0.16, q: 0.5 }); }],
   sconfitta: [0.41, (k) => { k.scala([440, 415, 392], 0.24, { d: 0.3, tipo: 'triangle', v: 0.45 }); k.tono(349, { t: 0.72, d: 0.95, tipo: 'triangle', v: 0.45, trema: 0.015, fr: 5 }); k.tono(87, { t: 0.72, d: 0.9, v: 0.4 }); }],
