@@ -234,9 +234,9 @@ Una volta per round, quando un nemico entra in un esagono adiacente, un campione
 
 #### Reazione e abilità: precisazioni (22 dicembre 2026, da confermare)
 
-Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Dove le schede non dicevano abbastanza ho scelto così:
+Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Confermati dall'utente il 22 dicembre 2026: chi reagisce e lo scambio automatico del doppione. Per il resto, dove le schede non dicevano abbastanza, ho scelto così:
 
-- **Chi reagisce:** solo chi ha un'arma da mischia (Okoro, Varek, Reel-9 con il calcio, Ren), non ancora attivato, a 1 livello di differenza al massimo.
+- **Chi reagisce (confermato):** solo chi ha un'arma da mischia (Okoro, Varek, Reel-9 con il calcio, Ren), non ancora attivato, a 1 livello di differenza al massimo.
 - **Quando:** a ogni passo di un Muovi o della Carica che entra in un esagono accanto, anche arrivando da un altro esagono accanto. Non la provocano spinte, trazioni e lo spostamento gratis di Ren. Balzo, Filo d'ascesa, Scivolata, Salto e Riavvolgi non la provocano, come da scheda.
 - **Come va:** il movimento si ferma e decide la squadra di chi può reagire. Se il bersaglio viene spostato, il suo movimento finisce lì; se no riprende. Chi lascia passare non viene più interpellato per quel movimento.
 - **Lame a pinna in Reazione:** niente spostamento gratis di Ren.
@@ -246,7 +246,7 @@ Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Dove le sch
 - **Muro di zanne:** vale per i colpi da più di 1 esagono; Okoro non protegge sé stesso.
 - **Registrazione:** toglie il dado anche al campione in mezzo che fa da copertura leggera.
 - **Siepi e blocchi di schiuma:** non si creano su Nodus e scale; sulle macerie sì. Il blocco è sia gradino sia copertura e non ferma mai la vista.
-- **Doppione:** gli alleati ci passano attraverso ma non si fermano; i nemici no. Lo scambio è automatico al primo attacco, anche se è una Reazione.
+- **Doppione:** gli alleati ci passano attraverso ma non si fermano; i nemici no. Lo scambio è automatico al primo attacco (confermato), anche se è una Reazione.
 - **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono.
 - **Da decidere:** in mischia non c'è mai una copertura in mezzo, quindi «la copertura perde 1 punto» (Carica) e «la copertura non dà dadi» (Fendente) oggi non hanno effetto.
 
