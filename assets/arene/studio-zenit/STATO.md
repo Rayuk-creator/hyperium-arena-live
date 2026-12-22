@@ -424,5 +424,9 @@ Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/
 
 | Pezzo | Stato |
 |---|---|
-| Drone-telecamera (8a) | Prompt pronto (22 dicembre 2026), da generare |
+| Drone-telecamera (8a) | Primo tentativo scartato, secondo prompt pronto (22 dicembre 2026), da generare |
 | Riflettore, tribune olografiche | Prompt da scrivere |
+
+### Drone-telecamera – primo tentativo (22 dicembre 2026, scartato)
+
+Pulito (32 × 32, sfondo trasparente senza alone, zero gialli, viola e rossi, ciano solo nell'obiettivo), ma la forma non va: una palla con due pannelli verticali ai lati, troppo simile a un'astronave di Guerre Stellari, e non si legge come telecamera. Le eliche viste di fronte sono diventate ali. Non salvato. Il secondo prompt chiede un corpo a scatola con paraluce e le eliche orizzontali sopra.

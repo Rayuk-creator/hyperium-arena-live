@@ -473,10 +473,12 @@ Vola intorno all'arena e riprende lo show. **Una sola direzione**, con l'obietti
 | Sfondo | **trasparente** |
 
 ```
-small flying broadcast camera drone seen from the front, wide flat dark gunmetal body, one big round camera lens in the center glowing cyan, two short arms with a flat gray propeller ring on the left and on the right, symmetrical, hovering in the air, no legs, no ground, no shadow, no text, no red, no yellow, no purple, HD-2D pixel art
+small flying television camera drone seen from the front, boxy rectangular dark gunmetal camera body wider than tall, big square lens hood around one large round glowing cyan lens, two thin flat horizontal propeller discs above the body, one at the top left and one at the top right, on short vertical posts, small antenna on top, symmetrical, hovering in the air, no ball shape, no side wings, no side panels, no legs, no ground, no shadow, no text, no red, no yellow, no purple, HD-2D pixel art
 ```
 
-**Controlli:** più largo che alto, simmetrico, intero e centrato; l'obiettivo si riconosce a grandezza vera; grigio scuro e un solo punto ciano; zero gialli, viola, rossi e arancioni; niente base né ombra; non somiglia a un insetto né al drone-lanterna.
+Secondo prompt: il primo («flat gray propeller ring on the left and on the right») ha dato una palla con due ali verticali, scartata perché troppo simile a un'astronave famosa.
+
+**Controlli:** corpo a scatola ed eliche orizzontali sopra, niente palla né ali ai lati; più largo che alto, simmetrico, intero e centrato; l'obiettivo si riconosce a grandezza vera; grigio scuro e un solo punto ciano; zero gialli, viola, rossi e arancioni; niente base né ombra; non somiglia a un insetto né al drone-lanterna.
 
 ### Prossimi pezzi
 
