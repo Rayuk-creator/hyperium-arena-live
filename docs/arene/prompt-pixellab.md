@@ -336,10 +336,34 @@ Flat rectangular texture of a holographic barrier panel on a futuristic TV game-
 
 **Controlli:** cornice intera sui 4 lati, spessa 2–3 pixel e uguale nelle varianti scelte; trama regolare e leggibile a grandezza vera; fondo nettamente più scuro delle linee, altrimenti il motore non può separarli; ciano, non verde (zone) né blu acceso (squadra A); nessun simbolo o testo; zero gialli, viola, rossi e arancioni. Si scelgono 2–4 varianti.
 
-**Risultato (22 dicembre 2026):** colori giusti, ma niente cornice e nido d'ape spezzato: pannello ricostruito con `tools/arene/ricostruisci_vetrata.py`, in attesa di approvazione (vedi STATO.md). Per trame geometriche regolari conviene lo script: PixelLab a questa misura non le tiene dritte.
+**Risultato (22 dicembre 2026):** colori giusti, ma niente cornice e nido d'ape spezzato: pannello ricostruito con `tools/arene/ricostruisci_vetrata.py`, approvato (4 intatte e una incrinata, vedi STATO.md). Per trame geometriche regolari conviene lo script: PixelLab a questa misura non le tiene dritte.
 
 **Rottura (deciso il 22 dicembre 2026):** resistenza 1, nessuno stato danneggiato; una faccia incrinata come lampo di circa 0,3 secondi, ricavata con lo stesso script.
 
+## Famiglia 4 – Maxischermo
+
+### 4a. Maxischermo – faccia (60 × 80)
+
+Muro indistruttibile che blocca passaggio e vista: deve leggersi come **pesante e pieno**, più alto di un campione (50–60 pixel), e non confondersi con la vetrata, che è bassa e trasparente. Un solo stato, niente danneggiato.
+
+**Misure (proposta del 22 dicembre 2026, da regolare con le prime prove nel motore):** 60 × 16 × 80, texture senza ridimensionare. Stessa faccia davanti e dietro, così lo schermo si vede da tutte e due le squadre; fianchi e sopra riusano i lati di metallo.
+
+**Chi fa cosa:** PixelLab disegna cornice, base e schermo **spento**; logo dello show, diretta e bagliore li anima il motore dentro il rettangolo dello schermo. Scelta la cella migliore, il rettangolo dello schermo si uniforma con uno script a un colore solo e a misura fissa.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **60 × 80** (3:4) |
+| No background | **spento** |
+| Immagine di stile | `coperture/riferimenti-stile/stile-maxischermo-60x80.png`, copiando solo **contorno e ombreggiatura** (non il dettaglio, non i colori) |
+| Immagini di riferimento | nessuna |
+
+```
+Flat rectangular texture of the front face of a tall heavy LED video wall on a futuristic TV game-show stage, viewed straight from the front, no perspective. Thick dark gunmetal steel frame along all four borders, filling the whole image, with big round bolts in the four corners. A large plain rectangular screen, switched off, flat very dark navy blue, fills most of the upper part. Below the screen a heavy steel base with a horizontal ventilation grille in the middle and one tiny dim cyan indicator light on each side. A thin dim cyan line around the screen. Solid opaque, no transparent areas. Flat even lighting, no cast shadows, no glare, no reflections, no background, no floor, no picture on the screen, no text, no letters, no logos, no icons, no hazard stripes, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** faccia piena 60 × 80, cornice sui 4 lati; schermo un solo rettangolo, vuoto e il più grande possibile (almeno 46 × 50); metallo neutro e più scuro del muretto; ciano piccolo e tenue; niente testo o immagini; zero gialli, viola, rossi e arancioni; parti trasparenti da riempire.
+
 ### Prossimi pezzi
 
-Dopo la vetrata: maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo il maxischermo: scala, insegna gigante, Nodus Resonans, decorazioni.
