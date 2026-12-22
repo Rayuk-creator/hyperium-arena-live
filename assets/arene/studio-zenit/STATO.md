@@ -522,7 +522,7 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Cursori controllati (22 dicembre 2026):** ognuno mosso in 5 punti dal minimo al massimo e misurato sullo schermo, in qualità alta e bassa: l'effetto cresce sempre nella direzione giusta e tornando al valore di partenza l'immagine è identica. Bagliore e sfocatura esistono solo in qualità alta: in bassa i loro cursori sono spenti e lo dicono.
 
-**Fluidità:** ottima su smartphone (detto dall'utente); tablet da provare.
+**Fluidità (detto dall'utente):** ottima su smartphone; sul tablet Lenovo fluido, con qualche piccolo scatto ogni tanto, «cosa da poco» (22 dicembre 2026; qualità Alta o Bassa non ancora detta). Galaxy Tab S2 da provare.
 
 ### Dadi e attacchi (22 dicembre 2026)
 
