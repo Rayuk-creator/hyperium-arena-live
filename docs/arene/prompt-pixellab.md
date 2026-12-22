@@ -462,7 +462,7 @@ Sprite senza effetto sul gioco: non devono sembrare obiettivi né campioni, quin
 
 ### 8a. Drone-telecamera (32 × 32)
 
-Vola intorno all'arena e riprende lo show. **Una sola direzione**, con l'obiettivo sempre verso chi guarda: il giocatore è il pubblico della diretta. Deve distinguersi dal drone-lanterna di Ilka Moor, che è un globo verde menta su base d'ottone: questo è largo e piatto, scuro, con un solo obiettivo ciano. Niente lucina rossa di registrazione (il rosso è della squadra B). Volo e ondeggiamento li fa il motore; dopo l'approvazione si decide se serve un'animazione delle eliche.
+Vola intorno all'arena e riprende lo show. **Una sola direzione**, con l'obiettivo sempre verso chi guarda: il giocatore è il pubblico della diretta. Deve distinguersi dal drone-lanterna di Ilka Moor, che è un globo verde menta su base d'ottone: questo è largo e piatto, scuro, con un solo obiettivo ciano. Niente lucina rossa di registrazione (il rosso è della squadra B). Volo e ondeggiamento li fa il motore; nessuna animazione delle eliche (deciso il 22 dicembre 2026).
 
 | Impostazione | Valore |
 |---|---|
@@ -476,7 +476,7 @@ Vola intorno all'arena e riprende lo show. **Una sola direzione**, con l'obietti
 small flying broadcast camera drone seen from the front, wide flat dark gunmetal body, one big round camera lens in the center glowing cyan, two short arms with a flat gray propeller ring on the left and on the right, symmetrical, hovering in the air, no legs, no ground, no shadow, no text, no red, no yellow, no purple, HD-2D pixel art
 ```
 
-**Risultato (22 dicembre 2026):** primo tentativo scartato (palla con due ali verticali, troppo simile a un'astronave famosa); il secondo, con lo stesso prompt, è buono e in attesa di approvazione: vedi STATO.md. Prompt di riserva, non usato:
+**Risultato (22 dicembre 2026):** primo tentativo scartato (palla con due ali verticali, troppo simile a un'astronave famosa); il secondo, con lo stesso prompt, è approvato: vedi STATO.md. Prompt di riserva, non usato:
 
 ```
 small flying television camera drone seen from the front, boxy rectangular dark gunmetal camera body wider than tall, big square lens hood around one large round glowing cyan lens, two thin flat horizontal propeller discs above the body, one at the top left and one at the top right, on short vertical posts, small antenna on top, symmetrical, hovering in the air, no ball shape, no side wings, no side panels, no legs, no ground, no shadow, no text, no red, no yellow, no purple, HD-2D pixel art
