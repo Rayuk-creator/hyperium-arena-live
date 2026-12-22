@@ -367,13 +367,13 @@ Anteprima: [`scala/anteprima.png`](scala/anteprima.png). Comando usato:
 
 ## Insegna gigante
 
-### Insegna, faccia con ZENIT in verticale (22 dicembre 2026, rifinita, in attesa di approvazione)
+### Insegna, faccia con ZENIT in verticale (22 dicembre 2026, approvato: 1 su 4, rifinita)
 
 Prompt 6a, primo tentativo. Uscita 80 × 192, 4 celle 40 × 96; foglio in `insegna/sorgenti/insegna-foglio-pixellab.png`. In tutte e 4 i 5 riquadri sono giusti: vuoti, uguali, passo 17. Zero gialli, viola, rossi.
 
 | Cella | Esito |
 |---|---|
-| 2-1 | **Proposta:** cornice intera, 37 × 93, nessun buco |
+| 2-1 | **Approvata**, `insegna-2-1.png`: cornice intera, 37 × 93, nessun buco |
 | 1-2 | Riserva: pulita ma più piccola (31 × 88), cornice sottile, 1 pixel bucato |
 | 1-1 | Scartata: traverse in parte trasparenti |
 | 2-2 | Scartata: cornice spezzata e trasparente |
@@ -382,10 +382,14 @@ Prompt 6a, primo tentativo. Uscita 80 × 192, 4 celle 40 × 96; foglio in `inseg
 
 **Regola per il motore:** faccia **36 × 93** a grandezza vera (non 96: PixelLab ha lasciato un margine), appesa a 1 pixel dal bordo alto della parete. Il colore `#3ee0d0` c'è solo nelle lettere ed è la maschera per accensione, sfarfallio e bagliore. Basta una faccia: le 3 scritte di un'insegna sono uguali.
 
-Anteprima: [`insegna/anteprima.png`](insegna/anteprima.png). Comando per salvare dopo l'approvazione:
+Anteprima: [`insegna/anteprima.png`](insegna/anteprima.png). Comando usato:
 
 `python3 tools/arene/rifinisci_insegna.py assets/arene/studio-zenit/insegna/sorgenti/insegna-foglio-pixellab.png assets/arene/studio-zenit/insegna/insegna 2-1`
 
+## Nodus Resonans
+
+Prompt 7a (cristallo fermo) e 7b (attesa) di `prompt-pixellab.md` pronti (22 dicembre 2026), **da generare**: oggetto 48 × 48, una direzione.
+
 ## Altre famiglie
 
-Nodus Resonans e decorazioni: prompt da scrivere.
+Decorazioni: prompt da scrivere.

@@ -418,8 +418,40 @@ Flat rectangular texture of the front face of a tall narrow vertical sign box on
 
 **Controlli:** faccia piena 40 × 96, cornice sui 4 lati; 5 riquadri uguali e vuoti, larghi almeno 26 e alti almeno 14 (se numero o passo sono sbagliati li regolarizza lo script); metallo neutro; niente scritte; zero gialli, viola, rossi e arancioni; parti trasparenti da riempire.
 
-**Risultato (22 dicembre 2026):** 4 varianti, proposta la 2-1 (36 × 93 dopo la rifinitura) con `tools/arene/rifinisci_insegna.py`, in attesa di approvazione: vedi STATO.md.
+**Risultato (22 dicembre 2026):** 4 varianti, approvata la 2-1 (36 × 93 dopo la rifinitura con `tools/arene/rifinisci_insegna.py`): vedi STATO.md.
+
+## Famiglia 7 – Nodus Resonans
+
+Sprite girato verso la telecamera, come i campioni. È l'unica cosa viola dell'arena: deve saltare all'occhio. Il cristallo è quasi uguale da ogni lato, quindi basta **una direzione**, come il drone-lanterna.
+
+**Campione e cristallo nello stesso esagono:** il Vis in più si prende finendo l'attivazione sul Nodus, quindi il campione ci sta sopra. Proposta del 22 dicembre 2026, da confermare: con l'esagono libero il cristallo fluttua al centro; quando arriva un campione il motore lo alza sopra la sua testa.
+
+**Chi fa cosa:** PixelLab disegna il cristallo e il battito della luce; il motore aggiunge il su e giù, l'anello viola a terra, il bagliore e l'effetto quando dà il Vis. Niente ombra e niente base nel disegno.
+
+### 7a. Cristallo fermo (48 × 48)
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **oggetto a una direzione**, come il drone-lanterna |
+| Misura | **48 × 48** |
+| Vista | **low top-down** |
+| Contorno, ombreggiatura, dettaglio | scuro, media, alto (come i campioni) |
+| Sfondo | **trasparente** |
+
+```
+single tall floating crystal, elongated hexagonal gem pointed at the top and at the bottom, sharp clean facets, deep violet body with bright lilac edges and a glowing pale lilac core, three tiny violet crystal shards floating close around its lower half, floating in the air, no base, no stand, no ground, no shadow, HD-2D pixel art
+```
+
+**Controlli:** cristallo intero, centrato, dritto, alto circa 36–44 pixel e largo 16–24, con un margine vuoto intorno; sfondo trasparente senza alone; solo viola e lilla (riferimenti `#a23bff`, `#c77dff`, `#f0dcff`), niente rosa acceso, blu, ciano o giallo; niente base né ombra; si riconosce anche a grandezza vera sopra tetto dell'insegna e pista.
+
+### 7b. Attesa (6 frame), dopo l'approvazione del cristallo
+
+```
+the crystal floats in place, its inner light slowly pulses brighter and then dimmer, the three small shards drift slightly around it, the crystal does not rotate, does not move and does not change shape, seamless loop, keeps original colors
+```
+
+**Controlli:** stessa forma e stessa posizione in ogni frame (il su e giù lo fa il motore); ultimo frame vicino al primo, così il ciclo non scatta; nessun colore nuovo.
 
 ### Prossimi pezzi
 
-Dopo l'insegna gigante: Nodus Resonans, decorazioni.
+Dopo il Nodus Resonans: decorazioni (drone-telecamera, riflettore, tribune olografiche).
