@@ -300,6 +300,18 @@ Flat rectangular texture of the front face of a futuristic drink vending machine
 
 **Controlli:** faccia piena 40 × 60 (0 pixel trasparenti; se la cornice esce trasparente come nel muretto, si riempie); corpo bianco ma non abbagliante (luminosità media indicativamente 110–150, la più chiara delle coperture va bene ma non deve sembrare una luce); lattine solo argento o grigie; pannello ciano piccolo e tenue; zero gialli e viola, niente rossi e arancioni; leggibile a 36 × 54. Poi il danneggiato con il metodo del trapianto.
 
+**Risultato (22 dicembre 2026): approvati 4 su 16 al primo tentativo** (uscita 256 × 256 con celle 64 × 64, distributore al centro): vedi STATO.md.
+
+### 3h. Distributore – davanti danneggiato (40 × 60)
+
+Stesse impostazioni del 3g, più **immagine di riferimento** `coperture/distributore/distributore-1-2.png` (una sola). Poi i danni si trapiantano sull'intatto 1-2 (script da adattare: i colori di destinazione sono il bianco del corpo e il vetro scuro, non una piastra sola). Resistenza 3: intatto a 3, danneggiato a 2 e 1.
+
+```
+Flat rectangular texture of the front face of a battered futuristic drink vending machine on a TV game-show stage, viewed straight from the front, no perspective. The same machine as the reference image: glossy white plastic body filling the whole image, a large dark glass window with three rows of plain silver drink cans, a narrow cyan display panel with small buttons on the right side, a dark dispensing slot near the bottom. Now damaged in a fight: the glass window cracked with white spiderweb cracks and one bullet hole, a few small dark bullet holes and dents in the white body, grey scuffs and scratches, the display panel cracked and dimmer. Solid opaque, no transparent areas. The damage stays inside the face, the outer shape of the machine does not change. Flat even lighting, no cast shadows, no background, no floor, no see-through holes, no text, no logos, no fire, no smoke, no sparks, no spilled drinks, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** quelli del muretto danneggiato; in più crepe del vetro ben visibili a 36 × 54 e danni anche sul corpo bianco, non solo sul vetro.
+
 ### Prossimi pezzi
 
-Dopo il distributore: vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo il distributore danneggiato: vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.

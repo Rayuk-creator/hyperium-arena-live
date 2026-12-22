@@ -199,7 +199,8 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Cassa, lato e coperchio danneggiati | **OK** (4 lati e 4 coperchi, danni trapiantati sull'intatto) |
 | Muretto, davanti intatto | **OK** (secondo tentativo, 4 scelti, cornice e giunture riempite) |
 | Muretto, davanti danneggiato | **OK** (4, danni trapiantati sull'intatto 3-1) |
-| Distributore | Da fare |
+| Distributore, davanti intatto | **OK** (4 su 16, primo tentativo) |
+| Distributore, davanti danneggiato | Da fare (prompt 3h) |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
@@ -279,6 +280,19 @@ Scelte le celle con danni su tutte e tre le piastre; scartate 2-1 e 4-3 (una o d
 | `muretto-danneggiato-4-2.png` | Buchi, crepa a stella al centro, due buchi grandi a destra | 99 |
 
 0 pixel trasparenti, zero gialli, viola, rossi. Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (righe: intatti, danneggiati; ognuna a 64 × 40 e a 56 × 35). **Regola per il motore:** resistenza 5 → facce intatte; da 4 a 1 → danneggiate; a 0 macerie (riga 4).
+
+### Distributore, davanti intatto (22 dicembre 2026, approvato: 4 su 16, primo tentativo)
+
+Prompt 3g di `prompt-pixellab.md`, 40 × 60, stile `stile-distributore-davanti-40x60.png` con solo contorno e ombreggiatura. Uscita **256 × 256 con celle 64 × 64**: il distributore (40 × 60) sta al centro di ogni cella, da x 12 a 51 e da y 2 a 61; ritagliato così. Facce piene tranne i 2 angoli in alto arrotondati (riempiti con il colore dei pixel vicini, così la faccia è un rettangolo come il lato della scatola); scartata 1-4 (cornice trasparente). Zero gialli, viola, rossi e arancioni; lattine argento, ciano solo su schermo e mensole; luminosità media 115–132. Scartati gli schermi grandi e accesissimi (1-1, 2-1, 4-2), riserva la 3-2 (quasi uguale alla 4-4).
+
+| File | Cosa si vede |
+|---|---|
+| `distributore-1-2.png` | Il più semplice, schermo ciano medio |
+| `distributore-2-3.png` | Led ciano sotto le mensole, schermo piccolo |
+| `distributore-3-3.png` | Led sotto le mensole, schermo a righe |
+| `distributore-4-4.png` | Pannello con fessure in più, linea di divisione sul corpo, schermo tenue |
+
+Cella 1-2 com'era uscita (per il trapianto dei danni): `coperture/distributore/sorgenti/distributore-1-2-pixellab.png`. Anteprima: [`coperture/distributore/anteprima.png`](coperture/distributore/anteprima.png) (ogni faccia a 40 × 60 e a 36 × 54).
 
 ## Altre famiglie
 
