@@ -7,7 +7,8 @@ const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
 
 // ---------- valori da regolare insieme ----------
-const BASE = { l1: 1.15, l2: 1.32, l3: 1.52, coperchio: 1.25, ombra: 0.5, led: 0.6, bagliore: 0.7, sfocatura: 0.45, inclina: 40 };
+// scelti dall'utente il 22 dicembre 2026 dopo la prova su smartphone e tablet
+const BASE = { l1: 1.28, l2: 1.74, l3: 1.6, coperchio: 1.25, ombra: 0.34, led: 0.6, bagliore: 0.9, sfocatura: 0.85, inclina: 56 };
 const VOCI = [['l1', 'Luminosità livello 1', 1, 2, 0.01], ['l2', 'Luminosità livello 2', 1, 2.2, 0.01], ['l3', 'Luminosità livello 3', 1, 2.4, 0.01],
   ['coperchio', 'Coperchio delle casse', 1, 2, 0.01], ['ombra', 'Luce nelle ombre', 0.2, 0.9, 0.01], ['led', 'LED del pavimento', 0, 2, 0.05],
   ['bagliore', 'Bagliore', 0, 2, 0.05], ['sfocatura', 'Sfocatura in alto e in basso', 0, 1, 0.05], ['inclina', 'Inclinazione telecamera (gradi)', 25, 65, 1]];
@@ -160,8 +161,7 @@ function monta(mappa) {
 }
 
 // ---------- sprite girati verso la telecamera ----------
-// Il cartello resta verticale (così passa davanti e dietro agli oggetti nel punto giusto) ed è allungato di 1/cos(inclinazione),
-// quindi sullo schermo il disegno mantiene le sue proporzioni vere.
+// Forma sullo schermo e profondità: vedi VERT_SPRITE in materiali.js. La scala 1/cos(inclinazione) serve per la profondità.
 function creaSprite(materiale, w, h, piede, avanti = 9, inArena = false) {
   const g = new THREE.Group(), geo = new THREE.PlaneGeometry(w, h).translate(0, piede - h / 2, 0), m = new THREE.Mesh(geo, materiale);
   g.add(m); (inArena ? gruppo : scena).add(g); const s = { gruppo: g, m, geo, w, h, avanti: avanti ?? 9, arena: inArena, alza: 0 }; sprite.push(s); return s;
@@ -274,7 +274,7 @@ function muoviCampione(dt, t) {
   const az = vista.az, destra = k.dir[0] * Math.cos(az) - k.dir[1] * Math.sin(az), verso = k.dir[0] * Math.sin(az) + k.dir[1] * Math.cos(az);
   const j = (Math.round(Math.atan2(destra, verso) / (Math.PI / 4) + 1e-4) + 8) % 8, lista = k.info[anim][j], i = lista[Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length], chiave = j * 100 + i;
   if (chiave !== k.ultimo) { fotogramma(k.s, i, j, foglioInfo.colonne, 8); k.ultimo = chiave; if (st.qualita === 'alta' || k.via.length) render.shadowMap.needsUpdate = true; }
-  k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1 / cosI(); k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
+  k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1.2; k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
   k.luce += (luceIn(k.pos) - k.luce) * Math.min(1, dt * 10); k.m.uniforms.luce.value.setScalar(Math.pow(val.ombra + (1.06 - val.ombra) * k.luce, 1));
 }
 

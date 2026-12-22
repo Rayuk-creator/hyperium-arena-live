@@ -509,4 +509,6 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Da PC:** mouse (clic muove, trascina sposta, tasto destro gira, rotella zoom verso il puntatore, esagono evidenziato con dati e costo) e tastiera (elenco nel pannello «Regola»). `python3 tools/motore/file_unico.py USCITA.html` fa la prova in un solo file, che si apre con un doppio clic senza internet; non si salva nel repository, si rigenera.
 
-**Ancora da scegliere:** i valori definitivi di luci e livelli (pannello «Regola», «Copia i valori») e la fluidità sui dispositivi veri.
+**Valori scelti (22 dicembre 2026, dopo la prova su smartphone e tablet), ora di partenza nel motore:** livello 1 ×1,28, livello 2 ×1,74, livello 3 ×1,60, coperchio delle casse ×1,25, luce nelle ombre 0,34, LED del pavimento 0,6, bagliore 0,9, sfocatura 0,85, telecamera inclinata di 56°.
+
+**Da confermare:** con questi valori il livello 3 è più scuro del livello 2 (luminosità sullo schermo: 63, 83, 130, 103 dal livello 0 al 3), contro la regola «più è alto, più è chiaro». Proposta: livello 3 a ×2,10 (137).

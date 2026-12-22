@@ -48,6 +48,11 @@ export function materialeArena(tex, uni) {
 }
 
 const VERT = 'varying vec2 vUv; varying vec3 vMondo; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vMondo=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+// Cartello: disegnato dritto e a proporzioni vere sullo schermo in ogni punto dell'inquadratura,
+// ma con la profondità di un cartello verticale, così passa davanti e dietro agli oggetti nel punto giusto
+const VERT_SPRITE = `varying vec2 vUv; varying vec3 vMondo; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vMondo=w.xyz;
+  vec3 su=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]), p=modelMatrix[3].xyz+modelMatrix[0].xyz*position.x+su*position.y;
+  vec4 v=projectionMatrix*viewMatrix*w; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); gl_Position.z=v.z/v.w*gl_Position.w; }`;
 const FINE = '\n#include <colorspace_fragment>\n';
 const base = (o) => new THREE.ShaderMaterial({ vertexShader: VERT, ...o });
 export function textura(img) {
@@ -55,12 +60,12 @@ export function textura(img) {
 }
 
 // Sprite: colore del disegno per la luce del punto in cui sta; contorni netti
-export const materialeSprite = (tex, w, h, extra = {}) => base({
+export const materialeSprite = (tex, w, h, extra = {}) => base({ vertexShader: VERT_SPRITE,
   uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, luce: { value: new THREE.Color(1, 1, 1) } },
   fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 luce; varying vec2 vUv; ${NITIDO}
     void main(){ vec4 c=texture2D(map,nitido(vUv,mis)); if(c.a<.5) discard; gl_FragColor=vec4(c.rgb/c.a*luce,1.); ${FINE} }`, side: THREE.DoubleSide, ...extra });
 // Sagoma del campione dietro un ostacolo
-export const materialeSagoma = (tex, w, h, colore) => base({
+export const materialeSagoma = (tex, w, h, colore) => base({ vertexShader: VERT_SPRITE,
   uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, colore: { value: new THREE.Color(colore) } }, transparent: true, depthWrite: false, depthFunc: THREE.GreaterDepth, side: THREE.DoubleSide,
   fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 colore; varying vec2 vUv; ${NITIDO}
     void main(){ if(texture2D(map,nitido(vUv,mis)).a<.5) discard; gl_FragColor=vec4(colore,.42); ${FINE} }` });
@@ -85,7 +90,7 @@ export const materialeVetrata = (tex, uni) => base({
       gl_FragColor=vec4(k,mix(min(1.,c.a*ret+riga*.12),1.,cornice)); ${FINE} }` });
 
 // Pubblico delle tribune: ologramma con righe, sfarfallio e salti; prende il colore della squadra che segna
-export const materialePubblico = (tex, fila, uni) => base({
+export const materialePubblico = (tex, fila, uni) => base({ vertexShader: VERT_SPRITE,
   uniforms: { map: { value: tex }, fila: { value: fila }, ...uni }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
   fragmentShader: `uniform sampler2D map; uniform float uTempo, fila, uFesta, uVelo; uniform vec3 uSquadra; varying vec2 vUv; varying vec3 vMondo;
     void main(){ vec2 p=floor(vec2(vUv.x,1.-vUv.y)*96.); float f=floor(uTempo*(4.+uFesta*5.))+fila*3.;

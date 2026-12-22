@@ -21,7 +21,7 @@ Decisioni del 21 dicembre 2026:
 | Vis | giallo | **Riservato:** niente giallo nelle texture dell'arena |
 | Nodus Resonans | viola | **Riservato:** niente viola nelle texture dell'arena |
 
-**Schiarimento per livello (deciso il 21 dicembre 2026):** le texture del terreno escono da PixelLab tutte con la stessa luminosità (media circa 55–68 su 255), qualunque sia il livello. Il motore moltiplica il colore della faccia superiore per un fattore che cresce con il livello: proposta di partenza ×1,00 (livello 0), ×1,15 (livello 1), ×1,32 (livello 2), ×1,52 (livello 3), da regolare con le prime prove. Così la regola «più è alto, più è chiaro» è uguale in tutta l'arena e non dipende da quanto PixelLab rispetta il colore chiesto. I LED ciano si schiariscono insieme al resto: se al livello 3 risultano troppo accesi, il motore li può escludere usando una maschera dei pixel ciano.
+**Schiarimento per livello (deciso il 21 dicembre 2026):** le texture del terreno escono da PixelLab tutte con la stessa luminosità (media circa 55–68 su 255), qualunque sia il livello. Il motore moltiplica il colore della faccia superiore per un fattore che cresce con il livello: valori scelti il 22 dicembre 2026 dopo la prova nel motore: ×1,00 (livello 0), ×1,28 (livello 1), ×1,74 (livello 2), ×1,60 (livello 3, da confermare: è sotto il livello 2). Così la regola «più è alto, più è chiaro» è uguale in tutta l'arena e non dipende da quanto PixelLab rispetta il colore chiesto. I LED ciano si schiariscono insieme al resto: se al livello 3 risultano troppo accesi, il motore li può escludere usando una maschera dei pixel ciano.
 
 Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un Nodus o un'abilità tecnomagica non si devono confondere con una decorazione.
 
@@ -128,4 +128,4 @@ Le macerie sono una texture esagonale come il terreno (faccia superiore dell'esa
 
 ## Prossimo passo
 
-La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). La prima prova nel motore è pronta (`index.html`, sezione «Prova nel motore» di STATO.md): misure, scritta ZENIT e distributore sono decisi, restano da scegliere i valori delle luci.
+La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). La prima prova nel motore è pronta (`index.html`, sezione «Prova nel motore» di STATO.md): misure, scritta ZENIT e distributore sono decisi, i valori delle luci sono scelti; resta da confermare il livello 3.
