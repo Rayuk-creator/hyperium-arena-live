@@ -200,7 +200,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Muretto, davanti intatto | **OK** (secondo tentativo, 4 scelti, cornice e giunture riempite) |
 | Muretto, davanti danneggiato | **OK** (4, danni trapiantati sull'intatto 3-1) |
 | Distributore, davanti intatto | **OK** (4 su 16, primo tentativo) |
-| Distributore, davanti danneggiato | Da fare (prompt 3h) |
+| Distributore, davanti danneggiato | **In attesa di approvazione:** foglio PixelLab in `coperture/distributore/sorgenti/`, 8 candidati trapiantati, proposti 1-1, 2-3, 3-4, 4-3 |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt da scrivere |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
@@ -293,6 +293,16 @@ Prompt 3g di `prompt-pixellab.md`, 40 × 60, stile `stile-distributore-davanti-4
 | `distributore-4-4.png` | Pannello con fessure in più, linea di divisione sul corpo, schermo tenue |
 
 Cella 1-2 com'era uscita (per il trapianto dei danni): `coperture/distributore/sorgenti/distributore-1-2-pixellab.png`. Anteprima: [`coperture/distributore/anteprima.png`](coperture/distributore/anteprima.png) (ogni faccia a 40 × 60 e a 36 × 54).
+
+### Distributore, davanti danneggiato (22 dicembre 2026, in attesa di approvazione)
+
+Prompt 3h, riferimento `distributore-1-2.png`. Uscita **160 × 256 con celle 40 × 64**, salvata in `coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png`. PixelLab ha lasciato **trasparente tutto il corpo bianco** (nessun danno sul corpo) e ha disegnato vetrina e fessura più grandi che nell'intatto (vetrina 29 × 44 invece di 27 × 39). Danni sul vetro buoni: crepe a ragnatela, fori, crepe a stella; graffi sulla fessura; schermo non danneggiato.
+
+Trapianto con `tools/arene/trapianta_danni_distributore.py` (nuovo): riferimento pulito = mediana delle 16 celle, danno = differenza dalla mediana, riportato nella vetrina e nella fessura dell'intatto `distributore-1-2.png` ridimensionando a «pixel più vicino». Con `--fori` aggiunge 2–3 fori di proiettile 3 × 3 sul corpo bianco (disegnati dallo script: scuro `#1c2128`, anello `#606870`, graffi chiari `#aab0b6`), in posti fissi lontani dai bordi. Candidati provati: 1-1, 1-2, 1-4, 2-3, 3-1, 3-4, 4-2, 4-3 (0 pixel trasparenti, zero gialli, viola, rossi, luminosità 118–127). Proposti: **1-1** (stella media), **2-3** (ragnatela su tutto il vetro), **3-4** (stella in alto a destra), **4-3** (due fori con crepe). Comando per salvarli:
+
+`python3 tools/arene/trapianta_danni_distributore.py assets/arene/studio-zenit/coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png assets/arene/studio-zenit/coperture/distributore/distributore-1-2.png assets/arene/studio-zenit/coperture/distributore/distributore-danneggiato 1-1 2-3 3-4 4-3 --fori`
+
+(attenzione: i fori sul corpo dipendono dall'ordine delle celle nel comando).
 
 ## Altre famiglie
 
