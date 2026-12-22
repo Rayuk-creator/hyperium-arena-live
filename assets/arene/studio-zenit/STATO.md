@@ -345,7 +345,25 @@ Anteprima: [`maxischermo/anteprima.png`](maxischermo/anteprima.png). Comando usa
 
 ## Scala
 
-Prompt 5a di `prompt-pixellab.md` pronto (22 dicembre 2026), **da generare**: 40 × 64, stile `coperture/riferimenti-stile/stile-scala-40x64.png` (`lato-1-1.png` ingrandito a pixel più vicino). Nel motore 32 × 64 a grandezza vera, togliendo 8 colonne al centro.
+### Scala, faccia (22 dicembre 2026, rifinita, in attesa di approvazione)
+
+Prompt 5a, primo tentativo. Uscita 160 × 256, 16 celle 40 × 64; foglio in `scala/sorgenti/scala-foglio-pixellab.png`. Scala larga 24 (30 con le staffe), montanti dritti e pieni; zero gialli e viola, un po' di ruggine. Due differenze dal prompt: pannello di fondo trasparente (previsto) e **7 pioli ogni 9 pixel** invece di 8 ogni 8.
+
+| Cella | Esito |
+|---|---|
+| 1-2 | **Proposta:** la più pulita, con 4 staffe |
+| 3-1 | **Proposta:** senza staffe |
+| 3-2 | Riserva: tolto il contorno scuro è quasi uguale alla 3-1, pioli più chiari |
+| 1-1, 1-3, 2-1, 2-2, 2-3 | Come la 1-2, ma con ruggine, graffi o pioli rovinati |
+| 1-4 | Pioli scuri, si legge peggio |
+| 4-2 | Come la 3-1, ma primo piolo più sottile |
+| 2-4, 3-3, 3-4, 4-1, 4-3, 4-4 | Scartate: montanti bucati o sottili, ruggine, resti scuri |
+
+**Rifinitura** con `tools/arene/rifinisci_scala.py`: 32 colonne centrali della cella (nessuna colonna tolta, nessun ridimensionamento), pioli di PixelLab rimessi a passo regolare (8, uno ogni 8 pixel: 4 per livello), pannello scuro pieno con bordo, ombra di contatto sotto i pioli, ruggine in grigio. 0 pixel trasparenti.
+
+Anteprima: [`scala/anteprima.png`](scala/anteprima.png). Comando per salvare dopo l'approvazione:
+
+`python3 tools/arene/rifinisci_scala.py assets/arene/studio-zenit/scala/sorgenti/scala-foglio-pixellab.png assets/arene/studio-zenit/scala/scala 1-2 3-1`
 
 ## Altre famiglie
 
