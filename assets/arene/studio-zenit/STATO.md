@@ -424,9 +424,15 @@ Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/
 
 | Pezzo | Stato |
 |---|---|
-| Drone-telecamera (8a) | Primo tentativo scartato, secondo prompt pronto (22 dicembre 2026), da generare |
+| Drone-telecamera (8a) | Secondo tentativo controllato, **in attesa di approvazione** |
 | Riflettore, tribune olografiche | Prompt da scrivere |
 
 ### Drone-telecamera – primo tentativo (22 dicembre 2026, scartato)
 
-Pulito (32 × 32, sfondo trasparente senza alone, zero gialli, viola e rossi, ciano solo nell'obiettivo), ma la forma non va: una palla con due pannelli verticali ai lati, troppo simile a un'astronave di Guerre Stellari, e non si legge come telecamera. Le eliche viste di fronte sono diventate ali. Non salvato. Il secondo prompt chiede un corpo a scatola con paraluce e le eliche orizzontali sopra.
+Pulito (32 × 32, sfondo trasparente senza alone, zero gialli, viola e rossi, ciano solo nell'obiettivo), ma la forma non va: una palla con due pannelli verticali ai lati, troppo simile a un'astronave di Guerre Stellari, e non si legge come telecamera. Le eliche viste di fronte sono diventate ali. Non salvato.
+
+### Drone-telecamera – secondo tentativo (22 dicembre 2026, in attesa di approvazione)
+
+Fatto con lo stesso prompt del primo (il prompt di riserva, a scatola, non è servito). In `decorazioni/drone-telecamera/`, com'è uscito da PixelLab: 32 × 32, largo 32 e alto 19 (x 0–31, y 7–25), quindi tocca i bordi a destra e a sinistra: nel gioco va usato senza ritagliarlo. Corpo grigio-azzurro scuro, due eliche grigio chiaro in alto ai lati, obiettivo ciano sotto, due piccoli pattini (non chiesti, vanno bene). Sagoma simmetrica tranne 2 pixel, sfondo trasparente senza alone, zero gialli, viola, rossi e arancioni. Si distingue subito dal drone-lanterna.
+
+Anteprima: [`decorazioni/drone-telecamera/anteprima.png`](decorazioni/drone-telecamera/anteprima.png).

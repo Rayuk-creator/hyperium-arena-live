@@ -13,12 +13,12 @@ Dove siamo (22 dicembre 2026):
 - Scala (32 × 64, prompt 5a): finita, facce 1-2 e 3-1 approvate e salvate.
 - Insegna gigante (36 × 93, prompt 6a): finita, faccia 2-1 con ZENIT in verticale approvata e salvata.
 - Nodus Resonans (oggetto 48 × 48, una direzione): finito, cristallo e attesa di 7 frame in assets/arene/studio-zenit/nodus/. Quando un campione è sull'esagono il cristallo si alza sopra la sua testa.
-- Drone-telecamera (oggetto 32 × 32, una direzione, prompt 8a): primo tentativo scartato (palla con due ali ai lati, troppo simile a un'astronave di Guerre Stellari); secondo prompt pronto, corpo a scatola con le eliche sopra, da generare.
+- Drone-telecamera (oggetto 32 × 32, una direzione, prompt 8a): secondo tentativo buono, salvato in assets/arene/studio-zenit/decorazioni/drone-telecamera/, in attesa di approvazione.
 - Poi: riflettore, tribune olografiche.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
 Regole per gli sprite PixelLab: 80 × 80, 8 direzioni, low top-down; direzioni sbagliate si ricavano specchiando l'opposta; effetti piccoli solo all'impatto, "keeps original colors", arma sotto la testa; K.O. e Vittoria solo verso sud; frame: attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6; controllo frame per frame, tutto salvato nel repository con STATO.md aggiornato; riferimenti di altri artisti reinterpretati in disegni originali e non salvati.
 
-Continuiamo con lo Studio Zenit: ti mando il secondo tentativo del drone-telecamera da controllare.
+Continuiamo con lo Studio Zenit: mostrami l'anteprima del drone-telecamera da approvare, poi il prompt del riflettore.
 ```
