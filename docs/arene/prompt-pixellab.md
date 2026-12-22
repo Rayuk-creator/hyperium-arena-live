@@ -390,8 +390,34 @@ Flat rectangular texture of a straight vertical metal ladder mounted on a wall p
 
 **Controlli:** montanti dritti sui due bordi, dall'alto in basso; pioli orizzontali spessi 2–3 pixel che arrivano ai montanti; fondo scuro e uniforme (se esce trasparente si riempie); metallo grigio neutro, molto più chiaro delle pareti (luminosità 55–68); zero gialli, viola, rossi e arancioni.
 
-**Risultato (22 dicembre 2026):** 16 varianti, proposte 1-2 e 3-1 rifinite con `tools/arene/rifinisci_scala.py`, in attesa di approvazione: vedi STATO.md.
+**Risultato (22 dicembre 2026):** 16 varianti, approvate 1-2 e 3-1, rifinite con `tools/arene/rifinisci_scala.py`: vedi STATO.md.
+
+## Famiglia 6 – Insegna gigante
+
+### 6a. Insegna – faccia verticale (40 × 96)
+
+L'insegna è un gruppo di 3 esagoni a triangolo, alto 3 livelli (96 pixel). Il contorno è a zigzag, con facce larghe 37 pixel: una scritta orizzontale non ci sta. La scritta **ZENIT** va quindi **in verticale**, una lettera sopra l'altra, su una faccia intera.
+
+**Misure (proposta del 22 dicembre 2026, da regolare con le prime prove nel motore):** 36 × 4 × 96. Dalla cella larga 40 si tolgono 4 colonne al centro (faccia simmetrica), poi grandezza vera.
+
+**Dove va:** solo su facce alte 3 livelli interi, senza pedana o copertura alta davanti. Il motore ne mette 3 in direzioni alternate (una ogni 120°), così ogni vista della telecamera ne ha una girata verso il giocatore. Su 4000 insegne casuali la terna libera c'è nel 94% dei casi e in «Prima serata» sempre; negli altri casi il motore usa le facce libere che restano.
+
+**Chi fa cosa:** PixelLab disegna la struttura di metallo con **5 riquadri vuoti e spenti**; le lettere le disegna uno script (PixelLab sbaglia spesso le scritte), con un colore usato solo lì, che è la maschera per accensione, sfarfallio e bagliore del motore. Colore ciano `#3ee0d0`, quello dello show.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **40 × 96** |
+| No background | **spento** |
+| Immagine di stile | `coperture/riferimenti-stile/stile-insegna-40x96.png`, copiando solo **contorno e ombreggiatura** (non il dettaglio, non i colori) |
+| Immagini di riferimento | nessuna |
+
+```
+Flat rectangular texture of the front face of a tall narrow vertical sign box on a futuristic TV game-show stage, viewed straight from the front, no perspective, filling the whole image from edge to edge. Heavy gunmetal steel frame along all four borders with small round bolts in the corners. Inside the frame, a single vertical column of exactly five identical empty rectangular light boxes, stacked one above the other, evenly spaced, all the same size, separated by thin steel crossbars. Every light box is switched off, plain flat very dark navy blue, completely empty. Neutral gray steel, a few light scuffs. Symmetrical. Solid opaque, no transparent areas. Flat even lighting, no cast shadows, no glare, no reflections, no background, no floor, no text, no letters, no numbers, no symbols, no logos, no icons, no hazard stripes, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** faccia piena 40 × 96, cornice sui 4 lati; 5 riquadri uguali e vuoti, larghi almeno 26 e alti almeno 14 (se numero o passo sono sbagliati li regolarizza lo script); metallo neutro; niente scritte; zero gialli, viola, rossi e arancioni; parti trasparenti da riempire.
 
 ### Prossimi pezzi
 
-Dopo la scala: insegna gigante, Nodus Resonans, decorazioni.
+Dopo l'insegna gigante: Nodus Resonans, decorazioni.

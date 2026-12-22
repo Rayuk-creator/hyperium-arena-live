@@ -345,14 +345,14 @@ Anteprima: [`maxischermo/anteprima.png`](maxischermo/anteprima.png). Comando usa
 
 ## Scala
 
-### Scala, faccia (22 dicembre 2026, rifinita, in attesa di approvazione)
+### Scala, faccia (22 dicembre 2026, approvato: 2 su 16, rifinite)
 
 Prompt 5a, primo tentativo. Uscita 160 × 256, 16 celle 40 × 64; foglio in `scala/sorgenti/scala-foglio-pixellab.png`. Scala larga 24 (30 con le staffe), montanti dritti e pieni; zero gialli e viola, un po' di ruggine. Due differenze dal prompt: pannello di fondo trasparente (previsto) e **7 pioli ogni 9 pixel** invece di 8 ogni 8.
 
 | Cella | Esito |
 |---|---|
-| 1-2 | **Proposta:** la più pulita, con 4 staffe |
-| 3-1 | **Proposta:** senza staffe |
+| 1-2 | **Approvata**, `scala-1-2.png`: la più pulita, con 4 staffe |
+| 3-1 | **Approvata**, `scala-3-1.png`: senza staffe |
 | 3-2 | Riserva: tolto il contorno scuro è quasi uguale alla 3-1, pioli più chiari |
 | 1-1, 1-3, 2-1, 2-2, 2-3 | Come la 1-2, ma con ruggine, graffi o pioli rovinati |
 | 1-4 | Pioli scuri, si legge peggio |
@@ -361,10 +361,14 @@ Prompt 5a, primo tentativo. Uscita 160 × 256, 16 celle 40 × 64; foglio in `sca
 
 **Rifinitura** con `tools/arene/rifinisci_scala.py`: 32 colonne centrali della cella (nessuna colonna tolta, nessun ridimensionamento), pioli di PixelLab rimessi a passo regolare (8, uno ogni 8 pixel: 4 per livello), pannello scuro pieno con bordo, ombra di contatto sotto i pioli, ruggine in grigio. 0 pixel trasparenti.
 
-Anteprima: [`scala/anteprima.png`](scala/anteprima.png). Comando per salvare dopo l'approvazione:
+Anteprima: [`scala/anteprima.png`](scala/anteprima.png). Comando usato:
 
 `python3 tools/arene/rifinisci_scala.py assets/arene/studio-zenit/scala/sorgenti/scala-foglio-pixellab.png assets/arene/studio-zenit/scala/scala 1-2 3-1`
 
+## Insegna gigante
+
+Prompt 6a di `prompt-pixellab.md` pronto (22 dicembre 2026), **da generare**: 40 × 96, stile `coperture/riferimenti-stile/stile-insegna-40x96.png` (`lato-1-1.png` ingrandito a pixel più vicino). Scritta **ZENIT in verticale**, 36 × 96 nel motore, lettere disegnate da uno script. Prova di forma, non è la grafica finale: [`insegna/prova-forma.png`](insegna/prova-forma.png).
+
 ## Altre famiglie
 
-Insegna gigante, Nodus Resonans e decorazioni: prompt da scrivere.
+Nodus Resonans e decorazioni: prompt da scrivere.
