@@ -1,12 +1,14 @@
 // Regole della partita, senza grafica. Tutto passa da fai(azione): online basterà inviare le azioni.
-// Ci sono: schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, zone, 5 round.
-// I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: Hype completo, sponsor, portali, console, Nucleo.
+// Ci sono: schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, Hype, zone, 5 round.
+// I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: sponsor (la terza spesa dell'Hype), portali, console, Nucleo.
 import { DIREZIONI, N, RIPARO, dentro, distanza, vicino } from './pianta.js';
-import { almeno, confronta, lancia, previsione } from './dadi.js';
+import { almeno, confronta, lancia, previsione, ritiroMigliore } from './dadi.js';
 import { CAMPIONI } from './campioni.js';
 import { ABILITA } from './abilita.js';
 
-export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_KO = 2, HYPE_MASSIMO = 10;
+export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_MASSIMO = 10;
+// Hype: quanto si guadagna e quanto costa. ALTO: livelli di differenza che contano come «dall'alto»; RITIRA: quanti dadi al massimo
+export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3 }, ALTO = 2, RITIRA = 2;
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
@@ -16,8 +18,9 @@ const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, 
 export class Partita {
   // squadre: { A: [4 id], B: [4 id] }; caso: funzione che dà numeri tra 0 e 1
   constructor(pianta, squadre, caso = Math.random) {
-    Object.assign(this, { pianta, caso, fase: 'schieramento', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, aree: [] });
+    Object.assign(this, { pianta, caso, fase: 'schieramento', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [] });
     // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga', i, k: centro, celle }; reazione: movimento in sospeso mentre l'altra squadra decide
+    // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
     this.squadre = { A: { punti: 0, hype: 0 }, B: { punti: 0, hype: 0 } };
     this.pedine = ['A', 'B'].flatMap((sq) => squadre[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false })));
     this.zone = {}; this.posti = { A: [], B: [] };
@@ -57,10 +60,10 @@ export class Partita {
   // A parità di azioni si preferisce il percorso con meno danno, poi quello senza Reazioni, poi il più corto. I salti che manderebbero K.O. non si propongono.
   arrivi(i, mosse = 1) {
     const p = this.pedine[i], P = this.pianta, passo = this.passo(i), inizio = { k: chiave(p.r, p.c), m: 1, u: 0, d: 0, x: 0, da: null }, caldi = this.#caldi(i);
-    const prima = (a, b) => a.m - b.m || a.d - b.d || a.x - b.x || a.u - b.u, coda = [inizio], trovati = new Map(); // per esagono: le etichette non peggiori di altre
+    const prima = (a, b) => a.m - b.m || a.d - b.d || a.x - b.x || a.u - b.u, coda = [inizio], trovati = new Map(); // coda: in ordine, la prossima è l'ultima; trovati: per esagono, le etichette non peggiori di altre
+    const metti = (e) => { let a = 0, b = coda.length; while (a < b) { const m = (a + b) >> 1; if (prima(coda[m], e) > 0) a = m + 1; else b = m; } coda.splice(a, 0, e); };
     while (coda.length) {
-      let q = 0; for (let j = 1; j < coda.length; j++) if (prima(coda[j], coda[q]) < 0) q = j;
-      const e = coda.splice(q, 1)[0], qui = trovati.get(e.k) || [];
+      const e = coda.pop(), qui = trovati.get(e.k) || [];
       if (qui.some((x) => x.d <= e.d && x.x <= e.x && (x.m < e.m || (x.m === e.m && x.u <= e.u)))) continue;
       qui.push(e); trovati.set(e.k, qui);
       const r = Math.floor(e.k / N), c = e.k % N;
@@ -70,8 +73,8 @@ export class Partita {
         if (su >= 2 && P.scale.get(e.k) !== dir) continue;
         const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, costo = 1 + Math.max(0, su) + (P.macerie(rr, cc) ? 1 : 0);
         if (danno >= p.integrita || costo > passo) continue;
-        if (e.u + costo <= passo) coda.push({ k: kk, m: e.m, u: e.u + costo, d: danno, x, da: e });
-        else if (e.m < mosse && (e.k === inizio.k || this.libero(e.k))) coda.push({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });
+        if (e.u + costo <= passo) metti({ k: kk, m: e.m, u: e.u + costo, d: danno, x, da: e });
+        else if (e.m < mosse && (e.k === inizio.k || this.libero(e.k))) metti({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });
       }
     }
     const fine = new Map();
@@ -153,7 +156,7 @@ export class Partita {
 
   // Esegue un'azione e restituisce quello che è successo, in ordine; con un'azione non valida lancia un errore e non cambia nulla
   fai(a) {
-    const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione');
+    const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
       case 'schiera': {
         if (this.fase !== 'schieramento' || !p || p.sq !== this.turno || p.r >= 0) no('Non puoi schierare questo campione');
@@ -180,13 +183,17 @@ export class Partita {
         const x = p[a.quale]; this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
       }
       case 'reagisci': {
-        if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = this.attiva, q = this.pedine[i], qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
-        if (a.si) { q.reagito = q.ridotto = true; ev.push({ tipo: 'reazione', i, j }); this._attacca(i, j, this.tiroReazione(i, j), ev, true); } else R.rinuncia.push(i);
-        if (this.fase === 'fine') { this.reazione = null; break; }
-        if (p.ko) { this.reazione = null; break; }
-        if (this.cella(j) !== qui) { this.reazione = null; if (R.opz.poi) this._poi(j, R.opz.poi, ev); break; } // spostato: il movimento finisce lì
-        if (R.chi.length) { this._chiedi(ev); break; }
-        this.reazione = null; this._cammina(j, [qui, ...R.resto], R.opz, ev, R.rinuncia); break;
+        if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = this.attiva, q = this.pedine[i]; R.qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
+        if (a.si) { q.reagito = q.ridotto = true; ev.push({ tipo: 'reazione', i, j }); this._attacca(i, j, this.tiroReazione(i, j), ev, true); } else { R.rinuncia.push(i); this._riprendi(ev); } break;
+      }
+      case 'ritira': { // dadi: gli indici dei propri dadi da ritirare; nessuno = li tiene
+        if (this.fase !== 'ritiro') no('Nessun tiro da decidere'); const S = this.sospeso, sq = this.turno, l = sq === this.pedine[S.i].sq ? S.A : S.D, dadi = a.dadi || [];
+        if (dadi.length > RITIRA || new Set(dadi).size !== dadi.length || dadi.some((x) => !(l[x] >= 1))) no(`Si ritirano al massimo ${RITIRA} dei propri dadi`);
+        S.chi.shift(); if (dadi.length) { this.squadre[sq].hype -= COSTO.ritiro; const nuovi = lancia(dadi.length, this.caso); dadi.forEach((x, n) => { l[x] = nuovi[n]; }); ev.push({ tipo: 'ritirato', sq, lato: l === S.A ? 'A' : 'D', dadi, valori: nuovi, costo: COSTO.ritiro, A: [...S.A], D: [...S.D], critico: S.t.arma.critico }); }
+        this._decidi(ev); break;
+      }
+      case 'azione': { // Hype: un'azione in più per il campione attivo, una volta per attivazione
+        if (!this.puoAzione()) no(`Servono ${COSTO.azione} Hype e un campione attivo, una volta per attivazione`); this.squadre[p.sq].hype -= COSTO.azione; this.usate.hype = true; this.azioni++; ev.push({ tipo: 'azione', i: this.attiva, sq: p.sq, costo: COSTO.azione }); break;
       }
       case 'guardia': {
         if (this.attiva < 0) no('Prima attiva un campione'); if (this.azioni < 1) no('Nessuna azione rimasta'); if (p.inGuardia) no('È già in guardia');
@@ -196,7 +203,7 @@ export class Partita {
         if (this.attiva < 0) no('Prima attiva un campione'); if (this.azioni < 1) no('Nessuna azione rimasta'); if (this.attacchi >= ATTACCHI) no(`Al massimo ${ATTACCHI} attacchi per attivazione`);
         if (a.k !== undefined) {
           const t = this.tiroCopertura(this.attiva, a.k); if (t.no) no(t.no); this.azioni--; this.attacchi++; this.gratis = false;
-          const A = lancia(t.attacco, this.caso), e = confronta(A, [], t.arma.critico); ev.push({ tipo: 'attacco', i: this.attiva, k: a.k, arma: t.arma, A, D: [], piu: t.piu, meno: [], ...e }); if (e.danno) this._rovina(a.k, e.danno, ev); break;
+          this._tira({ i: this.attiva, k: a.k, t }, ev); break;
         }
         if (!this.pedine[a.j]) no('Bersaglio sconosciuto'); const t = this.tiro(this.attiva, a.j); if (t.no) no(t.no);
         this.azioni--; this.attacchi++; this.gratis = false; this._attacca(this.attiva, a.j, t, ev); break;
@@ -210,12 +217,13 @@ export class Partita {
         if (!this.postiRientro(p.sq).includes(chiave(a.r, a.c))) no('Serve un esagono libero del tuo schieramento');
         Object.assign(p, { r: a.r, c: a.c, ko: false, integrita: p.massimo, energia: 1, ...LIBERO }); ev.push({ tipo: 'rientrato', i: a.i }); this._rientri(ev); break;
       }
-      case 'fine': if (this.attiva < 0) no('Nessun campione attivo'); this.azioni = 0; this.gratis = false; break;
+      case 'fine': if (this.attiva < 0) no('Nessun campione attivo'); this.azioni = 0; this.gratis = false; this._chiudi(ev); return ev;
       default: no('Azione sconosciuta: ' + a.tipo);
     }
-    if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis) this._chiudi(ev);
+    if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAzione()) this._chiudi(ev); // con abbastanza Hype si aspetta: può comprare un'altra azione
     return ev;
   }
+  puoAzione() { const p = this.pedine[this.attiva]; return this.fase === 'attivazioni' && !!p && !p.ko && !this.usate.hype && this.squadre[p.sq].hype >= COSTO.azione; }
   // Un'abilità: { no: motivo } oppure { scelte: Map da esagono a dettagli }. Vale anche per un campione non ancora attivato, come se lo fosse
   opzioni(i, quale) {
     const p = this.pedine[i], x = p[quale], A = ABILITA[x?.id], sua = this.attiva === i; if (!A) return { no: 'Abilità sconosciuta' };
@@ -232,7 +240,7 @@ export class Partita {
     const p = this.pedine[i]; let fatte = [celle[0]], danno = 0, preso = false; const scrivi = () => { if (fatte.length > 1) ev.push({ tipo: 'mosso', i, celle: [...fatte], danno, modo: opz.modo }); if (preso) ev.push({ tipo: 'radicato', i }); };
     for (let n = 1; n < celle.length; n++) {
       const k = celle[n], [r, c] = [Math.floor(k / N), k % N];
-      if (opz.sfonda && this.pianta.resta(r, c) > 0) { scrivi(); fatte = [celle[n - 1]]; danno = 0; preso = false; const cosa = this.pianta.copertura(r, c); this.pianta.colpisci(k, this.pianta.resta(r, c)); ev.push({ tipo: 'copertura', k, cosa, resta: 0, sfondata: true }); }
+      if (opz.sfonda && this.pianta.resta(r, c) > 0) { scrivi(); fatte = [celle[n - 1]]; danno = 0; preso = false; const cosa = this.pianta.copertura(r, c); this.pianta.colpisci(k, this.pianta.resta(r, c)); ev.push({ tipo: 'copertura', k, cosa, resta: 0, sfondata: true }); if (this._dietro(celle[n - 1], k, p.sq)) this._hype(p.sq, 'copertura', 1, ev); }
       const giu = opz.cade ? this.caduta(celle[n - 1], k) : 0; [p.r, p.c] = [r, c]; fatte.push(k); danno += giu; p.integrita -= giu;
       if (p.integrita <= 0) { scrivi(); this._ko(i, ev); return; }
       if (this._fiorito(i)) { preso ||= !p.radicato; p.radicato = 2; }
@@ -255,10 +263,42 @@ export class Partita {
     if (this.pedine[j].doppione >= 0) { // la Vedova di Seta si scambia con il doppione prima del tiro
       const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); return;
     }
-    const q = this.pedine[j], A = lancia(t.attacco, this.caso), D = lancia(t.difesa, this.caso), e = confronta(A, D, t.arma.critico), a = this.cella(i);
-    ev.push({ tipo: 'attacco', i, j, arma: t.arma, A, D, piu: t.piu, meno: t.meno, ...e });
+    this._tira({ i, j, t, reazione }, ev);
+  }
+  // Si tirano i dadi; se una squadra può spendere Hype per ritirarne e le serve a qualcosa, la partita si ferma: prima decide chi attacca, poi chi difende
+  _tira(S, ev) {
+    const x = this.pedine[S.i], sq = x.sq; Object.assign(S, { A: lancia(S.t.attacco, this.caso), D: lancia(S.t.difesa, this.caso), chi: [sq, ...(S.k === undefined ? [altra(sq)] : [])], chiesto: false }); this.sospeso = S; this._decidi(ev);
+  }
+  // quanto può servire un ritiro alla squadra sq: { dadi: scelta migliore, v, adesso, massimo }, con vale(danno) in Integrità tolta o salvata
+  ritiro(sq = this.turno, vale) {
+    const S = this.sospeso, mio = sq === this.pedine[S.i].sq ? 'A' : 'D', vita = S.k === undefined ? this.pedine[S.j].integrita : this.pianta.resta(Math.floor(S.k / N), S.k % N); return ritiroMigliore(S.A, S.D, mio, S.t.arma.critico || 1, vale || ((d) => (mio === 'A' ? 1 : -1) * Math.min(d, vita)));
+  }
+  danniOra() { const S = this.sospeso; return confronta(S.A, S.D, S.t.arma.critico).danno; }
+  _decidi(ev) {
+    const S = this.sospeso; while (S.chi.length) {
+      const sq = S.chi[0], r = this.squadre[sq].hype >= COSTO.ritiro ? this.ritiro(sq) : null; if (!r || r.massimo <= r.adesso) { S.chi.shift(); continue; }
+      if (!S.chiesto) { S.chiesto = true; ev.push({ tipo: 'tirato', i: S.i, j: S.j, k: S.k, arma: S.t.arma, A: [...S.A], D: [...S.D], piu: S.t.piu, meno: S.t.meno, ...confronta(S.A, S.D, S.t.arma.critico) }); }
+      this.fase = 'ritiro'; this.turno = sq; return;
+    }
+    this.sospeso = null; this.fase = 'attivazioni'; this.turno = this.pedine[this.attiva].sq; this._colpisce(S, ev); if (S.reazione) this._riprendi(ev);
+  }
+  // dopo una Reazione, fatta o no: il movimento finisce o riprende
+  _riprendi(ev) {
+    const R = this.reazione, j = this.attiva; if (this.fase === 'fine' || this.pedine[j].ko) { this.reazione = null; return; }
+    if (this.cella(j) !== R.qui) { this.reazione = null; if (R.opz.poi) this._poi(j, R.opz.poi, ev); return; } // spostato: il movimento finisce lì
+    if (R.chi.length) { this._chiedi(ev); return; }
+    this.reazione = null; this._cammina(j, [R.qui, ...R.resto], R.opz, ev, R.rinuncia);
+  }
+  _hype(sq, perche, n, ev) { const S = this.squadre[sq], x = Math.min(HYPE[perche] * n, HYPE_MASSIMO - S.hype); if (x > 0) { S.hype += x; ev.push({ tipo: 'hype', sq, n: x, perche }); } }
+  // un avversario di sq subito dietro la copertura k, visto dall'esagono a
+  _dietro(a, k, sq) { return this.pedine.some((q) => q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && distanza(this.#k(q), a) > distanza(k, a)); }
+
+  _colpisce({ i, j, k, t, A, D, reazione, chiesto }, ev) {
+    const e = confronta(A, D, t.arma.critico), a = this.cella(i), x = this.pedine[i], lv = this.pianta.lv; ev.push({ tipo: 'attacco', i, j, k, arma: t.arma, A, D, piu: t.piu, meno: t.meno, tirato: chiesto, ...e });
+    if (k !== undefined) { if (e.danno) this._rovina(k, e.danno, ev, i); return; }
+    const q = this.pedine[j]; if (e.critici) this._hype(x.sq, 'critico', e.critici, ev); if (lv[x.r][x.c] - lv[q.r][q.c] >= ALTO) this._hype(x.sq, 'alto', 1, ev);
     // un colpo a vuoto con almeno un 6 rovina la copertura
-    if (!e.danno && t.copertura !== null && A.includes(6)) this._rovina(t.copertura, 1, ev);
+    if (!e.danno && t.copertura !== null && A.includes(6)) this._rovina(t.copertura, 1, ev, i);
     if (!e.danno) return;
     q.integrita -= e.danno; const f = t.arma.effetto;
     if (q.integrita > 0) {
@@ -269,7 +309,7 @@ export class Partita {
     if (q.integrita <= 0) this._ko(j, ev);
     if (!reazione && this.fase === 'attivazioni' && f === 'passo' && this.passiGratis(i).length) { this.gratis = true; ev.push({ tipo: 'gratis', i }); }
   }
-  _rovina(k, n, ev) { const cosa = this.pianta.copertura(Math.floor(k / N), k % N); ev.push({ tipo: 'copertura', k, cosa, resta: this.pianta.colpisci(k, n) }); }
+  _rovina(k, n, ev, i) { const cosa = this.pianta.copertura(Math.floor(k / N), k % N), resta = this.pianta.colpisci(k, n), sq = this.pedine[i].sq; ev.push({ tipo: 'copertura', k, cosa, resta }); if (!resta && this._dietro(this.cella(i), k, sq)) this._hype(sq, 'copertura', 1, ev); }
   // Spinta (verso = 1) o trazione (-1) rispetto all'esagono a: mai in salita, si ferma se l'esagono è occupato o bloccato; giù da un bordo valgono le cadute
   _sposta(j, a, verso, passi, ev) {
     const q = this.pedine[j], P = this.pianta, celle = [this.cella(j)], piano = (r, c) => [(c + (r & 1) / 2), r * Math.sqrt(3) / 2], [ax, ay] = piano(Math.floor(a / N), a % N); let danno = 0;
@@ -283,7 +323,7 @@ export class Partita {
   }
   _ko(j, ev) {
     const q = this.pedine[j], S = this.squadre[altra(q.sq)]; Object.assign(q, { integrita: 0, r: -1, c: -1, ko: true, fatto: true, ...LIBERO }); this._spegni(j); if (j === this.attiva) { this.azioni = 0; this.gratis = false; }
-    S.punti++; S.hype = Math.min(HYPE_MASSIMO, S.hype + HYPE_KO); ev.push({ tipo: 'ko', i: j, sq: altra(q.sq) });
+    S.punti++; ev.push({ tipo: 'ko', i: j, sq: altra(q.sq) }); this._hype(altra(q.sq), 'ko', 1, ev);
     if (S.punti >= TRAGUARDO) { this.attiva = -1; this._finisci(ev); } // il traguardo chiude subito la partita
   }
   _meglio(k) { const { A, B } = this.squadre; return A[k] === B[k] ? null : A[k] > B[k] ? 'A' : 'B'; }

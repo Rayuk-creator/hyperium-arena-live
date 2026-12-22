@@ -533,3 +533,10 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 - **Fogli dei campioni:** 7 colonne in più (26–32) con l'animazione dell'abilità base di Okoro, Vesna, Nerine, Ilka, Thessa e Ren; direzioni specchiate e frame saltati come nei loro STATO.md. Il resto è identico, pixel per pixel. `dati/` pesa circa 7,4 MB.
 - **Colori:** pulsanti e scelte ciano per le abilità base, gialli per quelle tecnomagiche (Vis); il bordo delle aree ha il colore della squadra.
 - **Controlli:** prove delle regole per la Reazione e per ognuna delle 16 abilità (`tools/regole/prova_partite.mjs`), 400 partite tra computer, 6 partite intere nel browser con abilità a caso confrontando schermo e regole a ogni azione: nessuna differenza. Toccati i pulsanti a misura di telefono. **Non misurata** la fluidità su telefono e tablet veri.
+
+### Hype (22 dicembre 2026)
+
+- **Tabellone:** sotto i punti di ogni squadra una barra da 0 a 10 con il numero; sotto compare perché si è guadagnato. Spiegazione nel pannello «Regola».
+- **Ritiro:** i dadi già tirati si toccano (al massimo 2, i migliori sono già segnati), poi «Ritira» o «Tieni i dadi». Il colpo parte solo dopo.
+- **Corretto:** nella pagina non si poteva colpire apposta una copertura (un commento disattivava il codice); nelle regole funzionava.
+- **Controlli:** prove delle regole per guadagno, ritiro e azione in più, 400 partite tra computer, 6 partite intere nel browser usando i pulsanti veri e confrontando schermo e regole a ogni azione. Guardato a misura di telefono e di PC. **Non misurata** la fluidità su tablet veri.

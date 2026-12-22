@@ -11,7 +11,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 4 | 1 | 8 | 3 |
+| 4 | 1 | 9 | 3 |
+
+Equilibrio (22 dicembre 2026): Integrità da 8 a 9.
 
 ## Attacco: Filo uncinato
 
@@ -46,8 +48,8 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno (=
 
 - **Il suo lavoro non è il danno:** con 2 Fili uncinati può togliere un avversario da una zona, staccarlo dal Nucleo o portarlo nella gittata di un alleato. Contro il Mastodonte (Guardia 3) lo tira fuori da una zona nel 46% dei casi a colpo, il 71% con due colpi.
 - **Bordi:** un nemico sul bordo di una passerella (livello 2), tirato verso la Vedova che sta più in basso dall'altra parte del vuoto, cade di 2 livelli e prende 1 danno in più. Al contrario, dall'alto (dopo un Filo d'ascesa) tira 4 dadi invece di 3.
-- **Contro il Corridore (Guardia 0, Integrità 6):** può strappargli il Nucleo di mano solo mandandolo K.O., ma con il Filo lo allontana dalla porta di trasmissione di 1–2 esagoni nell'88% dei casi.
-- **Per lei:** con Guardia 1 e Integrità 8, il Lupo Rovente le fa in media 2,16 danni a colpo (circa 2 attivazioni per il K.O.) e Reel-9 con Mira ferma 2,05. Lo Scambio del Doppione le fa saltare un attacco intero, per esempio il Fendente rovente.
+- **Contro il Corridore (Guardia 1, Integrità 8):** può strappargli il Nucleo di mano solo mandandolo K.O., ma con il Filo lo allontana dalla porta di trasmissione di 1–2 esagoni nel 73% dei casi.
+- **Per lei:** con Guardia 1 e Integrità 9, il Lupo Rovente le fa in media 1,55 danni a colpo (2–3 attivazioni per il K.O.) e Reel-9 con Mira ferma 2,05. Lo Scambio del Doppione le fa saltare un attacco intero, per esempio il Fendente rovente.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione, quindi alla prima attivazione ha già 2 Vis e può usare subito il Doppione. Dopo torna a 0, quindi lo riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
 
 ## Sprite PixelLab

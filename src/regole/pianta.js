@@ -14,7 +14,8 @@ export const RESISTENZA = { vetrata: 1, cassa: 3, distributore: 3, muretto: 5, s
 export const RIPARO = { vetrata: 1, cassa: 1, distributore: 1, muretto: 2, siepe: 1, schiuma: 1 };
 export const PETTO = 1.5; // altezza, in livelli, a cui passa il colpo: dal petto di chi attacca al petto del bersaglio
 export function cubo(k) { const r = Math.floor(k / N), x = (k % N) - (r - (r & 1)) / 2; return [x, r, -x - r]; }
-export function distanza(a, b) { const p = cubo(a), q = cubo(b); return Math.max(...p.map((v, i) => Math.abs(v - q[i]))); }
+const DISTANZE = new Uint8Array(N ** 4); for (let a = 0; a < N * N; a++) for (let b = 0; b < N * N; b++) { const p = cubo(a), q = cubo(b); DISTANZE[a * N * N + b] = Math.max(...p.map((v, i) => Math.abs(v - q[i]))); }
+export const distanza = (a, b) => DISTANZE[a * N * N + b]; // già calcolate: il computer le chiede di continuo
 export const BLOCCA = { cassa: 1, muretto: 1, distributore: 1, vetrata: 1, maxischermo: 1 };
 
 export class Pianta {

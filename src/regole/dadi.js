@@ -22,4 +22,12 @@ export function previsione(attacco, difesa, valoreCritico = 1) {
   for (const [s, k, p] of combinazioni(attacco)) for (const [n, m, q] of combinazioni(difesa)) { const r = netto(s, k, n, m); danni[r.successi + r.critici * valoreCritico] += p * q; if (r.critici) critico += p * q; }
   const v = { danni, media: danni.reduce((t, p, d) => t + p * d, 0), colpisce: 1 - danni[0], critico }; memoria.set(nome, v); return v;
 }
+// Ritiro dei dadi (Hype): prova tutte le scelte di 1 o 2 dadi e dà quella con il valore medio più alto. mio: 'A' o 'D'; vale(danno): quanto vale per chi ritira
+export function ritiroMigliore(A, D, mio, critico, vale) {
+  const l = mio === 'A' ? A : D, x = [...l], conto = () => vale((mio === 'A' ? confronta(x, D, critico) : confronta(A, x, critico)).danno), adesso = conto(); let m = { dadi: [], v: adesso, adesso, massimo: adesso };
+  for (let a = 0; a < l.length; a++) for (let b = a; b < l.length; b++) {
+    let s = 0, alto = -Infinity; for (let i = 1; i < 7; i++) for (let j = 1; j < (a === b ? 2 : 7); j++) { x[a] = i; if (a !== b) x[b] = j; const v = conto(); s += v; alto = Math.max(alto, v); }
+    x[a] = l[a]; x[b] = l[b]; const v = s / (a === b ? 6 : 36), massimo = Math.max(m.massimo, alto); if (v > m.v + 1e-9) m = { dadi: a === b ? [a] : [a, b], v, adesso, massimo }; else m.massimo = massimo;
+  } return m;
+}
 export const almeno = (danni, n) => danni.reduce((t, p, d) => t + (d >= n ? p : 0), 0);

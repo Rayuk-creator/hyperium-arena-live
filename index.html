@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Hyperium: Arena Live</title>
-<meta name="claude:search" content="Hyperium: Arena Live, gioco tattico a turni in pixel art HD-2D su un'arena a esagoni in 3D, lo Studio Zenit. Due squadre di 4 campioni si schierano, si muovono, si attaccano tirando i dadi, usano le abilità, rompono le coperture e conquistano zone in 5 round, contro il computer o in due sullo stesso schermo. C'è anche una prova libera per guardare arena e luci.">
+<meta name="claude:search" content="Hyperium: Arena Live, gioco tattico a turni in pixel art HD-2D su un'arena a esagoni in 3D, lo Studio Zenit. Due squadre di 4 campioni si schierano, si muovono, si attaccano tirando i dadi, usano le abilità, spendono l'Hype del pubblico, rompono le coperture e conquistano zone in 5 round, contro il computer o in due sullo stesso schermo. C'è anche una prova libera per guardare arena e luci.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
@@ -61,7 +61,9 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 </style>
 <div id="alto" class="hud"><p><b>Studio Zenit</b><span id="quale">Prima serata (tutorial)</span><br><span id="chi"></span><br><span id="sotto"></span></p><span id="destra"><button id="intero" title="Schermo intero (F)">Schermo intero</button><button id="apri" title="Regolazioni (R)" aria-expanded="false" aria-controls="pannello">Regola</button></span></div>
 <style>
-#tabella{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:var(--piano);border:1px solid var(--riga);border-radius:6px;overflow:hidden;text-align:center;z-index:2;pointer-events:none}
+#tabella{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:52px auto auto 52px;background:var(--piano);border:1px solid var(--riga);border-radius:6px;overflow:hidden;text-align:center;z-index:2;pointer-events:none}#quando{grid-column:2/4}
+#tabella .hype{grid-column:span 2;position:relative;height:18px;font-size:13px;line-height:18px;font-weight:700;color:#fff;background:#0b1120;border-top:1px solid var(--riga)}#tabella .hype i{position:absolute;inset:0;width:calc(var(--n,0)*10%);background:#1c55c4;transition:width .35s}#tabella .hype.B i{background:#b82c33;left:auto}#tabella .hype u{position:relative;text-decoration:none;text-shadow:0 1px 2px #000}
+#plauso{position:fixed;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}#plauso.su{opacity:1}#plauso.A{color:#a9c9ff}#plauso.B{color:#ffb3b3}
 #tabella b{font-size:26px;line-height:44px;min-width:52px;color:#fff}#pA{background:#1c55c4}#pB{background:#b82c33}#tabella span{padding:4px 12px;font-size:13px;line-height:18px;white-space:nowrap;align-self:center}
 #comando{display:grid;gap:8px;width:min(560px,100%);margin:0 auto;background:var(--piano);border:1px solid var(--riga);border-radius:8px;padding:10px 12px;pointer-events:auto}
 #comando p{margin:0;font-size:15px}#comando p.A{color:#8db8ff}#comando p.B{color:#ff9a9a}
@@ -75,16 +77,17 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 #tiro{display:grid;gap:6px}#tiro .riga{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 8px;align-items:center;font-size:14px}#tiro small{grid-column:2;font-size:13px;color:var(--tenue);min-height:18px}
 .dadi{display:flex;gap:5px;min-height:32px;align-items:center;color:#fff}.dadi b{width:32px;height:32px;flex:0 1 32px;border-radius:6px;background-color:#2459bd;box-shadow:inset 0 -3px 0 #0005,inset 0 1px 0 #fff4;transition:opacity .2s}.B .dadi b{background-color:#b02a33}.dadi span{color:var(--tenue)}
 .dadi b.niente{opacity:.3}.dadi b.buono{outline:2px solid #fff}.dadi b.critico{background-color:#fff;color:#0b1324;outline:2px solid var(--ciano);box-shadow:0 0 12px var(--ciano)}
+.dadi b.tocca{cursor:pointer;width:40px;height:44px;flex-basis:40px;opacity:1}.dadi b.tocca:after{top:20px!important}.dadi b.tocca.niente{opacity:.55}.dadi b.tocca.scelto{opacity:1;outline:3px solid #fff;outline-offset:1px;transform:translateY(-3px)!important}.dadi b.rifatto{outline:2px solid #fff}
 .dadi b.annullato{position:relative;opacity:.65}.dadi b.annullato:after{content:'';position:absolute;left:-3px;right:-3px;top:14px;height:4px;background:#fff;transform:rotate(-45deg);box-shadow:0 0 0 1px #060a14}
 .numeri{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:13px;color:var(--tenue)}.numeri span{display:flex;align-items:baseline;gap:5px}.numeri b{font-size:20px;color:var(--ink)}#comando .esito{font-size:20px;font-weight:700;min-height:28px;text-align:center}#comando .esito.si{color:var(--ciano)}
-#azioni{display:flex;flex-wrap:wrap;gap:8px}#azioni button{flex:1 1 auto;font-size:15px}#azioni button.si{background:var(--ciano);border-color:var(--ciano);color:#04211e}#azioni button.base{border-color:var(--ciano)}#azioni button.tecno{border-color:#ffd84a;color:#ffe9a0}#azioni button.no{opacity:.45}#azioni:empty,#squadra:empty{display:none}
+#azioni{display:flex;flex-wrap:wrap;gap:8px}#azioni button{flex:1 1 auto;font-size:15px}#azioni button.si{background:var(--ciano);border-color:var(--ciano);color:#04211e}#azioni button.base{border-color:var(--ciano)}#azioni button.tecno{border-color:#ffd84a;color:#ffe9a0}#azioni button.hype:not(.si){border-color:#fff}#azioni button.no{opacity:.45}#azioni:empty,#squadra:empty{display:none}
 .partita #alto p,.partita #campioni,.partita .libera{display:none}.partita #alto{justify-content:flex-end}.partita #basso{flex-direction:column;align-items:stretch}.partita #vista{justify-content:center;order:-1}
 body:not(.partita) .insala,body.menu .hud{display:none!important}
-.partita #avviso{bottom:auto;top:calc(72px + env(safe-area-inset-top))}
-@media(max-width:560px){#squadra button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:4px 2px}#squadra i{grid-row:auto}#squadra strong{max-width:100%}.partita #tabella{left:12px;transform:none}#comando{padding:8px}}
+.partita #avviso{bottom:auto;top:calc(104px + env(safe-area-inset-top))}
+@media(max-width:560px){#squadra button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:4px 2px}#squadra i{grid-row:auto}#squadra strong{max-width:100%}.partita #tabella,#plauso{left:12px;transform:none}#comando{padding:8px}}
 @media(max-height:480px){.partita #basso{flex-direction:row;align-items:flex-end}.partita #vista{order:0;flex-direction:column;flex-wrap:wrap-reverse;max-height:160px}#comando{margin:0}}
 </style>
-<div id="tabella" class="hud insala" role="status"><b id="pA">0</b><span id="quando"></span><b id="pB">0</b></div>
+<div id="tabella" class="hud insala" role="status"><b id="pA">0</b><span id="quando"></span><b id="pB">0</b><div class="hype A" id="hA"><i></i><u></u></div><div class="hype B" id="hB"><i></i><u></u></div></div><div id="plauso" class="hud insala" role="status"></div>
 <div id="avviso" class="hud" role="status"></div>
 <div id="basso" class="hud"><div id="campioni" role="group" aria-label="Campione"></div>
 <div id="comando" class="insala"><p id="cosa" role="status"></p><div id="squadra" role="group" aria-label="Campioni della squadra"></div><div id="tiro" role="group" aria-label="Tiro di dadi" hidden></div><div id="azioni"></div></div>
@@ -94,6 +97,7 @@ body:not(.partita) .insala,body.menu .hud{display:none!important}
 #pannello.aperto{transform:none;visibility:visible}
 #pannello header{display:flex;justify-content:space-between;align-items:center}#pannello h2{font-size:20px;margin:0}
 #voci label,.campo{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:10px;align-items:center;gap:0 8px}#voci input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--ciano)}#voci label:has(input:disabled){opacity:.55}#voci output{color:var(--ciano);font-variant-numeric:tabular-nums}
+#regoleHype{margin-top:14px;font-size:14px}#regoleHype summary{min-height:44px;line-height:44px;cursor:pointer;color:var(--ciano)}#regoleHype p{margin:0 0 8px}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.due button{font-size:14px;padding:6px}#testo{width:100%;height:110px;margin-top:8px;font:14px/1.4 inherit;user-select:text}
 </style>
 <aside id="pannello" class="hud" aria-label="Regolazioni"><header><h2>Regola</h2><button id="chiudi">Chiudi</button></header>
@@ -104,6 +108,7 @@ body:not(.partita) .insala,body.menu .hud{display:none!important}
 <div class="due insala"><button id="esci">Torna al menu</button><button id="svelto" aria-pressed="false">Computer veloce</button></div>
 <div class="due libera"><button id="almenu">Torna al menu</button></div>
 <div class="due libera"><button id="serata">Prima serata</button><button id="caso">Arena casuale</button><button id="festaA">Segna la squadra blu</button><button id="festaB">Segna la squadra rossa</button></div>
+<details class="insala" id="regoleHype"><summary>Come funziona l'Hype</summary><p>È il favore del pubblico, da 0 a 10 per squadra. In parità di punti vince chi ne ha di più.</p><p><b>Si guadagna:</b> +1 per ogni critico che passa, +1 attaccando da almeno 2 livelli più in alto, +1 rompendo una copertura con un avversario dietro, +2 con un K.O.</p><p><b>Si spende:</b> 2 per ritirare fino a 2 propri dadi dopo un tiro, in attacco o in difesa; 3 per un'azione in più al campione attivo, una volta per attivazione.</p></details>
 <dl id="tasti"><dt>Clic</dt><dd>muove il campione; su un nemico o una copertura, attacca</dd><dt>Trascina</dt><dd>sposta la vista (anche WASD o frecce)</dd><dt>Tasto destro</dt><dd>trascina per girare di 60° (anche Q ed E)</dd><dt>Rotella</dt><dd>zoom verso il puntatore (anche + e −)</dd><dt class="insala">Invio</dt><dd class="insala">conferma la mossa o l'attacco indicato</dd><dt>1, 2, 3</dt><dd>zoom a pixel interi</dd><dt>N, B</dt><dd>campione dopo, prima</dd><dt>C</dt><dd>centra sul campione</dd><dt>R</dt><dd>apre e chiude questo pannello</dd><dt>H</dt><dd>nasconde i pulsanti</dd><dt>F</dt><dd>schermo intero</dd></dl>
 </aside>
 <script src="src/arene/generatore.js"></script>

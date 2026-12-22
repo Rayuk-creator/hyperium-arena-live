@@ -11,9 +11,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 6 | 0 | 6 | 3 |
+| 6 | 1 | 8 | 3 |
 
-Il profilo è quello del Corridore nel documento di design.
+Equilibrio (22 dicembre 2026): Guardia da 0 a 1, Integrità da 6 a 8, Lame a pinna da 3 a 4 dadi. Andava K.O. quasi 3 volte a partita e vinceva il 24% delle partite tra computer.
 
 ## Tratto: Presa sicura
 
@@ -21,7 +21,7 @@ Quando porta il Nucleo può usare i portali (gli altri campioni no). Il Passo �
 
 ## Attacco: Lame a pinna
 
-- **Dadi:** 3
+- **Dadi:** 4
 - **Gittata:** 1 (mischia)
 - **Effetto:** se fa almeno 1 danno, subito dopo l'attacco Ren può spostarsi di 1 esagono, gratis. Lo spostamento non provoca Reazioni e non fa salire di livello; si può scendere di 1 livello (gratis, come sempre).
 
@@ -52,15 +52,15 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno, c
 
 | Attacco | Dadi | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|---|
-| Lame a pinna | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
-| Lame a pinna dall'alto | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Lame a pinna | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Lame a pinna dall'alto | 5 | 2,50 (97%) | 2,05 (91%) | 1,65 (82%) | 1,31 (72%) |
 
 - **Il suo lavoro non è il danno:** arriva prima di tutti. Con Muovi, Muovi e Scivolata copre 16 esagoni in un'attivazione (14 con il Nucleo), quasi tutta la larghezza dell'arena di 16 × 16. Durante la Scivolata nessuno può fargli una Reazione.
 - **Colpisci e scappa:** con il colpo a segno si stacca di 1 esagono. Così chi l'ha subito non è più adiacente: per colpirlo in mischia deve spendere un Muovi, e se gli torna vicino Ren può fargli una Reazione (se non si è ancora attivato).
 - **Tetti:** con il Salto della cascata sale dal livello 0 al tetto con una sola azione; gli altri ci arrivano con scale o ascensori (2 esagoni di movimento) oppure, la Vedova di Seta, salendo al massimo 2 livelli per volta. Dal tetto ha +1 dado d'attacco contro chi sta sotto, e attaccando da 2 o più livelli più in alto guadagna +1 Hype.
 - **Nucleo:** con la Presa sicura può portare il Nucleo dentro un portale e uscire dall'altra parte dell'arena. Il Nucleo consegnato vale 3 punti e 2 Hype.
-- **Per lui:** con Guardia 0 e Integrità 6 è il più fragile. Il Lupo Rovente gli fa in media 2,67 danni a colpo e lo mette K.O. con due attacchi di Asce termiche nel 45% dei casi; con Asce termiche e Fendente rovente nel 68%. Il Mastodonte e Reel-9 gli fanno 2,00 danni a colpo (Reel-9 2,50 con Mira ferma); gli Arcanisti e i Tecnici 1,50, e con due attacchi lo mettono K.O. solo nel 2% dei casi. Dietro una cassa il Lupo scende a 2,16. Deve finire l'attivazione lontano dalle Lame nemiche o dietro una copertura.
-- **Contro chi lo ferma:** il Seme spinato della Serra Viva lo rende Radicato nell'88% dei casi: ogni Muovi scende da 6 a 4 (da 5 a 3 con il Nucleo), la Scivolata da 4 a 2 e il Salto della cascata da 2 a 1. Dentro la Schiuma ignifuga della Campana di Schiuma non può usare il Salto della cascata. Il Filo uncinato della Vedova di Seta lo allontana dalla porta di trasmissione.
+- **Per lui:** con Guardia 1 e Integrità 8 resta tra i più fragili, ma regge un'attivazione nemica. Il Lupo Rovente gli fa in media 1,55 danni a colpo e lo mette K.O. da intero con Asce termiche e Fendente rovente nell'8% dei casi. Il Mastodonte e Reel-9 gli fanno 1,58 danni a colpo (Reel-9 2,05 con Mira ferma); gli Arcanisti e i Tecnici 1,12. Dietro una cassa il Lupo scende a 1,20. Deve finire l'attivazione lontano dalle Lame nemiche o dietro una copertura.
+- **Contro chi lo ferma:** il Seme spinato della Serra Viva lo rende Radicato nel 73% dei casi: ogni Muovi scende da 6 a 4 (da 5 a 3 con il Nucleo), la Scivolata da 4 a 2 e il Salto della cascata da 2 a 1. Dentro la Schiuma ignifuga della Campana di Schiuma non può usare il Salto della cascata. Il Filo uncinato della Vedova di Seta lo allontana dalla porta di trasmissione.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione, quindi alla prima attivazione ha già 2 Vis e può usare subito il Salto della cascata. Dopo torna a 0, quindi lo riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
 
 ## Sprite PixelLab

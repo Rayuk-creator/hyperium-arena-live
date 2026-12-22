@@ -1,0 +1,15 @@
+// Due computer a confronto, o l'equilibrio dei campioni: ogni seme si gioca due volte, a squadre scambiate.
+// Uso: node tools/regole/torneo.mjs DA A [altro-computer.js] ; senza il terzo dato gioca contro sé stesso e la tabella dice quanto vince ogni campione.
+// MOD='C.controcorrente.integrita=9' prova una modifica (C: campioni, X: abilità, Partita). 400 partite circa 3 minuti, incertezza ±5 punti
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+import { Pianta } from '../../src/regole/pianta.js'; import { Partita, squadreACaso } from '../../src/regole/partita.js'; import { scegli as nuovo } from '../../src/regole/computer.js'; import { CAMPIONI as C } from '../../src/regole/campioni.js'; import { ABILITA as X } from '../../src/regole/abilita.js';
+const { generaArena, casuale } = createRequire(import.meta.url)('../../src/arene/generatore.js'), serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url))), [, , da = 1, a = 101, altro] = process.argv;
+const vecchio = altro ? (await import(pathToFileURL(path.resolve(altro)))).scegli : nuovo; if (process.env.MOD) eval(process.env.MOD);
+const vinte = [0, 0, 0], per = {}; let diff = 0, n = 0;
+for (let s = +da; s < +a; s++) for (const lato of ['A', 'B']) {
+  const caso = casuale(s), p = new Partita(new Pianta(s % 2 ? serata : generaArena(s)), squadreACaso(caso), caso), di = (i) => { const q = p.pedine[i]; return per[q.id + (altro && q.sq !== lato ? ' (altro)' : '')] ||= { n: 0, danni: 0, subiti: 0, vinte: 0 }; };
+  while (p.fase !== 'fine') for (const e of p.fai((p.turno === lato ? nuovo : vecchio)(p))) { if (e.tipo === 'attacco' && e.j !== undefined) di(e.i).danni += e.danno; if (e.tipo === 'ko') di(e.i).subiti++; }
+  n++; p.pedine.forEach((q, i) => { di(i).n++; if (p.vince === q.sq) di(i).vinte++; }); vinte[!p.vince ? 2 : p.vince === lato ? 0 : 1]++; diff += (p.squadre.A.punti - p.squadre.B.punti) * (lato === 'A' ? 1 : -1);
+}
+console.log(`${n} partite${altro ? `: nuovo ${vinte[0]}, altro ${vinte[1]}, pari ${vinte[2]}; differenza punti ${(diff / n).toFixed(2)}` : ''}`);
+console.table(Object.fromEntries(Object.entries(per).sort().map(([k, x]) => [k, { 'vinte %': Math.round(x.vinte / x.n * 100), danni: +(x.danni / x.n).toFixed(1), 'K.O. subiti': +(x.subiti / x.n).toFixed(2) }])));

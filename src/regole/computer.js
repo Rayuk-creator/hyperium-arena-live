@@ -1,14 +1,15 @@
 // Avversario: a ogni passo valuta mosse, attacchi e abilità possibili con le probabilità esatte dei dadi, le zone, i Nodus, l'altezza e il pericolo.
 // Sempre un'azione valida. Ricalcola dopo ogni azione, perché i dadi cambiano la situazione.
 import { N, distanza, vicino, dentro, DIREZIONI } from './pianta.js';
-import { altra, ATTACCHI } from './partita.js';
-import { almeno } from './dadi.js';
+import { altra, ALTO, ATTACCHI, HYPE_MASSIMO, ROUND } from './partita.js';
+import { almeno, previsione } from './dadi.js';
 
-const VALE = { zona: 10, danno: 1.3, ko: 13, passo: 0.3, caduta: 3, pericolo: 0.45, reazione: 1.3, vis: 0.6, guardia: 0.6 };
+const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
 const passi = (g, k) => { const v = g.get(k); return v ? v.mosse * 10 + v.passi : 999; }, rc = (k) => ({ r: Math.floor(k / N), c: k % N });
 const zone = (p, sq) => Object.keys(p.zone).reduce((s, z) => { const x = p.controllo(z); return s + (x === sq ? 1 : x ? -1 : 0); }, 0);
 const somma = (a, b) => { const v = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { v[i + j] += x * y; })); return v; };
-const valore = (danni, vita) => danni.reduce((s, x, d) => s + x * Math.min(d, vita), 0) * VALE.danno + almeno(danni, vita) * VALE.ko;
+// quanto vale un colpo: conta la parte dell'Integrità rimasta che toglie, così finisce chi è già ferito
+const valore = (danni, vita) => danni.reduce((s, x, d) => s + x * Math.min(d, vita), 0) * VALE.danno / vita + almeno(danni, vita) * VALE.ko;
 
 // il posto libero più vicino all'obiettivo del campione, per schieramento e rientro
 function piazza(p, i, posti, mete) {
@@ -20,7 +21,11 @@ export function scegli(p) {
   const sq = p.turno, io = p.daFare(sq), nomi = Object.keys(p.zone);
   if (p.fase === 'regia') return { tipo: 'comincia', sq: altra(sq) }; // chi muove per ultimo ha l'ultima parola sulle zone
   if (p.fase === 'reazione') { // vale la pena se il colpo rende più di un'azione persa
-    const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); return { tipo: 'reagisci', si: !t.scambio && valore(t.prev.danni, p.pedine[j].integrita) + (t.arma.effetto === 'spinta' ? t.prev.critico * 2 : 0) > 1.4 };
+    const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); return { tipo: 'reagisci', si: !t.scambio && valore(t.prev.danni, p.pedine[j].integrita) + (t.arma.effetto === 'spinta' ? t.prev.critico * 2 : 0) > 3 };
+  }
+  if (p.fase === 'ritiro') { // spende l'Hype se cambia davvero il colpo: danni, K.O. fatto o evitato
+    const S = p.sospeso, mio = sq === p.pedine[S.i].sq ? 1 : -1, vita = S.k === undefined ? p.pedine[S.j].integrita : p.pianta.resta(Math.floor(S.k / N), S.k % N);
+    const r = p.ritiro(sq, (d) => mio * (S.k === undefined ? Math.min(d, vita) * VALE.danno / vita + (d >= vita ? VALE.ko : 0) : Math.min(d, vita) * 0.4)); return { tipo: 'ritira', dadi: r.v - r.adesso > soglia(p, sq, VALE.ritiro) ? r.dadi : [] };
   }
   if (p.fase === 'schieramento') {
     // prima chi ha compiti fissi, ognuno nel posto più vicino al suo obiettivo
@@ -31,13 +36,19 @@ export function scegli(p) {
   }
   if (p.fase === 'rientro') { const i = io[0], mete = nomi.filter((z) => p.controllo(z) !== sq); return { tipo: 'rientra', i, ...rc(piazza(p, i, p.postiRientro(sq), (mete.length ? mete : nomi).flatMap((z) => p.zone[z]))) }; }
   if (p.attiva >= 0) {
-    if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni) return { tipo: 'fine' }; }
+    if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni && !p.puoAzione()) return { tipo: 'fine' }; }
+    if (!p.azioni) { // finite le azioni: ne compra un'altra se rende abbastanza
+      if (!p.puoAzione()) return { tipo: 'fine' }; p.azioni = 1; const m = piano(p, p.attiva, 1, ATTACCHI - p.attacchi, p.mosso); p.azioni = 0; return { tipo: m.v - m.fermo > soglia(p, sq, VALE.azione) ? 'azione' : 'fine' };
+    }
     return piano(p, p.attiva, p.azioni, ATTACCHI - p.attacchi, p.mosso).a;
   }
-  let meglio = null; // si attiva chi migliora di più la situazione
-  for (const i of io) { const v = piano(p, i, p.azioniDi(i), ATTACCHI, false), g = v.v - v.fermo + p.caso() * 0.8; if (!meglio || g > meglio.g) meglio = { g, i }; }
+  let meglio = null; // si attiva chi migliora di più la situazione; il Corridore, fragile, meglio dopo gli altri
+  for (const i of io) { const v = piano(p, i, p.azioniDi(i), ATTACCHI, false), g = v.v - v.fermo + p.caso() * 0.8 - (p.pedine[i].ruolo === 'Corridore' ? 2 * (io.length - 1) : 0); if (!meglio || g > meglio.g) meglio = { g, i }; }
   return { tipo: 'attiva', i: meglio.i };
 }
+
+// con l'Hype quasi al massimo, o all'ultimo round, conviene spenderlo: quello nuovo andrebbe perso
+const soglia = (p, sq, x) => x * (p.squadre[sq].hype >= HYPE_MASSIMO - 1 ? 0.5 : p.round === ROUND ? 0.6 : 1);
 
 // La migliore sequenza di mosse, attacchi e abilità con le azioni rimaste, e la sua prima azione
 function piano(p, i, az, att, mosso) {
@@ -60,8 +71,8 @@ function piano(p, i, az, att, mosso) {
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
-  if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v, 0, usa('base', x.k)); }
-  if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
+  if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * VALE.effetto, 0, usa('base', x.k)); }
+  if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
   return m;
 }
 const spesa = (q, n) => VALE.vis * n * (q.energia >= q.vis ? 0.3 : 1); // con la Vis al massimo conviene usarla: se no si perde quella nuova
@@ -105,10 +116,13 @@ function posto(p, i, k) {
   if (p.pianta.tipi(q.r, q.c).includes('nodus') && q.energia < q.vis) s += 1.5; if (q.ruolo === 'Cecchino') s += p.pianta.lv[q.r][q.c] * 1.6;
   if (q.base.id === 'gel' || q.base.id === 'muro') for (const d of DIREZIONI) { const [r, c] = vicino(q.r, q.c, d), j = dentro(r, c) ? p.chi(r, c) : -1; if (j >= 0 && p.pedine[j].sq === sq) s += q.base.id === 'muro' ? 0.25 : Math.min(2, p.pedine[j].massimo - p.pedine[j].integrita) * 0.4; } // vicino a chi può aiutare
   for (const a of p.aree) if (a.celle.includes(k)) s += a.tipo === 'fioritura' && p.pedine[a.i].sq !== sq ? -1.2 : a.tipo === 'lanterna' && p.pedine[a.i].sq === sq && q.integrita < q.massimo ? 1.1 : 0;
-  let male = 0; p.pedine.forEach((e, j) => { // chi può colpirlo da dove si trova, o arrivarci in mischia
-    if (e.sq === sq || e.r < 0) return; const d = distanza(k, p.cella(j)); if (e.armi[0].gittata === 1 ? d > 1 && d <= p.passo(j) + 1 : false) { male += e.armi[0].dadi * 0.25; return; } if (d > e.armi[0].gittata) return; const t = p.tiro(j, i, true); if (!t.no) male += t.prev.media + t.ko * 5;
+  // quanti danni può prendere prima di riattivarsi: chi lo colpisce da dove si trova, e chi ci arriva muovendosi. Chi ha già giocato pesa meno
+  let male = 0; p.pedine.forEach((e, j) => {
+    if (e.sq === sq || e.r < 0) return; const w = e.armi[0], d = distanza(k, p.cella(j)), passo = p.passo(j), peso = e.fatto ? 0.5 : 1, t = d <= w.gittata ? p.tiro(j, i, true) : null; // gittata lunga: poco probabile
+    if (t && !t.no) { male += peso * 2 * t.prev.media; return; } const n = d <= passo + w.gittata ? 2 : w.gittata === 1 && d <= passo * 2 + 1 ? 1 : 0;
+    if (n) male += peso * 0.4 * n * previsione(w.dadi, q.guardia + (q.inGuardia ? 1 : 0), w.critico || 1).media;
   });
-  q.r = r0; q.c = c0; return s - male * VALE.pericolo * (q.ruolo === 'Bastione' ? 0.4 : 1) * (q.integrita < q.massimo / 2 ? 1.6 : 1);
+  q.r = r0; q.c = c0; const rischio = Math.max(0, Math.min(1, male / q.integrita - 0.4)); return s - Math.min(male, q.integrita) * VALE.pericolo - rischio * VALE.rischio * (q.ruolo === 'Bastione' ? 0.6 : q.ruolo === 'Corridore' ? 2.5 : 1);
 }
 // il valore di 1 e di 2 attacchi da un esagono, con il bersaglio migliore. Contro il doppione il primo attacco va a vuoto
 function attacchi(p, i, k, mosso) {
@@ -117,7 +131,8 @@ function attacchi(p, i, k, mosso) {
     if (e.sq === q.sq || e.r < 0) return; const t = p.tiro(i, j, mosso); if (t.no) return; const f = t.arma.effetto, inZona = Object.values(p.zone).some((z) => z.includes(p.cella(j)));
     if (t.scambio) { for (const n of [1, 2]) if (0.7 > m.v[n]) { m.v[n] = 0.7; m.j[n] = j; } return; }
     const extra = f === 'radicato' && !e.radicato ? t.prev.colpisce : f === 'spinta' && inZona ? t.prev.critico * 3 : f === 'trazione' && inZona ? t.prev.colpisce * 3 : 0;
-    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, t.prev.danni); const v = valore(danni, e.integrita) + extra; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
+    const alto = p.pianta.lv[q.r][q.c] - p.pianta.lv[e.r][e.c] >= ALTO ? VALE.hype : 0;
+    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, t.prev.danni); const v = valore(danni, e.integrita) + extra * VALE.effetto + alto * n; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
   });
   q.r = r; q.c = c; return m.j[1] >= 0 ? m : null;
 }

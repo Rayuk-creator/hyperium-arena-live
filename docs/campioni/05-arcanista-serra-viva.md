@@ -11,9 +11,11 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 4 | 1 | 8 | 4 |
+| 4 | 1 | 9 | 4 |
 
-Vis massima 4 (una in più degli altri campioni) perché la sua abilità tecnomagica costa 3 Vis: così può conservarne una dopo averla caricata.
+Equilibrio (22 dicembre 2026): Integrità da 8 a 9, Fioritura in diretta da 3 a 2 Vis. Vinceva il 40–46% delle partite tra computer.
+
+Vis massima 4, una in più degli altri campioni: carica può fare due Fioriture in due attivazioni di fila.
 
 ## Attacco: Seme spinato
 
@@ -43,7 +45,7 @@ Vis massima 4 (una in più degli altri campioni) perché la sua abilità tecnoma
 
 ## Abilità tecnomagica: Fioritura in diretta
 
-- **Costo:** 1 azione + 3 Vis, una volta per attivazione
+- **Costo:** 1 azione + 2 Vis, una volta per attivazione
 - **Effetto:** sceglie un esagono entro 5 esagoni, in linea di vista: quell'esagono e i 6 intorno (7 in tutto, sullo stesso livello) fioriscono fino all'inizio della sua prossima attivazione.
   - Tutti i nemici dentro l'area diventano subito Radicati.
   - Un nemico che entra nell'area o finisce lì la sua attivazione diventa Radicato.
@@ -60,13 +62,13 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno, c
 | Seme spinato dall'alto | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
 
 - **Il suo lavoro non è il danno:** rallenta chi deve arrivare da qualche parte. Con 2 Semi spinati rende Radicato un avversario con Guardia 1 nel 93% dei casi, il Mastodonte (Guardia 3) nel 71%.
-- **Contro il Corridore (Passo 6, Guardia 0):** se porta il Nucleo ha Passo 5; Radicato scende a 3 per ogni Muovi. Lo rende Radicato nell'88% dei casi con un colpo, nel 99% con due.
+- **Contro il Corridore (Passo 6, Guardia 1):** se porta il Nucleo ha Passo 5; Radicato scende a 3 per ogni Muovi. Lo rende Radicato nel 73% dei casi con un colpo, nel 93% con due.
 - **Contro il Mastodonte (Passo 3):** Radicato si muove di 1 esagono per azione e la Carica del Mastodonte arriva a 1 esagono invece di 3.
 - **Contro il Lupo Rovente:** il Balzo del lupo passa da 3 esagoni a 1.
 - **Con la Vedova di Seta:** la Vedova tira il nemico fuori da una zona e Nerine lo rallenta, così non ci rientra nello stesso round.
 - **Siepi:** una siepe ha resistenza 2, contro i 3 di una cassa, ma Nerine la fa crescere dove serve, anche su una passerella o davanti a una console.
-- **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione: alla seconda attivazione ha 3 Vis e può usare la Fioritura. Dopo torna a 0 e la riavrà alla quinta attivazione; finendo le attivazioni su un Nodus Resonans arriva prima. In una partita la usa di solito 2 volte, 3 se sfrutta i Nodus.
-- **Per lei:** con Guardia 1 e Integrità 8 è fragile come la Vedova; dietro una propria siepe difende con 2 dadi.
+- **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione: alla prima attivazione ha già 2 Vis e può usare subito la Fioritura. Dopo torna a 0, quindi la riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
+- **Per lei:** con Guardia 1 e Integrità 9 è fragile come la Vedova; dietro una propria siepe difende con 2 dadi.
 
 ## Sprite PixelLab
 

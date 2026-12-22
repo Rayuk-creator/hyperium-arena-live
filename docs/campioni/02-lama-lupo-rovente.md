@@ -11,11 +11,13 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 5 | 1 | 9 | 3 |
+| 5 | 1 | 8 | 3 |
+
+Equilibrio (22 dicembre 2026): Integrità da 9 a 8, Asce termiche da 4 a 3 dadi. Vinceva il 69% delle partite tra computer.
 
 ## Attacco: Asce termiche
 
-- **Dadi:** 4
+- **Dadi:** 3
 - **Gittata:** 1 (mischia)
 - **Effetto:** ogni critico non annullato fa 2 danni invece di 1.
 
@@ -27,7 +29,7 @@
 ## Abilità tecnomagica: Fendente rovente
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione
-- **Effetto:** attacca con le Asce termiche tirando 2 dadi in più (6 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Ignora il dado di difesa in più dell'azione Guardia (cambiato il 22 dicembre 2026).
+- **Effetto:** attacca con le Asce termiche tirando 2 dadi in più (5 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Ignora il dado di difesa in più dell'azione Guardia (cambiato il 22 dicembre 2026).
 
 ## Conti (calcolati con le regole dei dadi del documento di design)
 
@@ -35,13 +37,13 @@ Danno medio per attacco, tra parentesi la probabilità di fare almeno 1 danno.
 
 | Attacco | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|
-| Asce termiche (4 dadi, critico = 2) | 2,67 (94%) | 2,16 (84%) | 1,73 (72%) | 1,38 (60%) |
-| Fendente rovente (6 dadi, critico = 2) | 4,00 (98%) | 3,42 (95%) | 2,89 (89%) | 2,42 (81%) |
+| Asce termiche (3 dadi, critico = 2) | 2,00 (88%) | 1,55 (73%) | 1,20 (58%) | 0,93 (46%) |
+| Fendente rovente (5 dadi, critico = 2) | 3,33 (97%) | 2,78 (91%) | 2,30 (82%) | 1,88 (72%) |
 
-- **Contro il Corridore (Guardia 0, Integrità 6):** con 2 colpi d'ascia fa in media 5,3 danni, quindi lo mette K.O. quasi in una sola attivazione.
-- **Contro il Cecchino (Guardia 1, Integrità 7):** circa 2 attivazioni, oppure una sola se usa il Fendente.
-- **Contro il Mastodonte (Guardia 3, Integrità 12):** servono 4–5 attivazioni. Il Lama non è fatto per sfondare i Bastioni.
-- **Per lui:** con Guardia 1 e Integrità 9, un Mastodonte gli fa in media 1,58 danni a colpo, quindi deve colpire e allontanarsi.
+- **Contro il Corridore (Guardia 1, Integrità 8):** con 2 colpi d'ascia fa in media 3,1 danni, con ascia e Fendente 4,3: servono circa 2 attivazioni.
+- **Contro il Cecchino (Guardia 1, Integrità 7):** circa 2 attivazioni; in una sola, con ascia e Fendente, nel 16% dei casi.
+- **Contro il Mastodonte (Guardia 3, Integrità 12):** servono 5–6 attivazioni. Il Lama non è fatto per sfondare i Bastioni.
+- **Per lui:** con Guardia 1 e Integrità 8, un Mastodonte gli fa in media 1,58 danni a colpo, quindi deve colpire e allontanarsi.
 
 ## Sprite PixelLab
 

@@ -51,7 +51,7 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno.
 - **Console:** con 2 azioni Interagisci nella stessa attivazione prende una console almeno una volta nel 90% dei casi (contro il 75% degli altri campioni).
 - **Coperture:** con la Riparazione rimette in sesto una cassa colpita (resistenza 3) o una Siepe di neon (resistenza 2) prima che si rompa.
 - **Con la Serra Viva:** ripara le siepi e toglie lo stato Radicato agli alleati se l'avversario ha anche lui la Serra.
-- **Per lei:** con Guardia 2 e Integrità 8 resiste un po' più degli Arcanisti. Il Lupo Rovente le fa in media 1,73 danni a colpo (2,89 con il Fendente rovente), Reel-9 con Mira ferma 1,65, il Mastodonte 1,22.
+- **Per lei:** con Guardia 2 e Integrità 8 resiste un po' più degli Arcanisti. Il Lupo Rovente le fa in media 1,20 danni a colpo (2,30 con il Fendente rovente), Reel-9 con Mira ferma 1,65, il Mastodonte 1,22.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione, quindi alla prima attivazione ha già 2 Vis e può usare subito la Lanterna. Dopo torna a 0, quindi la riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
 
 ## Sprite PixelLab

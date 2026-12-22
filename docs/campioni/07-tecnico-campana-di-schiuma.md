@@ -57,7 +57,7 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno e 
 - **Coperture:** come una cassa, il blocco perde 1 punto solo quando un attacco manca il bersaglio dietro di lui con almeno un 6, quindi di solito regge diversi round. Con la Lanterna della Palude in squadra si ripara (Riparazione +2, fino a 3). La Carica del Mastodonte lo sfonda; la Registrazione ne annulla il dado di difesa ma non il gradino.
 - **Contro chi la usa:** la Schiuma ignifuga è la risposta alla Serra Viva (libera dai Radicato e cancella la Fioritura), alla Vedova di Seta (toglie il doppione), al Riavvolgitore (cancella la Registrazione) e alla Lanterna avversaria. Contro squadre senza effetti attivi serve comunque a bloccare le abilità tecnomagiche nemiche in una zona o vicino a una console.
 - **Console:** con 2 azioni Interagisci nella stessa attivazione prende una console almeno una volta nel 90% dei casi (contro il 75% degli altri campioni).
-- **Per lei:** con Guardia 2 e Integrità 8 resiste come la Lanterna della Palude. Il Lupo Rovente le fa in media 1,73 danni a colpo (2,89 con il Fendente rovente), il Mastodonte 1,22; dietro un suo blocco ha un dado di difesa in più.
+- **Per lei:** con Guardia 2 e Integrità 8 resiste come la Lanterna della Palude. Il Lupo Rovente le fa in media 1,20 danni a colpo (2,30 con il Fendente rovente), il Mastodonte 1,22; dietro un suo blocco ha un dado di difesa in più.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione, quindi alla prima attivazione ha già 2 Vis e può usare subito la Schiuma ignifuga. Dopo torna a 0, quindi la riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
 
 ## Sprite PixelLab

@@ -1,4 +1,5 @@
 // Il pannello del tiro: anteprima con probabilità, poi i dadi che rotolano, si annullano e danno il risultato.
+import { confronta } from '../regole/dadi.js';
 const PUNTI = { 1: [[50, 50]], 2: [[27, 27], [73, 73]], 3: [[24, 24], [50, 50], [76, 76]], 4: [[27, 27], [73, 27], [27, 73], [73, 73]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], 6: [[27, 22], [73, 22], [27, 50], [73, 50], [27, 78], [73, 78]] };
 const faccia = (n) => PUNTI[n].map(([x, y]) => `radial-gradient(circle at ${x}% ${y}%,currentColor 0 10%,transparent 12.5%)`).join(',');
 const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; };
@@ -17,16 +18,29 @@ export function pannelloTiro(casa) {
   }
   // quali dadi contano e quali si annullano: i 6 in difesa fermano prima i critici, poi i successi
   function segna(e) {
+    for (const x of [...att, ...dif]) x.className = '';
     const ind = (l, f) => l.map((d, i) => [d, i]).filter(([d]) => f(d)).map(([, i]) => i), seiA = ind(e.A, (d) => d === 6), norA = ind(e.A, (d) => d === 4 || d === 5), via = [...seiA.slice(0, seiA.length - e.critici), ...norA.slice(0, norA.length - e.successi)];
     att.forEach((x, i) => { if (e.A[i] < 4) x.classList.add('niente'); else if (via.includes(i)) x.classList.add('annullato'); else x.classList.add(e.A[i] === 6 ? 'critico' : 'buono'); }); dif.forEach((x, i) => { x.classList.add(e.D[i] < 4 ? 'niente' : 'buono'); });
   }
   async function lancia(e, sq, attesa, guardia) {
     const [a, la] = riga('Attacco', e.A.length, sq, motivi(`${e.arma.dadi} base`, e.piu)), [b, lb] = riga('Difesa', e.D.length, altra(sq), motivi(guardia, e.meno)); att = la; dif = lb; fondo = el('p', 'esito', ' '); casa.replaceChildren(a, b, fondo);
-    const tutti = [...att, ...dif], valori = [...e.A, ...e.D]; let ultimo = tutti.map(() => 0);
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let g = 0; g < 9; g++) { tutti.forEach((x, i) => { let n; do n = 1 + Math.floor(Math.random() * 6); while (n === ultimo[i]); ultimo[i] = n; x.style.backgroundImage = faccia(n); x.style.transform = `rotate(${(Math.random() - 0.5) * 50}deg) translateY(${-Math.random() * 7}px)`; }); await attesa(65); }
-    tutti.forEach((x, i) => { x.style.backgroundImage = faccia(valori[i]); x.style.transform = ''; }); casa.setAttribute('aria-label', `Attacco: ${e.A.join(', ')}. Difesa: ${e.D.join(', ') || 'nessun dado'}.`);
+    await rotola([...att, ...dif], [...e.A, ...e.D], attesa); casa.setAttribute('aria-label', `Attacco: ${e.A.join(', ')}. Difesa: ${e.D.join(', ') || 'nessun dado'}.`);
     await attesa(450); segna(e); await attesa(500);
   }
+  async function rotola(tutti, valori, attesa) {
+    let ultimo = tutti.map(() => 0);
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let g = 0; g < 9; g++) { tutti.forEach((x, i) => { let n; do n = 1 + Math.floor(Math.random() * 6); while (n === ultimo[i]); ultimo[i] = n; x.style.backgroundImage = faccia(n); x.style.transform = `rotate(${(Math.random() - 0.5) * 50}deg) translateY(${-Math.random() * 7}px)`; }); await attesa(65); }
+    tutti.forEach((x, i) => { x.style.backgroundImage = faccia(valori[i]); x.style.transform = ''; });
+  }
+  // ritiro con l'Hype: si toccano i propri dadi, al massimo quanti; scelti: quelli già segnati. cambia(lista) a ogni tocco
+  function scegli(lato, scelti, quanti, cambia) {
+    const l = lato === 'A' ? att : dif, s = [...scelti], mostra = () => { l.forEach((x, i) => { x.classList.toggle('scelto', s.includes(i)); x.setAttribute('aria-pressed', s.includes(i)); }); cambia([...s]); };
+    l.forEach((x, i) => { x.classList.add('tocca'); x.tabIndex = 0; x.setAttribute('role', 'button'); x.setAttribute('aria-label', `Dado ${i + 1}`); x.onclick = () => { const n = s.indexOf(i); if (n >= 0) s.splice(n, 1); else { if (s.length >= quanti) s.shift(); s.push(i); } mostra(); }; x.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); x.onclick(); } }; }); mostra();
+  }
+  function lascia() { for (const x of [...att, ...dif]) { x.classList.remove('tocca', 'scelto'); x.onclick = x.onkeydown = null; for (const a of ['tabindex', 'role', 'aria-label', 'aria-pressed']) x.removeAttribute(a); } }
+  async function ritira(e, attesa) {
+    lascia(); const l = e.lato === 'A' ? att : dif, x = e.dadi.map((i) => l[i]); x.forEach((d) => { d.className = 'rifatto'; }); await rotola(x, e.valori, attesa); await attesa(350); const r = confronta(e.A, e.D, e.critico); segna({ ...e, ...r }); await attesa(450); return r.danno;
+  }
   function esito(testo, danno) { if (fondo) { fondo.textContent = testo; fondo.classList.toggle('si', danno > 0); } }
-  return { anteprima, lancia, esito };
+  return { anteprima, lancia, esito, scegli, lascia, ritira };
 }

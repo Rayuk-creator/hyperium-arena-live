@@ -48,10 +48,10 @@ Danno medio per attacco, tra parentesi la probabilità di fare almeno 1 danno.
 | Fucile con Mira ferma, dall'alto | 6 | 3,00 (98%) | 2,53 (95%) | 2,10 (89%) | 1,72 (81%) |
 | Calcio del fucile (anche in Reazione) | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
 
-- **Contro il Corridore (Guardia 0, Integrità 6):** due colpi con Mira ferma fanno in media 5 danni: quasi un K.O. in una sola attivazione.
-- **Contro il Lupo Rovente (Guardia 1, Integrità 9):** circa 2–3 attivazioni. Se il Lupo è dietro una cassa (Guardia 1 + 1 = 2), la Registrazione gli toglie il dado della copertura.
+- **Contro il Corridore (Guardia 1, Integrità 8):** due colpi con Mira ferma fanno in media 4,1 danni: circa 2 attivazioni.
+- **Contro il Lupo Rovente (Guardia 1, Integrità 8):** circa 2 attivazioni. Se il Lupo è dietro una cassa (Guardia 1 + 1 = 2), la Registrazione gli toglie il dado della copertura.
 - **Contro il Mastodonte (Guardia 3, Integrità 12):** 1,31 danni a colpo con Mira ferma: con lui conviene contendere le zone, non sparargli.
-- **Per lui:** con Integrità 7 e Guardia 1, il Lupo Rovente gli fa in media 2,16 danni a colpo, quindi lo mette K.O. in circa 2 attivazioni. Riavvolgi è la sua via di fuga: se il Lupo arriva adiacente, Reel-9 torna dove aveva iniziato senza subire Reazioni.
+- **Per lui:** con Integrità 7 e Guardia 1, il Lupo Rovente gli fa in media 1,55 danni a colpo, quindi lo mette K.O. in 2–3 attivazioni. Riavvolgi è la sua via di fuga: se il Lupo arriva adiacente, Reel-9 torna dove aveva iniziato senza subire Reazioni.
 
 ## Sprite PixelLab
 

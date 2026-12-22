@@ -121,13 +121,13 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Ruolo | Compito | Profilo |
 |---|---|---|
 | Bastione | Tiene le zone e protegge gli alleati | Passo 3, Guardia 3, Integrità 12 |
-| Lama | Assalto in mischia, mette K.O. | Passo 5, Guardia 1, Integrità 9 |
+| Lama | Assalto in mischia, mette K.O. | Passo 5, Guardia 1, Integrità 8 |
 | Cecchino | Colpisce da lontano, meglio se in alto | Passo 4, Guardia 1, Integrità 7 |
-| Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 8 |
+| Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 9 |
 | Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
-| Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 0, Integrità 6 |
+| Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
 
-I profili sono punti di partenza, da ritoccare con le partite di prova. Una squadra può avere al massimo 2 campioni dello stesso ruolo.
+I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo.
 
 ### Campioni del lancio
 
@@ -188,6 +188,18 @@ L'Hype è il favore del pubblico. Ogni squadra ne accumula fino a 10, partendo d
 | Un'azione in più per il campione attivo | 3 |
 | Colpo di scena dello sponsor | 4 |
 
+#### Hype: precisazioni (22 dicembre 2026, da confermare)
+
+Regole nel gioco: `src/regole/partita.js`. Dove questa pagina non diceva abbastanza ho scelto così:
+
+- **Critici:** ogni critico che passa vale 1, anche in Reazione. Non contano i critici contro una copertura.
+- **Dall'alto:** conta l'attacco, anche se va a vuoto. Contro una copertura e contro il doppione no.
+- **Copertura con un avversario dietro:** l'avversario è in un esagono accanto alla copertura, più lontano di lei da chi colpisce. Vale anche se la sfonda la Carica.
+- **Ritiro:** si decide dopo aver visto i dadi e prima del colpo. Decide prima chi attacca, poi chi difende, una volta a testa per attacco. Vale per attacchi, Reazioni e colpi alle coperture. Si tiene il nuovo risultato. Il gioco lo chiede solo se si hanno 2 Hype e il ritiro può cambiare i danni.
+- **Azione in più:** una volta per attivazione, anche dopo aver finito le 3 azioni: in quel caso l'attivazione resta aperta finché non si sceglie. Gli attacchi restano al massimo 2.
+- **Oltre 10** l'Hype si perde. Quello avanzato decide le parità, come già scritto.
+- **Mancano** console, Nucleo (non ci sono in «Prima serata») e il colpo di scena dello sponsor.
+
 ### Sponsor e colpi di scena
 
 Prima della partita ogni squadra sceglie uno sponsor tra quelli disponibili. Lo sponsor dà un colpo di scena unico, usabile una volta a partita, per esempio una pioggia di droni che dà copertura leggera a un'area, oppure un blackout che spegne i campi di forza per un round. Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate.
@@ -225,7 +237,7 @@ Confermate dall'utente il 22 dicembre 2026: colpire apposta una copertura, il mu
 - **Mischia:** si arriva a 1 livello di differenza, non di più; niente gittata lunga. L'accerchiamento conta solo in mischia.
 - **Modificatori:** il massimo di ±3 vale separato per attacco e difesa.
 - **Spinta e trazione:** per tutti come nella scheda di Thessa: mai in salita, ci si ferma davanti a un esagono occupato o bloccato, giù da un bordo valgono le cadute. Una caduta che manda K.O. dà il punto.
-- **K.O.:** 1 punto e 2 Hype subito; chi arriva a 15 punti vince in quel momento. Le altre fonti di Hype e il modo di spenderlo non ci sono ancora.
+- **K.O.:** 1 punto e 2 Hype subito; chi arriva a 15 punti vince in quel momento. L'Hype completo è descritto in «Hype: precisazioni».
 - **Rientro:** piazza prima la squadra in vantaggio. Dopo l'ultimo round non si rientra.
 
 ### Reazione
