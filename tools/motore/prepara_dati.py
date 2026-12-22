@@ -4,7 +4,7 @@ Uso: python3 tools/motore/prepara_dati.py
 Scrive in dati/:
   texture.png + texture.json   tutte le facce opache in celle 64 x 96 (una cella = uno strato del motore)
   nodus.png                    i 7 frame di attesa in fila
-  campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco e colpo subito in 8 direzioni (righe 0-7),
+  campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco, colpo subito e abilita' in 8 direzioni (righe 0-7),
                                K.O. e vittoria solo verso sud (riga 8)
   campioni.json                frame da usare per ogni direzione e punto d'appoggio
 
@@ -91,18 +91,24 @@ CAMPIONI = [  # cartella, nome, ruolo
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
 ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
 SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick", 7, 7)}
-COLONNE_C, RIGHE_C = 26, 9
+# animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
+ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
+        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7)}
+COLONNE_C, RIGHE_C = 33, 9
 SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
             ("riavvolgitore", "attacco", "west"): "east", ("vedova-di-seta", "attacco", "west"): "east",
-            ("lanterna-palude", "attacco", "east"): "west", ("campana-di-schiuma", "attacco", "north-west"): "north-east"}
+            ("lanterna-palude", "attacco", "east"): "west", ("campana-di-schiuma", "attacco", "north-west"): "north-east",
+            ("mastodonte", "abilita", "west"): "east", ("lanterna-palude", "abilita", "east"): "west", ("lanterna-palude", "abilita", "north-east"): "north-west"}
 ALTRA = {("mastodonte", "attacco", "north-west"): "mace_from_the_sh", ("mastodonte", "attacco", "south-west"): "mace_from_the_sh"}  # attacco vecchio
 SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", "attesa", "north-west"): [0, 1, 2],
         ("vedova-di-seta", "corsa", "north-west"): [1, 2, 3, 4, 5],
         ("lupo-rovente", "attacco", "south"): [0, 1, 2, 3, 4, 5, 8], ("riavvolgitore", "attacco", "south-east"): [0, 1, 2, 3, 4, 5, 6, 8],
         ("vedova-di-seta", "attacco", "north-west"): [0, 1, 2, 3, 4, 5], ("vedova-di-seta", "attacco", "north"): [0, 1, 2, 3, 4, 5, 6, 7],
         ("serra-viva", "attacco", "north"): [0, 1, 2, 4, 5, 6, 7, 8], ("lanterna-palude", "attacco", "north"): [0, 1, 2, 3, 4, 8],
-        ("mastodonte", "colpo", "south-west"): [0, 1, 2, 3], ("riavvolgitore", "colpo", "east"): [0, 1, 2, 3], ("vedova-di-seta", "colpo", "north"): [0, 1, 2, 3]}
+        ("mastodonte", "colpo", "south-west"): [0, 1, 2, 3], ("riavvolgitore", "colpo", "east"): [0, 1, 2, 3], ("vedova-di-seta", "colpo", "north"): [0, 1, 2, 3],
+        ("mastodonte", "abilita", "north"): [0, 1, 2], ("campana-di-schiuma", "abilita", "north-east"): [0, 1, 4, 5, 6],
+        **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 
 
@@ -125,8 +131,9 @@ def campioni():
             assert len(t) == 1, (cart, regola, t)
             return t[0]
         foglio = Image.new("RGBA", (COLONNE_C * L, RIGHE_C * L))
-        usa = {k: [] for k in ANIM}
-        for k, (regola, n, x0) in ANIM.items():
+        tutte = {**ANIM, **({"abilita": (*ABIL[cart], 26)} if cart in ABIL else {})}
+        usa = {k: [] for k in tutte}
+        for k, (regola, n, x0) in tutte.items():
             for j, d in enumerate(DIR):
                 da = SPECCHIA.get((cart, k, d), d)
                 for i, im in enumerate(frame(base, trova(ALTRA.get((cart, k, d), regola)), da, n, da != d)):

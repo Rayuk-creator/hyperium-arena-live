@@ -497,7 +497,8 @@ Pagina: `index.html` nella radice del repository (Three.js 0.188, copiato in `li
 | `src/motore/gioco.js` | La partita sullo schermo: menu, tabellone, schede, esagoni raggiungibili |
 | `src/motore/tiro.js` | Pannello del tiro: anteprima con probabilità, dadi, risultato |
 | `src/motore/effetti.js` | Colpi a distanza, scintille, schegge, linea di mira |
-| `src/regole/` | Le regole senza grafica: pianta, vista e percorsi, dadi, campioni e armi, partita, computer |
+| `src/motore/scena.js` | Quello che le abilità lasciano in arena: siepi, blocchi di schiuma, aree, drone-lanterna, doppione |
+| `src/regole/` | Le regole senza grafica: pianta, vista e percorsi, dadi, campioni e armi, abilità, partita, computer |
 
 Regole di questo file già applicate: fattori di luminosità per livello senza toccare i LED ciano, varianti «di rado» con peso basso, lati del palco con una sola riga LED, niente botola sotto il Nodus, insegne in 3 direzioni alternate, maxischermi con logo e diretta sulla maschera `#10172a`, trasparenza delle vetrate dalla luminosità, riflettori e tribune solo sui bordi lontani e specchiati, pubblico con il colore della squadra, Nodus che sale sopra il campione, ovest specchiati e frame da saltare dei campioni (attesa e corsa).
 
@@ -522,6 +523,13 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 ### Dadi e attacchi (22 dicembre 2026)
 
 - **Coperture in partita:** ogni copertura ha la sua resistenza; il motore rifà le facce (danneggiata, macerie) appena cambia. La vetrata mostra la faccia incrinata per 0,3 secondi e sparisce.
-- **Fogli dei campioni** (`dati/campioni/`): 26 colonne × 9 righe da 112 pixel. Righe 0–7: attesa, corsa, attacco, colpo subito nelle 8 direzioni; riga 8: K.O. e vittoria verso sud. Direzioni specchiate e frame da saltare seguono gli STATO.md dei campioni. Attesa e corsa sono identiche a prima, pixel per pixel. In tutto circa 6,3 MB invece di 2,7.
+- **Fogli dei campioni** (`dati/campioni/`): 26 colonne × 9 righe da 112 pixel (33 dal passo «Reazione e abilità»). Righe 0–7: attesa, corsa, attacco, colpo subito nelle 8 direzioni; riga 8: K.O. e vittoria verso sud. Direzioni specchiate e frame da saltare seguono gli STATO.md dei campioni. Attesa e corsa sono identiche a prima, pixel per pixel. In tutto circa 6,3 MB invece di 2,7.
 - **Calcio del fucile** di Reel-9: usa l'animazione del fucile, come deciso nel suo STATO.md, senza il raggio.
 - **Controlli:** una partita intera nel browser, due squadre mosse dal programma, con posizioni, Integrità, coperture e punti sullo schermo confrontati con le regole a ogni azione: nessuna differenza. Tocchi veri a misura di telefono: anteprima, conferma, cassa rotta, K.O. Provate qualità alta e bassa. **Non misurata** la fluidità su telefono e tablet veri con le animazioni nuove.
+
+### Reazione e abilità (22 dicembre 2026)
+
+- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: siepe di neon, blocco di schiuma, fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
+- **Fogli dei campioni:** 7 colonne in più (26–32) con l'animazione dell'abilità base di Okoro, Vesna, Nerine, Ilka, Thessa e Ren; direzioni specchiate e frame saltati come nei loro STATO.md. Il resto è identico, pixel per pixel. `dati/` pesa circa 7,4 MB.
+- **Colori:** pulsanti e scelte ciano per le abilità base, gialli per quelle tecnomagiche (Vis); il bordo delle aree ha il colore della squadra.
+- **Controlli:** prove delle regole per la Reazione e per ognuna delle 16 abilità (`tools/regole/prova_partite.mjs`), 400 partite tra computer, 6 partite intere nel browser con abilità a caso confrontando schermo e regole a ogni azione: nessuna differenza. Toccati i pulsanti a misura di telefono. **Non misurata** la fluidità su telefono e tablet veri.

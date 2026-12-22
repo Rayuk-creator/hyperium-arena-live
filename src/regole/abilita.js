@@ -1,0 +1,115 @@
+// Le abilità degli 8 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
+// scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
+import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
+
+const rc = (k) => [Math.floor(k / N), k % N], ch = (r, c) => r * N + c;
+const vicini = (k) => DIREZIONI.map((d) => vicino(...rc(k), d)).filter(([r, c]) => dentro(r, c)).map(([r, c]) => ch(r, c));
+const tutte = Array.from({ length: N * N }, (_, k) => k);
+const inVista = (p, i, raggio) => { const a = p.cella(i); return tutte.filter((k) => distanza(a, k) <= raggio && p.pianta.vista(a, k).libera); };
+// un esagono e i 6 intorno, sullo stesso livello
+export const area = (p, k) => { const [r, c] = rc(k), l = p.pianta.lv; return [k, ...vicini(k)].filter((x) => l[Math.floor(x / N)][x % N] === l[r][c]); };
+const oggetto = (p, k) => p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
+// un campione che si attiva spegne i propri effetti: il suo vecchio doppione non occupa più l'esagono
+const libero = (p, i, k) => p.libero(k) || (p.attiva < 0 && p.pedine[i].doppione === k && p.chi(...rc(k)) < 0);
+const dentroArea = (p, celle, f) => p.pedine.map((q, j) => j).filter((j) => p.pedine[j].r >= 0 && celle.includes(p.cella(j)) && f(p.pedine[j]));
+
+// Movimenti che non provocano Reazioni. passa(su, kk, da): il costo del passo, o null se non si può; arriva: controllo sull'esagono finale
+function mete(p, i, n, { passa, nemici = false, cade = false, arriva = () => true }) {
+  const q = p.pedine[i], k0 = p.cella(i), lv = p.pianta.lv, meglio = new Map([[k0, { u: 0, d: 0, celle: [k0] }]]); let coda = [meglio.get(k0)]; const visti = new Map([[k0, [[0, 0]]]]);
+  while (coda.length) {
+    const dopo = [];
+    for (const e of coda) for (const kk of vicini(e.celle.at(-1))) {
+      const k = e.celle.at(-1), [r, c] = rc(kk); if (e.celle.includes(kk) || p.pianta.bloccato(r, c) || (!nemici && p.sbarrato(kk, q.sq))) continue;
+      const costo = passa(lv[r][c] - lv[Math.floor(k / N)][k % N], kk, k), u = e.u + costo, d = e.d + (cade ? p.caduta(k, kk) : 0); if (costo === null || u > n || d >= q.integrita) continue;
+      const v = visti.get(kk) || []; if (v.some(([a, b]) => a <= u && b <= d)) continue; v.push([u, d]); visti.set(kk, v);
+      const x = { u, d, celle: [...e.celle, kk] }, m = meglio.get(kk); if (!m || d < m.d || (d === m.d && u < m.u)) meglio.set(kk, x); dopo.push(x);
+    }
+    coda = dopo;
+  }
+  return new Map([...meglio].filter(([k]) => k !== k0 && libero(p, i, k) && arriva(k)).map(([k, v]) => [k, { celle: v.celle, danno: v.d, passi: v.u }]));
+}
+const livello = (p, k) => p.pianta.lv[Math.floor(k / N)][k % N], macerie = (p, k) => (p.pianta.macerie(...rc(k)) ? 1 : 0);
+const muovi = (modo, cade = false) => (p, i, k, v, ev) => p._cammina(i, v.celle, { reazioni: false, cade, modo }, ev);
+const posaArea = (tipo, raggio) => ({ scelte: (p, i) => new Map(inVista(p, i, raggio).map((k) => [k, { area: area(p, k) }])), metti: (p, i, k, v, ev) => { p.aree.push({ tipo, i, k, celle: v.area }); ev.push({ tipo: 'area', cosa: tipo, i, k, celle: v.area }); } });
+// siepi e blocchi di schiuma: al massimo 2 a testa, poi sparisce il più vecchio
+const crea = (tipo) => ({
+  vuoto: 'nessun esagono libero entro 3 esagoni in vista',
+  scelte: (p, i) => new Map(inVista(p, i, 3).filter((k) => libero(p, i, k) && !p.pianta.resta(...rc(k)) && !oggetto(p, k)).map((k) => [k, {}])),
+  fai(p, i, k, v, ev) {
+    const mie = [...p.pianta.aggiunte].filter(([, a]) => a.i === i && a.tipo === tipo); if (mie.length > 1) { p.pianta.togli(mie[0][0]); ev.push({ tipo: 'sciolta', k: mie[0][0], cosa: tipo }); }
+    p.pianta.aggiungi(k, tipo, i); ev.push({ tipo: 'creata', i, k, cosa: tipo });
+  },
+});
+const fioritura = posaArea('fioritura', 5), lanterna = posaArea('lanterna', 4), ignifuga = posaArea('ignifuga', 4);
+
+export const ABILITA = {
+  // ---------- base ----------
+  muro: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].muro = true; ev.push({ tipo: 'muro', i }); } },
+  // al massimo 1 livello di differenza a ogni passo e tra partenza e arrivo
+  balzo: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (Math.abs(su) > 1 ? null : 1 + macerie(p, k)), arriva: (k) => Math.abs(livello(p, k) - l) < 2 }); }, fai: muovi('balzo') },
+  registrazione: {
+    vuoto: 'nessun nemico in vista entro 8 esagoni', scelte: (p, i) => { const a = p.cella(i), m = new Map(); p.pedine.forEach((q, j) => { if (q.sq !== p.pedine[i].sq && q.r >= 0 && !q.registrato && distanza(a, p.cella(j)) <= 8 && p.pianta.vista(a, p.cella(j)).libera) m.set(p.cella(j), { j }); }); return m; },
+    fai(p, i, k, v, ev) { p.pedine[v.j].registrato = true; ev.push({ tipo: 'registrato', i: v.j }); },
+  },
+  // si sale fino a 2 livelli rispetto alla partenza; scendere non fa mai danni
+  filo: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (su > 2 || livello(p, k) - l > 2 ? null : 1 + macerie(p, k)) }); }, fai: muovi('filo') },
+  siepe: crea('siepe'), schiuma: crea('schiuma'),
+  gel: {
+    vuoto: 'nessuno da curare e niente da riparare qui accanto',
+    scelte(p, i) {
+      const m = new Map(), a = p.cella(i); p.pedine.forEach((q, j) => { if (q.sq === p.pedine[i].sq && q.r >= 0 && distanza(a, p.cella(j)) < 2 && (q.integrita < q.massimo || q.radicato)) m.set(p.cella(j), { j, cura: Math.min(2, q.massimo - q.integrita) }); });
+      for (const k of vicini(a)) { const x = p.pianta.resta(...rc(k)), t = p.pianta.copertura(...rc(k)); if (!m.has(k) && x > 0 && x < RESISTENZA[t]) m.set(k, { ripara: Math.min(2, RESISTENZA[t] - x), resta: x, cosa: t }); } return m;
+    },
+    fai(p, i, k, v, ev) { if (v.j === undefined) { ev.push({ tipo: 'riparata', k, cosa: v.cosa, resta: p.pianta.ripara(k, 2) }); return; } p._cura(v.j, 2, ev); if (p.pedine[v.j].radicato) { p.pedine[v.j].radicato = 0; ev.push({ tipo: 'liberato', i: v.j }); } },
+  },
+  // attraversa tutti e ignora le macerie, ma non sale; le cadute valgono come al solito
+  scivolata: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.passiAbilita(i, 4), { nemici: true, cade: true, passa: (su) => (su > 0 ? null : 1) }), fai: muovi('scivolata', true) },
+
+  // ---------- tecnomagiche ----------
+  carica: {
+    attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni',
+    scelte(p, i) { // per ogni nemico, il punto d'arrivo con più dadi, poi il più vicino
+      const q = p.pedine[i], k0 = p.cella(i), m = new Map(), max = p.passiAbilita(i, 3);
+      for (const d of DIREZIONI) {
+        const celle = [k0]; let u = 0, danno = 0;
+        while (true) {
+          const k = celle.at(-1), [r, c] = vicino(...rc(k), d); if (!dentro(r, c)) break; const kk = ch(r, c), su = livello(p, kk) - livello(p, k);
+          if (p.pianta.bloccato(r, c) || p.sbarrato(kk, q.sq) || su > 1) break; u += 1 + Math.max(0, su) + macerie(p, kk); danno += p.caduta(k, kk); if (u > max || danno >= q.integrita) break; celle.push(kk);
+          if (!libero(p, i, kk)) continue; const { r: r0, c: c0 } = q; [q.r, q.c] = [r, c];
+          p.pedine.forEach((x, j) => { if (x.sq === q.sq || x.r < 0) return; const t = p.tiro(i, j); if (t.no) return; const w = m.get(p.cella(j)); if (!w || t.attacco > w.t.attacco || (t.attacco === w.t.attacco && celle.length < w.celle.length)) m.set(p.cella(j), { j, t, celle: [...celle], danno }); });
+          q.r = r0; q.c = c0;
+        }
+      } return m;
+    },
+    fai(p, i, k, v, ev) { p.attacchi++; p._cammina(i, v.celle, { reazioni: true, cade: true, modo: 'carica', poi: { id: 'carica', j: v.j } }, ev); },
+    dopo(p, i, { j }, ev) { if (p.pedine[i].r < 0 || p.pedine[j].r < 0) return; const t = p.tiro(i, j); if (!t.no) p._attacca(i, j, t, ev); }, // se una Reazione lo ha spinto via può non arrivarci
+  },
+  fendente: {
+    attacco: true, vuoto: 'nessun nemico accanto', armi: (q) => [{ ...q.armi[0], nome: 'Fendente rovente', dadi: q.armi[0].dadi + 2 }],
+    scelte(p, i) { const m = new Map(); p.pedine.forEach((q, j) => { const t = p.tiro(i, j, true, { armi: this.armi(p.pedine[i]) }); if (!t.no) m.set(p.cella(j), { j, t }); }); return m; },
+    fai(p, i, k, v, ev) { p.attacchi++; p._attacca(i, v.j, v.t, ev); },
+  },
+  riavvolgi: {
+    vuoto: "è già dove ha iniziato, o l'esagono è occupato", scelte: (p, i) => new Map(p.attiva === i && p.inizio !== p.cella(i) && p.libero(p.inizio) ? [[p.inizio, {}]] : []),
+    fai(p, i, k, v, ev) { salta(p, i, k, 'riavvolgi', ev); },
+  },
+  doppione: { vuoto: 'nessun esagono libero entro 4 esagoni in vista', scelte: (p, i) => new Map(inVista(p, i, 4).filter((k) => libero(p, i, k)).map((k) => [k, {}])), fai(p, i, k, v, ev) { p.pedine[i].doppione = k; ev.push({ tipo: 'doppione', i, k }); } },
+  fioritura: { vuoto: '', scelte: fioritura.scelte, fai(p, i, k, v, ev) { fioritura.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq !== p.pedine[i].sq)) p._radica(j, ev); } },
+  lanterna: { vuoto: '', scelte: lanterna.scelte, fai(p, i, k, v, ev) { lanterna.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq === p.pedine[i].sq)) p._cura(j, 1, ev); } },
+  ignifuga: {
+    vuoto: '', scelte: ignifuga.scelte,
+    fai(p, i, k, v, ev) {
+      ignifuga.metti(p, i, k, v, ev); const sq = p.pedine[i].sq;
+      for (const j of dentroArea(p, v.area, (q) => q.sq === sq && (q.radicato || q.registrato))) { Object.assign(p.pedine[j], { radicato: 0, registrato: false }); ev.push({ tipo: 'liberato', i: j }); }
+      for (const j of dentroArea(p, v.area, (q) => q.sq !== sq && q.muro)) { p.pedine[j].muro = false; ev.push({ tipo: 'spento', i: j, cosa: 'muro' }); }
+      p.pedine.forEach((q, j) => { if (q.sq !== sq && v.area.includes(q.doppione)) { ev.push({ tipo: 'spento', i: j, cosa: 'doppione', k: q.doppione }); q.doppione = -1; } });
+      p.aree = p.aree.filter((a) => { const via = a.tipo !== 'ignifuga' && p.pedine[a.i].sq !== sq && v.area.includes(a.k); if (via) ev.push({ tipo: 'spento', i: a.i, cosa: a.tipo, k: a.k }); return !via; });
+    },
+  },
+  salto: { // sopra coperture e campioni, non attraverso i maxischermi
+    vuoto: 'nessun esagono libero abbastanza vicino',
+    scelte: (p, i) => { const a = p.cella(i), n = p.passiAbilita(i, 2), muro = (k) => p.pianta.copertura(...rc(k)) === 'maxischermo'; return new Map(tutte.filter((k) => { const d = distanza(a, k); return d > 0 && d <= n && libero(p, i, k) && (d < 2 || vicini(a).some((x) => distanza(x, k) === 1 && !muro(x))); }).map((k) => [k, {}])); },
+    fai(p, i, k, v, ev) { salta(p, i, k, 'salto', ev); },
+  },
+};
+function salta(p, i, k, modo, ev) { const q = p.pedine[i], da = p.cella(i); [q.r, q.c] = rc(k); ev.push({ tipo: 'salta', i, da, k, modo }); if (p._fiorito(i)) p._radica(i, ev); }

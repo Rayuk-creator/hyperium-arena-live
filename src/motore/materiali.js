@@ -70,6 +70,14 @@ export const materialeSagoma = (tex, w, h, colore) => base({ vertexShader: VERT_
   fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform vec3 colore; varying vec2 vUv; ${NITIDO}
     void main(){ if(texture2D(map,nitido(vUv,mis)).a<.5) discard; gl_FragColor=vec4(colore,.42); ${FINE} }` });
 
+// Doppione olografico: lo sprite in ciano chiaro, a righe, con un tremolio a scatti
+export const materialeOlogramma = (tex, w, h, uni) => base({ vertexShader: VERT_SPRITE,
+  uniforms: { map: { value: tex }, mis: { value: new THREE.Vector2(w, h) }, ...uni }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  fragmentShader: `uniform sampler2D map; uniform vec2 mis; uniform float uTempo; varying vec2 vUv;
+    void main(){ vec2 p=floor(vUv*mis); float f=floor(uTempo*9.); p.x+=step(.86,fract(sin(floor(p.y/5.)*12.9+f*7.1)*437.5))*(mod(f,2.)*4.-2.);
+      vec4 c=texture2D(map,(p+.5)/mis); if(c.a<.5) discard; float l=dot(c.rgb,vec3(.3,.6,.1));
+      gl_FragColor=vec4(mix(c.rgb,vec3(.35,1.,.95)*(l*1.5+.12),.62)*1.15,(mod(p.y,2.)<.5?.5:.82)*(.92+.08*sin(uTempo*31.))); ${FINE} }` });
+
 // Vetrata: la trasparenza viene dalla luminosità del disegno, la cornice resta piena
 export function texturaVetrata(img) {
   const d = pixel(img), w = d.width, h = d.height;

@@ -100,11 +100,11 @@ export function costruisci(pianta, facce) {
   const vertice = (i) => [Math.cos(Math.PI / 6 + i * Math.PI / 3) * RAGGIO, -Math.sin(Math.PI / 6 + i * Math.PI / 3) * RAGGIO];
 
   for (let r = -1; r <= N; r++) for (let c = -1; c <= N; c++) {
-    const gioco = dentro(r, c), liv = pianta.livello(r, c), [x, z] = centro(r, c), y = liv * ALTO, cella = gioco ? r * N + c : -1;
+    const gioco = dentro(r, c), liv = pianta.base(r, c), [x, z] = centro(r, c), y = liv * ALTO, cella = gioco ? r * N + c : -1;
     let ter = gioco ? pianta.mappa.terreno[r][c] : 'tetto';
-    const cop = gioco && pianta.copertura(r, c);
+    const cop = gioco && pianta.coperturaFissa(r, c);
     let lista = VARIANTI[ter === 'tetto-insegna' && pianta.tipi(r, c).includes('nodus') ? 'tetto-insegna-nodus' : ter];
-    if (cop && !pianta.resta(r, c) && MACERIE[cop]) lista = MACERIE[cop];
+    if (cop && !pianta.restaFissa(r, c) && MACERIE[cop]) lista = MACERIE[cop];
     // faccia superiore: il tassello 64 x 64 stirato in altezza fino all'esagono regolare
     const [strato] = facce[pesca(lista, caso(S, r, c))], b = m.p.length / 3;
     for (let i = 0; i < 6; i++) {
@@ -116,7 +116,7 @@ export function costruisci(pianta, facce) {
     for (let i = 1; i < 5; i++) { m.i.push(b, b + i, b + i + 1); m.celle.push(cella); }
     // lati: solo dove il vicino è più basso
     DIREZIONI.forEach((d, i) => {
-      const [rr, cc] = vicino(r, c, d), orlo = !inAnello(rr, cc), sotto = orlo ? -5 : pianta.livello(rr, cc);
+      const [rr, cc] = vicino(r, c, d), orlo = !inAnello(rr, cc), sotto = orlo ? -5 : pianta.base(rr, cc);
       const [ax, az] = vertice((i + 5) % 6), [bx, bz] = vertice(i);
       for (let l = liv; l > sotto; l--) {
         const h = caso(S, r, c, i, l), nome = ter === 'palco' ? `lato-3-${1 + Math.floor(h * 4)}` : `lato-${h < 0.62 ? 1 : 2}-${1 + Math.floor(caso(S, r, c, i, l, 9) * 4)}`;
@@ -126,8 +126,8 @@ export function costruisci(pianta, facce) {
   }
 
   for (const o of pianta.oggetti) {
-    const [x, z] = centro(o.r, o.c), y = pianta.y(o.r, o.c), h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.rovinata(o.r, o.c);
-    if (BLOCCA[o.tipo] && !pianta.resta(o.r, o.c)) continue;
+    const [x, z] = centro(o.r, o.c), y = pianta.base(o.r, o.c) * ALTO, h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.rovinata(o.r, o.c);
+    if (BLOCCA[o.tipo] && !pianta.restaFissa(o.r, o.c)) continue;
     const s = cella + 300;
     if (o.tipo === 'cassa') {
       const lati = danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3'], cop = danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2'];

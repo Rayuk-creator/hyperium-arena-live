@@ -24,11 +24,13 @@ Dove siamo (22 dicembre 2026):
 - Regole di movimento confermate (22 dicembre 2026): si passa attraverso gli alleati ma non i nemici, squadre a caso per ora, salti da K.O. non proposti.
 - Dadi e attacchi: fatti. Linea di vista, armi degli 8 campioni con i loro effetti (spinta, trazione, Radicato, critico doppio, Mira ferma, passo gratis di Ren), coperture che si rompono, K.O. e rientro, anteprima con probabilità, dadi animati, computer che attacca. File nuovi: src/regole/dadi.js, src/motore/tiro.js, src/motore/effetti.js.
 - Regole d'attacco confermate (22 dicembre 2026): colpire apposta una copertura, muretto che non ferma la vista, mischia fino a 1 livello di differenza, macerie a 1 di movimento in più. Dettagli in docs/design.md, «Attacchi: precisazioni».
-- Risposte che aspetto dall'utente: tablet usato e fluidità, cosa cambierebbe.
-- Dati di 400 partite tra computer: 44 attacchi e 6,4 K.O. a partita, 17 punti in tutto, vittorie 193 a 202. Ren va K.O. 2,3 volte a partita, Okoro quasi mai: da riguardare quando ci saranno le abilità.
+- Reazione e abilità: fatte tutte e 16 (8 base, 8 tecnomagiche), con comandi, effetti e computer che le usa. File nuovi: src/regole/abilita.js, src/motore/scena.js. Scelte da confermare in docs/design.md, «Reazione e abilità: precisazioni».
+- Risposte che aspetto dall'utente: tablet usato e fluidità (attacchi e aree delle abilità), cosa cambierebbe, le scelte da confermare, cosa fare delle due frasi sulla copertura di Carica e Fendente (in mischia non hanno effetto).
+- Siepe di neon, blocco di schiuma, fiori e schiuma a terra sono disegnati dal codice: si possono rifare in PixelLab.
+- Dati di 400 partite tra computer, con le abilità: 44 attacchi e 6,2 K.O. a partita, 17 punti in tutto, vittorie 210 a 187, 1,2 Reazioni. Ren va ancora K.O. 2,3 volte a partita, Okoro quasi mai, Varek fa più danni di tutti (18): da bilanciare. Il computer non usa quasi mai Riavvolgi e Salto della cascata, e poco la Scivolata.
 - Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
-- Mancano: Reazione, abilità, Hype completo (guadagno e spesa), sponsor, scelta della squadra, online.
-- Prossimo passo proposto: Reazione e abilità base degli 8 campioni, poi quelle tecnomagiche.
+- Mancano: Hype completo (guadagno e spesa), sponsor, scelta della squadra, online.
+- Prossimo passo proposto: Hype completo (guadagno e spesa), poi bilanciamento e computer più furbo con Ren e Reel-9.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -38,5 +40,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo da Reazione e abilità.
+Continuiamo dall'Hype completo.
 ```

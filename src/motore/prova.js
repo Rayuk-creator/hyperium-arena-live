@@ -4,6 +4,7 @@ import * as G from './geometria.js';
 import * as M from './materiali.js';
 import { avviaGioco } from './gioco.js';
 import { creaEffetti } from './effetti.js';
+import { creaScena } from './scena.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
@@ -21,18 +22,18 @@ const salva = () => { try { localStorage.setItem('zenit-prova-2', JSON.stringify
 const uni = { uTempo: { value: 0 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
   uLogo: { value: null }, uDiretta: { value: null }, uMix: { value: 0 }, uSchermo: { value: 1.25 } };
 
-let fx, render, scena, cam, sole, ambiente, luciPunto = [], pianta, arena, gruppo, dati, texArena, tex = {}, elencoCampioni, foglioInfo, campione, post, camDiretta, rtDiretta;
+let fx, opere, render, scena, cam, sole, ambiente, luciPunto = [], pianta, arena, gruppo, dati, texArena, tex = {}, elencoCampioni, foglioInfo, campione, post, camDiretta, rtDiretta;
 const vista = { az: 0, azA: 0, zoom: 1, zoomA: 1, x: 0, z: 0, xA: 0, zA: 0 };
 const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 
 // ---------- avvio ----------
 function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
-  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 19 * 100) + '%'; return v; }); })();
+  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 20 * 100) + '%'; return v; }); })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
-  const [mappa, tj, cj, ti, no, rif, dr, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'),
-    img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'),
+  const [mappa, tj, cj, ti, no, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'),
+    img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'), img('assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png'),
     img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`))]);
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
 
@@ -55,7 +56,10 @@ async function avvia() {
   tex.pubblico.forEach((t) => { t.magFilter = t.minFilter = THREE.NearestFilter; });
   tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
   preparaSchermi(); preparaMateriali(); creaCitta(); creaDecorazioni();
-  fx = creaEffetti(scena); post = creaPost(); await cambiaCampione(st.campione); monta(mappa); interfaccia(); applica(); misura();
+  fx = creaEffetti(scena); post = creaPost();
+  opere = creaScena({ scena, uni, fx: () => fx, pianta: () => pianta, creaSprite: (m, w, h, p, a) => creaSprite(m, w, h, p, a), togliSprite: (s) => { scena.remove(s.gruppo); sprite = sprite.filter((x) => x !== s); s.geo.dispose(); }, fotogramma, colori: { A: BLU, B: ROSSO }, drone: M.textura(dl),
+    info: (id) => { const c = elencoCampioni.find((x) => x.id === id), f = pedine.find((k) => k.info.id === id); return { ...f.foglio, L: foglioInfo.cella, piede: c.piede, attesa: c.attesa[0], colonne: foglioInfo.colonne, righe: foglioInfo.righe }; } });
+  await cambiaCampione(st.campione); monta(mappa); interfaccia(); applica(); misura();
   vista.zoom = vista.zoomA = zoomIniziale();
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
   gioco = avviaGioco(motore);
@@ -136,7 +140,7 @@ function rovina(k, resta) {
 const incrina = (k) => { const v = vetri.find((x) => x.k === k); if (v) v.m.material = mat.vetrate['vetrata-incrinata']; };
 function coloraZona(n, sq) { const k = sq === 'A' ? 'BLU' : sq === 'B' ? 'ROSSO' : 'VERDE', z = segniZona[n]; if (z) { z.a.material = mat[k]; z.b.material = mat[k + 'f']; } }
 function monta(mappa) {
-  if (gruppo) { scena.remove(gruppo); gruppo.traverse((o) => o.geometry && o.geometry.dispose()); sprite = sprite.filter((s) => !s.arena); }
+  opere?.svuota(); if (gruppo) { scena.remove(gruppo); gruppo.traverse((o) => o.geometry && o.geometry.dispose()); sprite = sprite.filter((s) => !s.arena); }
   gruppo = new THREE.Group(); scena.add(gruppo); pianta = new G.Pianta(mappa, st.stato);
   const p = G.costruisci(pianta, dati.facce);
   arena = new THREE.Mesh(p.geometria, mat.arena); arena.castShadow = arena.receiveShadow = true; gruppo.add(arena);
@@ -241,7 +245,7 @@ async function creaPedina(id, colore = BLU) {
   const ombra = new THREE.Mesh(s.geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); ombra.castShadow = true;
   ombra.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide }); ombra.rotation.y = Math.atan2(VERSO_SOLE.x, VERSO_SOLE.z); scena.add(ombra);
   const anello = new THREE.Mesh(new THREE.RingGeometry(20, 23, 6, 1, Math.PI / 6), M.materialeLuce(colore, 0.95)); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
-  const k = { info, colore, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], luce: 1, ultimo: -1, tp: 0, lucePos: null }; pedine.push(k); render.shadowMap.needsUpdate = true; return k;
+  const k = { info, colore, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], luce: 1, ultimo: -1, tp: 0, lucePos: null, foglio: { t, W, H } }; pedine.push(k); render.shadowMap.needsUpdate = true; return k;
 }
 function togliPedina(k) { scena.remove(k.s.gruppo, k.ombra, k.anello); sprite = sprite.filter((s) => s !== k.s); pedine = pedine.filter((p) => p !== k); k.s.geo.dispose(); render.shadowMap.needsUpdate = true; }
 function mostraPedina(k, si) { k.s.gruppo.visible = k.ombra.visible = k.anello.visible = si; render.shadowMap.needsUpdate = true; }
@@ -266,8 +270,20 @@ function vai(r, c) {
   const celle = [fine]; while (da.has(celle[0])) celle.unshift(da.get(celle[0]));
   percorri(k, celle); mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
 }
+// come si muove ogni abilità: secondi a esagono, altezza dell'arco, animazione, colore della scia
+const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, indietro: true } };
+// salto diretto da dove si trova a un altro esagono
+function salta(k, a, modo) {
+  const [r, c] = [Math.floor(a / 16), a % 16], [x, z] = G.centro(r, c), q = v3(x, pianta.y(r, c), z), m = MODI[modo], d = q.clone().sub(k.pos).setY(0).normalize(), v = m.indietro ? -1 : 1; k.azione = null; k.tp = 0;
+  k.via = [{ da: k.pos.clone(), a: q, t: m.t, arco: m.arco + Math.max(0, q.y - k.pos.y) * 0.25, dir: [d.x * v, d.z * v], anim: m.anim, scia: m.scia, indietro: m.indietro, r, c }];
+}
+// il pavimento sotto è cambiato (blocco di schiuma sciolto): il campione scende
+function assesta() { for (const k of pedine) if (!k.via.length && k.s.gruppo.visible) { const y = pianta.y(k.r, k.c); if (Math.abs(y - k.pos.y) > 1) { k.tp = 0; k.via = [{ da: k.pos.clone(), a: k.pos.clone().setY(y), t: 0.22, arco: 0, dir: k.dir, anim: 'attesa', r: k.r, c: k.c }]; } } }
 // fa camminare una pedina lungo una lista di esagoni vicini
-function percorri(k, celle) {
+function percorri(k, celle, modo) {
+  const m = MODI[modo]; if (m && modo !== 'carica') {
+    let p = k.pos.clone(); k.azione = null; k.tp = 0; k.via = celle.slice(1).map((x) => { const r = Math.floor(x / 16), c = x % 16, [a, b] = G.centro(r, c), q = v3(a, pianta.y(r, c), b), d = q.clone().sub(p).setY(0).normalize(), su = Math.abs(q.y - p.y), v = { da: p, a: q, t: m.t + su / 420, arco: m.arco + su * 0.15, dir: [d.x, d.z], anim: m.anim, scia: m.scia, r, c }; p = q; return v; }); return;
+  }
   k.azione = null; let p = k.pos.clone(); k.via = [];
   for (let i = 1; i < celle.length; i++) {
     const a = [Math.floor(celle[i - 1] / 16), celle[i - 1] % 16], b = [Math.floor(celle[i] / 16), celle[i] % 16], [x, z] = G.centro(...b), q = v3(x, pianta.y(...b), z), su = pianta.livello(...b) - pianta.livello(...a), d = q.clone().sub(p); d.y = 0; d.normalize();
@@ -275,10 +291,10 @@ function percorri(k, celle) {
     const scala = su <= -2 && pianta.scale.get(celle[i]) === G.DIREZIONI.find((e) => { const [m, n] = G.vicino(...b, e); return m === a[0] && n === a[1]; });
     if (scala) { const m2 = q.clone().addScaledVector(d, -20), m1 = m2.clone().setY(p.y); passo(p, m1, 0.16, 0); passo(m1, m2, -0.28 * su, 0); passo(m2, q, 0.1, 0); }
     else if (su >= 2) { const m1 = p.clone().addScaledVector(d, 20), m2 = m1.clone().setY(q.y); passo(p, m1, 0.1, 0); passo(m1, m2, 0.34 * su, 0); passo(m2, q, 0.16, 0); }
-    else passo(p, q, 0.3 + Math.abs(su) * 0.06, su ? 10 + Math.abs(su) * 4 : 0);
+    else passo(p, q, (m ? m.t : 0.3) + Math.abs(su) * 0.06, su ? 10 + Math.abs(su) * 4 : 0);
     p = q;
   }
-  k.tp = 0;
+  if (m) k.via.forEach((v) => { v.scia = m.scia; }); k.tp = 0;
 }
 // spinto o tirato: scivola senza girarsi; giù da un bordo fa un arco
 function spingi(k, celle) {
@@ -300,9 +316,9 @@ function muoviPedina(k, dt, t) {
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
     while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; k.via.shift(); v = k.via[0]; }
-    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
+    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
-  const j = lato(k), lista = k.info[anim][j]; mostraFrame(k, lista[Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length], j); luceSprite(k, dt);
+  const j = lato(k), lista = (k.info[anim] || k.info.corsa)[j], v0 = k.via[0], n = Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length; mostraFrame(k, lista[anim === 'abilita' ? Math.min(4, lista.length - 1) : v0?.indietro ? lista.length - 1 - n : n], j); luceSprite(k, dt);
 }
 // direzione dello sprite: quella del mondo, vista dalla telecamera
 function lato(k) {
@@ -389,7 +405,7 @@ function disegna(t, dt = 0.016) {
   } else uni.uVelo.value = Math.min(1, uni.uVelo.value + dt * 3);
   vista.zoom += (vista.zoomA - vista.zoom) * k; vista.x += (vista.xA - vista.x) * Math.min(1, k * 2); vista.z += (vista.zA - vista.z) * Math.min(1, k * 2);
   for (const k of pedine) muoviPedina(k, dt, t);
-  gioco?.aggiorna(t); fx.passo(dt, cam);
+  gioco?.aggiorna(t); opere.passo(dt, t); fx.passo(dt, cam);
   const bx = Math.sin(vista.az), bz = Math.cos(vista.az), sy = 1 / cosI();
   for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s.pedina) m.position.z = s.avanti; s.m.position.z = s.avanti; }
   const fr = Math.floor(t / 0.15);
@@ -477,7 +493,7 @@ function interfaccia() {
 // ---------- mouse e tastiera (PC) ----------
 const mouse = { su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
 function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso('Schermo intero non permesso qui')); }
-const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.resta(r, c) ? (k === 'vetrata' ? 'vetrata rotta' : 'macerie, 1 di movimento in più') : NOMI[k] + (G.RESISTENZA[k] ? ` (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[k]})` : ''))); return `Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
+const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? 'vetrata rotta' : 'macerie, 1 di movimento in più') : NOMI[k] + (G.RESISTENZA[k] ? ` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(`${a.tipo === 'siepe' ? 'siepe di neon' : 'blocco di schiuma'} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return `Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
 function comandiPC(dt) {
   const t = (...l) => l.some((k) => premuti.has(k)) ? 1 : 0, dx = t('a', 'arrowleft') - t('d', 'arrowright'), dy = t('w', 'arrowup') - t('s', 'arrowdown'); if (dx || dy) { sposta(dx * 620 * dt, dy * 620 * dt); mouse.nuovo = true; }
   if (mouse.su && !mouse.nuovo && !(campione?.via.length) && mouse.fermo) return; // niente da ricalcolare
@@ -498,7 +514,7 @@ function pedinaIn(x, y) {
 }
 function cellaIn(x, y) {
   raggio.setFromCamera(new THREE.Vector2(x / largo() * 2 - 1, 1 - y / altoF() * 2), cam); raggio.far = Infinity;
-  const h = raggio.intersectObject(arena)[0], k = h ? arena.geometry.celle[h.faceIndex] : -1; return k >= 0 ? [Math.floor(k / 16), k % 16] : null;
+  const h = raggio.intersectObjects([arena, ...opere.blocchi()], false)[0], k = h ? h.object.userData.cella ?? arena.geometry.celle[h.faceIndex] : -1; return k >= 0 ? [Math.floor(k / 16), k % 16] : null;
 }
 function tocca(x, y, mouse = false) {
   const p = cellaIn(x, y); if (st.gioco) return gioco.tocca(p, pedinaIn(x, y), mouse); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
@@ -515,7 +531,7 @@ function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, 
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, posa, percorri, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 
