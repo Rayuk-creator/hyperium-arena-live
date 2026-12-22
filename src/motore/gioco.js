@@ -2,6 +2,7 @@
 import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
 import { Partita, squadreACaso, altra, ROUND, ATTACCHI, COSTO, RITIRA } from '../regole/partita.js';
 import { scegli } from '../regole/computer.js';
+import { almeno, previsione } from '../regole/dadi.js';
 import { IMPATTO, SCHEGGE, VIS } from './effetti.js';
 import { pannelloTiro } from './tiro.js';
 
@@ -20,7 +21,7 @@ const PLAUSO = { critico: ['critico', 'critici'], alto: ['attacco dall\'alto'], 
 const danni = (n) => (n === 1 ? '1 danno' : `${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
-  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso;
+  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso;
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
   const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && p.turno !== computer && !occupato && p.fase !== 'fine';
@@ -43,7 +44,7 @@ export function avviaGioco(E) {
   // ---------- turno ----------
   function prossimo() {
     const mio = giro; if (!p) return; if (p.fase === 'ritiro') return chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; scelto = -1; meta = mira = abil = null; E.sincronizza(p); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
-    if (p.fase === 'reazione') return chiediReazione();
+    if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; if (!p.gratis) saltato = false;
     if (piazza()) { const s = p.posti[p.turno], [r, c] = rc(s[Math.floor(s.length / 2)]); if (inquadrata !== p.fase + p.turno) { inquadrata = p.fase + p.turno; centraCella(r, c); } }
     else if (p.fase === 'attivazioni' && scelto < 0 && inquadrata !== 'gioco') { inquadrata = 'gioco'; E.inquadra(0, 0); }
@@ -68,13 +69,19 @@ export function avviaGioco(E) {
   async function fai(a) {
     let ev; const mio = giro; try { ev = p.fai(a); } catch (e) { E.avviso(e.message); return; }
     occupato = true; pulisci(); meta = mira = abil = null; if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
-    try { for (const e of ev) { await mostra(e); if (mio !== giro) return; } } catch (e) { if (e === FERMA) return; throw e; }
+    try { for (const e of ev) { if (carica && e.i === carica.i && ['attacco', 'tirato', 'scambio'].includes(e.tipo)) await colpisciOra(e); await mostra(e); if (mio !== giro) return; } } catch (e) { if (e === FERMA) return; throw e; }
     occupato = false; prossimo();
+  }
+  // fine della Carica: il campione è arrivato, il colpo parte quando il giocatore preme «Attacca»
+  function colpisciOra(e) {
+    carica = false; const x = q(e.i), y = q(e.j); E.volta(ped[e.i], ped[e.j].pos.x, ped[e.j].pos.z); inTiro = true; disegna(); $('cosa').textContent = `${x.nome} è arrivato davanti a ${y.nome}`; $('cosa').className = x.sq; E.evidenzia('mira', [ped[e.j].r * N + ped[e.j].c], MIRA, { fondo: 0.42, spesso: 4 });
+    if (e.A) { const prev = previsione(e.A.length, e.D.length, e.arma.critico || 1); tiro.anteprima({ arma: e.arma, attacco: e.A.length, difesa: e.D.length, piu: e.piu, meno: e.meno, prev, ko: almeno(prev.danni, vita[e.j]) }, x.sq, { base: x, bersaglio: y }); $('tiro').hidden = false; } else $('tiro').hidden = true;
+    return new Promise((ok) => { bottone('Attacca', () => { $('azioni').replaceChildren(); ok(); }, true); });
   }
   async function mostra(e) {
     const k = ped[e.i], x = p.pedine[e.i];
     if (e.tipo === 'schierato' || e.tipo === 'rientrato') { vita[e.i] = x.massimo; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.posa(k, x.r, x.c); if (e.tipo === 'rientrato') { E.avviso(`${x.nome} torna in arena`); await sfarfalla(k, true); } await attesa(150); }
-    else if (e.tipo === 'attivato') { E.primoPiano(k); if (x.sq === computer) { guarda(k.pos.x, k.pos.z); await attesa(350); } }
+    else if (e.tipo === 'attivato') { carica = false; E.primoPiano(k); if (x.sq === computer) { guarda(k.pos.x, k.pos.z); await attesa(350); } }
     else if (e.tipo === 'mosso') {
       const [r, c] = rc(e.celle.at(-1)); if (x.sq === computer) centraCella(r, c);
       await new Promise((f) => { k.arrivo = f; E.percorri(k, e.celle, e.modo); if (!k.via.length) f(); }); Object.assign(k, { r, c });
@@ -106,7 +113,7 @@ export function avviaGioco(E) {
   }
   // il campione annuncia l'abilità e fa il suo gesto
   async function abilita(e) {
-    const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
+    if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
     $('cosa').textContent = `${x.nome}: ${e.nome}`; $('cosa').className = x.sq; if (x.sq === computer) { guarda((k.pos.x + a.x) / 2, (k.pos.z + a.z) / 2); E.avviso(`${x.nome} usa ${e.nome}: ${TESTI[e.id]}`); }
     if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, e.nome, e.quale === 'tecno' ? 'vis' : ''); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); await attesa(280); }
     if (gesto) await E.anima(k, gesto, { fps: e.id === 'filo' ? 16 : 11 }); else await attesa(220);
@@ -187,7 +194,7 @@ export function avviaGioco(E) {
   }
   const segnaNemici = () => E.evidenzia('nemici', [...bersagli.keys()].map((j) => p.cella(j)), MIRA, { fondo: 0.22, dentro: 5 });
   const possibile = (k) => scelto >= 0 && (piazza() ? posti().includes(k) : arrivi.has(k));
-  function togliMeta() { if (meta === null && !mira) return; meta = mira = null; for (const n of ['meta', 'strada', 'mira', 'riparo', 'area']) E.evidenzia(n, null); E.fx.linea(null); disegna(); }
+  function togliMeta() { fissa = false; if (meta === null && !mira) return; meta = mira = null; for (const n of ['meta', 'strada', 'mira', 'riparo', 'area']) E.evidenzia(n, null); E.fx.linea(null); disegna(); }
   function indica(k) {
     togliMeta(); meta = k; const v = piazza() ? null : arrivi.get(k);
     E.evidenzia('strada', v ? v.celle.slice(1, -1) : null, 0xffffff, { riga: 0, fondo: 0.34 }); E.evidenzia('meta', [k], v?.danno ? 0xffb0b8 : 0xffffff, { fondo: 0.4, dentro: 5 }); disegna();
@@ -209,7 +216,8 @@ export function avviaGioco(E) {
     if (v.celle) E.evidenzia('strada', v.celle.slice(1, v.t ? undefined : -1), 0xffffff, { riga: 0, fondo: 0.34 }); if (v.area) E.evidenzia('area', v.area, col, { fondo: 0.34, dentro: 2, spesso: 4 });
     if (v.t) tiro.anteprima(v.t, q(scelto).sq, { base: q(scelto), bersaglio: q(v.j) }); disegna();
   }
-  const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { togliMeta(); E.avviso(`${abil.x.nome}: qui non si può usare`); return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
+  const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { togliMeta(); E.avviso(`${abil.x.nome}: qui non si può usare`); return; } if (abil.scelte.get(k).t) { if (meta === k && fissa) E.avviso(`Premi «${tastoAbilita()}» per colpire`); else if (meta !== k) indicaAbilita(k); fissa = true; return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
+  const tastoAbilita = () => (abil.x.id === 'carica' ? 'Carica' : abil.scelte.get(meta)?.t ? 'Attacca' : 'Usa');
   const avvisoReazioni = (celle) => { const l = p.reazioniSu(scelto, celle); return l.length ? `. Può reagire ${l.map((j) => q(j).nome).join(' e ')}` : ''; };
   function testoAbilita() {
     const { x, scelte } = abil, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (!v) return `${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
@@ -240,7 +248,7 @@ export function avviaGioco(E) {
   function tocca(cella, pedina, mouse) {
     if (!p || p.fase === 'reazione' || p.fase === 'ritiro') return; const k = cella ? cella[0] * N + cella[1] : -1; if (abil && umano()) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; return kk < 0 ? undefined : toccaAbilita(kk, mouse); }
     const m = meta !== null && meta === k ? null : colpibile(k, pedina);
-    if (m) { if (stesso(m, mira)) conferma(); else indicaTiro(m); return; }
+    if (m) { if (!stesso(m, mira)) indicaTiro(m); else if (fissa) E.avviso('Premi «Attacca» per colpire'); fissa = true; return; } // il colpo parte solo dal pulsante
     if (umano() && k >= 0 && possibile(k)) { if (mouse || meta === k) { if (meta !== k) indica(k); conferma(); } else indica(k); return; }
     const i = pedina?.i ?? (cella ? p.chi(...cella) : -1);
     if (i >= 0) {
@@ -250,7 +258,7 @@ export function avviaGioco(E) {
     if (cella) { const no = puoTirare() && p.pianta.resta(...cella) > 0 && p.pianta.resta(...cella) < 9 ? p.tiroCopertura(scelto, k).no : ''; E.avviso(E.descrivi(...cella) + (no ? `. ${no}` : umano() && scelto >= 0 ? '. Fuori portata' : '')); } togliMeta();
   }
   function punta(cella, pedina) { // mouse sopra un esagono o un campione
-    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata) return; puntata = chiave; if (k < 0 || !umano() || p.fase === 'reazione' || p.fase === 'ritiro') return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
+    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata) return; puntata = chiave; if (k < 0 || !umano() || p.fase === 'reazione' || p.fase === 'ritiro' || (fissa && (mira || (abil && meta !== null)))) return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
     const m = colpibile(k, pedina); if (m) { if (!stesso(m, mira)) indicaTiro(m); } else if (possibile(k)) indica(k); else togliMeta();
   }
   const scheda = (x, i) => `${x.nome}, ${x.ruolo}: Integrità ${x.integrita} su ${x.massimo}, Passo ${p.passo(i)}, Guardia ${x.guardia}${x.inGuardia ? ' +1' : ''}, Vis ${x.energia} su ${x.vis}. ${x.armi.map((w) => `${w.nome}: ${w.dadi} dadi, ${w.gittata > 1 ? 'gittata ' + w.gittata : 'mischia'}`).join('; ')}. Abilità: ${x.base.nome}; ${x.tecno.nome} (${x.tecno.costo} Vis)`;
@@ -290,7 +298,7 @@ export function avviaGioco(E) {
     if (!mia) return;
     if (p.fase === 'regia') { bottone(computer ? 'Comincio io' : `Squadra ${NOME[sq]}`, () => fai({ tipo: 'comincia', sq }), true); bottone(computer ? 'Comincia il computer' : `Squadra ${NOME[altra(sq)]}`, () => fai({ tipo: 'comincia', sq: altra(sq) })); return; }
     if (p.fase === 'reazione') { bottone('Reagisci', () => fai({ tipo: 'reagisci', si: true }), true); bottone('Lascia passare', () => fai({ tipo: 'reagisci', si: false })); return; }
-    if (abil) { if (meta !== null) bottone('Usa', conferma, true); bottone('Annulla', () => seleziona(scelto)); return; }
+    if (abil) { if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone('Annulla', () => seleziona(scelto)); return; }
     if (mira) { bottone('Attacca', conferma, true); bottone('Annulla', togliMeta); return; }
     if (meta !== null) bottone(p.fase === 'rientro' ? 'Rientra qui' : p.fase === 'schieramento' ? 'Schiera qui' : 'Muovi qui', conferma, true);
     if (gratis()) { bottone('Resta qui', () => { if (!p.azioni && !p.puoAncora()) return agisci(scelto, { tipo: 'fine' }); saltato = true; seleziona(scelto); }); return; }
