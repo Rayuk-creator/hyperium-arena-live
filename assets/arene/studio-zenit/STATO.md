@@ -493,7 +493,9 @@ Pagina: `index.html` nella radice del repository (Three.js 0.188, copiato in `li
 | `tools/motore/prepara_dati.py` | Impacchetta texture, Nodus e campioni in `dati/`. **Va rilanciato dopo ogni modifica agli asset** |
 | `src/motore/geometria.js` | Dalla pianta JSON ai prismi, coperture, scale, insegne, contorni; percorsi e costi di movimento |
 | `src/motore/materiali.js` | Pixel nitidi a ogni zoom, LED, vetrate, schermi, pubblico, città |
-| `src/motore/prova.js` | Luci, telecamera, campione, effetti, pannello «Regola» |
+| `src/motore/prova.js` | Luci, telecamera, campioni, effetti, pannello «Regola» |
+| `src/motore/gioco.js` | La partita sullo schermo: menu, tabellone, schede, esagoni raggiungibili |
+| `src/regole/` | Le regole senza grafica: pianta e percorsi, campioni, partita, computer |
 
 Regole di questo file già applicate: fattori di luminosità per livello senza toccare i LED ciano, varianti «di rado» con peso basso, lati del palco con una sola riga LED, niente botola sotto il Nodus, insegne in 3 direzioni alternate, maxischermi con logo e diretta sulla maschera `#10172a`, trasparenza delle vetrate dalla luminosità, riflettori e tribune solo sui bordi lontani e specchiati, pubblico con il colore della squadra, Nodus che sale sopra il campione, ovest specchiati e frame da saltare dei campioni (attesa e corsa).
 

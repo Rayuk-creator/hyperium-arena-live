@@ -1,7 +1,8 @@
-// Prima prova nel motore: Studio Zenit montato in 3D, telecamera a 3/4, un campione per controllare misure e luci.
+// Il motore: Studio Zenit in 3D, telecamera a 3/4, campioni, luci, comandi. La partita sta in gioco.js, le regole in src/regole/.
 import * as THREE from 'three';
 import * as G from './geometria.js';
 import * as M from './materiali.js';
+import { avviaGioco } from './gioco.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
@@ -56,7 +57,8 @@ async function avvia() {
   post = creaPost(); await cambiaCampione(st.campione); monta(mappa); interfaccia(); applica(); misura();
   vista.zoom = vista.zoomA = zoomIniziale();
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
-  window.prova = { st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
+  gioco = avviaGioco(motore);
+  window.prova = { gioco, motore, tocca,  st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
   requestAnimationFrame(ciclo);
 }
 
@@ -120,7 +122,8 @@ const geoAloni = (b) => { const g = new THREE.BufferGeometry(); g.setAttribute('
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- montaggio di un'arena ----------
-let nodi = [], sprite = [];
+let nodi = [], sprite = [], segniZona = {};
+function coloraZona(n, sq) { const k = sq === 'A' ? 'BLU' : sq === 'B' ? 'ROSSO' : 'VERDE', z = segniZona[n]; if (z) { z.a.material = mat[k]; z.b.material = mat[k + 'f']; } }
 function monta(mappa) {
   if (gruppo) { scena.remove(gruppo); gruppo.traverse((o) => o.geometry && o.geometry.dispose()); sprite = sprite.filter((s) => !s.arena); }
   gruppo = new THREE.Group(); scena.add(gruppo); pianta = new G.Pianta(mappa, st.stato);
@@ -147,8 +150,9 @@ function monta(mappa) {
 
   const zone = {}, sch = { A: [], B: [] };
   for (const o of pianta.oggetti) { if (o.tipo === 'zona') (zone[o.zona] ||= []).push([o.r, o.c]); if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]); }
-  const segna = (celle, k) => { const a = new THREE.Mesh(G.contorno(pianta, celle), mat[k]), b = new THREE.Mesh(G.riempimento(pianta, celle), mat[k + 'f']); a.renderOrder = b.renderOrder = 2; gruppo.add(a, b); };
-  Object.values(zone).forEach((z) => segna(z, 'VERDE')); segna(sch.A, 'BLU'); segna(sch.B, 'ROSSO');
+  segniZona = {};
+  const segna = (celle, k) => { const a = new THREE.Mesh(G.contorno(pianta, celle), mat[k]), b = new THREE.Mesh(G.riempimento(pianta, celle), mat[k + 'f']); a.renderOrder = b.renderOrder = 2; gruppo.add(a, b); return { a, b }; };
+  for (const n in zone) segniZona[n] = segna(zone[n], 'VERDE'); segna(sch.A, 'BLU'); segna(sch.B, 'ROSSO');
 
   luciPunto.forEach((l) => scena.remove(l)); luciPunto = [];
   const punto = (c, x, y, z, i, d) => { const l = new THREE.PointLight(c, i, d, 1.6); l.position.set(x, y, z); l.userData.i = i; luciPunto.push(l); scena.add(l); };
@@ -218,41 +222,53 @@ function creaCitta() {
 }
 
 // ---------- campione ----------
-async function cambiaCampione(id) {
-  const info = elencoCampioni.find((c) => c.id === id) || elencoCampioni[0], im = await M.immagine(`dati/campioni/${info.id}.png`);
-  const vecchio = campione, L = foglioInfo.cella, t = M.textura(im), W = im.width, H = im.height;
-  if (vecchio) { scena.remove(vecchio.s.gruppo, vecchio.ombra, vecchio.anello); sprite = sprite.filter((s) => s !== vecchio.s); vecchio.t.dispose(); }
-  const m = M.materialeSprite(t, W, H), s = creaSprite(m, L, L, info.piede), sagoma = new THREE.Mesh(s.geo, M.materialeSagoma(t, W, H, 0x7fb0ff)); sagoma.renderOrder = 8; s.gruppo.add(sagoma);
+const fogli = {}, foglio = (id) => (fogli[id] ||= M.immagine(`dati/campioni/${id}.png`).then((im) => ({ t: M.textura(im), W: im.width, H: im.height })));
+let pedine = [], gioco = null; // pedine: i campioni in scena; campione: quello in primo piano
+async function creaPedina(id, colore = BLU) {
+  const info = elencoCampioni.find((c) => c.id === id) || elencoCampioni[0], { t, W, H } = await foglio(info.id), L = foglioInfo.cella;
+  const m = M.materialeSprite(t, W, H), s = creaSprite(m, L, L, info.piede), sagoma = new THREE.Mesh(s.geo, M.materialeSagoma(t, W, H, new THREE.Color(colore).lerp(new THREE.Color(0xffffff), 0.35))); sagoma.renderOrder = 8; s.gruppo.add(sagoma); s.pedina = true;
   // ombra: lo stesso disegno girato verso la luce
   const ombra = new THREE.Mesh(s.geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); ombra.castShadow = true;
   ombra.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide }); ombra.rotation.y = Math.atan2(VERSO_SOLE.x, VERSO_SOLE.z); scena.add(ombra);
-  const anello = new THREE.Mesh(new THREE.RingGeometry(20, 23, 6, 1, Math.PI / 6), M.materialeLuce(BLU, 0.95)); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
-  campione = { info, t, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], anim: 'attesa', luce: 1, ultimo: -1 };
-  if (vecchio) { for (const k of ['r', 'c', 'dir']) campione[k] = vecchio[k]; campione.pos.copy(vecchio.pos); }
-  st.campione = info.id; if (render) render.shadowMap.needsUpdate = true;
+  const anello = new THREE.Mesh(new THREE.RingGeometry(20, 23, 6, 1, Math.PI / 6), M.materialeLuce(colore, 0.95)); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
+  const k = { info, colore, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], luce: 1, ultimo: -1, tp: 0, lucePos: null }; pedine.push(k); render.shadowMap.needsUpdate = true; return k;
+}
+function togliPedina(k) { scena.remove(k.s.gruppo, k.ombra, k.anello); sprite = sprite.filter((s) => s !== k.s); pedine = pedine.filter((p) => p !== k); k.s.geo.dispose(); render.shadowMap.needsUpdate = true; }
+function mostraPedina(k, si) { k.s.gruppo.visible = k.ombra.visible = k.anello.visible = si; render.shadowMap.needsUpdate = true; }
+function posa(k, r, c) { const [x, z] = G.centro(r, c); Object.assign(k, { r, c, via: [], lucePos: null }); k.pos.set(x, pianta.y(r, c), z); k.luce = luceIn(k.pos); mostraPedina(k, true); }
+async function cambiaCampione(id) {
+  const vecchio = campione, k = await creaPedina(id);
+  if (vecchio) { togliPedina(vecchio); for (const q of ['r', 'c', 'dir']) k[q] = vecchio[q]; k.pos.copy(vecchio.pos); }
+  campione = k; st.campione = k.info.id;
 }
 function mettiCampione() {
-  const c = campione; c.via = []; c.anim = 'attesa';
+  const c = campione; if (!c || st.gioco) return;
   if (pianta.bloccato(c.r, c.c)) { // cerca il primo esagono libero vicino al centro
     const l = []; for (let r = 0; r < 16; r++) for (let q = 0; q < 16; q++) if (!pianta.bloccato(r, q)) l.push([Math.hypot(r - 8, q - 7), r, q]);
     l.sort((a, b) => a[0] - b[0]); [, c.r, c.c] = l[0];
   }
-  const [x, z] = G.centro(c.r, c.c); c.pos.set(x, pianta.y(c.r, c.c), z); c.luce = luceIn(c.pos); mostraPercorso(null);
+  posa(c, c.r, c.c); mostraPercorso(null);
 }
 function vai(r, c) {
   const k = campione; if (k.via.length) return 'In movimento';
   if (pianta.bloccato(r, c)) return 'Occupato da: ' + NOMI[pianta.copertura(r, c)];
   const { costo, da } = pianta.percorsi(k.r, k.c), fine = r * 16 + c; if (!costo.has(fine)) return 'Non raggiungibile';
   const celle = [fine]; while (da.has(celle[0])) celle.unshift(da.get(celle[0]));
+  percorri(k, celle); mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
+}
+// fa camminare una pedina lungo una lista di esagoni vicini
+function percorri(k, celle) {
   let p = k.pos.clone(); k.via = [];
   for (let i = 1; i < celle.length; i++) {
     const a = [Math.floor(celle[i - 1] / 16), celle[i - 1] % 16], b = [Math.floor(celle[i] / 16), celle[i] % 16], [x, z] = G.centro(...b), q = v3(x, pianta.y(...b), z), su = pianta.livello(...b) - pianta.livello(...a), d = q.clone().sub(p); d.y = 0; d.normalize();
     const passo = (da2, a2, t, arco, anim = 'corsa') => k.via.push({ da: da2, a: a2, t, arco, dir: [d.x, d.z], anim, r: b[0], c: b[1] });
-    if (su >= 2) { const m1 = p.clone().addScaledVector(d, 20), m2 = m1.clone().setY(q.y); passo(p, m1, 0.1, 0); passo(m1, m2, 0.34 * su, 0); passo(m2, q, 0.16, 0); }
+    const scala = su <= -2 && pianta.scale.get(celle[i]) === G.DIREZIONI.find((e) => { const [m, n] = G.vicino(...b, e); return m === a[0] && n === a[1]; });
+    if (scala) { const m2 = q.clone().addScaledVector(d, -20), m1 = m2.clone().setY(p.y); passo(p, m1, 0.16, 0); passo(m1, m2, -0.28 * su, 0); passo(m2, q, 0.1, 0); }
+    else if (su >= 2) { const m1 = p.clone().addScaledVector(d, 20), m2 = m1.clone().setY(q.y); passo(p, m1, 0.1, 0); passo(m1, m2, 0.34 * su, 0); passo(m2, q, 0.16, 0); }
     else passo(p, q, 0.3 + Math.abs(su) * 0.06, su ? 10 + Math.abs(su) * 4 : 0);
     p = q;
   }
-  k.tp = 0; mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
+  k.tp = 0;
 }
 let segnoPercorso;
 function mostraPercorso(celle) {
@@ -262,19 +278,20 @@ function mostraPercorso(celle) {
 }
 const raggio = new THREE.Raycaster();
 function luceIn(p) { raggio.set(v3(p.x, p.y + 26, p.z), VERSO_SOLE); raggio.far = 600; return raggio.intersectObject(arena).length ? 0 : 1; }
-function muoviCampione(dt, t) {
-  const k = campione; let anim = 'attesa';
+function muoviPedina(k, dt, t) {
+  if (!k.s.gruppo.visible) return; let anim = 'attesa';
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
     while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; k.via.shift(); v = k.via[0]; }
-    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = 'corsa'; } else mostraPercorso(null);
+    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = 'corsa'; } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
   // direzione dello sprite: quella del mondo, vista dalla telecamera
   const az = vista.az, destra = k.dir[0] * Math.cos(az) - k.dir[1] * Math.sin(az), verso = k.dir[0] * Math.sin(az) + k.dir[1] * Math.cos(az);
   const j = (Math.round(Math.atan2(destra, verso) / (Math.PI / 4) + 1e-4) + 8) % 8, lista = k.info[anim][j], i = lista[Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length], chiave = j * 100 + i;
   if (chiave !== k.ultimo) { fotogramma(k.s, i, j, foglioInfo.colonne, 8); k.ultimo = chiave; if (st.qualita === 'alta' || k.via.length) render.shadowMap.needsUpdate = true; }
   k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1.2; k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
-  k.luce += (luceIn(k.pos) - k.luce) * Math.min(1, dt * 10); k.m.uniforms.luce.value.setScalar(Math.pow(val.ombra + (1.06 - val.ombra) * k.luce, 1));
+  if (!k.lucePos || k.lucePos.distanceToSquared(k.pos) > 9) { k.lucePos = k.pos.clone(); k.luceMeta = luceIn(k.pos); }
+  k.luce += (k.luceMeta - k.luce) * Math.min(1, dt * 10); k.m.uniforms.luce.value.setScalar((val.ombra + (1.06 - val.ombra) * k.luce) * (k.spento ? 0.5 : 1));
 }
 
 // ---------- effetti sull'immagine finale ----------
@@ -311,6 +328,9 @@ function misura() {
 }
 function mettiCam() {
   const i = val.inclina * Math.PI / 180, d = altoF() / (2 * Math.tan(10 * Math.PI / 180) * vista.zoom), o = Math.cos(i) * d;
+  // in partita il centro dell'inquadratura sta nella parte libera, sopra il pannello
+  const giu = st.gioco ? ($('basso').offsetHeight - 60) / 2 : 0; vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12;
+  if (vista.giu > 0.5) cam.setViewOffset(largo(), altoF(), 0, vista.giu, largo(), altoF()); else cam.clearViewOffset();
   cam.near = Math.max(50, d - 1800); cam.far = d + 6500; cam.updateProjectionMatrix();
   cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z);
 }
@@ -338,12 +358,13 @@ function disegna(t, dt = 0.016) {
     if (resta < 0.05) { vista.girando = 0; vista.az = vista.azA; orienta(); fasci.visible = true; }
   } else uni.uVelo.value = Math.min(1, uni.uVelo.value + dt * 3);
   vista.zoom += (vista.zoomA - vista.zoom) * k; vista.x += (vista.xA - vista.x) * Math.min(1, k * 2); vista.z += (vista.zA - vista.z) * Math.min(1, k * 2);
-  muoviCampione(dt, t);
+  for (const k of pedine) muoviPedina(k, dt, t);
+  gioco?.aggiorna(t);
   const bx = Math.sin(vista.az), bz = Math.cos(vista.az), sy = 1 / cosI();
-  for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s === campione.s) m.position.z = s.avanti; s.m.position.z = s.avanti; }
+  for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s.pedina) m.position.z = s.avanti; s.m.position.z = s.avanti; }
   const fr = Math.floor(t / 0.15);
   for (const n of nodi) {
-    const sopra = campione.r === n.r && campione.c === n.c && !campione.via.length, meta = sopra ? campione.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
+    const chi = pedine.find((p) => p.r === n.r && p.c === n.c && !p.via.length && p.s.gruppo.visible), meta = chi ? chi.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
     n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, (fr + n.i * 2) % 7, 0, 7, 1);
   }
   const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
@@ -356,7 +377,7 @@ function disegna(t, dt = 0.016) {
   if (st.qualita === 'alta') post.fai(); else { render.setRenderTarget(null); render.render(scena, cam); }
 }
 function diretta(t) { // la telecamera del drone riprende il campione
-  const c = campione.pos, a = vista.az + Math.sin(t * 0.25) * 0.5, d = 300, i = 0.45, nascondi = [];
+  const c = campione?.pos || v3(0, 32, 0), a = vista.az + Math.sin(t * 0.25) * 0.5, d = 300, i = 0.45, nascondi = [];
   camDiretta.position.set(c.x + Math.sin(a) * d * Math.cos(i), c.y + 44 + Math.sin(i) * d, c.z + Math.cos(a) * d * Math.cos(i)); camDiretta.lookAt(c.x, c.y + 44, c.z);
   gruppo.traverse((o) => { if (o.name === 'schermo') { o.visible = false; nascondi.push(o); } }); drone.gruppo.visible = false;
   render.setRenderTarget(rtDiretta); render.render(scena, camDiretta); render.setRenderTarget(null); nascondi.forEach((o) => { o.visible = true; }); drone.gruppo.visible = true;
@@ -384,7 +405,7 @@ function interfaccia() {
   const altro = (k) => { const n = elencoCampioni.length, i = elencoCampioni.findIndex((c) => c.id === st.campione); scegli(elencoCampioni[(i + k + n) % n].id); };
   $('sx').onclick = () => gira(1); $('dx').onclick = () => gira(-1); $('piu').onclick = () => ingrandisci(1.3); $('meno').onclick = () => ingrandisci(1 / 1.3);
   $('zoom').onclick = () => { const l = [1, 2, 3]; vista.zoomA = l.find((v) => v > vista.zoomA + 0.02) || 1; };
-  $('centra').onclick = () => { vista.xA = campione.pos.x; vista.zA = campione.pos.z; };
+  $('centra').onclick = () => { if (campione) inquadra(campione.pos.x, campione.pos.z); };
   const pannello = (a = !$('pannello').classList.contains('aperto')) => { $('pannello').classList.toggle('aperto', a); $('apri').setAttribute('aria-expanded', a); };
   $('apri').onclick = () => pannello();
   $('chiudi').onclick = () => pannello(false);
@@ -393,7 +414,7 @@ function interfaccia() {
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
   $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso('Valori di partenza rimessi'); };
   $('copia').onclick = async () => { const s = 'Studio Zenit, valori scelti: ' + VOCI.map(([k, n]) => `${n} ${String(val[k]).replace('.', ',')}`).join('; '); try { await navigator.clipboard.writeText(s); avviso('Valori copiati: incollali nella chat'); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
-  $('stato').onchange = (e) => { st.stato = e.target.value; monta(pianta.mappa); };
+  $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
   $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = `Arena casuale, seme ${st.seme}`; };
   $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = 'Prima serata (tutorial)'; };
@@ -409,7 +430,7 @@ function interfaccia() {
     const p = dita.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; dita.set(e.pointerId, [e.clientX, e.clientY]); mosso += Math.hypot(dx, dy);
     if (dita.size === 1) { if (mosso > 8) sposta(dx, dy); } else { const [a, b] = [...dita.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pizzico) { ingrandisci(d / pizzico); vista.zoom = vista.zoomA; } pizzico = d; mosso = 99; sposta(dx / 2, dy / 2); }
   };
-  const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
+  const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY, e.pointerType === 'mouse'); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
   tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
     c: () => $('centra').click(), r: () => pannello(), n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
@@ -428,9 +449,10 @@ function schermoIntero() { const p = document.fullscreenElement ? document.exitF
 const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => NOMI[k]); return `Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
 function comandiPC(dt) {
   const t = (...l) => l.some((k) => premuti.has(k)) ? 1 : 0, dx = t('a', 'arrowleft') - t('d', 'arrowright'), dy = t('w', 'arrowup') - t('s', 'arrowdown'); if (dx || dy) { sposta(dx * 620 * dt, dy * 620 * dt); mouse.nuovo = true; }
-  if (mouse.su && !mouse.nuovo && !campione.via.length && mouse.fermo) return; // niente da ricalcolare
-  const p = mouse.su ? cellaIn(mouse.x, mouse.y) : null, k = p ? p[0] * 16 + p[1] : -1, da = campione.r * 16 + campione.c, chiave = `${k}/${da}/${campione.via.length > 0}/${pianta.seme}/${pianta.stato}`;
+  if (mouse.su && !mouse.nuovo && !(campione?.via.length) && mouse.fermo) return; // niente da ricalcolare
+  const p = mouse.su ? cellaIn(mouse.x, mouse.y) : null, k = p ? p[0] * 16 + p[1] : -1, da = campione ? campione.r * 16 + campione.c : -1, chiave = `${k}/${da}/${campione?.via.length > 0}/${pianta.seme}/${pianta.stato}`;
   mouse.fermo = Math.abs(vista.zoomA - vista.zoom) + Math.abs(vista.xA - vista.x) + Math.abs(vista.zA - vista.z) < 0.01 && !vista.girando; mouse.nuovo = false;
+  if (st.gioco) { gioco.punta(p); return; }
   if (chiave === mouse.chiave) return; mouse.chiave = chiave;
   if (segnoMouse) { scena.remove(segnoMouse); segnoMouse.geometry.dispose(); segnoMouse.material.dispose(); segnoMouse = null; }
   if (!p) { $('sotto').textContent = ''; return; }
@@ -438,13 +460,32 @@ function comandiPC(dt) {
   segnoMouse = new THREE.Mesh(G.contorno(pianta, [p], 2, 5), M.materialeLuce(costo === undefined ? 0x8494ad : 0xffffff, 0.75)); segnoMouse.renderOrder = 2; scena.add(segnoMouse);
   $('sotto').textContent = descrivi(...p) + (costo === undefined ? '. Non raggiungibile' : costo ? `. Costo ${costo}` : '');
 }
+// il campione disegnato sotto il dito: riquadro stretto intorno alla figura, il più vicino a chi guarda
+function pedinaIn(x, y) {
+  let meglio = null; for (const k of pedine) { if (!k.s.gruppo.visible) continue; const [px, py] = proietta(k.pos.x, k.pos.y, k.pos.z), z = vista.zoom, h = k.info.altezza; if (Math.abs(x - px) < Math.max(17 * z, 14) && y < py + 8 * z && y > py - (h - 6) * z && (!meglio || py > meglio.py)) meglio = { k, py }; }
+  return meglio?.k || null;
+}
 function cellaIn(x, y) {
   raggio.setFromCamera(new THREE.Vector2(x / largo() * 2 - 1, 1 - y / altoF() * 2), cam); raggio.far = Infinity;
   const h = raggio.intersectObject(arena)[0], k = h ? arena.geometry.celle[h.faceIndex] : -1; return k >= 0 ? [Math.floor(k / 16), k % 16] : null;
 }
-function tocca(x, y) {
-  const p = cellaIn(x, y); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
+function tocca(x, y, mouse = false) {
+  const p = cellaIn(x, y); if (st.gioco) return gioco.tocca(p, pedinaIn(x, y), mouse); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
 }
 
 $('riprova').onclick = () => location.reload();
+function inquadra(x, z) { vista.xA = THREE.MathUtils.clamp(x, -LIM, LIM); vista.zA = THREE.MathUtils.clamp(z, -LIM, LIM); }
+const luci = {}; // evidenziazioni: nome -> mesh
+function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, dentro = 3 } = {}) {
+  for (const m of luci[nome] || []) { scena.remove(m); m.geometry.dispose(); m.material.dispose(); } luci[nome] = [];
+  if (!celle?.length) return; const l = celle.map((k) => [Math.floor(k / 16), k % 16]);
+  if (riga) luci[nome].push(new THREE.Mesh(G.contorno(pianta, l, spesso, dentro), M.materialeLuce(colore, riga))); if (fondo) luci[nome].push(new THREE.Mesh(G.riempimento(pianta, l, 3), M.materialeLuce(colore, fondo)));
+  for (const m of luci[nome]) { m.renderOrder = 2; m.position.y = 0.3; scena.add(m); }
+}
+// quello che la partita può usare
+const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
+  monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, posa, percorri, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
+  async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
+
 avvia().catch((e) => { if (e.message === 'senza3D') { $('carica').remove(); $('guida').hidden = false; return; } console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });

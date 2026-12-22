@@ -20,7 +20,9 @@ Dove siamo (22 dicembre 2026):
 - Prima prova nel motore: fatta (index.html, src/motore/, dati/ generati da tools/motore/prepara_dati.py; Three.js in lib/three/). «Prima serata» in 3D con texture vere, telecamera a 3/4 con rotazione di 60° e zoom, 8 campioni a scelta che si muovono sugli esagoni, pannello «Regola» per luci e luminosità. Pagina pubblicata: https://claude.ai/artifact/2ZQgeWZ5tEPJeG575YhoHX (per aggiornarla: ripubblicare gli stessi file sullo stesso indirizzo)
 - Decisi e applicati dopo la prova: muretto 64 × 20 × 40, distributore 40 × 24 × 60 con vetrina sui due lati, ZENIT a lettere strette. Da PC: mouse, tastiera e file unico (tools/motore/file_unico.py).
 - Valori di luci e telecamera confermati (STATO.md, «Prova nel motore»); cursori controllati. Fluidità ottima su smartphone, tablet da provare.
-- Prossimo passo proposto: primo turno giocabile (due squadre da 4 schierate a mano, ordine di attivazione, movimento con il Passo).
+- Primo turno giocabile: fatto. Menu (contro il computer, in due, prova libera), schieramento a turno, regia, 3 azioni (Muovi, Guardia, fine), cadute, Vis e Nodus, zone, 5 round. Regole senza grafica in src/regole/ (pianta, campioni, partita, computer), presentazione in src/motore/gioco.js, motore in src/motore/prova.js. Prova: node tools/regole/prova_partite.mjs 300.
+- Mancano: dadi e attacchi, Reazione, abilità, K.O. e rientro, Hype, sponsor, scelta della squadra, online.
+- Prossimo passo proposto: dadi, linea di vista, attacchi base, coperture che si rompono, K.O. e rientro.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -30,5 +32,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo dalla prova nel motore dello Studio Zenit.
+Continuiamo da dadi e attacchi.
 ```

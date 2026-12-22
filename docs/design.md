@@ -205,6 +205,15 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 | Interagisci | 1 | Raccogliere o passare l'oggetto, hackerare una console, usare un ascensore |
 | Guardia | 1 | +1 dado di difesa fino alla prossima attivazione |
 
+### Movimento: precisazioni per il primo turno giocabile (22 dicembre 2026, da confermare giocando)
+
+- Si passa attraverso gli alleati, non attraverso i nemici; ci si ferma solo su un esagono libero.
+- Scendere dalla scala non fa danni; saltare giù sì, come da regole di caduta. A parità di azioni il gioco propone il percorso con meno danno.
+- I salti che manderebbero K.O. il campione non vengono proposti.
+- Regia: chi decide sceglie quale squadra comincia il round.
+- Il campione scelto si può cambiare finché non fa la prima azione.
+- Squadre: per ora gli 8 campioni divisi a caso in due gruppi da 4.
+
 ### Reazione
 
 Una volta per round, quando un nemico entra in un esagono adiacente, un campione non ancora attivato può fare un attacco in mischia gratuito con 1 dado in meno. Dopo la reazione, quel campione si attiva con 2 azioni invece di 3.

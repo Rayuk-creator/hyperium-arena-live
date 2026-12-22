@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<title>Hyperium: Studio Zenit</title>
-<meta name="claude:search" content="Prima prova nel motore 3D dell'arena Studio Zenit di Hyperium: Arena Live. Un set televisivo su un tetto di notte, a esagoni, in pixel art HD-2D: si gira la vista di 60 gradi, si ingrandisce, si tocca un esagono per muovere il campione e si regolano luci e luminosità dei livelli.">
+<title>Hyperium: Arena Live</title>
+<meta name="claude:search" content="Hyperium: Arena Live, gioco tattico a turni in pixel art HD-2D su un'arena a esagoni in 3D, lo Studio Zenit. Due squadre di 4 campioni si schierano, si muovono e conquistano zone in 5 round, contro il computer o in due sullo stesso schermo. C'è anche una prova libera per guardare arena e luci.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
@@ -14,7 +14,7 @@ button,select{font:inherit;color:var(--ink);background:#1d2743;border:1px solid 
 button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style></head><body class="menu">
 <canvas id="tela" aria-label="Arena Studio Zenit in 3D"></canvas>
 <style>
 #carica{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
@@ -25,6 +25,15 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 <style>
 #guida{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--bg);padding:24px}#guida>div{max-width:560px;margin:6vh auto}#guida h1{font-size:32px;line-height:1.1;margin:0 0 12px}#guida li{margin:8px 0}#guida code{color:var(--ciano);-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 </style>
+<style>
+#menu{position:fixed;inset:0;z-index:6;display:none;overflow:auto;background:linear-gradient(90deg,#060a14f2 0,#060a14d9 45%,#060a1440 100%);padding:24px}.menu.pronto #menu{display:grid}
+#menu>div{width:min(420px,100%);margin:auto 0;padding-left:max(0px,calc(50vw - 560px))}#menu h1{font-size:46px;line-height:1.02;margin:0}#menu h1+p{margin:6px 0 22px;color:var(--tenue)}
+#menu button{display:block;width:100%;min-height:56px;margin-top:10px;text-align:left;font-size:18px;padding:8px 16px}#menu button small{display:block;font-size:14px;color:var(--tenue)}#menu button.si{background:var(--ciano);border-color:var(--ciano);color:#04211e}#menu button.si small{color:#0b4a44}
+#menu .campo{margin-top:18px;font-size:16px}
+</style>
+<div id="menu"><div><h1>Hyperium<br>Arena Live</h1><p>Studio Zenit, prova del turno: schieramento, movimento e zone. Dadi e attacchi arrivano dopo.</p>
+<button class="si" id="gComputer">Contro il computer<small>Tu sei la squadra blu</small></button><button id="gDue">In due<small>Sullo stesso schermo, un turno a testa</small></button><button id="gLibera">Prova libera<small>Un campione, luci e arena da guardare</small></button>
+<div class="campo"><label for="gArena">Arena</label><select id="gArena"><option value="serata">Prima serata</option><option value="caso">Casuale</option></select></div></div></div>
 <div id="guida" role="alert" hidden><div><h1>La grafica 3D è spenta in questo browser</h1><p>Il gioco usa la scheda grafica, ma il browser non la mette a disposizione. Di solito basta riaccenderla:</p>
 <ol><li>Apri una nuova scheda e vai a <code>chrome://settings/system</code> (con Edge <code>edge://settings/system</code>).</li><li>Accendi «Usa accelerazione grafica quando disponibile».</li><li>Chiudi tutte le finestre del browser, riaprilo e torna qui.</li></ol>
 <p>Se era già accesa, la scheda grafica può essersi bloccata: chiudi del tutto il browser e riaprilo. Se non cambia nulla, prova con un altro browser, per esempio Firefox. Su un PC gestito dalla scuola la voce può essere bloccata: in quel caso chiedi a chi lo gestisce.</p><button id="riprova">Riprova</button></div></div>
@@ -44,8 +53,27 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 @media(max-width:560px){#basso{flex-direction:column-reverse}#vista{justify-content:center}}
 </style>
 <div id="alto" class="hud"><p><b>Studio Zenit</b><span id="quale">Prima serata (tutorial)</span><br><span id="chi"></span><br><span id="sotto"></span></p><span id="destra"><button id="intero" title="Schermo intero (F)">Schermo intero</button><button id="apri" title="Regolazioni (R)" aria-expanded="false" aria-controls="pannello">Regola</button></span></div>
+<style>
+#tabella{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:var(--piano);border:1px solid var(--riga);border-radius:6px;overflow:hidden;text-align:center;z-index:2;pointer-events:none}
+#tabella b{font-size:26px;line-height:44px;min-width:52px;color:#fff}#pA{background:#1c55c4}#pB{background:#b82c33}#tabella span{padding:4px 12px;font-size:13px;line-height:18px;white-space:nowrap;align-self:center}
+#comando{display:grid;gap:8px;width:min(560px,100%);margin:0 auto;background:var(--piano);border:1px solid var(--riga);border-radius:8px;padding:10px 12px;pointer-events:auto}
+#comando p{margin:0;font-size:15px}#comando p.A{color:#8db8ff}#comando p.B{color:#ff9a9a}
+#squadra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#squadra button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 6px;align-items:center;text-align:left;padding:3px 6px 3px 3px;font-size:13px;line-height:1.25;min-height:50px}
+#squadra i{grid-row:1/3;width:40px;height:40px;border-radius:4px;background-size:1008px 672px;background-position:-22px -12px;image-rendering:pixelated;background-color:#0f1730}
+#squadra strong{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#squadra small{font-size:13px;color:var(--tenue);white-space:nowrap}
+#squadra button[aria-pressed=true]{border-color:var(--ciano);box-shadow:inset 0 0 0 1px var(--ciano)}#squadra button:disabled{opacity:.42;cursor:default}
+#azioni{display:flex;flex-wrap:wrap;gap:8px}#azioni button{flex:1 1 auto;font-size:15px}#azioni button.si{background:var(--ciano);border-color:var(--ciano);color:#04211e}#azioni:empty,#squadra:empty{display:none}
+.partita #alto p,.partita #campioni,.partita .libera{display:none}.partita #alto{justify-content:flex-end}.partita #basso{flex-direction:column;align-items:stretch}.partita #vista{justify-content:center;order:-1}
+body:not(.partita) .insala,body.menu .hud{display:none!important}
+.partita #avviso{bottom:auto;top:calc(72px + env(safe-area-inset-top))}
+@media(max-width:560px){#squadra button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:4px 2px}#squadra i{grid-row:auto}#squadra strong{max-width:100%}.partita #tabella{left:12px;transform:none}#comando{padding:8px}}
+@media(max-height:480px){.partita #basso{flex-direction:row;align-items:flex-end}.partita #vista{order:0;flex-direction:column;flex-wrap:wrap-reverse;max-height:160px}#comando{margin:0}}
+</style>
+<div id="tabella" class="hud insala" role="status"><b id="pA">0</b><span id="quando"></span><b id="pB">0</b></div>
 <div id="avviso" class="hud" role="status"></div>
 <div id="basso" class="hud"><div id="campioni" role="group" aria-label="Campione"></div>
+<div id="comando" class="insala"><p id="cosa" role="status"></p><div id="squadra" role="group" aria-label="Campioni della squadra"></div><div id="azioni"></div></div>
 <div id="vista"><button id="sx" aria-label="Gira la vista a sinistra di 60 gradi">⟲</button><button id="dx" aria-label="Gira la vista a destra di 60 gradi">⟳</button><button id="meno" aria-label="Rimpicciolisci">−</button><button id="zoom" aria-label="Zoom: passa a 1, 2 o 3 volte">1×</button><button id="piu" aria-label="Ingrandisci">+</button><button id="centra">Centra</button></div></div>
 <style>
 #pannello{position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);background:var(--piano);border-left:1px solid var(--riga);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s}
@@ -57,10 +85,12 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 <aside id="pannello" class="hud" aria-label="Regolazioni"><header><h2>Regola</h2><button id="chiudi">Chiudi</button></header>
 <div id="voci"></div>
 <div class="due"><button id="copia">Copia i valori</button><button id="riparti">Valori di partenza</button></div><textarea id="testo" readonly hidden aria-label="Valori scelti"></textarea>
-<div class="campo"><label for="stato">Coperture</label><select id="stato"><option value="intatte">Intatte</option><option value="danneggiate">Danneggiate</option><option value="macerie">Macerie</option></select></div>
+<div class="campo libera"><label for="stato">Coperture</label><select id="stato"><option value="intatte">Intatte</option><option value="danneggiate">Danneggiate</option><option value="macerie">Macerie</option></select></div>
 <div class="campo"><label for="qualita">Qualità</label><select id="qualita"><option value="alta">Alta</option><option value="bassa">Bassa</option></select></div>
-<div class="due"><button id="serata">Prima serata</button><button id="caso">Arena casuale</button><button id="festaA">Segna la squadra blu</button><button id="festaB">Segna la squadra rossa</button></div>
-<dl id="tasti"><dt>Clic</dt><dd>muove il campione</dd><dt>Trascina</dt><dd>sposta la vista (anche WASD o frecce)</dd><dt>Tasto destro</dt><dd>trascina per girare di 60° (anche Q ed E)</dd><dt>Rotella</dt><dd>zoom verso il puntatore (anche + e −)</dd><dt>1, 2, 3</dt><dd>zoom a pixel interi</dd><dt>N, B</dt><dd>campione dopo, prima</dd><dt>C</dt><dd>centra sul campione</dd><dt>R</dt><dd>apre e chiude questo pannello</dd><dt>H</dt><dd>nasconde i pulsanti</dd><dt>F</dt><dd>schermo intero</dd></dl>
+<div class="due insala"><button id="esci">Torna al menu</button><button id="svelto" aria-pressed="false">Computer veloce</button></div>
+<div class="due libera"><button id="almenu">Torna al menu</button></div>
+<div class="due libera"><button id="serata">Prima serata</button><button id="caso">Arena casuale</button><button id="festaA">Segna la squadra blu</button><button id="festaB">Segna la squadra rossa</button></div>
+<dl id="tasti"><dt>Clic</dt><dd>muove il campione</dd><dt>Trascina</dt><dd>sposta la vista (anche WASD o frecce)</dd><dt>Tasto destro</dt><dd>trascina per girare di 60° (anche Q ed E)</dd><dt>Rotella</dt><dd>zoom verso il puntatore (anche + e −)</dd><dt class="insala">Invio</dt><dd class="insala">conferma la mossa indicata</dd><dt>1, 2, 3</dt><dd>zoom a pixel interi</dd><dt>N, B</dt><dd>campione dopo, prima</dd><dt>C</dt><dd>centra sul campione</dd><dt>R</dt><dd>apre e chiude questo pannello</dd><dt>H</dt><dd>nasconde i pulsanti</dd><dt>F</dt><dd>schermo intero</dd></dl>
 </aside>
 <script src="src/arene/generatore.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>
