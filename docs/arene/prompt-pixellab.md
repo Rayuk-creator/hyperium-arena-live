@@ -200,7 +200,7 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 | Muretto | Testate e sopra | – | 20 × 32, 56 × 20 | Riusano i lati di metallo |
 | Distributore | Davanti | 40 × 60 (2:3) | 36 × 54 | Rimpicciolito del 10% in tutte e due le direzioni, senza deformare |
 | Distributore | Fianchi, dietro e sopra | – | 24 × 54, 36 × 24 | Riusano i lati di metallo |
-| Vetrata | Pannello | da decidere (rapporto vicino a 52 × 48, con immagine di stile della stessa misura) | 52 × 48 | Deciso il 21 dicembre 2026: PixelLab disegna solo il pannello (cornice, trama a esagoni o a griglia; incrinature nello stato danneggiato), il motore lo rende trasparente con retinatura, 3–4 tonalità di ciano, bagliore e righe di disturbo che scorrono a scatti, alla risoluzione vera senza sfumare. Base di metallo dai lati |
+| Vetrata | Pannello | 60 × 48 (5:4) | 60 × 48 | Senza ridimensionare (proposta del 22 dicembre 2026, prima 52 × 48). Deciso il 21 dicembre 2026: PixelLab disegna solo il pannello (cornice, trama a esagoni o a griglia; incrinature nello stato danneggiato), il motore lo rende trasparente con retinatura, 3–4 tonalità di ciano, bagliore e righe di disturbo che scorrono a scatti, alla risoluzione vera senza sfumare. Base di metallo dai lati |
 
 **Misura minima: 40 pixel per lato** (in PixelLab non si scende sotto; il muretto chiesto 64 × 36 è uscito in celle 64 × 40). **La misura la decide l'immagine di stile:** PixelLab porta la tela alla grandezza dell'immagine di stile (con `lato-1-1.png`, 32 × 32, il lato della cassa chiesto 40 × 32 è uscito 32 × 32). Per ogni faccia si usa quindi un'immagine di stile **della stessa misura**: in [`assets/arene/studio-zenit/coperture/riferimenti-stile/`](../../assets/arene/studio-zenit/coperture/riferimenti-stile/) ci sono `lato-1-1.png` stirato a 64 × 40 (`stile-muretto-davanti-64x40.png`) e a 40 × 60 (`stile-distributore-davanti-40x60.png`); per la cassa (lato e coperchio 32 × 32) va bene `lato-1-1.png` così com'è.
 
@@ -312,6 +312,32 @@ Flat rectangular texture of the front face of a battered futuristic drink vendin
 
 **Controlli:** quelli del muretto danneggiato; in più crepe del vetro ben visibili a 36 × 54 e danni anche sul corpo bianco, non solo sul vetro.
 
+**Risultato (22 dicembre 2026): approvati 4** (1-1, 2-3, 3-4, 4-3). Il corpo bianco è uscito trasparente e senza danni: fori sul corpo aggiunti dallo script `tools/arene/trapianta_danni_distributore.py`, vedi STATO.md.
+
+### 3i. Vetrata olografica – pannello intatto (60 × 48)
+
+Pannello sottile verticale: la stessa texture va davanti e dietro (dietro specchiata). PixelLab disegna **un pannello opaco**: cornice, fondo scurissimo e trama ciano. La trasparenza la fa il motore leggendo la luminosità: fondo scuro quasi invisibile, linee ciano visibili, cornice piena. Quindi se PixelLab lascia trasparente il fondo **non è un difetto**: si riempie con `#0b2630`.
+
+**Misura: 60 × 48** (5:4, rapporto supportato), usata nel motore **senza ridimensionare**. La trama è fatta di linee da 1 pixel: rimpicciolendola a 52 × 48 a «pixel più vicino» alcune linee sparirebbero. Il pannello passa quindi da 52 a 60 di larghezza (proposta): entra nell'esagono, largo 64.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **60 × 48** |
+| No background | **spento** |
+| Immagine di stile | `coperture/riferimenti-stile/stile-vetrata-60x48.png`, copiando solo **contorno e ombreggiatura** (non il dettaglio, non i colori) |
+| Immagini di riferimento | nessuna (togliere quella del distributore) |
+
+Uscita attesa: lato lungo 60, quindi 16 varianti (4 × 4).
+
+```
+Flat rectangular texture of a holographic barrier panel on a futuristic TV game-show stage, viewed straight from the front, no perspective. Thin dark gunmetal metal frame along all four borders with small metal corner brackets, filling the whole image. Inside the frame a very dark teal, almost black screen covered by a regular honeycomb grid of thin cyan lines, a few hexagon cells softly filled with dim cyan, a slightly brighter thin cyan line running just inside the frame. Only a few flat shades of cyan, crisp pixels, no blur, no gradient. Solid opaque, no transparent areas. Flat even lighting, no cast shadows, no glare, no reflections, no background, no floor, no scenery behind the panel, no text, no symbols, no logos, no icons, no white areas, no green, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** cornice intera sui 4 lati, spessa 2–3 pixel e uguale nelle varianti scelte; trama regolare e leggibile a grandezza vera; fondo nettamente più scuro delle linee, altrimenti il motore non può separarli; ciano, non verde (zone) né blu acceso (squadra A); nessun simbolo o testo; zero gialli, viola, rossi e arancioni. Si scelgono 2–4 varianti.
+
+**Danneggiata, da decidere:** la vetrata ha resistenza **1**, quindi con la regola «intatta a resistenza piena, danneggiata sotto» passa subito da intatta a sparita e lo stato danneggiato non si vedrebbe mai. Proposta: tenere resistenza 1 e usare una sola faccia incrinata come lampo di rottura (circa 0,3 secondi) prima che sparisca. Il prompt si scrive dopo la scelta.
+
 ### Prossimi pezzi
 
-Dopo il distributore danneggiato: vetrata; poi maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo la vetrata: maxischermo, scala, insegna gigante, Nodus Resonans, decorazioni.

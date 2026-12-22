@@ -116,7 +116,7 @@ I colori dell'anteprima della pianta (cassa arancione, distributore rosa) servon
 
 | Copertura | Forma 3D | Aspetto | Macerie |
 |---|---|---|---|
-| Vetrata olografica | Pannello sottile verticale, largo circa 52, alto circa 48, con una base di metallo; il disegno del pannello lo fa PixelLab, trasparenza, bagliore e righe di disturbo il motore (deciso il 21 dicembre 2026) | Pannello ciano semitrasparente che brilla, cornice e base di metallo scuro; danneggiato: incrinature e righe di disturbo | Nessuna: sparisce |
+| Vetrata olografica | Pannello sottile verticale, largo circa 60 (proposta del 22 dicembre 2026, era 52), alto circa 48, con una base di metallo; il disegno del pannello lo fa PixelLab, trasparenza, bagliore e righe di disturbo il motore (deciso il 21 dicembre 2026) | Pannello ciano semitrasparente che brilla, cornice e base di metallo scuro; danneggiato: incrinature e righe di disturbo | Nessuna: sparisce |
 | Cassa | Baule da tournée (flight case) quasi cubico, circa 36 × 36 × 32 (era 40: ridotto per non stirare troppo le texture di PixelLab, che escono quadrate) | Pannelli antracite, bordi e angolari di alluminio argento chiaro, chiusure a scatto | Strisce d'alluminio piegate, pannelli antracite rotti, bulloni |
 | Distributore | Distributore automatico di bibite, circa 36 × 24 × 56 | Corpo bianco lucido, vetrina scura con lattine argento, pannello luminoso ciano | Schegge di plastica bianca, vetri scuri, lattine ammaccate |
 | Muretto blindato | Muro basso largo quanto l'esagono, circa 56 × 20 × 32 (singolo o doppio) | Piastre di corazza grigio canna di fucile con rivetti e segni di colpi | Pezzi di corazza, sbarre piegate, briciole di cemento |
