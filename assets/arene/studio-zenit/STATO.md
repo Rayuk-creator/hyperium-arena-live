@@ -390,10 +390,10 @@ Anteprima: [`insegna/anteprima.png`](insegna/anteprima.png). Comando usato:
 
 | Pezzo | Stato |
 |---|---|
-| Cristallo fermo (7a) | Controllato, **in attesa di approvazione** |
-| Attesa, 6 frame (7b) | Prompt pronto, da generare |
+| Cristallo fermo (7a) | **OK** |
+| Attesa (7b), 7 frame | **OK** |
 
-### Cristallo fermo (22 dicembre 2026, in attesa di approvazione)
+### Cristallo fermo (22 dicembre 2026, approvato)
 
 Primo tentativo, oggetto 48 × 48, una direzione; in `nodus/` (`metadata.json` e `rotations/single_tall_floating_crystal.png`), com'è uscito da PixelLab. Cristallo intero, centrato e dritto, largo 22 e alto 43 (x 13–34, y 3–45), contorno scuro chiuso, sfondo trasparente senza alone (0 pixel semitrasparenti). Solo viola, lilla e scuri; niente base né ombra. Si stacca bene dalla pista LED e dal tetto dell'insegna, anche a grandezza vera.
 
@@ -401,6 +401,28 @@ Differenze dal prompt: le schegge sono **4** invece di 3 (due per parte, simmetr
 
 Anteprima: [`nodus/anteprima.png`](nodus/anteprima.png) (terreno schiacciato a occhio, la prospettiva vera la dà il motore).
 
-## Altre famiglie
+### Attesa (22 dicembre 2026, approvata: 7 frame)
 
-Decorazioni: prompt da scrivere.
+Prompt 7b, primo tentativo; 6 frame chiesti, 7 usciti (il primo è la posa di partenza). Zip originale in `nodus/sorgenti/nodus-attesa-pixellab.zip`, frame da usare in `nodus/animations/`.
+
+| Frame | Cosa si vede |
+|---|---|
+| 0 | Posa di partenza, identica al cristallo approvato |
+| 1–2 | La luce si accende: prima la faccia sinistra, poi tutti gli spigoli |
+| 3–4 | Massimo: quasi tutto lilla chiaro |
+| 5–6 | Si spegne; il 6 è il più scuro, poi torna allo 0 |
+
+Solo viola e lilla in ogni frame, nessun pixel semitrasparente. Il cristallo resta dritto e fermo; nei frame 5 e 6 è 1–2 pixel più corto e le 4 schegge cambiano un po' forma: a grandezza vera sembra uno scintillio, va bene.
+
+**Rifinitura** con `tools/arene/rifinisci_nodus.py`: tolti 2 pixel grigi isolati (frame 2 e 3), abbassati di 1 pixel i frame 2, 3 e 4, che erano più in alto degli altri.
+
+**Regola per il motore (da regolare con le prime prove):** ciclo 0–6, circa 150 millisecondi a frame; su e giù di circa 2 pixel, più lento del battito (un giro ogni 2 cicli), a pixel interi.
+
+Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/anteprima-attesa-frame.png`](nodus/anteprima-attesa-frame.png).
+
+## Decorazioni
+
+| Pezzo | Stato |
+|---|---|
+| Drone-telecamera (8a) | Prompt pronto (22 dicembre 2026), da generare |
+| Riflettore, tribune olografiche | Prompt da scrivere |

@@ -14,9 +14,26 @@
       "rotations": {
         "unknown": "rotations/single_tall_floating_crystal.png"
       },
-      "animations": {}
+      "animations": {
+        "the_crystal_floats_in_place_its_inner_light_slowl": {
+          "directions": {
+            "unknown": {
+              "frames": [
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_000.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_001.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_002.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_003.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_004.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_005.png",
+                "animations/the_crystal_floats_in_place_its_inner_light_slowl/unknown/frame_006.png"
+              ],
+              "frame_count": 7
+            }
+          }
+        }
+      }
     }
   ],
   "export_version": "1.1",
-  "export_date": "2026-12-22T09:30:58.789124"
+  "export_date": "2026-12-22T09:34:59.310949"
 }

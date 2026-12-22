@@ -444,7 +444,7 @@ single tall floating crystal, elongated hexagonal gem pointed at the top and at 
 
 **Controlli:** cristallo intero, centrato, dritto, alto circa 36–44 pixel e largo 16–24, con un margine vuoto intorno; sfondo trasparente senza alone; solo viola e lilla (riferimenti `#a23bff`, `#c77dff`, `#f0dcff`), niente rosa acceso, blu, ciano o giallo; niente base né ombra; si riconosce anche a grandezza vera sopra tetto dell'insegna e pista.
 
-**Risultato (22 dicembre 2026):** primo tentativo buono, 4 schegge invece di 3; in attesa di approvazione, vedi STATO.md.
+**Risultato (22 dicembre 2026):** primo tentativo buono, 4 schegge invece di 3; approvato, vedi STATO.md.
 
 ### 7b. Attesa (6 frame), dopo l'approvazione del cristallo
 
@@ -454,6 +454,30 @@ the crystal floats in place, its inner light slowly pulses brighter and then dim
 
 **Controlli:** stessa forma e stessa posizione in ogni frame (il su e giù lo fa il motore); ultimo frame vicino al primo, così il ciclo non scatta; nessun colore nuovo.
 
+**Risultato (22 dicembre 2026):** 7 frame, approvati dopo una piccola rifinitura con `tools/arene/rifinisci_nodus.py`: vedi STATO.md.
+
+## Famiglia 8 – Decorazioni
+
+Sprite senza effetto sul gioco: non devono sembrare obiettivi né campioni, quindi colori spenti e poche luci.
+
+### 8a. Drone-telecamera (32 × 32)
+
+Vola intorno all'arena e riprende lo show. **Una sola direzione**, con l'obiettivo sempre verso chi guarda: il giocatore è il pubblico della diretta. Deve distinguersi dal drone-lanterna di Ilka Moor, che è un globo verde menta su base d'ottone: questo è largo e piatto, scuro, con un solo obiettivo ciano. Niente lucina rossa di registrazione (il rosso è della squadra B). Volo e ondeggiamento li fa il motore; dopo l'approvazione si decide se serve un'animazione delle eliche.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **oggetto a una direzione**, come il Nodus |
+| Misura | **32 × 32** |
+| Vista | **low top-down** |
+| Contorno, ombreggiatura, dettaglio | scuro, media, alto |
+| Sfondo | **trasparente** |
+
+```
+small flying broadcast camera drone seen from the front, wide flat dark gunmetal body, one big round camera lens in the center glowing cyan, two short arms with a flat gray propeller ring on the left and on the right, symmetrical, hovering in the air, no legs, no ground, no shadow, no text, no red, no yellow, no purple, HD-2D pixel art
+```
+
+**Controlli:** più largo che alto, simmetrico, intero e centrato; l'obiettivo si riconosce a grandezza vera; grigio scuro e un solo punto ciano; zero gialli, viola, rossi e arancioni; niente base né ombra; non somiglia a un insetto né al drone-lanterna.
+
 ### Prossimi pezzi
 
-Dopo il Nodus Resonans: decorazioni (drone-telecamera, riflettore, tribune olografiche).
+Dopo il drone-telecamera: riflettore, tribune olografiche.

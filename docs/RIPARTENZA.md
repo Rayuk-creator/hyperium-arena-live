@@ -3,7 +3,7 @@
 Frase da incollare in una nuova chat per riprendere il lavoro:
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans e Altre famiglie) e docs/arene/prompt-pixellab.md (Famiglie 3–7). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans e Decorazioni) e docs/arene/prompt-pixellab.md (Famiglie 3–8). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
 
 Dove siamo (22 dicembre 2026):
 - Gli 8 campioni del lancio sono tutti pronti (schede, sprite, animazioni): Okoro Varr, Varek Sund, Reel-9, Vesna Thale, Nerine Valk, Ilka Moor, Thessa Mord, Ren Kasuda. La guerriera rossa (Occhio Cremisi) è in riserva.
@@ -12,12 +12,13 @@ Dove siamo (22 dicembre 2026):
 - Maxischermo (60 × 80, prompt 4a): finito, facce 2-1 e 1-3 approvate e salvate. Il colore #10172a è solo dello schermo: è la maschera su cui il motore anima logo e diretta.
 - Scala (32 × 64, prompt 5a): finita, facce 1-2 e 3-1 approvate e salvate.
 - Insegna gigante (36 × 93, prompt 6a): finita, faccia 2-1 con ZENIT in verticale approvata e salvata.
-- Nodus Resonans (oggetto 48 × 48, una direzione, come il drone-lanterna): cristallo fermo (7a) controllato e salvato in assets/arene/studio-zenit/nodus/, in attesa di approvazione; poi animazione di attesa (prompt 7b, 6 frame), da generare. Quando un campione è sull'esagono il cristallo si alza sopra la sua testa.
-- Poi: decorazioni (drone-telecamera, riflettore, tribune olografiche).
+- Nodus Resonans (oggetto 48 × 48, una direzione): finito, cristallo e attesa di 7 frame in assets/arene/studio-zenit/nodus/. Quando un campione è sull'esagono il cristallo si alza sopra la sua testa.
+- Drone-telecamera (oggetto 32 × 32, una direzione, prompt 8a): prompt pronto, da generare.
+- Poi: riflettore, tribune olografiche.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
 Regole per gli sprite PixelLab: 80 × 80, 8 direzioni, low top-down; direzioni sbagliate si ricavano specchiando l'opposta; effetti piccoli solo all'impatto, "keeps original colors", arma sotto la testa; K.O. e Vittoria solo verso sud; frame: attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6; controllo frame per frame, tutto salvato nel repository con STATO.md aggiornato; riferimenti di altri artisti reinterpretati in disegni originali e non salvati.
 
-Continuiamo con lo Studio Zenit: mostrami l'anteprima del cristallo del Nodus Resonans da approvare, poi il prompt 7b dell'animazione.
+Continuiamo con lo Studio Zenit: ti mando il drone-telecamera da controllare.
 ```
