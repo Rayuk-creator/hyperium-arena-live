@@ -426,7 +426,7 @@ Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/
 |---|---|
 | Drone-telecamera (8a) | **OK** (secondo tentativo, senza animazione) |
 | Riflettore (8b), 64 × 64 | **OK** (rifinito, senza animazione) |
-| Tribune olografiche (8c), 96 × 96 | Prompt pronto, da generare |
+| Tribune olografiche (8c), 96 × 96 | **OK** (struttura PixelLab, pubblico ridisegnato) |
 
 ### Drone-telecamera – primo tentativo (22 dicembre 2026, scartato)
 
@@ -454,3 +454,30 @@ Largo 50 e alto 62 (x 14–63, y 1–62). Si vedono due piedi e il palo centrale
 **Regola per il motore (decisa il 22 dicembre 2026):** fuori dagli esagoni, lungo il bordo del tetto, solo sui bordi lontani dalla telecamera; a sinistra com'è, a destra specchiato, così puntano al centro. Punto d'appoggio: x 32, y 62. Fascio, bagliore, accensione e ombra li fa il motore.
 
 Anteprima: [`decorazioni/riflettore/anteprima.png`](decorazioni/riflettore/anteprima.png).
+
+### Tribune olografiche (22 dicembre 2026, approvate: 1 su 2, ricostruite)
+
+Prompt 8c, due generazioni 96 × 96. In `decorazioni/tribune/`; uscita originale in `sorgenti/tribuna-pixellab.zip`.
+
+| Generazione | Esito |
+|---|---|
+| Fianchi a traliccio e tre propulsori sotto | **Approvata la struttura**: volume, metallo grigio neutro, si capisce che è sospesa |
+| Montanti chiari ai lati | Scartata, non salvata: piatta, sembra un vagone |
+
+In tutte e due il pubblico era un intreccio di puntini ciano: da vicino sembrava erba e non si poteva animare.
+
+**Ricostruzione** con `tools/arene/ricostruisci_tribuna.py`: tolto il pubblico, righe dello schienale prolungate e scurite (× 0,6), 23 sagome senza volto in 6 pose con i ciano di PixelLab, più scure nelle file dietro. Fianchi, ringhiera e propulsori sono quelli di PixelLab. Zero gialli, viola, rossi e arancioni, 0 pixel semitrasparenti.
+
+| File (tutti 96 × 96, stessa origine) | Cosa contiene |
+|---|---|
+| `tribuna-struttura.png` | Solo metallo, senza pubblico |
+| `tribuna-pubblico-1.png`, `-2`, `-3` | Le tre file, 1 in alto e 3 dietro la ringhiera |
+| `tribuna.png` | Tutto insieme, solo per confronto |
+
+**Regola per il motore (decisa il 22 dicembre 2026):**
+
+- Fuori dagli esagoni, sospese appena oltre il tetto e dietro i riflettori, solo sui bordi lontani dalla telecamera. Riquadro 89 × 76 (x 4–92, y 15–90); moduli affiancati ogni 92 pixel circa, uno sì e uno no specchiati.
+- Struttura piena; trasparenza, righe di disturbo e sfarfallio solo sulle tre file. Esultanza: ogni fila salta per conto suo, 1–2 pixel; la fila 3 finisce alla riga y 63, quindi saltando può solo salire e il motore deve coprire il vuoto sotto (o tagliare alla ringhiera).
+- Quando una squadra segna, per un attimo il pubblico prende il suo colore (blu `#2f7bff` o rosso `#ff4a4a`).
+
+Anteprima (la trasparenza è solo una prova): [`decorazioni/tribune/anteprima.png`](decorazioni/tribune/anteprima.png).

@@ -109,7 +109,7 @@ Solo quello che serve per le arene di «Prima serata», fisse e casuali. Le text
 | Nodus Resonans (sprite) | cristallo viola che fluttua | animazione di attesa |
 | Decorazioni (sprite) | drone-telecamera, riflettore, tribune olografiche | attesa |
 
-Riflettori: fuori dagli esagoni di gioco, lungo il bordo del tetto; il motore mostra solo quelli sui bordi lontani dalla telecamera, specchiati a destra (deciso il 22 dicembre 2026).
+Riflettori: fuori dagli esagoni di gioco, lungo il bordo del tetto; il motore mostra solo quelli sui bordi lontani dalla telecamera, specchiati a destra (deciso il 22 dicembre 2026). Tribune olografiche: sospese oltre il bordo del tetto, dietro i riflettori, con la stessa regola; quando una squadra segna il pubblico prende per un attimo il suo colore.
 
 Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal motore (verde per le zone, blu e rosso per gli schieramenti).
 
@@ -128,4 +128,4 @@ Le macerie sono una texture esagonale come il terreno (faccia superiore dell'esa
 
 ## Prossimo passo
 
-Prompt PixelLab del terreno pronti in [`prompt-pixellab.md`](prompt-pixellab.md): pista LED e tetto con «Create tiles (Pro)», tasselli «hex pointy» da 64 pixel visti esattamente dall'alto (spessore 0, senza outline), 4 varianti per pezzo. Lo stato dei pezzi e i controlli degli zip sono in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md); i PNG si controllano con `python3 tools/arene/controlla_tasselli.py CARTELLA --mosaico anteprima.png`.
+La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). Proposta: montare l'arena in 3D nel browser (Three.js), partendo dalla pianta «Prima serata», per provare misure, luci e telecamera.

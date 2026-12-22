@@ -512,9 +512,9 @@ single professional stage spotlight on a tripod stand, large short cylindrical d
 
 Un **modulo** di tribuna sospesa con il pubblico olografico, da ripetere intorno al tetto, **fuori dagli esagoni di gioco**. Il metallo è vero e scuro, gli spettatori sono ologrammi: sagome ciano spento, senza volto e molto più piccole dei campioni, così restano sfondo. **Una sola direzione**, di fronte.
 
-**Dove va (proposta del 22 dicembre 2026):** come i riflettori, solo sui bordi lontani dalla telecamera, sospese appena oltre il bordo del tetto e dietro i riflettori. Moduli affiancati con un piccolo spazio, uno sì e uno no specchiati, per non far notare la ripetizione.
+**Dove va (deciso il 22 dicembre 2026):** come i riflettori, solo sui bordi lontani dalla telecamera, sospese appena oltre il bordo del tetto e dietro i riflettori. Moduli affiancati con un piccolo spazio, uno sì e uno no specchiati, per non far notare la ripetizione.
 
-**Chi fa cosa:** PixelLab disegna metallo e sagome piene. Il ciano sta **solo negli spettatori** ed è la maschera su cui il motore applica trasparenza, righe di disturbo, sfarfallio e l'esultanza (piccoli salti). Proposta: quando una squadra segna, per un attimo il pubblico prende il suo colore. Nessuna animazione PixelLab prevista.
+**Chi fa cosa:** PixelLab disegna metallo e sagome piene. Il ciano sta **solo negli spettatori** ed è la maschera su cui il motore applica trasparenza, righe di disturbo, sfarfallio e l'esultanza (piccoli salti). Quando una squadra segna, per un attimo il pubblico prende il suo colore (deciso il 22 dicembre 2026). Nessuna animazione PixelLab prevista.
 
 | Impostazione | Valore |
 |---|---|
@@ -529,3 +529,5 @@ one wide section of a floating futuristic spectator grandstand seen from the fro
 ```
 
 **Controlli:** si legge subito come tribuna con pubblico, anche a grandezza vera; più larga che alta (circa 88–94 × 50–75), intera, estremità dritte; tre file riconoscibili; sagome semplici, senza volto, alte circa 10–18 pixel; ciano spento e solo negli spettatori, metallo grigio scuro neutro; niente schermi, scritte, base o ombra; zero gialli, viola, rossi e arancioni; sfondo trasparente senza alone; non si confonde con vetrate e maxischermi.
+
+**Risultato (22 dicembre 2026):** due generazioni; approvata la struttura di quella con i propulsori, pubblico ridisegnato con `tools/arene/ricostruisci_tribuna.py`: vedi STATO.md.

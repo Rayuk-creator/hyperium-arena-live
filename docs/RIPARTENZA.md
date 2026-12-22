@@ -15,7 +15,8 @@ Dove siamo (22 dicembre 2026):
 - Nodus Resonans (oggetto 48 × 48, una direzione): finito, cristallo e attesa di 7 frame in assets/arene/studio-zenit/nodus/. Quando un campione è sull'esagono il cristallo si alza sopra la sua testa.
 - Drone-telecamera (oggetto 32 × 32, una direzione, prompt 8a): finito e approvato, senza animazione, in assets/arene/studio-zenit/decorazioni/drone-telecamera/.
 - Riflettore (oggetto 64 × 64, una direzione, prompt 8b): finito, rifinito e approvato, in assets/arene/studio-zenit/decorazioni/riflettore/. Sta fuori dagli esagoni, solo sui bordi lontani dalla telecamera, specchiato a destra.
-- Da fare per chiudere lo Studio Zenit: tribune olografiche (oggetto 96 × 96, prompt 8c pronto, da generare in PixelLab e controllare).
+- Tribune olografiche (96 × 96, prompt 8c): finite e approvate, in assets/arene/studio-zenit/decorazioni/tribune/ (struttura e tre file di pubblico in PNG separati; il pubblico prende il colore della squadra che segna).
+- La grafica dello Studio Zenit è completa. Prossimo passo proposto: prima prova nel motore (Three.js nel browser), con «Prima serata» montata in 3D con le texture vere, telecamera a 3/4 con rotazione di 60° e zoom, e un campione sopra per controllare misure e luci.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -23,5 +24,7 @@ Metodo per gli oggetti (Nodus, droni, decorazioni): oggetto PixelLab a una direz
 
 Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-down; direzioni sbagliate si ricavano specchiando l'opposta; effetti piccoli solo all'impatto, "keeps original colors", arma sotto la testa; K.O. e Vittoria solo verso sud; frame: attesa 4, corsa 6, attacco 8, colpo subito 4, K.O. 6, vittoria 6; controllo frame per frame, tutto salvato nel repository con STATO.md aggiornato; riferimenti di altri artisti reinterpretati in disegni originali e non salvati.
 
-Continuiamo con lo Studio Zenit: ti mando lo zip delle tribune olografiche.
+Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
+
+Cominciamo la prima prova nel motore dello Studio Zenit.
 ```
