@@ -506,7 +506,7 @@ function interfaccia() {
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
     c: () => $('centra').click(), r: () => pannello(), n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase();
+    if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden) return; const k = e.key.toLowerCase();
     if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
     if (/^(arrow(left|right|up|down)|[wasd])$/.test(k)) { premuti.add(k); e.preventDefault(); } else if (TASTI[k] && !e.repeat) { TASTI[k](); e.preventDefault(); }
   });

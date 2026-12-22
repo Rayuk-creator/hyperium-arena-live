@@ -25,7 +25,7 @@ for f in png:
 chiudi = lambda s: s.replace("</script", "<\\/script")
 html = open("index.html", encoding="utf-8").read()
 html, n = re.subn(r'<script src="src/arene/generatore.js">.*?(?=</body>)', lambda _: "".join(
-    f"<script>{chiudi(s)}</script>\n" for s in (open("src/arene/generatore.js", encoding="utf-8").read(), "globalThis.DATI=" + json.dumps(dati, ensure_ascii=False), js)), html, flags=re.S)
+    f"<script>{chiudi(s)}</script>\n" for s in (open("lib/peerjs/peerjs.min.js", encoding="utf-8").read(), open("src/arene/generatore.js", encoding="utf-8").read(), "globalThis.DATI=" + json.dumps(dati, ensure_ascii=False), js)), html, flags=re.S)
 assert n == 1
 open(sys.argv[1], "w", encoding="utf-8").write(html)
 print(sys.argv[1], round(os.path.getsize(sys.argv[1]) / 1e6, 1), "MB")

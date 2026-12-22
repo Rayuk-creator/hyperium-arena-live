@@ -1,0 +1,51 @@
+// Il salotto online: crea una partita, entra con un codice, riprende quella rimasta a metà. Mette insieme Incontro (la partita) e Filo (il collegamento).
+import { Incontro } from '../rete/incontro.js';
+import { Filo, LUNGO, nuovoCodice, nuovoSegno, valido } from '../rete/filo.js';
+
+const DOVE = 'hyperium-online', SCADE = 24 * 3600e3; // una partita a metà si può riprendere entro un giorno
+const leggi = () => { try { const s = JSON.parse(localStorage.getItem(DOVE)); return s && Date.now() - s.quando < SCADE && valido(s.codice) ? s : null; } catch { return null; } };
+const scrivi = (s) => { try { if (s) localStorage.setItem(DOVE, JSON.stringify({ ...s, quando: Date.now() })); else localStorage.removeItem(DOVE); } catch { /* niente memoria: non si potrà riprendere */ } };
+
+// G: quello che serve dalla partita sullo schermo (gioco.js)
+export function salottoOnline(G) {
+  const { $ } = G; let filo = null, inc = null, luce = null;
+  const stato = (t) => { $('rStato').textContent = t; }, pannello = (attesa) => { $('rScelta').hidden = attesa; $('rAttesa').hidden = true; };
+  // lo schermo resta acceso mentre si aspetta l'avversario
+  const sveglio = async () => { try { if (inc && !luce && !document.hidden) { luce = await navigator.wakeLock.request('screen'); luce.addEventListener('release', () => { luce = null; }); } } catch { /* non disponibile */ } };
+  document.addEventListener('visibilitychange', sveglio);
+  function salva() { if (!inc || !filo) return; if (inc.partita?.fase === 'fine') return scrivi(null); if (inc.lato === 'B') { if (inc.inizio) scrivi({ lato: 'B', codice: filo.codice, segno: filo.segno }); } else if (inc.inizio) scrivi({ lato: 'A', codice: filo.codice, segno: filo.segno, altro: filo.altro, partita: inc.salvata() }); }
+  function chiudi(ultimo) { filo?.chiudi(ultimo); filo = inc = null; luce?.release().catch(() => {}); }
+  function apri() {
+    pannello(false); const qui = /claude/.test(location.hostname); $('rCrea').disabled = qui; $('rForma').lastElementChild.disabled = qui; // le pagine di Claude non permettono collegamenti verso l'esterno
+    stato(qui ? "Dalla pagina su Claude l'online non può funzionare: serve il gioco aperto dal suo sito." : ''); $('rete').hidden = false; const s = leggi(); $('rRiprendi').hidden = !s; if (s) $('rRiprendi').textContent = `Riprendi la partita ${s.codice}`;
+    const c = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (valido(c)) $('rScrivi').value = c; ($('rRiprendi').hidden ? $('rCrea') : $('rRiprendi')).focus();
+  }
+  function comincia(lato, { codice = nuovoCodice(), segno = nuovoSegno(), altro = null, partita = null } = {}) {
+    chiudi(); pannello(true); stato(lato === 'A' ? 'Preparo la partita…' : 'Mi collego…'); const mio = {};
+    const io = (f) => (...x) => { if (filo === mio.filo) f(...x); }; // quello che arriva da un collegamento già chiuso non conta
+    const nuovo = inc = new Incontro({ lato, mappa: G.arena, invia: (m) => { mio.filo?.invia(m); }, su: {
+      comincia: () => { $('rete').hidden = true; salva(); sveglio(); G.entra(nuovo); }, mosse: () => G.mosse(), libera: (t) => G.libera(t), cambia: () => { if (nuovo.uscito) scrivi(null); G.cambia(); },
+      ferma: (t) => { chiudi(); G.menu(); pannello(false); $('rRiprendi').hidden = !leggi(); $('rete').hidden = false; stato(t); } } });
+    const gioca = nuovo.gioca.bind(nuovo), prossima = nuovo.prossima.bind(nuovo); nuovo.gioca = (l) => { const r = gioca(l); salva(); return r; }; nuovo.prossima = () => { const r = prossima(); if (r) salva(); return r; };
+    nuovo.opzioni = { arena: $('gArena').value === 'caso' ? 'caso' : 0, aCaso: $('gSquadre').value === 'caso' };
+    filo = mio.filo = new Filo({ ospite: lato === 'A', codice, segno, altro, tieni: !!partita, su: {
+      codice: io((c) => { if (nuovo.inizio) return; $('rCodice').textContent = c; $('rAttesa').hidden = false; stato('Aspetto il tuo amico…'); }), amico: io(salva),
+      stato: io((si) => { if (si && !nuovo.inizio) stato('Collegato!'); nuovo.filo(si); }), messaggio: io((m) => nuovo.arrivato(m)),
+      errore: io((t, grave) => { if (!t) return; if (!$('rete').hidden) { stato(t); if (grave) pannello(false); } else G.avviso(t); if (grave) { if (!nuovo.inizio) chiudi(); } }) } });
+    if (partita) { try { nuovo.riprendi(partita); } catch { scrivi(null); chiudi(); G.menu(); pannello(false); $('rRiprendi').hidden = true; $('rete').hidden = false; stato('Questa partita è di una versione precedente del gioco: non si può riprendere.'); return; } }
+    mio.filo.apri();
+  }
+  $('gOnline').onclick = apri;
+  $('rCrea').onclick = () => { scrivi(null); comincia('A'); };
+  $('rRiprendi').onclick = () => { const s = leggi(); if (s) comincia(s.lato === 'A' ? 'A' : 'B', s); };
+  $('rScrivi').oninput = () => { $('rScrivi').value = $('rScrivi').value.toUpperCase().replace(/[^A-Z]/g, ''); };
+  $('rForma').onsubmit = (e) => { e.preventDefault(); const c = $('rScrivi').value; if (!valido(c)) return stato(`Il codice ha ${LUNGO} lettere, senza I e O.`); const s = leggi(); comincia('B', { codice: c, segno: s?.lato === 'B' && s.codice === c ? s.segno : undefined }); };
+  $('rLink').onclick = async () => {
+    const url = `${location.href.split('#')[0]}#${filo?.codice || ''}`; if (navigator.share) { try { await navigator.share({ title: 'Hyperium: Arena Live', text: `Sfidami a Hyperium: Arena Live! Codice ${filo?.codice}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); stato('Link copiato: mandalo al tuo amico. Aspetto che si colleghi…'); } catch { stato(`Non riesco a copiare il link: digli il codice ${filo?.codice}.`); }
+  };
+  $('rIndietro').onclick = () => { if (filo) { chiudi(); return apri(); } $('rete').hidden = true; $('gOnline').focus(); };
+  if (location.hash && valido(location.hash.slice(1).toUpperCase())) apri(); // si arriva dal link di un amico: basta premere «Entra»
+  // chi esce dalla partita avvisa l'altro: è finita per tutti e due
+  return { esci() { if (!inc) return; scrivi(null); chiudi({ t: 'via' }); }, get filo() { return filo; } };
+}

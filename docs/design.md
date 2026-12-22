@@ -359,9 +359,19 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Effetto HD-2D:** luci colorate dei neon, ombre, bloom, profondità di campo e particelle (scintille, ologrammi, energia tecnomagica).
 - **Telecamera:** vista dall'alto a 3/4, rotazione a scatti di 60° e zoom; il tocco su un esagono mostra percorso e probabilità.
 - **IA:** valuta ogni azione possibile con le probabilità dei dadi già calcolate, i punti attesi e il rischio di K.O.; tre livelli di difficoltà (vedi «Livelli di difficoltà del computer»).
-- **Online:** PeerJS come in Smokestack. Essendo a turni basta inviare le azioni; i dadi li tira chi ospita la partita e li invia all'altro, così i risultati sono uguali per entrambi.
+- **Online:** PeerJS come in Smokestack. Essendo a turni basta inviare le azioni; i dadi li tira chi ospita la partita e li invia all'altro, così i risultati sono uguali per entrambi (vedi «Partita online»).
 - **Qualità Bassa** per i tablet più vecchi: senza profondità di campo, meno particelle, ombre semplici.
 - **Repository:** nuovo, separato dagli altri giochi (questo).
+
+### Partita online (22 dicembre 2026, da provare su due dispositivi veri)
+
+- **Per cominciare:** dal menu «Online» uno crea la partita e riceve un codice di 5 lettere (senza I e O) o un link; l'altro entra con il codice. La partita parte da sola. Chi crea sceglie arena e squadre dal menu ed è la squadra blu; l'amico è la rossa e vede l'arena dal suo lato. Chi comincia resta a sorte.
+- **Chi decide:** la pagina di chi ospita controlla ogni azione, tira i dadi e invia azione e numeri usciti; l'altra li ripete. L'invitato non può truccare i dadi né muovere i campioni altrui; di chi ospita ci si fida.
+- **Controllo:** dopo ogni azione si confronta un'impronta dello stato. Se non coincide si rimanda tutta la partita, una volta.
+- **Collegamento perso:** nessuno può muovere, si riprova da soli e si ricevono le azioni mancanti. Chi chiude o ricarica la pagina riprende con «Riprendi la partita» entro 24 ore; vale per tutti e due.
+- **Fine:** la rivincita parte quando la chiedono tutti e due. «Lascia la partita» la chiude per entrambi, dopo una conferma.
+- **Versioni:** si gioca solo tra pagine con le stesse regole (`src/rete/versione.js`).
+- **Limiti:** niente tempo massimo per turno. Serve il gioco aperto da un sito: la pagina su Claude blocca i collegamenti esterni. Alcune reti molto chiuse (scuole, aziende) possono impedire il collegamento diretto.
 
 ## Domande aperte
 
