@@ -425,8 +425,8 @@ Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/
 | Pezzo | Stato |
 |---|---|
 | Drone-telecamera (8a) | **OK** (secondo tentativo, senza animazione) |
-| Riflettore (8b), 64 × 64 | Prompt pronto, da generare |
-| Tribune olografiche | Prompt da scrivere |
+| Riflettore (8b), 64 × 64 | **OK** (rifinito, senza animazione) |
+| Tribune olografiche (8c), 96 × 96 | Prompt pronto, da generare |
 
 ### Drone-telecamera – primo tentativo (22 dicembre 2026, scartato)
 
@@ -437,3 +437,20 @@ Pulito (32 × 32, sfondo trasparente senza alone, zero gialli, viola e rossi, ci
 Fatto con lo stesso prompt del primo (il prompt di riserva, a scatola, non è servito). In `decorazioni/drone-telecamera/`, com'è uscito da PixelLab: 32 × 32, largo 32 e alto 19 (x 0–31, y 7–25), quindi tocca i bordi a destra e a sinistra: nel gioco va usato senza ritagliarlo. Corpo grigio-azzurro scuro, due eliche grigio chiaro in alto ai lati, obiettivo ciano sotto, due piccoli pattini (non chiesti, vanno bene). Sagoma simmetrica tranne 2 pixel, sfondo trasparente senza alone, zero gialli, viola, rossi e arancioni. Si distingue subito dal drone-lanterna. **Nessuna animazione delle eliche** (deciso il 22 dicembre 2026): a questa grandezza non si vedrebbe; volo e ondeggiamento li fa il motore.
 
 Anteprima: [`decorazioni/drone-telecamera/anteprima.png`](decorazioni/drone-telecamera/anteprima.png).
+
+### Riflettore (22 dicembre 2026, approvato: 1 su 2, rifinito)
+
+Prompt 8b, due generazioni 64 × 64. In `decorazioni/riflettore/`: `riflettore.png` (da usare) e `sorgenti/riflettore-pixellab.zip` (com'è uscito).
+
+| Generazione | Esito |
+|---|---|
+| Lente a destra | **Approvata**: faro da studio pulito, grigio neutro, ciano solo nella lente, 0 pixel semitrasparenti, zero gialli, viola, rossi e arancioni |
+| Lente a sinistra | Scartata, non salvata: corpo confuso, metallo tendente al marrone, gambe sottili e palo sospeso |
+
+Largo 50 e alto 62 (x 14–63, y 1–62). Si vedono due piedi e il palo centrale invece di tre gambe: va bene.
+
+**Rifinitura** con `tools/arene/rifinisci_riflettore.py`: l'aletta destra toccava il bordo senza contorno; faro spostato di 1 pixel a sinistra e 18 pixel di contorno nero aggiunti. Il disegno tocca il bordo destro: nel gioco va usato senza ritagliarlo.
+
+**Regola per il motore (decisa il 22 dicembre 2026):** fuori dagli esagoni, lungo il bordo del tetto, solo sui bordi lontani dalla telecamera; a sinistra com'è, a destra specchiato, così puntano al centro. Punto d'appoggio: x 32, y 62. Fascio, bagliore, accensione e ombra li fa il motore.
+
+Anteprima: [`decorazioni/riflettore/anteprima.png`](decorazioni/riflettore/anteprima.png).

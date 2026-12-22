@@ -109,6 +109,8 @@ Solo quello che serve per le arene di «Prima serata», fisse e casuali. Le text
 | Nodus Resonans (sprite) | cristallo viola che fluttua | animazione di attesa |
 | Decorazioni (sprite) | drone-telecamera, riflettore, tribune olografiche | attesa |
 
+Riflettori: fuori dagli esagoni di gioco, lungo il bordo del tetto; il motore mostra solo quelli sui bordi lontani dalla telecamera, specchiati a destra (deciso il 22 dicembre 2026).
+
 Zone e schieramenti non si disegnano: sono contorni luminosi a terra fatti dal motore (verde per le zone, blu e rosso per gli schieramenti).
 
 ### Coperture e macerie: aspetto (confermato il 21 dicembre 2026)

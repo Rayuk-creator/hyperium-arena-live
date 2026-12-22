@@ -488,7 +488,7 @@ small flying television camera drone seen from the front, boxy rectangular dark 
 
 Faro da studio su treppiede, **fuori dagli esagoni di gioco**, lungo il bordo del tetto: non blocca niente e non è una copertura. **Una sola direzione**, girato di tre quarti verso il basso a destra: così si vede il corpo a tamburo e non solo un cerchio, che somiglierebbe all'obiettivo del drone-telecamera. Specchiato punta a sinistra.
 
-**Dove va (proposta del 22 dicembre 2026):** il motore mostra solo i riflettori sui bordi lontani dalla telecamera: quelli a sinistra com'è il disegno, quelli a destra specchiati, così puntano sempre verso il centro. Quelli sul bordo vicino si nascondono: si vedrebbero da dietro e coprirebbero la vista.
+**Dove va (deciso il 22 dicembre 2026):** il motore mostra solo i riflettori sui bordi lontani dalla telecamera: quelli a sinistra com'è il disegno, quelli a destra specchiati, così puntano sempre verso il centro. Quelli sul bordo vicino si nascondono: si vedrebbero da dietro e coprirebbero la vista.
 
 **Chi fa cosa:** PixelLab disegna il faro con la lente ciano tenue; fascio di luce, bagliore, accensione e ombra li fa il motore. Nessuna animazione prevista.
 
@@ -506,6 +506,26 @@ single professional stage spotlight on a tripod stand, large short cylindrical d
 
 **Controlli:** si riconosce subito come faro da studio, anche a grandezza vera; intero, alto circa 54–62 pixel, con i tre piedi appoggiati e non tagliati; lente verso chi guarda, in basso a destra; grigio scuro neutro, ciano solo nella lente; niente fascio di luce, base, pavimento o ombra; zero gialli, viola, rossi e arancioni; sfondo trasparente anche tra le gambe, senza alone; non sembra un robot, un'arma o una telecamera.
 
-### Prossimi pezzi
+**Risultato (22 dicembre 2026):** due generazioni, approvata quella con la lente a destra, rifinita con `tools/arene/rifinisci_riflettore.py`: vedi STATO.md.
 
-Dopo il riflettore: tribune olografiche.
+### 8c. Tribune olografiche (96 × 96)
+
+Un **modulo** di tribuna sospesa con il pubblico olografico, da ripetere intorno al tetto, **fuori dagli esagoni di gioco**. Il metallo è vero e scuro, gli spettatori sono ologrammi: sagome ciano spento, senza volto e molto più piccole dei campioni, così restano sfondo. **Una sola direzione**, di fronte.
+
+**Dove va (proposta del 22 dicembre 2026):** come i riflettori, solo sui bordi lontani dalla telecamera, sospese appena oltre il bordo del tetto e dietro i riflettori. Moduli affiancati con un piccolo spazio, uno sì e uno no specchiati, per non far notare la ripetizione.
+
+**Chi fa cosa:** PixelLab disegna metallo e sagome piene. Il ciano sta **solo negli spettatori** ed è la maschera su cui il motore applica trasparenza, righe di disturbo, sfarfallio e l'esultanza (piccoli salti). Proposta: quando una squadra segna, per un attimo il pubblico prende il suo colore. Nessuna animazione PixelLab prevista.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **oggetto a una direzione**, come il riflettore |
+| Misura | **96 × 96** |
+| Vista | **low top-down** |
+| Contorno, ombreggiatura, dettaglio | scuro, media, alto |
+| Sfondo | **trasparente** |
+
+```
+one wide section of a floating futuristic spectator grandstand seen from the front, three stepped rows of dark gunmetal steel bleachers, wider than tall, each row filled with a crowd of small holographic spectators, simple faceless human silhouettes in flat muted teal cyan with slightly lighter cyan edges, some with arms raised cheering, thin dark steel railing in front of the lowest row, flat dark steel underside, left and right ends cut straight and vertical, symmetrical structure, neutral gray metal, full object visible, no screens, no banners, no flags, no lamps, no light beams, no glow, no faces, no legs, no pillars, no ground, no shadow, no text, no red, no orange, no yellow, no purple, HD-2D pixel art
+```
+
+**Controlli:** si legge subito come tribuna con pubblico, anche a grandezza vera; più larga che alta (circa 88–94 × 50–75), intera, estremità dritte; tre file riconoscibili; sagome semplici, senza volto, alte circa 10–18 pixel; ciano spento e solo negli spettatori, metallo grigio scuro neutro; niente schermi, scritte, base o ombra; zero gialli, viola, rossi e arancioni; sfondo trasparente senza alone; non si confonde con vetrate e maxischermi.
