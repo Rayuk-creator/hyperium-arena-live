@@ -418,6 +418,8 @@ Flat rectangular texture of the front face of a tall narrow vertical sign box on
 
 **Controlli:** faccia piena 40 × 96, cornice sui 4 lati; 5 riquadri uguali e vuoti, larghi almeno 26 e alti almeno 14 (se numero o passo sono sbagliati li regolarizza lo script); metallo neutro; niente scritte; zero gialli, viola, rossi e arancioni; parti trasparenti da riempire.
 
+**Risultato (22 dicembre 2026):** 4 varianti, proposta la 2-1 (36 × 93 dopo la rifinitura) con `tools/arene/rifinisci_insegna.py`, in attesa di approvazione: vedi STATO.md.
+
 ### Prossimi pezzi
 
 Dopo l'insegna gigante: Nodus Resonans, decorazioni.

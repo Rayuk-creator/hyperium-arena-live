@@ -367,7 +367,24 @@ Anteprima: [`scala/anteprima.png`](scala/anteprima.png). Comando usato:
 
 ## Insegna gigante
 
-Prompt 6a di `prompt-pixellab.md` pronto (22 dicembre 2026), **da generare**: 40 × 96, stile `coperture/riferimenti-stile/stile-insegna-40x96.png` (`lato-1-1.png` ingrandito a pixel più vicino). Scritta **ZENIT in verticale**, 36 × 96 nel motore, lettere disegnate da uno script. Prova di forma, non è la grafica finale: [`insegna/prova-forma.png`](insegna/prova-forma.png).
+### Insegna, faccia con ZENIT in verticale (22 dicembre 2026, rifinita, in attesa di approvazione)
+
+Prompt 6a, primo tentativo. Uscita 80 × 192, 4 celle 40 × 96; foglio in `insegna/sorgenti/insegna-foglio-pixellab.png`. In tutte e 4 i 5 riquadri sono giusti: vuoti, uguali, passo 17. Zero gialli, viola, rossi.
+
+| Cella | Esito |
+|---|---|
+| 2-1 | **Proposta:** cornice intera, 37 × 93, nessun buco |
+| 1-2 | Riserva: pulita ma più piccola (31 × 88), cornice sottile, 1 pixel bucato |
+| 1-1 | Scartata: traverse in parte trasparenti |
+| 2-2 | Scartata: cornice spezzata e trasparente |
+
+**Rifinitura** con `tools/arene/rifinisci_insegna.py`: tolta la colonna centrale (da 37 a 36, così le lettere sono centrate), lettere 18 × 11 disegnate dallo script nei 5 riquadri. Nessun pixel di cornice inventato.
+
+**Regola per il motore:** faccia **36 × 93** a grandezza vera (non 96: PixelLab ha lasciato un margine), appesa a 1 pixel dal bordo alto della parete. Il colore `#3ee0d0` c'è solo nelle lettere ed è la maschera per accensione, sfarfallio e bagliore. Basta una faccia: le 3 scritte di un'insegna sono uguali.
+
+Anteprima: [`insegna/anteprima.png`](insegna/anteprima.png). Comando per salvare dopo l'approvazione:
+
+`python3 tools/arene/rifinisci_insegna.py assets/arene/studio-zenit/insegna/sorgenti/insegna-foglio-pixellab.png assets/arene/studio-zenit/insegna/insegna 2-1`
 
 ## Altre famiglie
 
