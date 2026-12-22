@@ -1,0 +1,22 @@
+{
+  "group_id": "b4562d91-896e-4f39-ae9a-66ffcd278383",
+  "objects": [
+    {
+      "id": "b6c723c1-5c52-420d-b8cc-5083b4e81215",
+      "name": "base",
+      "prompt": "single tall floating crystal, elongated hexagonal gem pointed at the top and at the bottom, sharp clean facets, deep violet body with bright lilac edges and a glowing pale lilac core, three tiny violet crystal shards floating close around its lower half, floating in the air, no base, no stand, no ground, no shadow, HD-2D pixel art",
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "directions": 1,
+      "view": "low top-down",
+      "rotations": {
+        "unknown": "rotations/single_tall_floating_crystal.png"
+      },
+      "animations": {}
+    }
+  ],
+  "export_version": "1.1",
+  "export_date": "2026-12-22T09:30:58.789124"
+}

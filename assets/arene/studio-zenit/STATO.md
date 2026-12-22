@@ -388,7 +388,18 @@ Anteprima: [`insegna/anteprima.png`](insegna/anteprima.png). Comando usato:
 
 ## Nodus Resonans
 
-Prompt 7a (cristallo fermo) e 7b (attesa) di `prompt-pixellab.md` pronti (22 dicembre 2026), **da generare**: oggetto 48 × 48, una direzione.
+| Pezzo | Stato |
+|---|---|
+| Cristallo fermo (7a) | Controllato, **in attesa di approvazione** |
+| Attesa, 6 frame (7b) | Prompt pronto, da generare |
+
+### Cristallo fermo (22 dicembre 2026, in attesa di approvazione)
+
+Primo tentativo, oggetto 48 × 48, una direzione; in `nodus/` (`metadata.json` e `rotations/single_tall_floating_crystal.png`), com'è uscito da PixelLab. Cristallo intero, centrato e dritto, largo 22 e alto 43 (x 13–34, y 3–45), contorno scuro chiuso, sfondo trasparente senza alone (0 pixel semitrasparenti). Solo viola, lilla e scuri; niente base né ombra. Si stacca bene dalla pista LED e dal tetto dell'insegna, anche a grandezza vera.
+
+Differenze dal prompt: le schegge sono **4** invece di 3 (due per parte, simmetriche: vanno bene) e il cuore è viola medio, non luminoso: la luce la danno l'animazione 7b e il bagliore del motore.
+
+Anteprima: [`nodus/anteprima.png`](nodus/anteprima.png) (terreno schiacciato a occhio, la prospettiva vera la dà il motore).
 
 ## Altre famiglie
 

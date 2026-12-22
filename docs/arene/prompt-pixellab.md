@@ -444,10 +444,12 @@ single tall floating crystal, elongated hexagonal gem pointed at the top and at 
 
 **Controlli:** cristallo intero, centrato, dritto, alto circa 36–44 pixel e largo 16–24, con un margine vuoto intorno; sfondo trasparente senza alone; solo viola e lilla (riferimenti `#a23bff`, `#c77dff`, `#f0dcff`), niente rosa acceso, blu, ciano o giallo; niente base né ombra; si riconosce anche a grandezza vera sopra tetto dell'insegna e pista.
 
+**Risultato (22 dicembre 2026):** primo tentativo buono, 4 schegge invece di 3; in attesa di approvazione, vedi STATO.md.
+
 ### 7b. Attesa (6 frame), dopo l'approvazione del cristallo
 
 ```
-the crystal floats in place, its inner light slowly pulses brighter and then dimmer, the three small shards drift slightly around it, the crystal does not rotate, does not move and does not change shape, seamless loop, keeps original colors
+the crystal floats in place, its inner light slowly pulses brighter and then dimmer, the four small shards drift slightly in place, the crystal does not rotate, does not move and does not change shape, seamless loop, keeps original colors
 ```
 
 **Controlli:** stessa forma e stessa posizione in ogni frame (il su e giù lo fa il motore); ultimo frame vicino al primo, così il ciclo non scatta; nessun colore nuovo.
