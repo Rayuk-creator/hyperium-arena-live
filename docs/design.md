@@ -378,6 +378,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Tutti creati dal codice** (`src/motore/suoni.js`, 73 suoni, Web Audio): nessun file, nessuna licenza. Niente musica per ora.
 - **Dove:** passi (pesanti per Okoro, metallici per Reel-9), dadi e critici, un colpo diverso per ogni arma, colpito, parato, mancato, coperture per materiale (metallo, pietra, vetro, foglie, schiuma), abilità, stati, K.O., Vis e Nodus, Hype, sponsor, sigla di round, pubblico, vittoria e sconfitta. Contro il computer e online un segnale avvisa quando tocca a te.
 - **Volume:** Alti, Medi (di partenza), Bassi, Spenti, nel menu e in cima a «Regola»; ogni dispositivo lo ricorda. Da PC il tasto M li spegne e riaccende. Partono dal primo tocco (regola dei browser) e si fermano con la pagina nascosta.
+- **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
 
 ## Domande aperte
