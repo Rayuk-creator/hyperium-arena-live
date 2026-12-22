@@ -312,7 +312,7 @@ Flat rectangular texture of the front face of a battered futuristic drink vendin
 
 **Controlli:** quelli del muretto danneggiato; in più crepe del vetro ben visibili a 36 × 54 e danni anche sul corpo bianco, non solo sul vetro.
 
-**Risultato (22 dicembre 2026): approvati 4** (1-1, 2-3, 3-4, 4-3). Il corpo bianco è uscito trasparente e senza danni: fori sul corpo aggiunti dallo script `tools/arene/trapianta_danni_distributore.py`, vedi STATO.md.
+**Risultato (22 dicembre 2026): approvati 4**, uno per ogni intatto. Il corpo bianco è uscito trasparente e senza danni: fori sul corpo aggiunti dallo script `tools/arene/trapianta_danni_distributore.py`, vedi STATO.md.
 
 ### 3i. Vetrata olografica – pannello intatto (60 × 48)
 
@@ -336,7 +336,9 @@ Flat rectangular texture of a holographic barrier panel on a futuristic TV game-
 
 **Controlli:** cornice intera sui 4 lati, spessa 2–3 pixel e uguale nelle varianti scelte; trama regolare e leggibile a grandezza vera; fondo nettamente più scuro delle linee, altrimenti il motore non può separarli; ciano, non verde (zone) né blu acceso (squadra A); nessun simbolo o testo; zero gialli, viola, rossi e arancioni. Si scelgono 2–4 varianti.
 
-**Danneggiata, da decidere:** la vetrata ha resistenza **1**, quindi con la regola «intatta a resistenza piena, danneggiata sotto» passa subito da intatta a sparita e lo stato danneggiato non si vedrebbe mai. Proposta: tenere resistenza 1 e usare una sola faccia incrinata come lampo di rottura (circa 0,3 secondi) prima che sparisca. Il prompt si scrive dopo la scelta.
+**Risultato (22 dicembre 2026):** colori giusti, ma niente cornice e nido d'ape spezzato: pannello ricostruito con `tools/arene/ricostruisci_vetrata.py`, in attesa di approvazione (vedi STATO.md). Per trame geometriche regolari conviene lo script: PixelLab a questa misura non le tiene dritte.
+
+**Rottura (deciso il 22 dicembre 2026):** resistenza 1, nessuno stato danneggiato; una faccia incrinata come lampo di circa 0,3 secondi, ricavata con lo stesso script.
 
 ### Prossimi pezzi
 

@@ -200,8 +200,8 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Muretto, davanti intatto | **OK** (secondo tentativo, 4 scelti, cornice e giunture riempite) |
 | Muretto, davanti danneggiato | **OK** (4, danni trapiantati sull'intatto 3-1) |
 | Distributore, davanti intatto | **OK** (4 su 16, primo tentativo) |
-| Distributore, davanti danneggiato | **OK** (4, danni trapiantati sull'intatto 1-2) |
-| Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; prompt 3i pronto, 60 × 48, **da generare** |
+| Distributore, davanti danneggiato | **OK** (4, uno per ogni intatto) |
+| Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; generata e **ricostruita, in attesa di approvazione** |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
 
@@ -298,15 +298,28 @@ Cella 1-2 com'era uscita (per il trapianto dei danni): `coperture/distributore/s
 
 Prompt 3h, riferimento `distributore-1-2.png`. Uscita **160 × 256 con celle 40 × 64**, salvata in `coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png`. PixelLab ha lasciato **trasparente tutto il corpo bianco** (nessun danno sul corpo) e ha disegnato vetrina e fessura più grandi che nell'intatto (vetrina 29 × 44 invece di 27 × 39). Danni sul vetro buoni: crepe a ragnatela, fori, crepe a stella; graffi sulla fessura; schermo non danneggiato.
 
-Trapianto con `tools/arene/trapianta_danni_distributore.py` (nuovo): riferimento pulito = mediana delle 16 celle, danno = differenza dalla mediana, riportato nella vetrina e nella fessura dell'intatto `distributore-1-2.png` ridimensionando a «pixel più vicino». Con `--fori` aggiunge 2–3 fori di proiettile 3 × 3 sul corpo bianco (disegnati dallo script: scuro `#1c2128`, anello `#606870`, graffi chiari `#aab0b6`), in posti fissi lontani dai bordi. Candidati provati: 1-1, 1-2, 1-4, 2-3, 3-1, 3-4, 4-2, 4-3 (0 pixel trasparenti, zero gialli, viola, rossi, luminosità 118–127). Approvati e salvati come `distributore-danneggiato-RIGA-COLONNA.png`: **1-1** (stella media), **2-3** (ragnatela su tutto il vetro), **3-4** (stella in alto a destra), **4-3** (due fori con crepe). Bordo e schermo identici all'intatto 1-2. Comando usato:
+Trapianto con `tools/arene/trapianta_danni_distributore.py` (senza argomenti rifà tutti e 4): riferimento pulito = mediana delle 16 celle, danno = differenza dalla mediana, copiato dentro vetrina e fessura dell'intatto; 2–3 fori di proiettile 3 × 3 sul corpo bianco in posti scelti a mano. **Un danneggiato per ogni intatto** (deciso il 22 dicembre 2026): quando si danneggia, schermo, vetrina e led restano dove sono.
 
-`python3 tools/arene/trapianta_danni_distributore.py assets/arene/studio-zenit/coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png assets/arene/studio-zenit/coperture/distributore/distributore-1-2.png assets/arene/studio-zenit/coperture/distributore/distributore-danneggiato 1-1 2-3 3-4 4-3 --fori`
+| Intatto | Danneggiato | Danno (cella del foglio) |
+|---|---|---|
+| `distributore-1-2.png` | `distributore-1-2-danneggiato.png` | 1-1: stella media |
+| `distributore-2-3.png` | `distributore-2-3-danneggiato.png` | 2-3: ragnatela su tutto il vetro |
+| `distributore-3-3.png` | `distributore-3-3-danneggiato.png` | 3-4: stella in alto a destra |
+| `distributore-4-4.png` | `distributore-4-4-danneggiato.png` | 4-3: due fori con crepe |
 
-(attenzione: i fori sul corpo dipendono dall'ordine delle celle nel comando; lo script scrive anche un `-foglio.png` di prova, da non salvare).
+0 pixel trasparenti, zero gialli, viola, rossi; bordo e schermo identici all'intatto. **Regola per il motore:** resistenza 3 → intatto; 2 o 1 → il danneggiato con lo stesso nome; a 0 macerie (riga 3).
 
-**Regola per il motore:** resistenza 3 → facce intatte; 2 o 1 → danneggiate; a 0 macerie (riga 3).
+### Vetrata, pannello (22 dicembre 2026, ricostruito, in attesa di approvazione)
 
-**Da decidere:** i 4 danneggiati nascono tutti dall'intatto 1-2. Se in campo c'è un 2-3, 3-3 o 4-4, al primo danno cambiano posto lo schermo e la vetrina e si spengono i led delle mensole. Proposta: trapiantare un danno su ciascuno dei 4 intatti, così ogni distributore resta lo stesso; in alternativa usare solo l'intatto 1-2.
+Prompt 3i. Uscita 256 × 192, celle 64 × 48, pannello 58 × 42 nella cella; foglio in `coperture/vetrata/sorgenti/vetrata-foglio-pixellab.png`. Colori giusti (fondo quasi nero, 3–4 ciano, zero gialli, viola, rossi), ma **nessuna delle 16 celle è usabile così**: manca la cornice di metallo (solo la 2-4 ha un filo ciano), il nido d'ape è spezzato o irregolare, 1-1 e 2-1 hanno una griglia, 3-4 e 4-2 hanno molte linee trasparenti.
+
+**Ricostruzione** con `tools/arene/ricostruisci_vetrata.py`: dal foglio vengono i colori, il filo ciano (2-4) e la posizione degli esagoni accesi; cornice di metallo di 3 pixel con staffe e nido d'ape regolare (passo 18 × 10) li disegna lo script. Candidati: 4-1 (nessun esagono acceso), 2-2 e 3-1 (due), 3-3 (uno). Luminosità 51–54.
+
+**Rottura (deciso il 22 dicembre 2026):** la resistenza resta 1; non c'è uno stato danneggiato, ma una faccia `vetrata-incrinata.png` mostrata per circa 0,3 secondi prima che la vetrata sparisca. La ragnatela è quella della cella 2-3 del distributore danneggiato, girata e colorata di ciano chiarissimo: niente nuova generazione.
+
+Anteprima (con prova di trasparenza): [`coperture/vetrata/anteprima.png`](coperture/vetrata/anteprima.png). Trasparenza provata, dalla luminosità dentro la cornice: fondo 27%, esagoni accesi deboli 51%, linee e accesi forti 65–88%, filo 88–100%; cornice piena. Comando per salvare dopo l'approvazione:
+
+`python3 tools/arene/ricostruisci_vetrata.py assets/arene/studio-zenit/coperture/vetrata/sorgenti/vetrata-foglio-pixellab.png assets/arene/studio-zenit/coperture/vetrata/vetrata 4-1 2-2 3-1 3-3 --crepa assets/arene/studio-zenit/coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png`
 
 ## Altre famiglie
 
