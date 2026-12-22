@@ -3,6 +3,7 @@ import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
 import { Partita, squadreACaso, altra, ROUND, ATTACCHI, COSTO, RITIRA } from '../regole/partita.js';
 import { scegli } from '../regole/computer.js';
 import { almeno, previsione } from '../regole/dadi.js';
+import { CASSE, SPONSOR, postiCasse } from '../regole/sponsor.js';
 import { IMPATTO, SCHEGGE, VIS } from './effetti.js';
 import { pannelloTiro } from './tiro.js';
 
@@ -18,17 +19,21 @@ const TESTI = {
 };
 const DIVIETI = { muro: 'Muro spento', doppione: 'Doppione spento', fioritura: 'Fioritura spenta', lanterna: 'Lanterna spenta' };
 const PLAUSO = { critico: ['critico', 'critici'], alto: ['attacco dall\'alto'], ko: ['K.O.'], copertura: ['copertura rotta'] };
+// marchi degli sponsor, su una griglia di 16: cassa con eliche, lampadina spenta, bicchiere con bollicine, ombrello
+const MARCHI = { zefirax: ['#7fb4ff', 'M1 2h6v2H1zM9 2h6v2H9zM3 4h2v2H3zM11 4h2v2h-2zM3 7h10v8H3zM7 7v3h2V7'], noctelia: ['#5ee0c8', 'M5 1h6v2h2v5h-2v2H5V8H3V3h2zM6 11h4v2H6zM7 14h2v1H7z'], frizzalume: ['#b8f55e', 'M3 5h10v3h-1v7H4V8H3zM5 1h2v2H5zM9 0h2v2H9zM8 3h1v1H8z'], tutelior: ['#ff9ecb', 'M7 0h2v1h3v1h2v2h1v4h-2V7h-2v1H9v5H8v2H5v-3h2V8H5V7H3v1H1V4h1V2h2V1h3z'] };
+const marchio = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('shape-rendering', 'crispEdges'); t.setAttribute('d', MARCHI[id][1]); t.setAttribute('fill', MARCHI[id][0]); t.setAttribute('fill-rule', 'evenodd'); s.append(t); return s; };
+const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x15403a], frizzalume: [0xb8f55e, 0xffffff], tutelior: [0xff9ecb, 0xffffff] };
 const danni = (n) => (n === 1 ? '1 danno' : `${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
-  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso;
+  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null; // spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
   const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && p.turno !== computer && !occupato && p.fase !== 'fine';
   const piazza = () => p.fase === 'schieramento' || p.fase === 'rientro', posti = () => (p.fase === 'rientro' ? p.postiRientro(p.turno) : p.posti[p.turno].filter((k) => p.libero(k))), gratis = () => p.gratis && p.attiva === scelto && !saltato;
 
   async function nuova(contro) {
-    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; abil = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
+    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; abil = spon = indicato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
     document.body.classList.remove('menu'); document.body.classList.add('partita');
     const mappa = $('gArena').value === 'caso' ? globalThis.HyperiumArene.generaArena(1 + Math.floor(Math.random() * 99999)) : E.serata;
     E.pedine.slice().forEach(E.togliPedina); E.primoPiano(null); E.monta(mappa); pulisci(); $('segni').replaceChildren();
@@ -43,7 +48,7 @@ export function avviaGioco(E) {
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (p.fase === 'ritiro') return chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; scelto = -1; meta = mira = abil = null; E.sincronizza(p); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
+    const mio = giro; if (!p) return; if (p.fase === 'ritiro') return chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; if (!p.gratis) saltato = false;
     if (piazza()) { const s = p.posti[p.turno], [r, c] = rc(s[Math.floor(s.length / 2)]); if (inquadrata !== p.fase + p.turno) { inquadrata = p.fase + p.turno; centraCella(r, c); } }
@@ -68,7 +73,7 @@ export function avviaGioco(E) {
   function centraCella(r, c) { const k = ped.find((x) => x.r === r && x.c === c && x.s.gruppo.visible); if (k) guarda(k.pos.x, k.pos.z); else guarda((c + (r & 1) / 2 - 7.75) * 64, (r - 7.5) * 55.4); }
   async function fai(a) {
     let ev; const mio = giro; try { ev = p.fai(a); } catch (e) { E.avviso(e.message); return; }
-    occupato = true; pulisci(); meta = mira = abil = null; if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
+    occupato = true; pulisci(); meta = mira = abil = spon = null; if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
     try { for (const e of ev) { if (carica && e.i === carica.i && ['attacco', 'tirato', 'scambio'].includes(e.tipo)) await colpisciOra(e); await mostra(e); if (mio !== giro) return; } } catch (e) { if (e === FERMA) return; throw e; }
     occupato = false; prossimo();
   }
@@ -101,12 +106,12 @@ export function avviaGioco(E) {
       if (e.danno) { vita[e.i] = Math.max(0, vita[e.i] - e.danno); scritta(k, `−${e.danno} caduta`, 'danno'); } else scritta(k, e.tirato ? 'Tirato' : 'Spinto'); coloraZone(); await attesa(300);
     } else if (e.tipo === 'radicato') { scritta(k, 'Radicato', 'verde'); E.fx.scintille(petto(k, -30), [0x9fe6ff, 0x7ed28a], 12, 50); await attesa(350); }
     else if (e.tipo === 'ko') {
-      vita[e.i] = 0; const s = altra(x.sq); scritta(k, 'K.O.', 'ko'); await E.anima(k, 'ko', { fps: 9 }); punti[s]++; tabellone(); E.esulta(s); E.avviso(`${x.nome} è K.O.: 1 punto alla squadra ${NOME[s]}. Rientra a fine round`); await attesa(700); await sfarfalla(k, false); k.azione = null; coloraZone();
+      vita[e.i] = 0; const s = altra(x.sq); scritta(k, 'K.O.', 'ko'); await E.anima(k, 'ko', { fps: 9 }); punti[s] += e.punti; tabellone(); E.esulta(s); E.avviso(`${x.nome} è K.O.: ${e.punti > 1 ? `${e.punti} punti, con il premio Tutelior,` : '1 punto'} alla squadra ${NOME[s]}. Rientra a fine round`); await attesa(700); await sfarfalla(k, false); k.azione = null; coloraZone();
     } else if (e.tipo === 'guardia') { if (x.sq === computer) E.avviso(`${x.nome} si mette in guardia`); }
     else if (e.tipo === 'nodus') E.avviso(`${x.nome} assorbe 1 Vis dal Nodus`);
     else if (e.tipo === 'round') { ped.forEach((y) => { y.spento = false; }); E.avviso(`Round ${e.n} di ${ROUND}. Comincia la squadra ${NOME[e.sq]}`); await attesa(500); }
     else if (e.tipo === 'fineRound') {
-      inTiro = false; const v = Object.values(e.zone), a = v.filter((s) => s === 'A').length, b = v.filter((s) => s === 'B').length; punti = { A: punti.A + a, B: punti.B + b }; disegna(); coloraZone(e.zone);
+      inTiro = false; E.buio(false); const v = Object.values(e.zone), a = v.filter((s) => s === 'A').length, b = v.filter((s) => s === 'B').length; punti = { A: punti.A + a, B: punti.B + b }; disegna(); coloraZone(e.zone);
       E.avviso(`Fine del round ${e.n}. Zone prese: ${a} dai blu, ${b} dai rossi`); if (a !== b) E.esulta(a > b ? 'A' : 'B'); await attesa(2200);
     } else if (e.tipo === 'rientro') { E.avviso(`Rientro: la squadra ${NOME[e.sq]} rimette in arena i suoi K.O.`); await attesa(500); }
     else if (e.tipo === 'finita') { esito = e.vince; if (e.vince) { E.esulta(e.vince); ped.forEach((y, i) => { y.spento = false; if (q(i).sq === e.vince && q(i).r >= 0) E.anima(y, 'vittoria', { fps: 7 }); }); } }
@@ -120,7 +125,17 @@ export function avviaGioco(E) {
   }
   const mostraOpere = async () => { E.sincronizza(p); await attesa(380); };
   // quello che resta dopo un'abilità, evento per evento
+  const torna = () => { const k = ped[p.attiva]; if (k) guarda(k.pos.x, k.pos.z); }; // la vista torna su chi sta giocando
   const EFFETTI = {
+    sponsor: async (e) => { indicato = null; if (e.sq === computer) { const s = SPONSOR[e.id]; E.avviso(`Il computer sceglie ${s.nome}. ${s.colpo}: ${s.testo}`); disegna(); await attesa(900); } },
+    colpo: async (e) => {
+      hype[e.sq] -= e.costo; tabellone(); const s = SPONSOR[e.id], d = $('annuncio'); d.replaceChildren(marchio(e.id), Object.assign(document.createElement('b'), { textContent: s.colpo }), Object.assign(document.createElement('span'), { textContent: `offerto da ${s.nome} alla squadra ${NOME[e.sq]}` })); d.className = `hud insala su ${e.sq}`; $('cosa').textContent = `${s.colpo}: ${s.testo}`; $('cosa').className = e.sq; $('azioni').replaceChildren(); E.esulta(e.sq);
+      await attesa(e.sq === computer ? 1900 : 1200); d.classList.remove('su');
+    },
+    buio: async () => { E.buio(true); await attesa(900); },
+    consegna: async (e) => { const l = e.celle.map((x) => E.centro(x)); guarda(l.reduce((s, x) => s + x.x, 0) / l.length, l.reduce((s, x) => s + x.z, 0) / l.length); await E.consegna(e.celle); await attesa(500); torna(); },
+    bibita: async (e, k) => { E.fx.onda(petto(k, -36), LUCE_SPONSOR.frizzalume, 20, 90); if (e.vis) { scritta(k, '+1 Vis', 'vis'); await attesa(330); } },
+    premio: async (e, k) => { guarda(k.pos.x, k.pos.z); scritta(k, 'Vale 2 punti', 'ko'); E.fx.onda(petto(k, -36), LUCE_SPONSOR.tutelior, 30, 130); await attesa(1100); torna(); },
     muro: async (e, k) => { E.fx.onda(petto(k, -36), [0xfff3b8, 0xffffff], 30, 150); await attesa(350); },
     registrato: async (e, k) => { scritta(k, 'Registrato'); E.fx.scintille(petto(k), IMPATTO.riavvolgitore, 12, 50); await attesa(400); },
     creata: mostraOpere, sciolta: mostraOpere, area: mostraOpere, doppione: mostraOpere,
@@ -177,13 +192,13 @@ export function avviaGioco(E) {
     if (!p) return; for (const d of $('segni').children) if (d.dove) metti(d);
     ped.forEach((k, i) => {
       const d = etichette[i], x = q(i), via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * E.vista.zoom).toFixed(1)}px)`;
-      const stato = `${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.ridotto}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [x.inGuardia && 'Guardia', x.muro && 'Muro', x.radicato && 'Radicato', x.registrato && 'Registrato', x.ridotto && '2 azioni'].filter(Boolean).join(' · ');
+      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.ridotto}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && 'Vale 2 punti', x.inGuardia && 'Guardia', x.muro && 'Muro', x.radicato && 'Radicato', x.registrato && 'Registrato', x.ridotto && '2 azioni'].filter(Boolean).join(' · ');
     });
   }
 
   // ---------- scelte del giocatore ----------
   function seleziona(i) {
-    scelto = i; meta = mira = abil = null; puntata = ''; pulisci(); const k = ped[i]; arrivi = new Map(); bersagli = new Map();
+    scelto = i; meta = mira = abil = spon = null; puntata = ''; pulisci(); const k = ped[i]; arrivi = new Map(); bersagli = new Map();
     if (piazza()) E.evidenzia('posti', posti(), 0xffffff, { fondo: 0.2 });
     else {
       E.primoPiano(k); if (gratis()) p.passiGratis(i).forEach((x) => arrivi.set(x, { mosse: 0, passi: 0, danno: 0, celle: [p.cella(i), x] })); else if (p.attiva !== i || p.azioni) { arrivi = p.arrivi(i, 1); bersagli = p.bersagli(i); }
@@ -217,6 +232,19 @@ export function avviaGioco(E) {
     if (v.t) tiro.anteprima(v.t, q(scelto).sq, { base: q(scelto), bersaglio: q(v.j) }); disegna();
   }
   const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { togliMeta(); E.avviso(`${abil.x.nome}: qui non si può usare`); return; } if (abil.scelte.get(k).t) { if (meta === k && fissa) E.avviso(`Premi «${tastoAbilita()}» per colpire`); else if (meta !== k) indicaAbilita(k); fissa = true; return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
+  // ---------- colpo di scena dello sponsor ----------
+  function apriSponsor() { if (!umano() || scelto < 0) return; const c = p.colpo(scelto); if (c.no) { E.avviso(c.no); return; } seleziona(scelto); spon = { id: c.id, celle: [], j: -1 }; segnaSponsor(); }
+  function segnaSponsor() {
+    pulisci(); if (spon.id === 'zefirax') { spon.posti = postiCasse(p, spon.celle); E.evidenzia('posti', spon.posti, 0xffffff, { fondo: 0.18, dentro: 4 }); E.evidenzia('meta', spon.celle, MIRA, { fondo: 0.45, dentro: 5 }); }
+    if (spon.id === 'tutelior') { E.evidenzia('nemici', p.pedine.map((_, j) => j).filter((j) => q(j).sq !== q(scelto).sq && q(j).r >= 0 && j !== spon.j).map((j) => p.cella(j)), MIRA, { fondo: 0.22, dentro: 5 }); E.evidenzia('mira', spon.j >= 0 ? [p.cella(spon.j)] : null, MIRA, { fondo: 0.45, spesso: 4 }); } disegna();
+  }
+  function toccaSponsor(k, pedina) {
+    if (spon.id === 'zefirax') { if (spon.celle.includes(k)) spon.celle = spon.celle.filter((x) => x !== k); else if (spon.posti.includes(k)) spon.celle.push(k); else return E.avviso(spon.celle.length >= CASSE ? `Le casse sono ${CASSE}: tocca una scelta per toglierla` : 'Qui no: serve un esagono libero vicino alle altre casse, che non chiuda la strada a nessuno'); }
+    else if (spon.id === 'tutelior') { const j = pedina?.i ?? (k >= 0 ? p.chi(...rc(k)) : -1); if (j < 0 || q(j).sq === q(scelto).sq) return E.avviso('Tocca un avversario'); spon.j = j; } else return;
+    segnaSponsor();
+  }
+  const sponsorPronto = () => (spon.id === 'zefirax' ? spon.celle.length > 0 : spon.id === 'tutelior' ? spon.j >= 0 : true);
+  function testoSponsor() { const s = SPONSOR[spon.id], n = spon.celle.length; if (spon.id === 'zefirax' && n) return n < CASSE ? `${s.colpo}: ${n === 1 ? '1 cassa scelta' : `${n} casse scelte`}, puoi aggiungerne ${CASSE - n === 1 ? "un'altra" : CASSE - n}` : `${s.colpo}: ${CASSE} casse pronte`; if (spon.j >= 0) return `${s.colpo}: ${q(spon.j).nome} vale 2 punti se va K.O. entro fine round`; return `${s.colpo}: ${s.testo}${spon.id === 'zefirax' ? '. Tocca un esagono illuminato' : ''}`; }
   const tastoAbilita = () => (abil.x.id === 'carica' ? 'Carica' : abil.scelte.get(meta)?.t ? 'Attacca' : 'Usa');
   const avvisoReazioni = (celle) => { const l = p.reazioniSu(scelto, celle); return l.length ? `. Può reagire ${l.map((j) => q(j).nome).join(' e ')}` : ''; };
   function testoAbilita() {
@@ -234,6 +262,7 @@ export function avviaGioco(E) {
   const stesso = (a, b) => a && b && a.j === b.j && a.k === b.k;
   async function conferma() {
     if (!umano() || scelto < 0 || p.fase === 'ritiro') return; const i = scelto;
+    if (spon) return sponsorPronto() ? agisci(i, { tipo: 'colpo', celle: spon.celle, j: spon.j }) : undefined;
     if (abil) return meta === null ? undefined : agisci(i, { tipo: 'abilita', quale: abil.quale, k: meta });
     if (mira) return agisci(i, { tipo: 'attacca', j: mira.j, k: mira.k });
     if (meta === null) return; const [r, c] = rc(meta);
@@ -246,7 +275,7 @@ export function avviaGioco(E) {
     await fai(a);
   }
   function tocca(cella, pedina, mouse) {
-    if (!p || p.fase === 'reazione' || p.fase === 'ritiro') return; const k = cella ? cella[0] * N + cella[1] : -1; if (abil && umano()) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; return kk < 0 ? undefined : toccaAbilita(kk, mouse); }
+    if (!p || p.fase === 'reazione' || p.fase === 'ritiro') return; const k = cella ? cella[0] * N + cella[1] : -1; if (spon && umano()) return toccaSponsor(k, pedina); if (abil && umano()) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; return kk < 0 ? undefined : toccaAbilita(kk, mouse); }
     const m = meta !== null && meta === k ? null : colpibile(k, pedina);
     if (m) { if (!stesso(m, mira)) indicaTiro(m); else if (fissa) E.avviso('Premi «Attacca» per colpire'); fissa = true; return; } // il colpo parte solo dal pulsante
     if (umano() && k >= 0 && possibile(k)) { if (mouse || meta === k) { if (meta !== k) indica(k); conferma(); } else indica(k); return; }
@@ -258,32 +287,34 @@ export function avviaGioco(E) {
     if (cella) { const no = puoTirare() && p.pianta.resta(...cella) > 0 && p.pianta.resta(...cella) < 9 ? p.tiroCopertura(scelto, k).no : ''; E.avviso(E.descrivi(...cella) + (no ? `. ${no}` : umano() && scelto >= 0 ? '. Fuori portata' : '')); } togliMeta();
   }
   function punta(cella, pedina) { // mouse sopra un esagono o un campione
-    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata) return; puntata = chiave; if (k < 0 || !umano() || p.fase === 'reazione' || p.fase === 'ritiro' || (fissa && (mira || (abil && meta !== null)))) return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
+    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata) return; puntata = chiave; if (k < 0 || !umano() || spon || p.fase === 'reazione' || p.fase === 'ritiro' || (fissa && (mira || (abil && meta !== null)))) return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
     const m = colpibile(k, pedina); if (m) { if (!stesso(m, mira)) indicaTiro(m); } else if (possibile(k)) indica(k); else togliMeta();
   }
   const scheda = (x, i) => `${x.nome}, ${x.ruolo}: Integrità ${x.integrita} su ${x.massimo}, Passo ${p.passo(i)}, Guardia ${x.guardia}${x.inGuardia ? ' +1' : ''}, Vis ${x.energia} su ${x.vis}. ${x.armi.map((w) => `${w.nome}: ${w.dadi} dadi, ${w.gittata > 1 ? 'gittata ' + w.gittata : 'mischia'}`).join('; ')}. Abilità: ${x.base.nome}; ${x.tecno.nome} (${x.tecno.costo} Vis)`;
 
   // ---------- pannello ----------
   const bottone = (t, f, si) => { const b = document.createElement('button'); b.textContent = t; if (si) b.className = 'si'; b.onclick = f; $('azioni').append(b); return b; };
-  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; } $('quando').textContent = p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, p.fase === 'regia' ? p.round + 1 : p.round)} di ${ROUND}`; }
+  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${SPONSOR[S.sponsor].colpo}: ${SPONSOR[S.sponsor].testo}${S.usato ? '. Già usato' : ''}` : ''; } $('quando').textContent = p.fase === 'sponsor' ? 'Sponsor' : p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, p.fase === 'regia' ? p.round + 1 : p.round)} di ${ROUND}${p.buio ? ', al buio' : ''}`; }
   // il pubblico applaude: perché la squadra guadagna Hype
   function plauso(e) { const d = $('plauso'), [uno, tanti] = PLAUSO[e.perche]; d.textContent = `+${e.n} Hype, ${e.n > 1 && tanti ? tanti : uno}`; d.className = `hud insala su ${e.sq}`; clearTimeout(tPlauso); tPlauso = setTimeout(() => d.classList.remove('su'), 2200); }
   function finale() { const { A, B } = p.squadre, [a, b] = [Math.max(A.punti, B.punti), Math.min(A.punti, B.punti)]; return !esito ? `Pareggio, ${a} pari` : a === b ? `${a} pari: vince la squadra ${NOME[esito]} per Hype, ${Math.max(A.hype, B.hype)} a ${Math.min(A.hype, B.hype)}` : `Vince la squadra ${NOME[esito]}, ${a} a ${b}`; }
   function disegna() {
-    if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil;
+    if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil || !!spon; $('sponsor').hidden = p.fase !== 'sponsor' || !mia;
     if (inTiro) { $('azioni').replaceChildren(); return; }
     coloraZone(); ped.forEach((k, i) => { k.spento = p.fase === 'attivazioni' && q(i).fatto; });
     const nome = computer === sq ? 'Il computer' : `Squadra ${NOME[sq]}`, x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
     if (p.fase === 'fine') t = finale();
+    else if (p.fase === 'sponsor') t = computer === sq ? 'Il computer sceglie il suo sponsor' : `${nome}: scegli lo sponsor. Il suo colpo di scena costa ${COSTO.colpo} Hype e si usa una volta a partita`;
     else if (p.fase === 'reazione') { const c = q(p.reazione.chi[0]); t = computer === sq ? `Il computer decide se ${c.nome} reagisce` : `${nome}: ${q(p.attiva).nome} passa accanto a ${c.nome}. Reagire? Poi ${c.nome} avrà 2 azioni invece di 3`; }
     else if (computer === sq) t = p.fase === 'schieramento' ? 'Il computer schiera un campione' : p.fase === 'rientro' ? 'Il computer rimette in arena un campione' : p.attiva >= 0 ? `Il computer gioca con ${q(p.attiva).nome}` : 'Tocca al computer';
     else if (piazza()) t = x ? meta !== null ? `${x.nome} ${p.fase === 'rientro' ? 'rientra' : 'parte'} da qui?` : `${nome}: tocca un esagono per ${p.fase === 'rientro' ? 'far rientrare ' : ''}${x.nome}` : `${nome}: scegli chi schierare`;
     else if (p.fase === 'regia') t = `${nome}: chi comincia il round ${p.round + 1}?`;
     else if (!x) t = `${nome}: scegli chi attivare`;
+    else if (spon) t = testoSponsor();
     else if (abil) t = testoAbilita();
     else if (mira) t = mira.t.scambio ? `${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : `${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : COPERTURE[p.pianta.copertura(...rc(mira.k))]}: ${mira.t.arma.nome}`;
     else if (gratis()) t = `${x.nome} può spostarsi gratis di 1 esagono`;
-    else if (p.attiva >= 0 && !p.azioni) t = `${x.nome} ha finito le azioni. ${[p.puoLibera() && `Può ancora usare ${x.tecno.nome}`, p.puoAzione() && `Con ${COSTO.azione} Hype può farne un'altra`].filter(Boolean).join('. ')}`;
+    else if (p.attiva >= 0 && !p.azioni) t = `${x.nome} ha finito le azioni. ${[p.puoLibera() && `Può ancora usare ${x.tecno.nome}`, p.puoAzione() && `Con ${COSTO.azione} Hype può farne un'altra`, !p.colpo().no && 'Puoi ancora chiamare lo sponsor'].filter(Boolean).join('. ')}`;
     else { const a = p.attiva >= 0 ? p.azioni : p.azioniDi(scelto); t = v ? `${x.nome} si muove di ${v.celle.length - 1} (costo ${v.passi} su ${p.passo(scelto)})${v.danno ? `, cadendo perde ${v.danno} Integrità` : ''}${avvisoReazioni(v.celle)}` : `${x.nome}: ${a === 1 ? 'resta 1 azione' : `restano ${a} azioni`}. Tocca dove andare${bersagli.size ? ' o chi colpire' : ''}${x.ruolo === 'Bastione' && !x.inGuardia && Object.values(p.zone).some((z) => z.includes(p.cella(scelto))) ? '. In Guardia conta come 2 nella zona' : ''}`; }
     $('cosa').textContent = t; $('cosa').className = p.fase === 'fine' ? esito || '' : sq;
 
@@ -291,20 +322,29 @@ export function avviaGioco(E) {
       const y = q(i), b = document.createElement('button'), via = piazza() ? y.r >= 0 : y.fatto; b.disabled = !mia || via || (p.attiva >= 0 && p.attiva !== i); b.setAttribute('aria-pressed', scelto === i); b.title = scheda(y, i);
       const f = document.createElement('i'), n = document.createElement('strong'), d = document.createElement('small'); f.style.backgroundImage = `url(${E.foto(y.id)})`; n.textContent = y.nome.split(' ')[0]; d.textContent = p.fase === 'schieramento' && via ? 'schierato' : y.ko ? 'K.O.' : via && p.fase === 'attivazioni' ? 'fatto' : `Int. ${y.integrita}/${y.massimo}`; b.append(f, n, d);
       if (y.r >= 0) { const g = document.createElement('em'); g.title = g.ariaLabel = `Vis ${y.energia} su ${y.vis}`; for (let z = 0; z < y.vis; z++) g.append(Object.assign(document.createElement('s'), { className: z < y.energia ? 'piena' : '' })); b.append(g); }
-      b.onclick = () => { if (!umano()) return; if (ped[i].s.gruppo.visible) guarda(ped[i].pos.x, ped[i].pos.z); seleziona(i); }; return b;
+      b.onclick = () => { if (!umano()) return; if (p.fase === 'sponsor') return E.avviso(scheda(y, i)); if (ped[i].s.gruppo.visible) guarda(ped[i].pos.x, ped[i].pos.z); seleziona(i); }; return b;
     })));
     $('azioni').replaceChildren();
     if (p.fase === 'fine') { bottone('Rigioca', () => nuova(computer !== null), true); bottone('Menu', menu); return; }
     if (!mia) return;
+    if (p.fase === 'sponsor') { carteSponsor(); bottone(indicato ? `Scegli ${SPONSOR[indicato].nome}` : 'Tocca uno sponsor', () => { if (indicato) fai({ tipo: 'sponsor', id: indicato }); }, true).disabled = !indicato; return; }
     if (p.fase === 'regia') { bottone(computer ? 'Comincio io' : `Squadra ${NOME[sq]}`, () => fai({ tipo: 'comincia', sq }), true); bottone(computer ? 'Comincia il computer' : `Squadra ${NOME[altra(sq)]}`, () => fai({ tipo: 'comincia', sq: altra(sq) })); return; }
     if (p.fase === 'reazione') { bottone('Reagisci', () => fai({ tipo: 'reagisci', si: true }), true); bottone('Lascia passare', () => fai({ tipo: 'reagisci', si: false })); return; }
+    if (spon) { bottone(spon.id === 'zefirax' && spon.celle.length ? `Cala ${spon.celle.length === 1 ? '1 cassa' : `${spon.celle.length} casse`} · ${COSTO.colpo} Hype` : `Usa · ${COSTO.colpo} Hype`, conferma, true).disabled = !sponsorPronto(); bottone('Annulla', () => seleziona(scelto)); return; }
     if (abil) { if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone('Annulla', () => seleziona(scelto)); return; }
     if (mira) { bottone('Attacca', conferma, true); bottone('Annulla', togliMeta); return; }
     if (meta !== null) bottone(p.fase === 'rientro' ? 'Rientra qui' : p.fase === 'schieramento' ? 'Schiera qui' : 'Muovi qui', conferma, true);
     if (gratis()) { bottone('Resta qui', () => { if (!p.azioni && !p.puoAncora()) return agisci(scelto, { tipo: 'fine' }); saltato = true; seleziona(scelto); }); return; }
     if (p.fase === 'attivazioni' && x) { const finite = p.attiva >= 0 && !p.azioni; if (meta === null) for (const quale of finite ? (p.puoLibera() ? ['tecno'] : []) : ['base', 'tecno']) { const o = p.opzioni(scelto, quale), y = x[quale], b = bottone(y.nome + (y.costo ? ` · ${y.costo} Vis` : ''), () => apri(quale)); b.classList.add(quale); if (o.no) { b.classList.add('no'); b.title = o.no; } }
+      if (meta === null && !p.colpo(scelto).no) bottone(`${SPONSOR[p.squadre[sq].sponsor].colpo} · ${COSTO.colpo} Hype`, apriSponsor).classList.add('hype');
       if (p.puoAzione()) bottone(`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite).classList.add('hype');
       if (!finite && (!x.inGuardia || p.attiva < 0)) bottone('Guardia', () => agisci(scelto, { tipo: 'guardia' })); bottone('Fine attivazione', () => agisci(scelto, { tipo: 'fine' })); }
+  }
+  function carteSponsor() {
+    const preso = p.squadre[altra(p.turno)].sponsor; $('sponsor').replaceChildren(...Object.entries(SPONSOR).map(([id, s]) => {
+      const b = document.createElement('button'), n = document.createElement('strong'), d = document.createElement('small'), via = id === preso; b.disabled = via; b.setAttribute('aria-pressed', indicato === id);
+      n.textContent = `${s.nome} · ${s.colpo}`; d.textContent = via ? `già scelto dalla squadra ${NOME[altra(p.turno)]}` : s.testo[0].toUpperCase() + s.testo.slice(1); b.append(marchio(id), n, d); b.onclick = () => { indicato = id; disegna(); }; return b;
+    }));
   }
   function aggiorna(t) { // l'anello del campione in gioco pulsa
     ped.forEach((k, i) => { if (!p) return; const on = i === scelto || i === p.attiva; k.anello.material.opacity = k.spento ? 0.35 : on ? 0.75 + 0.25 * Math.sin(t * 6) : 0.9; const g = on ? 1.18 + 0.06 * Math.sin(t * 6) : 1; k.anello.scale.set(g, g, 1); });
@@ -314,5 +354,5 @@ export function avviaGioco(E) {
   $('gLibera').onclick = async () => { giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };
   addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && document.activeElement?.tagName !== 'BUTTON') conferma(); });
-  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, conferma, seleziona, apri, indicaAbilita, get abil() { return abil; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
+  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, conferma, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
 }

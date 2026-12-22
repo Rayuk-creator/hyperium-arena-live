@@ -92,6 +92,13 @@ class Maglia {
   }
 }
 
+// facce di una cassa in un esagono: sempre le stesse, anche mentre cala dal drone
+function cassa(m, S, r, c, x, y, z, danno) {
+  const lati = danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3'], cop = danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2'], h = (k) => caso(S, r, c, k), cella = r * N + c;
+  const g = Math.floor(h(1) * 4), l = (k) => `cassa-lato-${danno ? 'danneggiato-' : ''}${lati[(g + k) % 4]}`;
+  m.scatola(x, y, z, 36, 32, 36, 0, { davanti: l(0), destra: l(1), dietro: l(2), sinistra: l(3), sopra: `cassa-coperchio-${danno ? 'danneggiato-' : ''}${cop[Math.floor(h(2) * cop.length)]}` }, cella + 300, { cella });
+}
+export function cassaSola(pianta, facce, k) { const m = new Maglia(facce); cassa(m, pianta.seme, Math.floor(k / N), k % N, 0, 0, 0, false); return m.geometria(); }
 // ---------- arena completa ----------
 export function costruisci(pianta, facce) {
   const m = new Maglia(facce), S = pianta.seme, V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -130,9 +137,7 @@ export function costruisci(pianta, facce) {
     if (BLOCCA[o.tipo] && !pianta.restaFissa(o.r, o.c)) continue;
     const s = cella + 300;
     if (o.tipo === 'cassa') {
-      const lati = danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3'], cop = danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2'];
-      const g = Math.floor(h(1) * 4), l = (k) => `cassa-lato-${danno ? 'danneggiato-' : ''}${lati[(g + k) % 4]}`;
-      m.scatola(x, y, z, 36, 32, 36, 0, { davanti: l(0), destra: l(1), dietro: l(2), sinistra: l(3), sopra: `cassa-coperchio-${danno ? 'danneggiato-' : ''}${cop[Math.floor(h(2) * cop.length)]}` }, s, { cella });
+      cassa(m, S, o.r, o.c, x, y, z, danno);
     } else if (o.tipo === 'muretto') {
       const v = danno ? ['1-4', '2-4', '3-3', '4-2'] : ['3-1', '2-1', '4-2', '2-3'], g = Math.floor(h(1) * 4), n = (k) => `muretto-${danno ? 'danneggiato-' : ''}${v[(g + k) % 4]}`;
       m.scatola(x, y, z, 64, 40, 20, pianta.angolo(o), { davanti: n(0), dietro: n(1) }, s, { cella });
@@ -162,7 +167,8 @@ export function costruisci(pianta, facce) {
       const [a, b] = vicino(...celle[i], d);
       if (dentro(a, b) && pianta.lv[a][b] === 3 && !visti.has(a * N + b)) { visti.add(a * N + b); celle.push([a, b]); }
     }
-    const libera = (d) => celle.find((p) => { const [a, b] = vicino(...p, d); return pianta.livello(a, b) === 0 && !(dentro(a, b) && (pianta.copertura(a, b) || pianta.tipi(a, b).includes('scala'))); });
+    // solo la pianta di partenza: le cose create dopo non spostano le scritte
+    const libera = (d) => celle.find((p) => { const [a, b] = vicino(...p, d); return pianta.livello(a, b) === 0 && !pianta.mappa.oggetti.some((o) => o.r === a && o.c === b && (BLOCCA[o.tipo] || o.tipo === 'scala')); });
     const terne = [['E', 'NO', 'SO'], ['NE', 'O', 'SE']].map((t) => t.map((d) => [d, libera(d)]).filter((v) => v[1]));
     const terna = terne[0].length >= terne[1].length ? terne[0] : terne[1];
     for (const [d, p] of terna) {

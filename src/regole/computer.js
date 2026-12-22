@@ -3,8 +3,10 @@
 import { N, distanza, vicino, dentro, DIREZIONI } from './pianta.js';
 import { altra, ALTO, ATTACCHI, HYPE_MASSIMO, ROUND } from './partita.js';
 import { almeno, previsione } from './dadi.js';
+import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
+export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 const passi = (g, k) => { const v = g.get(k); return v ? v.mosse * 10 + v.passi : 999; }, rc = (k) => ({ r: Math.floor(k / N), c: k % N });
 const zone = (p, sq) => Object.keys(p.zone).reduce((s, z) => { const x = p.controllo(z); return s + (x === sq ? 1 : x ? -1 : 0); }, 0);
 const somma = (a, b) => { const v = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { v[i + j] += x * y; })); return v; };
@@ -19,6 +21,10 @@ function piazza(p, i, posti, mete) {
 }
 export function scegli(p) {
   const sq = p.turno, io = p.daFare(sq), nomi = Object.keys(p.zone);
+  if (p.fase === 'sponsor') { // il blackout conviene se gli avversari tirano da lontano più di noi; per il resto a caso
+    const lontani = (s) => p.pedine.filter((q) => q.sq === s && q.armi[0].gittata > BUIO).length, preso = p.squadre[altra(sq)].sponsor;
+    return { tipo: 'sponsor', id: Object.keys(SPONSOR).filter((x) => x !== preso).map((x) => [p.caso() * 2 + (x === 'noctelia' ? lontani(altra(sq)) - lontani(sq) : 0), x]).sort((a, b) => b[0] - a[0])[0][1] };
+  }
   if (p.fase === 'regia') return { tipo: 'comincia', sq: altra(sq) }; // chi muove per ultimo ha l'ultima parola sulle zone
   if (p.fase === 'reazione') { // vale la pena se il colpo rende più di un'azione persa
     const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); return { tipo: 'reagisci', si: !t.scambio && valore(t.prev.danni, p.pedine[j].integrita) + (t.arma.effetto === 'spinta' ? t.prev.critico * 2 : 0) > 3 };
@@ -36,6 +42,7 @@ export function scegli(p) {
   }
   if (p.fase === 'rientro') { const i = io[0], mete = nomi.filter((z) => p.controllo(z) !== sq); return { tipo: 'rientra', i, ...rc(piazza(p, i, p.postiRientro(sq), (mete.length ? mete : nomi).flatMap((z) => p.zone[z]))) }; }
   if (p.attiva >= 0) {
+    if (!p.colpo().no) { const s = scena(p, sq); if (s) return s; }
     if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni && !p.puoAncora()) return { tipo: 'fine' }; }
     if (!p.azioni) { // finite le azioni: ne compra un'altra se rende abbastanza
       if (p.puoLibera() && posto(p, p.attiva, p.inizio) - spesa(p.pedine[p.attiva], 1.5) > posto(p, p.attiva, p.cella(p.attiva))) return { tipo: 'abilita', quale: 'tecno', k: p.inizio };
@@ -46,6 +53,28 @@ export function scegli(p) {
   let meglio = null; // si attiva chi migliora di più la situazione; il Corridore, fragile, meglio dopo gli altri
   for (const i of io) { const v = piano(p, i, p.azioniDi(i), ATTACCHI, false), g = v.v - v.fermo + p.caso() * 0.8 - (p.pedine[i].ruolo === 'Corridore' ? 2 * (io.length - 1) : 0); if (!meglio || g > meglio.g) meglio = { g, i }; }
   return { tipo: 'attiva', i: meglio.i };
+}
+
+// Il colpo di scena dello sponsor, se adesso rende abbastanza; se no null
+function scena(p, sq) {
+  const i = p.attiva, id = p.squadre[sq].sponsor, basta = (v, x) => v > soglia(p, sq, x), finito = !p.azioni || p.attacchi >= ATTACCHI, noi = amici(p, sq), loro = nemici(p, sq);
+  if (id === 'frizzalume') return basta(noi.reduce((s, j) => { const q = p.pedine[j]; return s + (q.integrita < q.massimo ? 11 / q.integrita : 0) + (q.energia < q.vis ? VALE.vis : 0) + (q.radicato && !q.fatto ? 2 : 0); }, 0), SCENA.frizzalume) ? { tipo: 'colpo' } : null;
+  if (id === 'noctelia') { // danni attesi oltre 3 esagoni, nei due sensi, di chi deve ancora colpire
+    if (!finito && p.pedine[i].armi[0].gittata > BUIO) return null; const tira = (da, a) => da.filter((j) => j !== i && !p.pedine[j].fatto && p.pedine[j].armi[0].gittata > BUIO).reduce((s, j) => s + Math.max(0, ...a.filter((e) => distanza(p.cella(j), p.cella(e)) > BUIO).map((e) => { const t = p.tiro(j, e, true); return t.no ? 0 : valore(t.prev.danni, p.pedine[e].integrita) * 1.5; })), 0);
+    return basta(tira(loro, noi) - tira(noi, loro), SCENA.noctelia) ? { tipo: 'colpo' } : null;
+  }
+  if (id === 'tutelior') { // quando sta per colpire qualcuno che ha buone probabilità di andare K.O. entro fine round
+    if (finito) return null; const { a } = piano(p, i, p.azioni, ATTACCHI - p.attacchi, p.mosso), v = a.tipo === 'abilita' ? p.opzioni(i, a.quale).scelte?.get(a.k) : null, j = a.tipo === 'attacca' ? a.j : v?.t ? v.j : -1; if (j < 0 || p.pedine[j].doppione >= 0) return null;
+    const t = v?.t || p.tiro(i, j); let d = t.prev.danni; const dopo = p.tiro(i, j, true); if (!v?.celle && Math.min(p.azioni, ATTACCHI - p.attacchi) > 1 && !dopo.no) d = somma(d, dopo.prev.danni);
+    let manca = 1 - almeno(d, p.pedine[j].integrita); for (const e of noi) if (e !== i && !p.pedine[e].fatto) { const x = p.tiro(e, j, true); if (!x.no) manca = Math.min(manca, 1 - almeno(somma(d, x.prev.danni), p.pedine[j].integrita) * 0.8); }
+    return basta((1 - manca) * VALE.zona, SCENA.tutelior) ? { tipo: 'colpo', j } : null;
+  }
+  if (id === 'zefirax') { // casse davanti a chi è sotto tiro, quando chi gioca ha finito
+    if (p.azioni) return null; const v = new Map(); for (const j of noi) for (const e of mirano(p, j)) { if (p.pedine[e].fatto && p.round === ROUND) continue; const t = p.tiro(e, j, true); if (t.no || t.copertura !== null) continue; const { lati } = p.pianta.vista(p.cella(e), p.cella(j)); for (const k of lati) if (p.pianta.lv[Math.floor(k / N)][k % N] >= p.pianta.lv[p.pedine[j].r][p.pedine[j].c]) v.set(k, (v.get(k) || 0) + t.prev.media * (p.pedine[e].fatto ? 0.4 : 1)); }
+    const celle = []; let tot = 0; for (const [k, x] of [...v].sort((a, b) => b[1] - a[1])) if (celle.length < CASSE && casseValide(p, [...celle, k])) { celle.push(k); tot += x; }
+    return celle.length && basta(tot, SCENA.zefirax) ? { tipo: 'colpo', celle } : null;
+  }
+  return null;
 }
 
 // con l'Hype quasi al massimo, o all'ultimo round, conviene spenderlo: quello nuovo andrebbe perso

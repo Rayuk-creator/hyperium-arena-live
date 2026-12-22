@@ -8,6 +8,7 @@ import { Partita, squadreACaso } from '../../src/regole/partita.js';
 import { CAMPIONI } from '../../src/regole/campioni.js';
 import { previsione, confronta } from '../../src/regole/dadi.js';
 import { scegli } from '../../src/regole/computer.js';
+import { SPONSOR, casseValide, postiCasse } from '../../src/regole/sponsor.js';
 const require = createRequire(import.meta.url), { generaArena, casuale } = require('../../src/arene/generatore.js');
 const serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url)));
 // le statistiche devono essere quelle delle schede
@@ -142,15 +143,37 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({}), { 0: [5, 2], 4: [5, 7] }, [], 'A', 0, 7); for (let n = 0; n < 2; n++) { p.fai({ tipo: 'attacca', j: 4 }); if (p.fase === 'ritiro') p.fai({ tipo: 'ritira', dadi: [] }); } p.fai({ tipo: 'guardia' }); assert.deepEqual([p.attiva, p.azioni, p.puoAzione()], [0, 0, true]); p.fai({ tipo: 'azione' }); assert.deepEqual([p.azioni, p.squadre.A.hype], [1, 4]); assert.throws(() => p.fai({ tipo: 'attacca', j: 4 }), /massimo/); assert.throws(() => p.fai({ tipo: 'azione' }), /Hype/); p.pedine[0].energia = 0; p.fai({ tipo: 'muovi', r: 5, c: 1 }); assert.equal(p.attiva, -1);
   p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0, 3); p.fai({ tipo: 'fine' }); assert.equal(p.attiva, -1);
 }
+// sponsor: scelta e colpi di scena
+{ const vuota = (righe = {}, oggetti = []) => ({ livelli: Array.from({ length: 16 }, (_, r) => righe[r] || '0'.repeat(16)), terreno: [], oggetti }), h = (r, c) => r * N + c, m = (t, r, c) => ({ tipo: t, r, c }), tipi = (ev) => ev.map((e) => e.tipo).join(' ');
+  const S = { A: ['riavvolgitore', 'mastodonte', 'lupo-rovente', 'vedova-di-seta'], B: ['serra-viva', 'controcorrente', 'lanterna-palude', 'campana-di-schiuma'] };
+  // due diversi, prima chi schiera dopo; poi comincia lo schieramento
+  let p = new Partita(new Pianta(vuota()), S, () => 0.3); assert.deepEqual([p.fase, p.turno, p.primoSchiera], ['sponsor', 'B', 'A']); p.fai({ tipo: 'sponsor', id: 'noctelia' }); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'noctelia' }), /disponibile/); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'toString' }), /disponibile/); p.fai({ tipo: 'sponsor', id: 'zefirax' }); assert.deepEqual([p.fase, p.turno, p.squadre.A.sponsor, p.squadre.B.sponsor], ['schieramento', 'A', 'zefirax', 'noctelia']);
+  const crea = (id, posti, { mappa = vuota(), dadi = [], attiva = 0, hype = 4 } = {}) => { let i = 0; const p = new Partita(new Pianta(mappa), S, () => (i < dadi.length ? (dadi[i++] - 0.5) / 6 : 0.01)); p.pedine.forEach((q, j) => { [q.r, q.c] = posti[j] || [15, j * 2]; }); i = 0; Object.assign(p, { fase: 'attivazioni', round: 1, turno: 'A' }); Object.assign(p.squadre.A, { hype, sponsor: id }); p.fai({ tipo: 'attiva', i: attiva }); return p; };
+  // costa 4 Hype e nessuna azione, una volta sola, anche dopo l'ultima azione; senza Hype no
+  p = crea('noctelia', { 0: [5, 2], 4: [5, 7], 5: [5, 5] }, { hype: 9 }); assert(!p.tiro(0, 4, true).no); assert.equal(tipi(p.fai({ tipo: 'colpo' })), 'colpo buio'); assert.deepEqual([p.azioni, p.squadre.A.hype], [3, 5]); assert.throws(() => p.fai({ tipo: 'colpo' }), /già usato/);
+  assert(/Blackout/.test(p.tiro(0, 4).no)); assert(/Blackout/.test(p.tiro(4, 0).no), 'vale per tutti'); assert(!p.tiro(0, 5).no, 'a 3 esagoni si colpisce'); p._chiudi([]); p.pedine.forEach((q) => { q.fatto = true; }); p.pedine[0].fatto = false; p.attiva = 0; p.fai({ tipo: 'fine' }); assert.equal(p.buio, false, 'finisce col round');
+  p = crea('noctelia', { 0: [5, 2] }, { hype: 3 }); assert.throws(() => p.fai({ tipo: 'colpo' }), /servono 4/);
+  // Pausa pubblicitaria: solo i propri, solo in campo, mai oltre il massimo
+  p = crea('frizzalume', { 0: [5, 2] }); p.pedine[0].integrita = 3; p.pedine[1].radicato = 1; p.pedine[4].integrita = 3; p.pedine[2].energia = 3; p.pedine[3].r = p.pedine[3].c = -1; p.fai({ tipo: 'colpo' }); assert.deepEqual([p.pedine[0].integrita, p.pedine[0].energia, p.pedine[1].radicato, p.pedine[1].integrita, p.pedine[2].energia, p.pedine[3].energia, p.pedine[4].integrita], [4, 3, 0, 12, 3, 1, 3]);
+  // Premio assicurato: 2 punti e i soliti 2 Hype; scade a fine round; non su un compagno
+  p = crea('tutelior', { 1: [5, 2], 4: [5, 3] }, { attiva: 1, dadi: [4, 1, 1, 1, 1] }); assert.throws(() => p.fai({ tipo: 'colpo', j: 2 }), /avversario/); assert.deepEqual([p.squadre.A.hype, p.squadre.A.usato], [4, false], 'uno sbaglio non costa niente'); p.pedine[4].integrita = 1; p.fai({ tipo: 'colpo', j: 4 }); p.fai({ tipo: 'attacca', j: 4 }); assert.deepEqual([p.squadre.A.punti, p.squadre.A.hype, p.premi.A], [2, 2, -1]);
+  p = crea('tutelior', {}); p.fai({ tipo: 'colpo', j: 4 }); p.pedine.forEach((q, i) => { q.fatto = i > 0; }); p.fai({ tipo: 'fine' }); assert.equal(p.premi.A, -1);
+  // Pioggia di pacchi: vicine tra loro, su esagoni liberi, casse vere che diventano macerie
+  p = crea('zefirax', { 0: [5, 2], 4: [5, 7] }, { mappa: vuota({}, [m('nodus', 8, 8), m('vetrata', 9, 9)]) }); for (const l of [[], [h(5, 7)], [h(8, 8)], [h(9, 9)], [h(5, 5), h(5, 10)], [h(6, 6), h(6, 6)], [h(6, 4), h(6, 5), h(6, 6), h(6, 7)], [-1], [999]]) assert.throws(() => p.fai({ tipo: 'colpo', celle: l }), /casse/); assert.equal(p.squadre.A.hype, 4);
+  p.fai({ tipo: 'colpo', celle: [h(5, 6), h(5, 4), h(4, 5)] }); assert.equal(p.tiro(0, 4).difesa, 2); assert(p.pianta.bloccato(5, 6)); assert.equal(p.pianta.resta(5, 6), 3); p.pianta.colpisci(h(5, 6), 3); assert(p.pianta.macerie(5, 6)); assert.equal(p.pianta.mappa.oggetti.length, 2, 'la pianta di partenza non cambia');
+  // non si chiude dentro nessuno: angolo (0,0) con due soli vicini
+  p = crea('zefirax', { 0: [0, 0] }); assert(!casseValide(p, [h(0, 1), h(1, 0)])); assert(casseValide(p, [h(0, 1)])); assert(!postiCasse(p, [h(0, 1)]).includes(h(1, 0)));
+  const muro = 5 * N; p = crea('zefirax', { 0: [2, 2], 4: [9, 9] }, { mappa: vuota({ 5: '3333333003333333' }) }); assert(!casseValide(p, [muro + 7, muro + 8]), 'non divide l arena in due'); assert(casseValide(p, [muro + 7]));
+}
 // salti: dal tetto dell'insegna (livello 3) a terra = 2 danni; con la scala nessuno
 { const p = new Partita(new Pianta(serata), squadreACaso(() => 0.5), () => 0.3); p.pedine.forEach((q, i) => { q.r = 8; q.c = i; }); const q = p.pedine[0]; Object.assign(q, { r: 13, c: 1, passo: 4, integrita: 9 });
   const g = p.arrivi(0); assert.equal(g.get(12 * N + 2).danno, 0, 'scala'); assert.equal(g.get(14 * N + 2).danno, 2, 'salto'); }
-const quante = +process.argv[2] || 300, conta = { A: 0, B: 0, pari: 0 }, primo = { si: 0, no: 0 }; let azioni = 0, tMax = 0, punti = 0, danni = 0; const round = [0, 0, 0, 0, 0, 0], c = { attacchi: 0, colpiti: 0, danno: 0, ko: 0, rientri: 0, dietro: 0, rovinate: 0, rotte: {}, spinti: 0, caduti: 0 }, perId = {}, abil = {}, reaz = { chieste: 0, fatte: 0, ko: 0 }, hype = { critico: 0, alto: 0, ko: 0, copertura: 0, chiesti: 0, ritiri: 0, azioni: 0, resta: 0 };
+const quante = +process.argv[2] || 300, conta = { A: 0, B: 0, pari: 0 }, primo = { si: 0, no: 0 }; let azioni = 0, tMax = 0, punti = 0, danni = 0; const round = [0, 0, 0, 0, 0, 0], c = { attacchi: 0, colpiti: 0, danno: 0, ko: 0, rientri: 0, dietro: 0, rovinate: 0, rotte: {}, spinti: 0, caduti: 0 }, perId = {}, abil = {}, reaz = { chieste: 0, fatte: 0, ko: 0 }, hype = { critico: 0, alto: 0, ko: 0, copertura: 0, chiesti: 0, ritiri: 0, azioni: 0, resta: 0 }, colpi = {};
 for (let s = 1; s <= quante; s++) {
   const caso = casuale(s), P0 = new Pianta(s % 2 ? serata : generaArena(s)), p = new Partita(P0, squadreACaso(caso), caso); let giri = 0;
   while (p.fase !== 'fine') {
     assert(++giri < 500, 'partita infinita, seme ' + s); const t = performance.now(), a = scegli(p); tMax = Math.max(tMax, performance.now() - t);
-    const passi = p.pedine.map((q, i) => p.passo(i)), ev = p.fai(a); azioni++; if (a.tipo === 'ritira') hype.chiesti++;
+    const passi = p.pedine.map((q, i) => p.passo(i)), ev = p.fai(a); azioni++; if (a.tipo === 'ritira') hype.chiesti++; for (const e of ev) if (e.tipo === 'colpo') colpi[e.nome] = (colpi[e.nome] || 0) + 1;
     for (const e of ev) { if (e.tipo === 'abilita') abil[e.nome] = (abil[e.nome] || 0) + 1; if (e.tipo === 'chiede') reaz.chieste++; if (e.tipo === 'hype') hype[e.perche] += e.n; if (e.tipo === 'ritirato') hype.ritiri++; if (e.tipo === 'azione') hype.azioni++; if (e.tipo === 'reazione') { reaz.fatte++; if (ev.some((x) => x.tipo === 'ko' && x.i === e.j)) reaz.ko++; } }
     for (const e of ev) if (e.tipo === 'mosso') { const passo = passi[e.i]; let costo = 0; danni += e.danno;
       for (let j = 1; j < e.celle.length; j++) { const [r, c] = [Math.floor(e.celle[j - 1] / N), e.celle[j - 1] % N], d = DIREZIONI.find((x) => { const [a1, b1] = vicino(r, c, x); return a1 * N + b1 === e.celle[j]; }); assert(d, 'salto di esagono'); if (!['muovi', 'carica'].includes(e.modo)) continue; const su = p.pianta.lv[Math.floor(e.celle[j] / N)][e.celle[j] % N] - p.pianta.lv[r][c]; assert(su < 2 || p.pianta.scale.get(e.celle[j - 1]) === d, 'salita senza scala'); costo += 1 + Math.max(0, su) + (P0.macerie(Math.floor(e.celle[j] / N), e.celle[j] % N) ? 1 : 0); }
@@ -170,4 +193,5 @@ console.log(`${quante} partite finite, ${azioni} azioni valide; vince A ${conta.
 const m = (x) => (x / quante).toFixed(1); console.log(`a partita: attacchi ${m(c.attacchi)} (${Math.round(c.colpiti / c.attacchi * 100)}% a segno), danni ${m(c.danno)}, K.O. ${m(c.ko)}, rientri ${m(c.rientri)}; dietro copertura ${m(c.dietro)}, coperture rovinate ${m(c.rovinate)}, rotte ${JSON.stringify(c.rotte)}; spinti ${m(c.spinti)}, danni da spinta ${c.caduti}; finite al round ${round.slice(1).join('/')}`);
 console.log(`Reazioni a partita: possibili ${m(reaz.chieste)}, fatte ${m(reaz.fatte)}, con K.O. ${m(reaz.ko)}. Abilità a partita: ${Object.entries(abil).map(([k, x]) => `${k} ${m(x)}`).join(', ')}`);
 console.log(`Hype a partita, le due squadre insieme: guadagnato con critici ${m(hype.critico)}, dall'alto ${m(hype.alto)}, K.O. ${m(hype.ko)}, coperture ${m(hype.copertura)}; ritiri proposti ${m(hype.chiesti)}, fatti ${m(hype.ritiri)}; azioni in più ${m(hype.azioni)}; avanzato alla fine ${m(hype.resta)}`);
+console.log(`Colpi di scena in ${quante} partite: ${Object.values(SPONSOR).map((x) => `${x.nome} ${colpi[x.colpo] || 0}`).join(', ')}`);
 console.table(Object.fromEntries(Object.entries(perId).map(([k, x]) => [k, { attacchi: +m(x.n), danni: +m(x.danno), 'K.O. fatti': +(x.ko / quante).toFixed(2), 'K.O. subiti': +(x.subiti / quante).toFixed(2) }])));

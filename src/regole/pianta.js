@@ -22,7 +22,7 @@ export class Pianta {
   constructor(mappa, stato = 'intatte') {
     this.mappa = mappa; this.seme = mappa.seme || 7; this.stato = stato;
     this.lv = mappa.livelli.map((r) => Array.from(r, Number));
-    this.oggetti = mappa.oggetti; this.per = new Map(); this.scale = new Map(); this.colpi = new Map(); // colpi: punti di resistenza persi, per esagono
+    this.oggetti = [...mappa.oggetti]; this.per = new Map(); this.scale = new Map(); this.colpi = new Map(); // colpi: punti di resistenza persi, per esagono
     this.aggiunte = new Map(); this.memoria = new Map(); // aggiunte: esagono -> { tipo: 'siepe' | 'schiuma', i: chi l'ha creata, colpi }; memoria: viste già calcolate
     for (const o of mappa.oggetti) {
       const k = o.r * N + o.c; if (!this.per.has(k)) this.per.set(k, []);
@@ -71,6 +71,8 @@ export class Pianta {
     }
     return { libera, lati: [...lati], muro: libera ? null : muro };
   }
+  // una cassa calata dai droni di Zefirax: da qui in poi è una cassa come le altre
+  consegna(k) { const o = { tipo: 'cassa', r: Math.floor(k / N), c: k % N }; this.oggetti.push(o); if (!this.per.has(k)) this.per.set(k, []); this.per.get(k).push(o); this.memoria.clear(); }
   // costo di movimento minimo da un esagono: 1 per passo + 1 per ogni livello salito; 2+ livelli solo con la scala
   percorsi(r0, c0) {
     const costo = new Map([[r0 * N + c0, 0]]), da = new Map(), coda = [[0, r0, c0]];

@@ -1,14 +1,15 @@
 // Regole della partita, senza grafica. Tutto passa da fai(azione): online basterà inviare le azioni.
-// Ci sono: schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, Hype, zone, 5 round.
-// I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: sponsor (la terza spesa dell'Hype), portali, console, Nucleo.
+// Ci sono: schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, Hype, sponsor, zone, 5 round.
+// I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: portali, console, Nucleo.
 import { DIREZIONI, N, RIPARO, dentro, distanza, vicino } from './pianta.js';
 import { almeno, confronta, lancia, previsione, ritiroMigliore } from './dadi.js';
 import { CAMPIONI } from './campioni.js';
 import { ABILITA } from './abilita.js';
+import { BUIO, COLPI, SPONSOR } from './sponsor.js';
 
 export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_MASSIMO = 10;
 // Hype: quanto si guadagna e quanto costa. ALTO: livelli di differenza che contano come «dall'alto»; RITIRA: quanti dadi al massimo
-export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3 }, ALTO = 2, RITIRA = 2;
+export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3, colpo: 4 }, ALTO = 2, RITIRA = 2;
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
@@ -18,17 +19,18 @@ const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, 
 export class Partita {
   // squadre: { A: [4 id], B: [4 id] }; caso: funzione che dà numeri tra 0 e 1
   constructor(pianta, squadre, caso = Math.random) {
-    Object.assign(this, { pianta, caso, fase: 'schieramento', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [] });
+    Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], buio: false, premi: { A: -1, B: -1 } });
+    // buio: il blackout di Noctelia, fino a fine round; premi: per squadra, l'avversario che vale 2 punti (Tutelior)
     // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga', i, k: centro, celle }; reazione: movimento in sospeso mentre l'altra squadra decide
     // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
-    this.squadre = { A: { punti: 0, hype: 0 }, B: { punti: 0, hype: 0 } };
+    this.squadre = { A: { punti: 0, hype: 0, sponsor: null, usato: false }, B: { punti: 0, hype: 0, sponsor: null, usato: false } };
     this.pedine = ['A', 'B'].flatMap((sq) => squadre[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false })));
     this.zone = {}; this.posti = { A: [], B: [] };
     for (const o of pianta.oggetti) {
       if (o.tipo === 'zona') (this.zone[o.zona] ||= []).push(chiave(o.r, o.c));
       if (o.tipo === 'schieramento') this.posti[o.squadra].push(chiave(o.r, o.c));
     }
-    this.turno = this.primoSchiera = caso() < 0.5 ? 'A' : 'B';
+    this.primoSchiera = caso() < 0.5 ? 'A' : 'B'; this.turno = altra(this.primoSchiera); // lo sponsor lo sceglie prima chi schiera dopo
   }
   chi(r, c) { return this.pedine.findIndex((p) => p.r === r && p.c === c && r >= 0); }
   daFare(sq) { return this.pedine.map((p, i) => i).filter((i) => this.pedine[i].sq === sq && (this.fase === 'schieramento' || this.fase === 'rientro' ? this.pedine[i].r < 0 : !this.pedine[i].fatto)); }
@@ -47,7 +49,7 @@ export class Partita {
   }
   // chi può fare una Reazione contro i se entra nell'esagono k: nemici accanto con un'arma da mischia, non ancora attivati, una volta per round
   reagenti(i, k = this.cella(i)) {
-    const p = this.pedine[i], lv = this.pianta.lv, l = []; if (this.fase === 'schieramento') return l;
+    const p = this.pedine[i], lv = this.pianta.lv, l = []; if (this.fase === 'schieramento' || this.fase === 'sponsor') return l;
     this.pedine.forEach((q, j) => { if (q.sq !== p.sq && q.r >= 0 && !q.fatto && !q.reagito && q.armi.some((w) => w.gittata === 1) && distanza(this.#k(q), k) === 1 && Math.abs(lv[q.r][q.c] - lv[Math.floor(k / N)][k % N]) < 2) l.push(j); }); return l;
   }
 
@@ -97,6 +99,7 @@ export class Partita {
   _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false } = {}) {
     const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
     if (d > lunga) return { no: `Fuori gittata: è a ${d} esagoni, ${armi[0].nome} arriva a ${lunga}` };
+    if (this.buio && d > BUIO) return { no: `Blackout: fino a fine round si colpisce entro ${BUIO} esagoni` };
     const attaccato = armi.some((w) => w.lontano) && this.pedine.some((x) => x.sq !== p.sq && x.r >= 0 && distanza(a, chiave(x.r, x.c)) === 1);
     const arma = armi.find((w) => d <= (w.gittata > 1 ? w.gittata * 2 : 1) && !(w.lontano && attaccato));
     if (!arma) return { no: `${armi[0].nome} non si usa con un nemico accanto` };
@@ -158,6 +161,14 @@ export class Partita {
   fai(a) {
     const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
+      case 'sponsor': { // uno a testa, mai lo stesso
+        if (this.fase !== 'sponsor') no('Ora non si sceglie lo sponsor'); if (!Object.hasOwn(SPONSOR, a.id) || this.squadre[altra(this.turno)].sponsor === a.id) no('Sponsor non disponibile');
+        const sq = this.turno; this.squadre[sq].sponsor = a.id; ev.push({ tipo: 'sponsor', sq, id: a.id }); this.turno = altra(sq); if (this.squadre[this.turno].sponsor) { this.fase = 'schieramento'; this.turno = this.primoSchiera; } break;
+      }
+      case 'colpo': { // il colpo di scena dello sponsor
+        if (this.attiva < 0) no('Prima attiva un campione'); const c = this.colpo(); if (c.no) no(c.no); const S = this.squadre[p.sq], x = SPONSOR[S.sponsor], dopo = []; const vai = COLPI[S.sponsor].fai(this, p.sq, a, dopo);
+        S.hype -= COSTO.colpo; S.usato = true; ev.push({ tipo: 'colpo', sq: p.sq, id: S.sponsor, nome: x.colpo, costo: COSTO.colpo }); vai(); ev.push(...dopo); break;
+      }
       case 'schiera': {
         if (this.fase !== 'schieramento' || !p || p.sq !== this.turno || p.r >= 0) no('Non puoi schierare questo campione');
         if (!this.posti[p.sq].includes(chiave(a.r, a.c)) || this.chi(a.r, a.c) >= 0) no('Serve un esagono libero del tuo schieramento');
@@ -223,7 +234,12 @@ export class Partita {
     if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAncora()) this._chiudi(ev); // finite le azioni si aspetta, se può comprarne un'altra con l'Hype o usare un'abilità che non ne costa
     return ev;
   }
-  puoAncora() { return this.puoAzione() || this.puoLibera(); }
+  puoAncora() { return this.puoAzione() || this.puoLibera() || !this.colpo().no; }
+  // il colpo di scena della squadra di i, durante la sua attivazione (o prima, come se fosse già attivo): { no: motivo } oppure { id }
+  colpo(i = this.attiva) {
+    const q = this.pedine[i], S = q && this.squadre[q.sq], id = S?.sponsor; if (this.fase !== 'attivazioni' || !q || q.ko || q.fatto || (this.attiva >= 0 && this.attiva !== i)) return { no: 'Non è il momento' };
+    if (!id) return { no: 'Nessuno sponsor' }; if (S.usato) return { no: `${SPONSOR[id].colpo}: già usato` }; if (S.hype < COSTO.colpo) return { no: `${SPONSOR[id].colpo}: servono ${COSTO.colpo} Hype` }; const no = COLPI[id].no?.(this, q.sq); return no ? { no: `${SPONSOR[id].colpo}: ${no[0].toLowerCase() + no.slice(1)}` } : { id };
+  }
   // un'abilità senza azione ancora da usare (Riavvolgi)
   puoLibera() { return this.attiva >= 0 && !!this.pedine[this.attiva].tecno.libera && !this.pedine[this.attiva].ko && !this.opzioni(this.attiva, 'tecno').no; }
   puoAzione() { const p = this.pedine[this.attiva]; return this.fase === 'attivazioni' && !!p && !p.ko && !this.usate.hype && this.squadre[p.sq].hype >= COSTO.azione; }
@@ -325,8 +341,8 @@ export class Partita {
     if (celle.length < 2) return; q.integrita -= danno; ev.push({ tipo: 'spinto', i: j, celle, danno, tirato: verso < 0 }); if (q.integrita > 0 && this._fiorito(j)) this._radica(j, ev);
   }
   _ko(j, ev) {
-    const q = this.pedine[j], S = this.squadre[altra(q.sq)]; Object.assign(q, { integrita: 0, r: -1, c: -1, ko: true, fatto: true, ...LIBERO }); this._spegni(j); if (j === this.attiva) { this.azioni = 0; this.gratis = false; }
-    S.punti++; ev.push({ tipo: 'ko', i: j, sq: altra(q.sq) }); this._hype(altra(q.sq), 'ko', 1, ev);
+    const q = this.pedine[j], s = altra(q.sq), S = this.squadre[s], punti = this.premi[s] === j ? 2 : 1; if (punti > 1) this.premi[s] = -1; Object.assign(q, { integrita: 0, r: -1, c: -1, ko: true, fatto: true, ...LIBERO }); this._spegni(j); if (j === this.attiva) { this.azioni = 0; this.gratis = false; }
+    S.punti += punti; ev.push({ tipo: 'ko', i: j, sq: s, punti }); this._hype(altra(q.sq), 'ko', 1, ev);
     if (S.punti >= TRAGUARDO) { this.attiva = -1; this._finisci(ev); } // il traguardo chiude subito la partita
   }
   _meglio(k) { const { A, B } = this.squadre; return A[k] === B[k] ? null : A[k] > B[k] ? 'A' : 'B'; }
@@ -349,7 +365,7 @@ export class Partita {
     if (this.daFare(dopo).length) this.turno = dopo;
     if (this.pedine.some((q) => !q.fatto)) { ev.push({ tipo: 'turno', sq: this.turno }); return; }
     const zone = Object.fromEntries(Object.keys(this.zone).map((z) => [z, this.controllo(z)])), S = this.squadre;
-    for (const sq of Object.values(zone)) if (sq) S[sq].punti++; this.pedine.forEach((q) => { q.registrato = false; });
+    for (const sq of Object.values(zone)) if (sq) S[sq].punti++; this.pedine.forEach((q) => { q.registrato = false; }); this.buio = false; this.premi = { A: -1, B: -1 };
     ev.push({ tipo: 'fineRound', n: this.round, zone });
     if (this.round === ROUND || (Math.max(S.A.punti, S.B.punti) >= TRAGUARDO && this._meglio('punti'))) { this._finisci(ev); return; }
     const primo = this._meglio('punti') || this._meglio('hype') || (this.caso() < 0.5 ? 'A' : 'B'); this.ordine = [primo, altra(primo)]; this._rientri(ev);
