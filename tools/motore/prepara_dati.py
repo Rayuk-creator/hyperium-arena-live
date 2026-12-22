@@ -4,7 +4,8 @@ Uso: python3 tools/motore/prepara_dati.py
 Scrive in dati/:
   texture.png + texture.json   tutte le facce opache in celle 64 x 96 (una cella = uno strato del motore)
   nodus.png                    i 7 frame di attesa in fila
-  campioni/NOME.png            attesa e corsa in 8 direzioni, celle 112 x 112
+  campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco e colpo subito in 8 direzioni (righe 0-7),
+                               K.O. e vittoria solo verso sud (riga 8)
   campioni.json                frame da usare per ogni direzione e punto d'appoggio
 
 I pixel approvati non vengono cambiati: si riempie solo la parte di cella fuori
@@ -87,11 +88,30 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("riavvolgitore", "Reel-9", "Cecchino"), ("vedova-di-seta", "Vesna Thale", "Arcanista"),
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore")]
-SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east",
-            ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east"}
+# animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
+ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
+SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick", 7, 7)}
+COLONNE_C, RIGHE_C = 26, 9
+SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
+            ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
+            ("riavvolgitore", "attacco", "west"): "east", ("vedova-di-seta", "attacco", "west"): "east",
+            ("lanterna-palude", "attacco", "east"): "west", ("campana-di-schiuma", "attacco", "north-west"): "north-east"}
+ALTRA = {("mastodonte", "attacco", "north-west"): "mace_from_the_sh", ("mastodonte", "attacco", "south-west"): "mace_from_the_sh"}  # attacco vecchio
 SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", "attesa", "north-west"): [0, 1, 2],
-        ("vedova-di-seta", "corsa", "north-west"): [1, 2, 3, 4, 5]}
+        ("vedova-di-seta", "corsa", "north-west"): [1, 2, 3, 4, 5],
+        ("lupo-rovente", "attacco", "south"): [0, 1, 2, 3, 4, 5, 8], ("riavvolgitore", "attacco", "south-east"): [0, 1, 2, 3, 4, 5, 6, 8],
+        ("vedova-di-seta", "attacco", "north-west"): [0, 1, 2, 3, 4, 5], ("vedova-di-seta", "attacco", "north"): [0, 1, 2, 3, 4, 5, 6, 7],
+        ("serra-viva", "attacco", "north"): [0, 1, 2, 4, 5, 6, 7, 8], ("lanterna-palude", "attacco", "north"): [0, 1, 2, 3, 4, 8],
+        ("mastodonte", "colpo", "south-west"): [0, 1, 2, 3], ("riavvolgitore", "colpo", "east"): [0, 1, 2, 3], ("vedova-di-seta", "colpo", "north"): [0, 1, 2, 3]}
 L = 112
+
+
+def frame(base, cartella, direzione, quanti, specchia=False):
+    ff = sorted(glob.glob(os.path.join(base, "animations", cartella, direzione, "*.png")))
+    assert len(ff) == quanti, (cartella, direzione, len(ff))
+    for f in ff:
+        im = Image.open(f).convert("RGBA")
+        yield im.transpose(Image.FLIP_LEFT_RIGHT) if specchia else im
 
 
 def campioni():
@@ -100,33 +120,34 @@ def campioni():
     for cart, nome, ruolo in CAMPIONI:
         base = os.path.join(SPRITE, cart, "Idle")
         anim = os.listdir(os.path.join(base, "animations"))
-        att = [a for a in anim if "idle" in a or "ready_stance" in a]
-        cor = [a for a in anim if re.search(r"_run_|_sprint_", a)]
-        assert len(att) == 1 and len(cor) == 1, (cart, att, cor)
-        foglio = Image.new("RGBA", (12 * L, 8 * L))
-        usa = {"attesa": [], "corsa": []}
-        for j, d in enumerate(DIR):
-            for k, a, x0 in (("attesa", att[0], 0), ("corsa", cor[0], 5)):
+        def trova(regola):
+            t = [a for a in anim if re.search(regola, a)]
+            assert len(t) == 1, (cart, regola, t)
+            return t[0]
+        foglio = Image.new("RGBA", (COLONNE_C * L, RIGHE_C * L))
+        usa = {k: [] for k in ANIM}
+        for k, (regola, n, x0) in ANIM.items():
+            for j, d in enumerate(DIR):
                 da = SPECCHIA.get((cart, k, d), d)
-                ff = sorted(glob.glob(os.path.join(base, "animations", a, da, "*.png")))
-                assert len(ff) == (5 if k == "attesa" else 7), (cart, k, da, len(ff))
-                for i, f in enumerate(ff):
-                    im = Image.open(f).convert("RGBA")
-                    if da != d:
-                        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+                for i, im in enumerate(frame(base, trova(ALTRA.get((cart, k, d), regola)), da, n, da != d)):
                     m = (L - im.width) // 2
                     foglio.paste(im, ((x0 + i) * L + m, j * L + m))
                 # corsa: il frame 0 e' la posa ferma, il ciclo parte dal frame 1
-                usa[k].append([x0 + i for i in SOLO.get((cart, k, d), range(0 if k == "attesa" else 1, len(ff)))])
+                usa[k].append([x0 + i for i in SOLO.get((cart, k, d), range(1 if k == "corsa" else 0, n))])
+        for k, (regola, n, x0) in SUD.items():
+            for i, im in enumerate(frame(base, trova(regola), "south", n)):
+                m = (L - im.width) // 2
+                foglio.paste(im, ((x0 + i) * L + m, 8 * L + m))
+            usa[k] = [x0 + i for i in range(n)]
         # appoggio: riga piu' bassa del disegno, mediana delle 8 rotazioni, in coordinate della cella
         piedi = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA").getbbox() for d in DIR]
         basso = sorted(b[3] for b in piedi)[4] + (L - 80) // 2
         alto = basso - (sorted(b[1] for b in piedi)[4] + (L - 80) // 2)
-        foglio.save(os.path.join(FUORI, "campioni", cart + ".png"))
+        foglio.save(os.path.join(FUORI, "campioni", cart + ".png"), optimize=True)
         elenco.append({"id": cart, "nome": nome, "ruolo": ruolo, "piede": basso, "altezza": alto, **usa})
         print(cart, "piede", basso, "alto", alto)
     with open(os.path.join(FUORI, "campioni.json"), "w") as h:
-        json.dump({"cella": L, "colonne": 12, "direzioni": DIR, "campioni": elenco}, h, ensure_ascii=False)
+        json.dump({"cella": L, "colonne": COLONNE_C, "righe": RIGHE_C, "direzioni": DIR, "campioni": elenco}, h, ensure_ascii=False)
 
 
 if __name__ == "__main__":

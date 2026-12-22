@@ -495,7 +495,9 @@ Pagina: `index.html` nella radice del repository (Three.js 0.188, copiato in `li
 | `src/motore/materiali.js` | Pixel nitidi a ogni zoom, LED, vetrate, schermi, pubblico, città |
 | `src/motore/prova.js` | Luci, telecamera, campioni, effetti, pannello «Regola» |
 | `src/motore/gioco.js` | La partita sullo schermo: menu, tabellone, schede, esagoni raggiungibili |
-| `src/regole/` | Le regole senza grafica: pianta e percorsi, campioni, partita, computer |
+| `src/motore/tiro.js` | Pannello del tiro: anteprima con probabilità, dadi, risultato |
+| `src/motore/effetti.js` | Colpi a distanza, scintille, schegge, linea di mira |
+| `src/regole/` | Le regole senza grafica: pianta, vista e percorsi, dadi, campioni e armi, partita, computer |
 
 Regole di questo file già applicate: fattori di luminosità per livello senza toccare i LED ciano, varianti «di rado» con peso basso, lati del palco con una sola riga LED, niente botola sotto il Nodus, insegne in 3 direzioni alternate, maxischermi con logo e diretta sulla maschera `#10172a`, trasparenza delle vetrate dalla luminosità, riflettori e tribune solo sui bordi lontani e specchiati, pubblico con il colore della squadra, Nodus che sale sopra il campione, ovest specchiati e frame da saltare dei campioni (attesa e corsa).
 
@@ -516,3 +518,10 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 **Cursori controllati (22 dicembre 2026):** ognuno mosso in 5 punti dal minimo al massimo e misurato sullo schermo, in qualità alta e bassa: l'effetto cresce sempre nella direzione giusta e tornando al valore di partenza l'immagine è identica. Bagliore e sfocatura esistono solo in qualità alta: in bassa i loro cursori sono spenti e lo dicono.
 
 **Fluidità:** ottima su smartphone (detto dall'utente); tablet da provare.
+
+### Dadi e attacchi (22 dicembre 2026)
+
+- **Coperture in partita:** ogni copertura ha la sua resistenza; il motore rifà le facce (danneggiata, macerie) appena cambia. La vetrata mostra la faccia incrinata per 0,3 secondi e sparisce.
+- **Fogli dei campioni** (`dati/campioni/`): 26 colonne × 9 righe da 112 pixel. Righe 0–7: attesa, corsa, attacco, colpo subito nelle 8 direzioni; riga 8: K.O. e vittoria verso sud. Direzioni specchiate e frame da saltare seguono gli STATO.md dei campioni. Attesa e corsa sono identiche a prima, pixel per pixel. In tutto circa 6,3 MB invece di 2,7.
+- **Calcio del fucile** di Reel-9: usa l'animazione del fucile, come deciso nel suo STATO.md, senza il raggio.
+- **Controlli:** una partita intera nel browser, due squadre mosse dal programma, con posizioni, Integrità, coperture e punti sullo schermo confrontati con le regole a ogni azione: nessuna differenza. Tocchi veri a misura di telefono: anteprima, conferma, cassa rotta, K.O. Provate qualità alta e bassa. **Non misurata** la fluidità su telefono e tablet veri con le animazioni nuove.

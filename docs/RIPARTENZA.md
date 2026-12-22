@@ -21,8 +21,14 @@ Dove siamo (22 dicembre 2026):
 - Decisi e applicati dopo la prova: muretto 64 × 20 × 40, distributore 40 × 24 × 60 con vetrina sui due lati, ZENIT a lettere strette. Da PC: mouse, tastiera e file unico (tools/motore/file_unico.py).
 - Valori di luci e telecamera confermati (STATO.md, «Prova nel motore»); cursori controllati. Fluidità ottima su smartphone, tablet da provare.
 - Primo turno giocabile: fatto. Menu (contro il computer, in due, prova libera), schieramento a turno, regia, 3 azioni (Muovi, Guardia, fine), cadute, Vis e Nodus, zone, 5 round. Regole senza grafica in src/regole/ (pianta, campioni, partita, computer), presentazione in src/motore/gioco.js, motore in src/motore/prova.js. Prova: node tools/regole/prova_partite.mjs 300.
-- Mancano: dadi e attacchi, Reazione, abilità, K.O. e rientro, Hype, sponsor, scelta della squadra, online.
-- Prossimo passo proposto: dadi, linea di vista, attacchi base, coperture che si rompono, K.O. e rientro.
+- Regole di movimento confermate (22 dicembre 2026): si passa attraverso gli alleati ma non i nemici, squadre a caso per ora, salti da K.O. non proposti.
+- Dadi e attacchi: fatti. Linea di vista, armi degli 8 campioni con i loro effetti (spinta, trazione, Radicato, critico doppio, Mira ferma, passo gratis di Ren), coperture che si rompono, K.O. e rientro, anteprima con probabilità, dadi animati, computer che attacca. File nuovi: src/regole/dadi.js, src/motore/tiro.js, src/motore/effetti.js.
+- Da confermare: le regole in docs/design.md, «Attacchi: precisazioni», soprattutto colpire apposta una copertura (regola nuova) e il muretto che non ferma la vista.
+- Risposte che aspetto dall'utente: tablet usato e fluidità, cosa cambierebbe.
+- Dati di 400 partite tra computer: 44 attacchi e 6,4 K.O. a partita, 17 punti in tutto, vittorie 193 a 202. Ren va K.O. 2,3 volte a partita, Okoro quasi mai: da riguardare quando ci saranno le abilità.
+- Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
+- Mancano: Reazione, abilità, Hype completo (guadagno e spesa), sponsor, scelta della squadra, online.
+- Prossimo passo proposto: Reazione e abilità base degli 8 campioni, poi quelle tecnomagiche.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -32,5 +38,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo da dadi e attacchi.
+Continuiamo da Reazione e abilità.
 ```

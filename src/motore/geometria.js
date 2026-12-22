@@ -104,7 +104,7 @@ export function costruisci(pianta, facce) {
     let ter = gioco ? pianta.mappa.terreno[r][c] : 'tetto';
     const cop = gioco && pianta.copertura(r, c);
     let lista = VARIANTI[ter === 'tetto-insegna' && pianta.tipi(r, c).includes('nodus') ? 'tetto-insegna-nodus' : ter];
-    if (cop && pianta.rotta(cop) && MACERIE[cop]) lista = MACERIE[cop];
+    if (cop && !pianta.resta(r, c) && MACERIE[cop]) lista = MACERIE[cop];
     // faccia superiore: il tassello 64 x 64 stirato in altezza fino all'esagono regolare
     const [strato] = facce[pesca(lista, caso(S, r, c))], b = m.p.length / 3;
     for (let i = 0; i < 6; i++) {
@@ -126,8 +126,8 @@ export function costruisci(pianta, facce) {
   }
 
   for (const o of pianta.oggetti) {
-    const [x, z] = centro(o.r, o.c), y = pianta.y(o.r, o.c), h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.stato === 'danneggiate';
-    if (pianta.rotta(o.tipo) && BLOCCA[o.tipo]) continue;
+    const [x, z] = centro(o.r, o.c), y = pianta.y(o.r, o.c), h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.rovinata(o.r, o.c);
+    if (BLOCCA[o.tipo] && !pianta.resta(o.r, o.c)) continue;
     const s = cella + 300;
     if (o.tipo === 'cassa') {
       const lati = danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3'], cop = danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2'];
@@ -146,7 +146,7 @@ export function costruisci(pianta, facce) {
     } else if (o.tipo === 'vetrata') {
       const ang = pianta.angolo(o);
       m.scatola(x, y, z, 60, 3, 9, ang, {}, s, { cella });
-      fuori.vetrate.push({ x, y, z, ang, faccia: danno ? 'vetrata-incrinata' : `vetrata-${['4-1', '2-2', '3-1', '3-3'][Math.floor(h(1) * 4)]}` });
+      fuori.vetrate.push({ k: cella, x, y, z, ang, faccia: danno ? 'vetrata-incrinata' : `vetrata-${['4-1', '2-2', '3-1', '3-3'][Math.floor(h(1) * 4)]}` });
     } else if (o.tipo === 'scala') {
       // appesa alla parete dell'esagono verso cui si sale, spessa 4, alta 2 livelli
       const [dx, dz] = VETTORE[o.verso], k = LARGO / 2 - 2;

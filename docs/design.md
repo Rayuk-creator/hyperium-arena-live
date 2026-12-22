@@ -38,7 +38,7 @@ La prima arena è lo **Studio Zenit**, il set dello show sul tetto di un grattac
 
 ### Linea di vista
 
-Si traccia dal centro dell'esagono di chi attacca al centro di quello del bersaglio. La bloccano muri, coperture pesanti, campi di forza attivi e i bordi dei livelli più alti. I personaggi non bloccano la vista ma possono dare copertura leggera.
+Si traccia dal centro dell'esagono di chi attacca al centro di quello del bersaglio. La bloccano muri, campi di forza attivi e i bordi dei livelli più alti; le coperture non la bloccano, proteggono chi ci sta dietro (vedi «Attacchi: precisazioni»). I personaggi non bloccano la vista ma possono dare copertura leggera.
 
 ### Coperture distruttibili
 
@@ -205,7 +205,7 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 | Interagisci | 1 | Raccogliere o passare l'oggetto, hackerare una console, usare un ascensore |
 | Guardia | 1 | +1 dado di difesa fino alla prossima attivazione |
 
-### Movimento: precisazioni per il primo turno giocabile (22 dicembre 2026, da confermare giocando)
+### Movimento: precisazioni per il primo turno giocabile (confermate il 22 dicembre 2026)
 
 - Si passa attraverso gli alleati, non attraverso i nemici; ci si ferma solo su un esagono libero.
 - Scendere dalla scala non fa danni; saltare giù sì, come da regole di caduta. A parità di azioni il gioco propone il percorso con meno danno.
@@ -213,6 +213,20 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 - Regia: chi decide sceglie quale squadra comincia il round.
 - Il campione scelto si può cambiare finché non fa la prima azione.
 - Squadre: per ora gli 8 campioni divisi a caso in due gruppi da 4.
+
+### Attacchi: precisazioni (22 dicembre 2026, da confermare giocando)
+
+Dove questo documento non diceva abbastanza, nel gioco vale così:
+
+- **Vista:** il colpo passa all'altezza del petto (1,5 livelli sopra il pavimento) di chi attacca e del bersaglio. Lo fermano i maxischermi e gli esagoni più alti della linea: un rialzo di 1 livello non copre, uno di 2 sì. Se la linea corre sul bordo tra due esagoni, basta che un lato sia libero. Chi vede è sempre visto.
+- **Coperture:** nessuna ferma la vista, nemmeno il muretto (altrimenti i suoi +2 dadi non servirebbero mai). Proteggono solo se stanno nell'esagono subito prima del bersaglio, non più in basso di lui. Vale la migliore, non si sommano. Un campione in mezzo vale come copertura leggera (+1).
+- **Colpire apposta una copertura (regola nuova):** costa un attacco, nessun dado di difesa, ogni danno toglie 1 punto di resistenza; gli effetti dell'arma non valgono. Serve perché con la sola regola del 6 le coperture quasi non si rompono: 4 in 400 partite di prova. La regola del 6 resta.
+- **Macerie:** entrarci costa 1 di movimento in più.
+- **Mischia:** si arriva a 1 livello di differenza, non di più; niente gittata lunga. L'accerchiamento conta solo in mischia.
+- **Modificatori:** il massimo di ±3 vale separato per attacco e difesa.
+- **Spinta e trazione:** per tutti come nella scheda di Thessa: mai in salita, ci si ferma davanti a un esagono occupato o bloccato, giù da un bordo valgono le cadute. Una caduta che manda K.O. dà il punto.
+- **K.O.:** 1 punto e 2 Hype subito; chi arriva a 15 punti vince in quel momento. Le altre fonti di Hype e il modo di spenderlo non ci sono ancora.
+- **Rientro:** piazza prima la squadra in vantaggio. Dopo l'ultimo round non si rientra.
 
 ### Reazione
 

@@ -1,0 +1,42 @@
+// Effetti di combattimento: scintille e schegge (quadratini di pixel), colpi a distanza, linea di mira.
+import * as THREE from 'three';
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z), QUANTE = 260;
+// come viaggia il colpo di ogni campione a distanza: raggio (linea), getto (spruzzo continuo), seme (a parabola)
+const COLPI = {
+  riavvolgitore: { tipo: 'raggio', colore: 0xfff1cf, spesso: 2, va: 0.05, resta: 0.12 }, 'vedova-di-seta': { tipo: 'raggio', colore: 0xf2f4ff, spesso: 1.2, va: 0.16, resta: 0.34 },
+  'serra-viva': { tipo: 'seme', colore: 0x9fe6ff, va: 0.34 }, 'lanterna-palude': { tipo: 'getto', colore: 0x7dffc4, va: 0.26 }, 'campana-di-schiuma': { tipo: 'getto', colore: 0xd3f1ff, va: 0.24 },
+};
+export const IMPATTO = { mastodonte: [0xfff3b8, 0xffffff], 'lupo-rovente': [0xffa24a, 0xffd9a0], riavvolgitore: [0xfff1cf, 0xffffff], 'vedova-di-seta': [0xffffff, 0xcfd6ff], 'serra-viva': [0x9fe6ff, 0xffffff], 'lanterna-palude': [0x7dffc4, 0xd8ffee], 'campana-di-schiuma': [0xd3f1ff, 0xffffff], controcorrente: [0xffffff, 0xffc9c4] };
+export const SCHEGGE = { vetrata: [0x3ee0d0, 0xbdfdf6, 0xffffff], cassa: [0xb9c2d0, 0x3a4152, 0x7d879a], distributore: [0xf0f4fa, 0x46506a, 0xb9c2d0], muretto: [0x6b7488, 0x434b5e, 0x9aa3b5] };
+
+export function creaEffetti(scena) {
+  const pezzi = [], linee = [], semi = [], m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide }), QUANTE), t = new THREE.Matrix4(), scala = v3(1, 1, 1), col = new THREE.Color();
+  m.setColorAt(0, col); m.count = 0; m.frustumCulled = false; m.renderOrder = 6; scena.add(m);
+  const pezzo = (p, v, vita, lato, colore, peso = 260) => { if (pezzi.length >= QUANTE) pezzi.shift(); pezzi.push({ p, v, vita, tutta: vita, lato, colore, peso }); };
+  function scintille(p, colori, n = 14, forza = 90, lato = 3, peso = 260) {
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, f = forza * (0.35 + Math.random() * 0.65); pezzo(p.clone().add(v3((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8)), v3(Math.cos(a) * f, f * (0.3 + Math.random()), Math.sin(a) * f), 0.3 + Math.random() * 0.35, lato * (0.7 + Math.random() * 0.8), colori[i % colori.length], peso); }
+  }
+  const barra = (colore, spesso, extra = {}) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: colore, transparent: true, depthWrite: false, ...extra })); b.userData.spesso = spesso; b.renderOrder = 6; scena.add(b); return b; };
+  function stendi(b, da, a) { const l = da.distanceTo(a); b.position.copy(da).lerp(a, 0.5); b.lookAt(a); b.scale.set(b.userData.spesso, b.userData.spesso, Math.max(0.1, l)); }
+  const via = (b) => { scena.remove(b); b.geometry.dispose(); b.material.dispose(); };
+  // il colpo parte da `da` e arriva in `a`: la promessa si chiude all'impatto
+  function colpo(id, da, a) {
+    const c = COLPI[id]; if (!c) return Promise.resolve();
+    return new Promise((arriva) => { if (c.tipo === 'raggio') { const b = barra(c.colore, c.spesso); b.material.color.multiplyScalar(1.6); linee.push({ b, da, a, c, t: 0, arriva }); } else semi.push({ da, a, c, t: 0, arriva }); });
+  }
+  let mira = [];
+  function linea(da, a, colore) { mira.forEach(via); mira = []; if (!da) return; const n = Math.max(2, Math.round(da.distanceTo(a) / 14)); for (let i = 0; i < n; i++) { const b = barra(colore, 1.8, { depthTest: false, opacity: 0.85 }); stendi(b, da.clone().lerp(a, (i + 0.2) / n), da.clone().lerp(a, (i + 0.75) / n)); mira.push(b); } }
+  function passo(dt, cam) {
+    for (let i = linee.length - 1; i >= 0; i--) { const l = linee[i]; l.t += dt; const f = Math.min(1, l.t / l.c.va); stendi(l.b, l.da, l.da.clone().lerp(l.a, f)); if (f === 1 && l.arriva) { l.arriva(); l.arriva = null; } const r = (l.t - l.c.va) / l.c.resta; if (r > 0) l.b.material.opacity = Math.max(0, 1 - r); if (r >= 1) { via(l.b); linee.splice(i, 1); } }
+    for (let i = semi.length - 1; i >= 0; i--) {
+      const s = semi[i]; s.t += dt; const f = Math.min(1, s.t / s.c.va), p = s.da.clone().lerp(s.a, f), dir = s.a.clone().sub(s.da);
+      if (s.c.tipo === 'seme') { p.y += Math.sin(f * Math.PI) * 26; pezzo(p, v3(0, 0, 0), 0.05, 7, 0xffffff, 0); pezzo(p.clone(), v3(0, 6, 0), 0.22, 4, s.c.colore, 0); }
+      else for (let n = 0; n < 4; n++) pezzo(s.da.clone(), dir.clone().divideScalar(s.c.va).add(v3((Math.random() - 0.5) * 34, (Math.random() - 0.5) * 34 + 12, (Math.random() - 0.5) * 34)), s.c.va, 3 + Math.random() * 3, n ? s.c.colore : 0xffffff, 90);
+      if (f === 1) { s.arriva(); semi.splice(i, 1); }
+    }
+    for (let i = pezzi.length - 1; i >= 0; i--) { const p = pezzi[i]; p.vita -= dt; if (p.vita <= 0) { pezzi.splice(i, 1); continue; } p.v.y -= p.peso * dt; p.p.addScaledVector(p.v, dt); }
+    m.count = pezzi.length; if (!pezzi.length) return;
+    pezzi.forEach((p, i) => { const l = p.lato * Math.min(1, p.vita / p.tutta * 2); scala.set(l, l, 1); t.compose(p.p, cam.quaternion, scala); m.setMatrixAt(i, t); m.setColorAt(i, col.set(p.colore)); }); m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;
+  }
+  return { passo, scintille, colpo, linea, spegni: () => linea(null) };
+}
