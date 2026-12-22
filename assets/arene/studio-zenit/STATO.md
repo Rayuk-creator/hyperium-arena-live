@@ -518,6 +518,8 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Valori mandati dal tablet Lenovo (22 dicembre 2026):** uguali a quelli di partenza tranne LED del pavimento 0,55 invece di 0,6. Da confermare: solo su quel tablet (il gioco lo ricorda già lì) o valore di partenza per tutti (`BASE` in `src/motore/prova.js`).
 
+**Valori mandati dallo smartphone (22 dicembre 2026):** uguali a quelli di partenza (LED 0,6 compreso) tranne inclinazione della telecamera 50° invece di 40°. Da confermare: solo su quello smartphone (il gioco lo ricorda già lì) o di partenza su tutti gli smartphone.
+
 **Cursori controllati (22 dicembre 2026):** ognuno mosso in 5 punti dal minimo al massimo e misurato sullo schermo, in qualità alta e bassa: l'effetto cresce sempre nella direzione giusta e tornando al valore di partenza l'immagine è identica. Bagliore e sfocatura esistono solo in qualità alta: in bassa i loro cursori sono spenti e lo dicono.
 
 **Fluidità:** ottima su smartphone (detto dall'utente); tablet da provare.
