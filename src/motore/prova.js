@@ -16,8 +16,9 @@ const VOCI = [['l1', 'Luminosità livello 1', 1, 2, 0.01], ['l2', 'Luminosità l
   ['bagliore', 'Bagliore', 0, 2, 0.05], ['sfocatura', 'Sfocatura in alto e in basso', 0, 1, 0.05], ['inclina', 'Inclinazione telecamera (gradi)', 25, 65, 1]];
 let salvati = {}; try { salvati = JSON.parse(localStorage.getItem('zenit-prova-2') || '{}'); } catch { /* memoria non disponibile */ }
 const val = { ...BASE, ...salvati.val };
-const st = { qualita: salvati.qualita || 'alta', scelta: !!salvati.qualita, stato: 'intatte', campione: salvati.campione || 'mastodonte', seme: 0, griglia: true };
-const salva = () => { try { localStorage.setItem('zenit-prova-2', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, campione: st.campione })); } catch { /* */ } };
+// lento: il gioco è già passato da solo alla qualità bassa su questo dispositivo, quindi riparte da lì senza scatti all'inizio
+const st = { qualita: salvati.qualita || (salvati.lento ? 'bassa' : 'alta'), scelta: !!salvati.qualita, lento: !!salvati.lento, stato: 'intatte', campione: salvati.campione || 'mastodonte', seme: 0, griglia: true };
+const salva = () => { try { localStorage.setItem('zenit-prova-2', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, lento: st.lento || undefined, campione: st.campione })); } catch { /* */ } };
 
 const uni = { uTempo: { value: 0 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
   uLogo: { value: null }, uDiretta: { value: null }, uMix: { value: 0 }, uSchermo: { value: 1.25 } };
@@ -417,7 +418,7 @@ let prima = 0, fermo = false, contaDiretta = 0, lento = { n: 0, t: 0 }, festa = 
 function ciclo(ms) { if (fermo) return; requestAnimationFrame(ciclo); const dt = Math.min(0.1, (ms - prima) / 1000 || 0.016); velocita(ms - prima); prima = ms; if (!document.hidden) disegna(ms / 1000, dt); }
 function velocita(ms) { // se il dispositivo non ce la fa, passa da solo alla qualità bassa (una volta)
   if (st.scelta || st.qualita === 'bassa' || document.hidden || ms > 1000) return; lento.n++; lento.t += ms;
-  if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; applica(); misura(); avviso('Passato alla qualità bassa: più fluida su questo dispositivo'); } lento = { n: 0, t: 0 }; }
+  if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; st.lento = true; applica(); misura(); avviso('Passato alla qualità bassa: più fluida su questo dispositivo. Si cambia da «Regola»'); } lento = { n: 0, t: 0 }; }
 }
 function disegna(t, dt = 0.016) {
   uni.uTempo.value = t; const k = 1 - Math.exp(-dt * 9);

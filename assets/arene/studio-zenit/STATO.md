@@ -516,13 +516,11 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Valori di partenza nel motore (confermati il 22 dicembre 2026):** livello 1 ×1,15, livello 2 ×1,32, livello 3 ×1,52, coperchio delle casse ×1,25, luce nelle ombre 0,5, LED del pavimento 0,6, bagliore 0,7, sfocatura 0,45, telecamera inclinata di 40°. L'utente ha solo provato altri valori, non li ha scelti.
 
-**Valori mandati dal tablet Lenovo (22 dicembre 2026):** uguali a quelli di partenza tranne LED del pavimento 0,55 invece di 0,6. Da confermare: solo su quel tablet (il gioco lo ricorda già lì) o valore di partenza per tutti (`BASE` in `src/motore/prova.js`).
-
-**Valori mandati dallo smartphone (22 dicembre 2026):** uguali a quelli di partenza (LED 0,6 compreso) tranne inclinazione della telecamera 50° invece di 40°. Da confermare: solo su quello smartphone (il gioco lo ricorda già lì) o di partenza su tutti gli smartphone.
+**Valori riprovati su smartphone e tablet Lenovo (22 dicembre 2026):** l'utente conferma quelli di partenza per tutti, telecamera a 40° e LED 0,6 compresi. I 50° mandati dallo smartphone erano probabilmente un tocco per sbaglio; lo 0,55 dei LED resta solo sul suo Lenovo.
 
 **Cursori controllati (22 dicembre 2026):** ognuno mosso in 5 punti dal minimo al massimo e misurato sullo schermo, in qualità alta e bassa: l'effetto cresce sempre nella direzione giusta e tornando al valore di partenza l'immagine è identica. Bagliore e sfocatura esistono solo in qualità alta: in bassa i loro cursori sono spenti e lo dicono.
 
-**Fluidità (detto dall'utente):** ottima su smartphone; sul tablet Lenovo fluido, con qualche piccolo scatto ogni tanto, «cosa da poco» (22 dicembre 2026; qualità Alta o Bassa non ancora detta). Galaxy Tab S2 da provare.
+**Fluidità (detto dall'utente):** ottima su smartphone; sul tablet Lenovo fluido, con qualche piccolo scatto ogni tanto, «cosa da poco» (22 dicembre 2026; in qualità Bassa). Dal 22 dicembre 2026 il gioco ricorda quando è passato da solo alla Bassa e riparte da lì: prima ricominciava ogni volta in Alta, con scatti all'inizio; chi sceglie Alta da «Regola» resta in Alta. Galaxy Tab S2 da provare.
 
 ### Dadi e attacchi (22 dicembre 2026)
 
