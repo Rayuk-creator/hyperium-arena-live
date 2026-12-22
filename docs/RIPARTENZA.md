@@ -41,8 +41,8 @@ Dove siamo (22 dicembre 2026):
 - Risposte che aspetto dalla prova: Facile e Normale sono della difficoltà giusta? Riavvolgi adesso va bene? L'ordine 1-2-2-2-1 e i round alternati vanno bene?
 - Partita online: fatta (22 dicembre 2026), provata con due browser sullo stesso computer (partita intera, pagine ricaricate a metà, rivincita, abbandono), da provare su due dispositivi veri. Menu «Online», codice di 5 lettere o link. File nuovi: src/rete/incontro.js (protocollo), src/rete/filo.js (PeerJS), src/motore/online.js (schermate), lib/peerjs/. Dettagli in docs/design.md, «Partita online». Prova: node tools/rete/prova_online.mjs 100.
 - Dopo ogni modifica a src/regole/, al generatore, alla pianta «Prima serata» o a incontro.js: node tools/rete/versione.mjs (altrimenti prova_online si ferma).
-- L'online non funziona dalla pagina su Claude (blocca i collegamenti esterni): serve un sito. GitHub Pages per questo repository non è attivo: aspetto il sì dell'utente.
-- Prossimo passo: attivare GitHub Pages e provare l'online su due dispositivi.
+- L'online non funziona dalla pagina su Claude (blocca i collegamenti esterni): serve un sito. GitHub Pages è attivo (22 dicembre 2026): https://rayuk-creator.github.io/hyperium-arena-live/ ; si aggiorna da solo a ogni push su main. Il link è in cima al README, come per Smokestack Symphony.
+- Prossimo passo: provare l'online su due dispositivi, dal sito.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 

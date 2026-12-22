@@ -1,5 +1,7 @@
 # Hyperium: Arena Live
 
+**▶ Gioca / Play:** https://rayuk-creator.github.io/hyperium-arena-live/
+
 Gioco tattico a turni a squadre in stile HD-2D pixel art: due squadre di 4 campioni si sfidano in arene a esagoni su più piani, in un torneo-spettacolo televisivo del futuro, con dadi, obiettivi e il favore del pubblico.
 
 ## Stato
