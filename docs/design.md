@@ -148,13 +148,13 @@ Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 9
 
 ## Scelta della squadra
 
-Decisa dall'utente il 22 dicembre 2026: a turno, un campione a testa, finché ogni squadra ne ha 4. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo.
+Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo.
 
-- **Chi comincia:** la squadra estratta a sorte, la stessa che schiera per prima. Così chi comincia si alterna: una squadra prende il primo campione, l'altra sceglie per prima lo sponsor, poi la prima schiera.
+- **Ordine 1-2-2-2-1:** la squadra estratta a sorte ne prende 1, poi l'altra 2, e così via; l'ultimo va alla prima. All'inizio era uno a testa: provando, l'utente ha confermato che chi cominciava aveva troppo vantaggio. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
 - **Ultimo campione:** con 8 campioni l'ultimo rimasto va da solo a chi manca.
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
-- **Equilibrio:** in 720 partite tra computer chi prende il primo campione vince il 55% (incertezza ±4 punti). Se giocando pesa troppo, si può passare all'ordine 1-2-2-2-1.
+- **Equilibrio:** con le regole di adesso chi prende il primo campione vince il 54-55% (1920 partite tra computer, incertezza circa ±2 punti); con un campione a testa e la vecchia regia era tra il 55% e il 59%.
 
 ## Schieramento
 
@@ -162,7 +162,7 @@ Lo schieramento è manuale: ogni giocatore sceglie dove mettere i propri campion
 
 1. **Chi comincia:** si tira a sorte la squadra che schiera per prima.
 2. **A turno:** le squadre piazzano un campione alla volta (A, B, A, B…), così ognuna può rispondere alle scelte dell'altra: un Cecchino davanti alla propria insegna, un Bastione verso la zona che l'avversario sembra voler prendere.
-3. **Compenso:** la squadra che ha schierato per prima sceglie chi attiva per primo nel round 1 (l'altra ha visto più cose, questa decide il ritmo).
+3. **Compenso:** il round 1 lo apre la squadra che ha schierato per seconda (vedi «Struttura del round»).
 4. **Comandi:** si tocca un campione, poi un esagono di schieramento libero; finché non si conferma si può spostare. Online si invia solo la scelta, come per le altre azioni.
 5. **IA:** schiera in base ai ruoli e alla pianta, per esempio il Cecchino vicino alla scala dell'insegna, il Corridore verso il Nucleo, il Bastione verso la zona più contesa, e risponde ai campioni già piazzati dall'avversario. Ai livelli di difficoltà più bassi sceglie in modo più semplice.
 
@@ -176,7 +176,7 @@ Lo schieramento è manuale: ogni giocatore sceglie dove mettere i propri campion
 
 Una partita è una puntata dello show divisa in 5 round. In ogni round ogni campione si attiva una volta, alternando le squadre.
 
-1. **Regia:** la squadra con meno punti sceglie chi attiva per primo (in parità, chi ha meno Hype; poi a caso).
+1. **Chi comincia:** automatico, nessuno lo sceglie (deciso dall'utente il 22 dicembre 2026). Il round 1 lo apre la squadra che ha schierato per seconda, poi le squadre si alternano a ogni round.
 2. **Attivazioni:** le squadre si alternano e attivano un campione a testa. Ogni campione attivato ha 3 azioni.
 3. **Fine round:** si contano i punti delle zone, l'arena cambia (campi di forza, piattaforme mobili) e rientrano i campioni K.O.
 
@@ -198,7 +198,7 @@ L'Hype è il favore del pubblico. Ogni squadra ne accumula fino a 10, partendo d
 | Un'azione in più per il campione attivo | 3 |
 | Colpo di scena dello sponsor | 4 |
 
-#### Hype: precisazioni (22 dicembre 2026, da confermare)
+#### Hype: precisazioni (22 dicembre 2026, provate dall'utente: la richiesta di ritiro e l'azione in più vanno bene così)
 
 Regole nel gioco: `src/regole/partita.js`. Dove questa pagina non diceva abbastanza ho scelto così:
 
@@ -224,7 +224,7 @@ Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate. Confermat
 | Frizzalume | Bibite luminose | Pausa pubblicitaria | I propri campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati |
 | Tutelior | Polizze per campioni | Premio assicurato | Si sceglie un avversario: se va K.O. entro fine round vale 2 punti invece di 1 |
 
-#### Sponsor: precisazioni (da confermare giocando)
+#### Sponsor: precisazioni (provate dall'utente il 22 dicembre 2026: li userebbe tutti e quattro)
 
 - **Casse:** se ne possono calare anche 1 o 2. Mai su campioni, Nodus, scale, coperture o macerie; sulle zone sì. Non possono chiudere un passaggio se non resta un'altra strada. Rotte, diventano macerie.
 - **Blackout:** vale anche per i colpi alle coperture; non tocca le abilità che non attaccano. La mischia e la Carica restano possibili.
@@ -250,7 +250,7 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 - Si passa attraverso gli alleati, non attraverso i nemici; ci si ferma solo su un esagono libero.
 - Scendere dalla scala non fa danni; saltare giù sì, come da regole di caduta. A parità di azioni il gioco propone il percorso con meno danno.
 - I salti che manderebbero K.O. il campione non vengono proposti.
-- Regia: chi decide sceglie quale squadra comincia il round.
+- Chi comincia il round è automatico: vedi «Struttura del round».
 - Il campione scelto si può cambiare finché non fa la prima azione.
 - Squadre: vedi «Scelta della squadra».
 
@@ -338,6 +338,18 @@ Quattro scenari di partenza, dal più semplice al più completo. Ogni puntata ne
 
 In ogni scenario i Nodus Resonans sono 2–4, sempre in posizioni simmetriche per le due squadre.
 
+## Livelli di difficoltà del computer
+
+Confermati dall'utente il 22 dicembre 2026. Si scelgono dal menu e il gioco ricorda l'ultimo. Regole nel gioco: `LIVELLI` in `src/regole/computer.js`. I dadi sono uguali per tutti: il computer non bara mai, né per vincere né per perdere.
+
+| Livello | Come gioca | Contro Difficile | Contro Normale |
+|---|---|---|---|
+| Facile | Sbaglia spesso posto e bersaglio, non guarda il pericolo, si ricorda di abilità e Hype circa 1 volta su 4 | vince 11% | vince 17% |
+| Normale | Valuta bene ma con qualche errore, usa abilità, Hype e sponsor circa 2 volte su 3 | vince 37% | – |
+| Difficile | Sceglie sempre la mossa che per lui vale di più | – | vince 61% |
+
+Percentuali su 300 partite tra computer per coppia; il resto fino a 100 sono pareggi. Gli errori restano gli stessi per tutto il round: il campione segue un'idea sbagliata, non va avanti e indietro.
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
@@ -346,7 +358,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Personaggi:** sprite 2D PixelLab sempre rivolti alla telecamera, con animazioni di attesa, corsa, attacco, colpo subito, K.O. e vittoria.
 - **Effetto HD-2D:** luci colorate dei neon, ombre, bloom, profondità di campo e particelle (scintille, ologrammi, energia tecnomagica).
 - **Telecamera:** vista dall'alto a 3/4, rotazione a scatti di 60° e zoom; il tocco su un esagono mostra percorso e probabilità.
-- **IA:** valuta ogni azione possibile con le probabilità dei dadi già calcolate, i punti attesi e il rischio di K.O.; tre livelli di difficoltà.
+- **IA:** valuta ogni azione possibile con le probabilità dei dadi già calcolate, i punti attesi e il rischio di K.O.; tre livelli di difficoltà (vedi «Livelli di difficoltà del computer»).
 - **Online:** PeerJS come in Smokestack. Essendo a turni basta inviare le azioni; i dadi li tira chi ospita la partita e li invia all'altro, così i risultati sono uguali per entrambi.
 - **Qualità Bassa** per i tablet più vecchi: senza profondità di campo, meno particelle, ombre semplici.
 - **Repository:** nuovo, separato dagli altri giochi (questo).
@@ -357,7 +369,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
-- [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).
+- [x] Scelta della squadra: a turno, nell'ordine 1-2-2-2-1 (22 dicembre 2026).
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
 - [x] Nomi e colpi di scena dei primi 4 sponsor: Zefirax, Noctelia, Frizzalume, Tutelior (22 dicembre 2026).
 - [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.

@@ -7,7 +7,7 @@ import { Pianta, N, vicino, DIREZIONI, RESISTENZA, distanza } from '../../src/re
 import { Partita, squadreACaso } from '../../src/regole/partita.js';
 import { CAMPIONI } from '../../src/regole/campioni.js';
 import { previsione, confronta } from '../../src/regole/dadi.js';
-import { scegli } from '../../src/regole/computer.js';
+import { LIVELLI, scegli } from '../../src/regole/computer.js';
 import { SPONSOR, casseValide, postiCasse } from '../../src/regole/sponsor.js';
 const require = createRequire(import.meta.url), { generaArena, casuale } = require('../../src/arene/generatore.js');
 const serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url)));
@@ -78,7 +78,7 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({ 5: '0001112000000000' }), { 2: [5, 2], 5: [4, 4] }, [], 'A', 2); assert(ha(p, 'base', 5, 5) && !ha(p, 'base', 5, 6)); usa(p, 'base', 5, 5); assert.equal(p.fase, 'attivazioni'); p = crea(vuota({}), { 2: [5, 2] }, [], 'A', 2); p.pedine[2].radicato = 1; assert.equal(p.opzioni(2, 'base').scelte.size, 6);
   // Registrazione: la cassa non serve più, il muretto dà 1; finisce con il round
   p = crea(vuota({}, [m('cassa', 5, 6)]), { 0: [5, 2], 4: [5, 7] }, [], 'A', 0); assert.equal(p.tiro(0, 4).difesa, 2); usa(p, 'base', 5, 7); assert.equal(p.tiro(0, 4).difesa, 1); p = crea(vuota({}, [m('muretto', 5, 6)]), { 0: [5, 2], 4: [5, 7] }, [], 'A', 0); usa(p, 'base', 5, 7); assert.equal(p.tiro(0, 4).difesa, 2);
-  p.pedine.forEach((q, i) => { if (i) q.fatto = true; }); p.fai({ tipo: 'fine' }); assert.equal(p.round, 1); assert.equal(p.pedine[4].registrato, false);
+  p.pedine.forEach((q, i) => { if (i) q.fatto = true; }); p.fai({ tipo: 'fine' }); assert.equal(p.round, 2, 'il round dopo comincia da solo'); assert.equal(p.pedine[4].registrato, false);
   // Filo d'ascesa: fino a 2 livelli in su, non 3; giù senza danni
   p = crea(vuota({ 5: '0002300000000000' }), { 3: [5, 2] }, [], 'A', 3); assert(ha(p, 'base', 5, 3) && !ha(p, 'base', 5, 4)); p = crea(vuota({ 5: '0030000000000000' }), { 3: [5, 2] }, [], 'A', 3); usa(p, 'base', 5, 4); assert.equal(p.pedine[3].integrita, 9);
   // Siepe: copertura leggera che sbarra il passaggio, resistenza 2, al massimo 2; non su Nodus e scale
@@ -104,13 +104,17 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({}), { 2: [5, 2], 4: [5, 3] }, [], 'A', 2); assert.equal(p.opzioni(2, 'tecno').scelte.get(h(5, 3)).t.attacco, 5); usa(p, 'tecno', 5, 3); p.fai({ tipo: 'attacca', j: 4 }); assert.throws(() => p.fai({ tipo: 'attacca', j: 4 }), /massimo/); p = crea(vuota({}), { 2: [5, 2], 4: [5, 3] }, [], 'A', 2); p.fai({ tipo: 'attacca', j: 4 }); p.fai({ tipo: 'attacca', j: 4 }); assert(/massimo/i.test(p.opzioni(2, 'tecno').no));
   // Riavvolgi: torna dove aveva iniziato, anche su un tetto; Vis spesa
   p = crea(vuota({ 5: '0030000000000000' }), { 0: [5, 2] }, [], 'A', 0); assert(p.opzioni(0, 'tecno').no); p.fai({ tipo: 'muovi', r: 5, c: 4 }); assert.equal(p.pedine[0].integrita, 5); usa(p, 'tecno', 5, 2); assert.deepEqual([p.cella(0), p.pedine[0].integrita, p.pedine[0].energia], [h(5, 2), 5, 0]);
-  // Riavvolgi non costa azioni: anche dopo l'ultima, l'attivazione resta aperta finché non decide; senza Vis o fermo si chiude da sola
-  p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); p.fai({ tipo: 'muovi', r: 5, c: 4 }); p.fai({ tipo: 'attacca', j: 4 }); p.fai({ tipo: 'attacca', j: 4 }); assert.deepEqual([p.attiva, p.azioni, p.puoAncora()], [0, 0, true]); usa(p, 'tecno', 5, 2); assert.deepEqual([p.cella(0), p.attiva, p.pedine[0].energia], [h(5, 2), -1, 0]);
-  p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); for (let n = 0; n < 2; n++) p.fai({ tipo: 'attacca', j: 4 }); p.fai({ tipo: 'guardia' }); assert.equal(p.attiva, -1); p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0); p.pedine[0].energia = 1; for (const c of [4, 6, 8]) p.fai({ tipo: 'muovi', r: 5, c }); assert.equal(p.attiva, -1);
+  // Riavvolgi non costa azioni ma il posto di un attacco: anche dopo l'ultima azione l'attivazione resta aperta finché non decide; dopo 2 attacchi, senza Vis o fermo si chiude da sola
+  p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); p.fai({ tipo: 'muovi', r: 5, c: 4 }); p.fai({ tipo: 'attacca', j: 4 }); p.fai({ tipo: 'guardia' }); assert.deepEqual([p.attiva, p.azioni, p.puoAncora()], [0, 0, true]); usa(p, 'tecno', 5, 2); assert.deepEqual([p.cella(0), p.attiva, p.pedine[0].energia], [h(5, 2), -1, 0]);
+  p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); for (let n = 0; n < 2; n++) p.fai({ tipo: 'attacca', j: 4 }); p.fai({ tipo: 'guardia' }); assert.equal(p.attiva, -1);
+  p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); p.fai({ tipo: 'muovi', r: 5, c: 4 }); usa(p, 'tecno', 5, 2); p.fai({ tipo: 'attacca', j: 4 }); assert.throws(() => p.fai({ tipo: 'attacca', j: 4 }), /massimo/, 'dopo Riavvolgi un attacco solo'); p = crea(vuota({}), { 0: [5, 2], 4: [5, 9] }, [], 'A', 0); p.fai({ tipo: 'muovi', r: 5, c: 4 }); p.fai({ tipo: 'attacca', j: 4 }); p.azioni = 2; p.fai({ tipo: 'attacca', j: 4 }); assert(/posto di un attacco/.test(p.opzioni(0, 'tecno').no));
+  p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0); p.pedine[0].energia = 1; for (const c of [4, 6, 8]) p.fai({ tipo: 'muovi', r: 5, c }); assert.equal(p.attiva, -1);
   // zone: il Bastione vale 2 solo in Guardia
   p = crea(vuota({}, [5, 6, 7].map((c) => ({ tipo: 'zona', zona: 'z', r: 5, c }))), { 1: [5, 5], 4: [5, 7] }, [], 'A', 1); assert.equal(p.controllo('z'), null); p.fai({ tipo: 'guardia' }); assert.equal(p.controllo('z'), 'A');
   // Doppione: sbarra i nemici, non gli alleati; il primo attacco va a vuoto e la sposta; sparisce alla prossima attivazione
   p = crea(vuota({}), { 3: [5, 2], 4: [5, 7] }, [6, 6, 6, 1], 'A', 3); usa(p, 'tecno', 5, 4); assert(p.sbarrato(h(5, 4), 'B') && !p.sbarrato(h(5, 4), 'A') && !p.libero(h(5, 4))); p.fai({ tipo: 'fine' }); p.fai({ tipo: 'attiva', i: 4 }); assert(p.tiro(4, 3).scambio); ev = p.fai({ tipo: 'attacca', j: 3 }); assert.deepEqual([ev[0].tipo, p.cella(3), p.pedine[3].integrita, p.pedine[3].doppione, p.attacchi], ['scambio', h(5, 4), 9, -1, 1]);
+  // Doppione durante la propria attivazione: una Reazione va a vuoto, lo scambio ferma il movimento e poi si continua a giocare
+  p = crea(vuota({}), { 3: [5, 2], 5: [5, 6] }, [], 'A', 3); usa(p, 'tecno', 3, 3); p.fai({ tipo: 'muovi', r: 5, c: 5 }); assert.equal(p.fase, 'reazione'); ev = p.fai({ tipo: 'reagisci', si: true }); assert.deepEqual([tipi(ev), p.reazione, p.fase, p.turno, p.cella(3)], ['reazione scambio', null, 'attivazioni', 'A', h(3, 3)]);
   // Fioritura: chi è dentro è Radicato, chi entra pure, chi finisce lì pure; costa 2 Vis
   p = crea(vuota({}), { 4: [5, 7], 1: [5, 4], 2: [5, 1] }, [], 'B', 4); p.pedine[4].energia = 1; assert(/2 Vis/.test(p.opzioni(4, 'tecno').no)); p.pedine[4].energia = 2; usa(p, 'tecno', 5, 4); assert.equal(p.pedine[1].radicato, 1); p.fai({ tipo: 'fine' }); p.fai({ tipo: 'attiva', i: 2 }); p.fai({ tipo: 'muovi', r: 5, c: 3 }); assert.equal(p.pedine[2].radicato, 2); assert.equal(p.passo(2), 3); p.fai({ tipo: 'fine' }); assert.equal(p.pedine[2].radicato, 1);
   p.pedine[4].fatto = false; p.turno = 'B'; p.fai({ tipo: 'attiva', i: 4 }); assert.equal(p.aree.length, 0);
@@ -144,8 +148,8 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0, 3); p.fai({ tipo: 'fine' }); assert.equal(p.attiva, -1);
 }
 // scelta della squadra: a turno, nessun doppione, l'ultimo va da solo, poi gli sponsor
-{ const p = new Partita(new Pianta(serata), null, () => 0.3), ids = Object.keys(CAMPIONI); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['scelta', 'A', 0]); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'zefirax' })); let ev; ids.slice(0, 7).forEach((id, i) => { assert.equal(p.turno, i % 2 ? 'B' : 'A'); ev = p.fai({ tipo: 'prendi', id }); if (i < 6) assert.throws(() => p.fai({ tipo: 'prendi', id }), /disponibile/); });
-  assert.deepEqual(ev.map((e) => e.tipo), ['preso', 'preso', 'squadre']); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['sponsor', 'B', 8]); assert.deepEqual(p.pedine.map((q) => q.id), [0, 2, 4, 6, 1, 3, 5, 7].map((i) => ids[i])); assert.throws(() => p.fai({ tipo: 'prendi', id: ids[0] })); }
+{ const p = new Partita(new Pianta(serata), null, () => 0.3), ids = Object.keys(CAMPIONI); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['scelta', 'A', 0]); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'zefirax' })); let ev; ids.slice(0, 7).forEach((id, i) => { assert.equal(p.turno, 'ABBAABBA'[i]); ev = p.fai({ tipo: 'prendi', id }); if (i < 6) assert.throws(() => p.fai({ tipo: 'prendi', id }), /disponibile/); });
+  assert.deepEqual(ev.map((e) => e.tipo), ['preso', 'preso', 'squadre']); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['sponsor', 'B', 8]); assert.deepEqual(p.pedine.map((q) => q.id), [0, 3, 4, 7, 1, 2, 5, 6].map((i) => ids[i])); assert.throws(() => p.fai({ tipo: 'prendi', id: ids[0] })); }
 // sponsor: scelta e colpi di scena
 { const vuota = (righe = {}, oggetti = []) => ({ livelli: Array.from({ length: 16 }, (_, r) => righe[r] || '0'.repeat(16)), terreno: [], oggetti }), h = (r, c) => r * N + c, m = (t, r, c) => ({ tipo: t, r, c }), tipi = (ev) => ev.map((e) => e.tipo).join(' ');
   const S = { A: ['riavvolgitore', 'mastodonte', 'lupo-rovente', 'vedova-di-seta'], B: ['serra-viva', 'controcorrente', 'lanterna-palude', 'campana-di-schiuma'] };
@@ -173,9 +177,9 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   const g = p.arrivi(0); assert.equal(g.get(12 * N + 2).danno, 0, 'scala'); assert.equal(g.get(14 * N + 2).danno, 2, 'salto'); }
 const quante = +process.argv[2] || 300, conta = { A: 0, B: 0, pari: 0 }, primo = { si: 0, no: 0 }; let azioni = 0, tMax = 0, punti = 0, danni = 0; const round = [0, 0, 0, 0, 0, 0], c = { attacchi: 0, colpiti: 0, danno: 0, ko: 0, rientri: 0, dietro: 0, rovinate: 0, rotte: {}, spinti: 0, caduti: 0 }, perId = {}, abil = {}, reaz = { chieste: 0, fatte: 0, ko: 0 }, hype = { critico: 0, alto: 0, ko: 0, copertura: 0, chiesti: 0, ritiri: 0, azioni: 0, resta: 0 }, colpi = {};
 for (let s = 1; s <= quante; s++) {
-  const caso = casuale(s), P0 = new Pianta(s % 2 ? serata : generaArena(s)), p = new Partita(P0, s % 3 ? squadreACaso(caso) : null, caso); let giri = 0;
+  const caso = casuale(s), P0 = new Pianta(s % 2 ? serata : generaArena(s)), p = new Partita(P0, s % 3 ? squadreACaso(caso) : null, caso), nomi = Object.keys(LIVELLI), livelli = { A: s % 2 ? 'difficile' : nomi[s % 3], B: s % 2 ? 'difficile' : nomi[(s >> 1) % 3] }; let giri = 0, inizia = '';
   while (p.fase !== 'fine') {
-    assert(++giri < 500, 'partita infinita, seme ' + s); const t = performance.now(), a = scegli(p); tMax = Math.max(tMax, performance.now() - t);
+    assert(++giri < 500, 'partita infinita, seme ' + s); const t = performance.now(), a = scegli(p, livelli[p.turno]); tMax = Math.max(tMax, performance.now() - t);
     const passi = p.pedine.map((q, i) => p.passo(i)), ev = p.fai(a); azioni++; if (a.tipo === 'ritira') hype.chiesti++; for (const e of ev) if (e.tipo === 'colpo') colpi[e.nome] = (colpi[e.nome] || 0) + 1;
     for (const e of ev) { if (e.tipo === 'abilita') abil[e.nome] = (abil[e.nome] || 0) + 1; if (e.tipo === 'chiede') reaz.chieste++; if (e.tipo === 'hype') hype[e.perche] += e.n; if (e.tipo === 'ritirato') hype.ritiri++; if (e.tipo === 'azione') hype.azioni++; if (e.tipo === 'reazione') { reaz.fatte++; if (ev.some((x) => x.tipo === 'ko' && x.i === e.j)) reaz.ko++; } }
     for (const e of ev) if (e.tipo === 'mosso') { const passo = passi[e.i]; let costo = 0; danni += e.danno;
@@ -185,7 +189,7 @@ for (let s = 1; s <= quante; s++) {
       else if (e.tipo === 'copertura') { c.rovinate++; assert(e.resta >= 0 && e.resta < RESISTENZA[e.cosa]); if (!e.resta) c.rotte[e.cosa] = (c.rotte[e.cosa] || 0) + 1; }
       else if (e.tipo === 'ko') c.ko++; else if (e.tipo === 'rientrato') { c.rientri++; assert.equal(p.pedine[e.i].integrita, p.pedine[e.i].massimo); }
       else if (e.tipo === 'spinto') { c.spinti++; c.caduti += e.danno; for (let j = 1; j < e.celle.length; j++) assert.equal(distanza(e.celle[j - 1], e.celle[j]), 1); }
-      else if (e.tipo === 'round') assert(p.pedine.every((q) => q.r >= 0 && !q.ko), 'tutti in campo a inizio round');
+      else if (e.tipo === 'round') { assert(p.pedine.every((q) => q.r >= 0 && !q.ko), 'tutti in campo a inizio round'); assert.notEqual(e.sq, inizia || p.primoSchiera, 'chi comincia si alterna'); inizia = e.sq; }
     const su = p.pedine.filter((q) => q.r >= 0); if (!p.reazione) assert.equal(new Set(su.map((q) => q.r * N + q.c)).size, su.length, 'due campioni nello stesso esagono'); // in sospeso può essere sopra un alleato
     assert(p.pedine.every((q) => q.doppione < 0 || (q.r >= 0 && p.chi(Math.floor(q.doppione / N), q.doppione % N) < 0)) || p.reazione, 'doppione occupato'); assert(p.aree.every((a) => p.pedine[a.i].r >= 0)); if (p.fase !== 'ritiro') assert.equal(p.fase === 'reazione', !!p.reazione); assert.equal(p.fase === 'ritiro', !!p.sospeso); for (const sq of 'AB') { const h = p.squadre[sq].hype; assert(h >= 0 && h <= 10); }
     assert(su.every((q) => !p.pianta.bloccato(q.r, q.c) && q.integrita > 0 && q.energia <= q.vis));

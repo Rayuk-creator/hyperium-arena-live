@@ -90,9 +90,9 @@ export const ABILITA = {
     scelte(p, i) { const m = new Map(); p.pedine.forEach((q, j) => { const t = p.tiro(i, j, true, { armi: this.armi(p.pedine[i]), ignoraGuardia: true }); if (!t.no) m.set(p.cella(j), { j, t }); }); return m; },
     fai(p, i, k, v, ev) { p.attacchi++; p._attacca(i, v.j, v.t, ev); },
   },
-  riavvolgi: {
-    vuoto: "è già dove ha iniziato, o l'esagono è occupato", scelte: (p, i) => new Map(p.attiva === i && p.inizio !== p.cella(i) && p.libero(p.inizio) ? [[p.inizio, {}]] : []),
-    fai(p, i, k, v, ev) { salta(p, i, k, 'riavvolgi', ev); },
+  riavvolgi: { // al posto di uno dei 2 attacchi: con Riavvolgi se ne fa al massimo uno
+    attacco: true, vuoto: "è già dove ha iniziato, o l'esagono è occupato", scelte: (p, i) => new Map(p.attiva === i && p.inizio !== p.cella(i) && p.libero(p.inizio) ? [[p.inizio, {}]] : []),
+    fai(p, i, k, v, ev) { p.attacchi++; salta(p, i, k, 'riavvolgi', ev); },
   },
   doppione: { vuoto: 'nessun esagono libero entro 4 esagoni in vista', scelte: (p, i) => new Map(inVista(p, i, 4).filter((k) => libero(p, i, k)).map((k) => [k, {}])), fai(p, i, k, v, ev) { p.pedine[i].doppione = k; ev.push({ tipo: 'doppione', i, k }); } },
   fioritura: { vuoto: '', scelte: fioritura.scelte, fai(p, i, k, v, ev) { fioritura.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq !== p.pedine[i].sq)) p._radica(j, ev); } },

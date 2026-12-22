@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Hyperium: Arena Live</title>
-<meta name="claude:search" content="Hyperium: Arena Live, gioco tattico a turni in pixel art HD-2D su un'arena a esagoni in 3D, lo Studio Zenit. Due squadre si dividono gli 8 campioni scegliendoli a turno, si schierano, si muovono, si attaccano tirando i dadi, usano le abilità, spendono l'Hype del pubblico, chiamano i colpi di scena degli sponsor, rompono le coperture e conquistano zone in 5 round, contro il computer o in due sullo stesso schermo. C'è anche una prova libera per guardare arena e luci.">
+<meta name="claude:search" content="Hyperium: Arena Live, gioco tattico a turni in pixel art HD-2D su un'arena a esagoni in 3D, lo Studio Zenit. Due squadre si dividono gli 8 campioni scegliendoli a turno, si schierano, si muovono, si attaccano tirando i dadi, usano le abilità, spendono l'Hype del pubblico, chiamano i colpi di scena degli sponsor, rompono le coperture e conquistano zone in 5 round, contro il computer a tre livelli di difficoltà o in due sullo stesso schermo. C'è anche una prova libera per guardare arena e luci.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
@@ -29,7 +29,7 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 #menu{position:fixed;inset:0;z-index:6;display:none;overflow:auto;background:linear-gradient(90deg,#060a14f2 0,#060a14d9 45%,#060a1440 100%);padding:24px}.menu.pronto #menu{display:grid}
 #menu>div{width:min(420px,100%);margin:auto 0;padding-left:max(0px,calc(50vw - 560px))}#menu h1{font-size:46px;line-height:1.02;margin:0}#menu h1+p{margin:6px 0 22px;color:var(--tenue)}
 #menu button{display:block;width:100%;min-height:56px;margin-top:10px;text-align:left;font-size:18px;padding:8px 16px}#menu button small{display:block;font-size:14px;color:var(--tenue)}#menu button.si{background:var(--ciano);border-color:var(--ciano);color:#04211e}#menu button.si small{color:#0b4a44}
-#menu .campo{margin-top:18px;font-size:16px}
+#menu .campo{margin-top:14px;font-size:16px}#dLivello{grid-column:1/-1;font-size:14px;color:var(--tenue);margin-top:4px}
 </style>
 <style>
 #segni{position:fixed;inset:0;overflow:hidden;pointer-events:none}#segni>*{position:absolute;left:0;top:0;will-change:transform}
@@ -40,7 +40,7 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 </style><div id="segni" class="insala" aria-hidden="true"></div>
 <div id="menu"><div><h1>Hyperium<br>Arena Live</h1><p>Studio Zenit: conquista le zone, colpisci con i dadi, usa le abilità degli 8 campioni.</p>
 <button class="si" id="gComputer">Contro il computer<small>Tu sei la squadra blu</small></button><button id="gDue">In due<small>Sullo stesso schermo, un turno a testa</small></button><button id="gLibera">Prova libera<small>Un campione, luci e arena da guardare</small></button>
-<div class="campo"><label for="gArena">Arena</label><select id="gArena"><option value="serata">Prima serata</option><option value="caso">Casuale</option></select></div><div class="campo"><label for="gSquadre">Squadre</label><select id="gSquadre"><option value="turno">A turno</option><option value="caso">A caso</option></select></div></div></div>
+<div class="campo"><label for="gLivello">Difficoltà del computer</label><select id="gLivello" aria-describedby="dLivello"><option value="facile">Facile</option><option value="normale" selected>Normale</option><option value="difficile">Difficile</option></select><small id="dLivello"></small></div><div class="campo"><label for="gArena">Arena</label><select id="gArena"><option value="serata">Prima serata</option><option value="caso">Casuale</option></select></div><div class="campo"><label for="gSquadre">Squadre</label><select id="gSquadre"><option value="turno">A turno</option><option value="caso">A caso</option></select></div></div></div>
 <div id="guida" role="alert" hidden><div><h1>La grafica 3D è spenta in questo browser</h1><p>Il gioco usa la scheda grafica, ma il browser non la mette a disposizione. Di solito basta riaccenderla:</p>
 <ol><li>Apri una nuova scheda e vai a <code>chrome://settings/system</code> (con Edge <code>edge://settings/system</code>).</li><li>Accendi «Usa accelerazione grafica quando disponibile».</li><li>Chiudi tutte le finestre del browser, riaprilo e torna qui.</li></ol>
 <p>Se era già accesa, la scheda grafica può essersi bloccata: chiudi del tutto il browser e riaprilo. Se non cambia nulla, prova con un altro browser, per esempio Firefox. Su un PC gestito dalla scuola la voce può essere bloccata: in quel caso chiedi a chi lo gestisce.</p><button id="riprova">Riprova</button></div></div>

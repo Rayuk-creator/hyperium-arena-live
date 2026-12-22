@@ -2,7 +2,7 @@
 import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
 import { CAMPIONI } from '../regole/campioni.js';
 import { Partita, squadreACaso, altra, ROUND, ATTACCHI, COSTO, RITIRA } from '../regole/partita.js';
-import { scegli } from '../regole/computer.js';
+import { LIVELLI, scegli } from '../regole/computer.js';
 import { almeno, previsione } from '../regole/dadi.js';
 import { CASSE, SPONSOR, postiCasse } from '../regole/sponsor.js';
 import { IMPATTO, SCHEGGE, VIS } from './effetti.js';
@@ -15,7 +15,7 @@ const TESTI = {
   muro: 'gli alleati accanto hanno 1 dado di difesa in più contro i colpi da lontano, fino alla sua prossima attivazione', balzo: 'salta fino a 3 esagoni, anche 1 livello in su o in giù, senza Reazioni',
   registrazione: 'le coperture danno a un nemico 1 dado in meno fino a fine round', filo: 'fino a 3 esagoni e 2 livelli in su, senza Reazioni né danni da caduta', siepe: 'fa crescere una copertura leggera entro 3 esagoni',
   gel: 'ridà 2 Integrità e toglie Radicato, oppure ripara una copertura di 2', schiuma: 'crea entro 3 esagoni un gradino che fa anche da copertura', scivolata: 'fino a 4 esagoni, attraverso nemici e macerie, senza Reazioni',
-  carica: 'corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce', fendente: "colpisce con 2 dadi in più e ignora l'azione Guardia", riavvolgi: "torna dove ha iniziato l'attivazione, senza spendere azioni", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
+  carica: 'corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce', fendente: "colpisce con 2 dadi in più e ignora l'azione Guardia", riavvolgi: "torna dove ha iniziato l'attivazione, senza spendere azioni ma al posto di uno dei 2 attacchi", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
   fioritura: '7 esagoni fioriti: i nemici dentro o che entrano sono Radicati', lanterna: '7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l\'attivazione', ignifuga: '7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche', salto: 'salta entro 2 esagoni, a qualsiasi livello',
 };
 const DIVIETI = { muro: 'Muro spento', doppione: 'Doppione spento', fioritura: 'Fioritura spenta', lanterna: 'Lanterna spenta' };
@@ -27,14 +27,14 @@ const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x154
 const danni = (n) => (n === 1 ? '1 danno' : `${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
-  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null; // guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
+  let p = null, ped = [], computer = null, livello = 'normale', round = 0, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null; // guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
   const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && p.turno !== computer && !occupato && p.fase !== 'fine';
   const piazza = () => p.fase === 'schieramento' || p.fase === 'rientro', posti = () => (p.fase === 'rientro' ? p.postiRientro(p.turno) : p.posti[p.turno].filter((k) => p.libero(k))), gratis = () => p.gratis && p.attiva === scelto && !saltato;
 
   async function nuova(contro) {
-    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
+    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; livello = $('gLivello').value; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
     document.body.classList.remove('menu'); document.body.classList.add('partita');
     const mappa = $('gArena').value === 'caso' ? globalThis.HyperiumArene.generaArena(1 + Math.floor(Math.random() * 99999)) : E.serata;
     E.pedine.slice().forEach(E.togliPedina); E.primoPiano(null); E.monta(mappa); pulisci(); $('segni').replaceChildren();
@@ -53,18 +53,18 @@ export function avviaGioco(E) {
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (p.fase === 'ritiro') return chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
+    const mio = giro; if (!p) return; if (p.fase === 'ritiro') return chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; if (!p.gratis) saltato = false;
     if (piazza()) { const s = p.posti[p.turno], [r, c] = rc(s[Math.floor(s.length / 2)]); if (inquadrata !== p.fase + p.turno) { inquadrata = p.fase + p.turno; centraCella(r, c); } }
     else if (p.fase === 'attivazioni' && scelto < 0 && inquadrata !== 'gioco') { inquadrata = 'gioco'; E.inquadra(0, 0); }
     if (p.turno !== computer && p.fase === 'rientro') seleziona(p.daFare(p.turno)[0]); else if (p.turno !== computer && scelto >= 0) seleziona(scelto); else disegna();
-    if (p.fase !== 'fine' && p.turno === computer) { occupato = true; disegna(); attesa(p.attiva >= 0 ? 250 : 650).then(() => { occupato = false; return fai(scegli(p)); }).catch((e) => { if (e !== FERMA) throw e; }); }
+    if (p.fase !== 'fine' && p.turno === computer) { occupato = true; disegna(); attesa(p.attiva >= 0 ? 250 : 650).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); }
   }
   // dadi già tirati: chi ha abbastanza Hype può ritirarne, prima di vedere il colpo
   function chiediRitiro() {
     const S = p.sospeso, sq = p.turno, attacca = sq === q(S.i).sq, d = p.danniOra(), ora = S.k === undefined ? (d ? danni(d) : 'nessun danno') : `resistenza −${d}`;
-    if (sq === computer) { $('cosa').textContent = `Il computer guarda i dadi: per ora ${ora}`; $('cosa').className = sq; occupato = true; attesa(700).then(() => { occupato = false; return fai(scegli(p)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
+    if (sq === computer) { $('cosa').textContent = `Il computer guarda i dadi: per ora ${ora}`; $('cosa').className = sq; occupato = true; attesa(700).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
     $('cosa').textContent = `Squadra ${NOME[sq]}, per ora ${ora}. ${COSTO.ritiro} Hype per ritirare fino a ${RITIRA} dadi ${attacca ? "d'attacco" : 'di difesa'}: tocca quali`; $('cosa').className = sq; let scelti = []; $('azioni').replaceChildren();
     const si = bottone('', () => { if (scelti.length) fai({ tipo: 'ritira', dadi: scelti }); }, true); bottone('Tieni i dadi', () => { tiro.lascia(); fai({ tipo: 'ritira', dadi: [] }); });
     tiro.scegli(attacca ? 'A' : 'D', p.ritiro(sq).dadi, RITIRA, (l) => { scelti = l; si.disabled = !l.length; si.textContent = l.length === 1 ? `Ritira 1 dado · ${COSTO.ritiro} Hype` : `Ritira ${l.length || ''} dadi · ${COSTO.ritiro} Hype`.replace('  ', ' '); });
@@ -72,7 +72,7 @@ export function avviaGioco(E) {
   // una Reazione possibile: decide la squadra di chi può reagire, il movimento aspetta
   function chiediReazione() {
     const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); E.volta(ped[i], ped[j].pos.x, ped[j].pos.z); disegna();
-    if (p.turno === computer) { occupato = true; attesa(350).then(() => { occupato = false; return fai(scegli(p)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
+    if (p.turno === computer) { occupato = true; attesa(350).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
     guarda(ped[j].pos.x, ped[j].pos.z); tiro.anteprima(t, p.turno, { base: q(i), bersaglio: q(j) }); E.evidenzia('mira', [p.cella(j)], MIRA, { fondo: 0.42, spesso: 4 }); E.evidenzia('posti', [p.cella(i)], 0xffffff, { fondo: 0.2 }); disegna();
   }
   function centraCella(r, c) { const k = ped.find((x) => x.r === r && x.c === c && x.s.gruppo.visible); if (k) guarda(k.pos.x, k.pos.z); else guarda((c + (r & 1) / 2 - 7.75) * 64, (r - 7.5) * 55.4); }
@@ -114,9 +114,9 @@ export function avviaGioco(E) {
       vita[e.i] = 0; const s = altra(x.sq); scritta(k, 'K.O.', 'ko'); await E.anima(k, 'ko', { fps: 9 }); punti[s] += e.punti; tabellone(); E.esulta(s); E.avviso(`${x.nome} è K.O.: ${e.punti > 1 ? `${e.punti} punti, con il premio Tutelior,` : '1 punto'} alla squadra ${NOME[s]}. Rientra a fine round`); await attesa(700); await sfarfalla(k, false); k.azione = null; coloraZone();
     } else if (e.tipo === 'guardia') { if (x.sq === computer) E.avviso(`${x.nome} si mette in guardia`); }
     else if (e.tipo === 'nodus') E.avviso(`${x.nome} assorbe 1 Vis dal Nodus`);
-    else if (e.tipo === 'round') { ped.forEach((y) => { y.spento = false; }); E.avviso(`Round ${e.n} di ${ROUND}. Comincia la squadra ${NOME[e.sq]}`); await attesa(500); }
+    else if (e.tipo === 'round') { round = e.n; tabellone(); ped.forEach((y) => { y.spento = false; }); E.avviso(`Round ${e.n} di ${ROUND}. Comincia ${e.sq === computer ? 'il computer' : `la squadra ${NOME[e.sq]}`}`); await attesa(1100); }
     else if (e.tipo === 'fineRound') {
-      inTiro = false; E.buio(false); const v = Object.values(e.zone), a = v.filter((s) => s === 'A').length, b = v.filter((s) => s === 'B').length; punti = { A: punti.A + a, B: punti.B + b }; disegna(); coloraZone(e.zone);
+      inTiro = false; E.buio(false); const v = Object.values(e.zone), a = v.filter((s) => s === 'A').length, b = v.filter((s) => s === 'B').length; scelto = -1; punti = { A: punti.A + a, B: punti.B + b }; disegna(); $('cosa').textContent = `Fine del round ${e.n}`; $('cosa').className = ''; coloraZone(e.zone);
       E.avviso(`Fine del round ${e.n}. Zone prese: ${a} dai blu, ${b} dai rossi`); if (a !== b) E.esulta(a > b ? 'A' : 'B'); await attesa(2200);
     } else if (e.tipo === 'rientro') { E.avviso(`Rientro: la squadra ${NOME[e.sq]} rimette in arena i suoi K.O.`); await attesa(500); }
     else if (e.tipo === 'finita') { esito = e.vince; if (e.vince) { E.esulta(e.vince); ped.forEach((y, i) => { y.spento = false; if (q(i).sq === e.vince && q(i).r >= 0) E.anima(y, 'vittoria', { fps: 7 }); }); } }
@@ -301,7 +301,7 @@ export function avviaGioco(E) {
 
   // ---------- pannello ----------
   const bottone = (t, f, si) => { const b = document.createElement('button'); b.textContent = t; if (si) b.className = 'si'; b.onclick = f; $('azioni').append(b); return b; };
-  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${SPONSOR[S.sponsor].colpo}: ${SPONSOR[S.sponsor].testo}${S.usato ? '. Già usato' : ''}` : ''; } $('quando').textContent = p.fase === 'scelta' ? 'Squadre' : p.fase === 'sponsor' ? 'Sponsor' : p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, p.fase === 'regia' ? p.round + 1 : p.round)} di ${ROUND}${p.buio ? ', al buio' : ''}`; }
+  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${SPONSOR[S.sponsor].colpo}: ${SPONSOR[S.sponsor].testo}${S.usato ? '. Già usato' : ''}` : ''; } $('quando').textContent = p.fase === 'scelta' ? 'Squadre' : p.fase === 'sponsor' ? 'Sponsor' : p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, round)} di ${ROUND}${p.buio ? ', al buio' : ''}`; }
   // il pubblico applaude: perché la squadra guadagna Hype
   function plauso(e) { const d = $('plauso'), [uno, tanti] = PLAUSO[e.perche]; d.textContent = `+${e.n} Hype, ${e.n > 1 && tanti ? tanti : uno}`; d.className = `hud insala su ${e.sq}`; clearTimeout(tPlauso); tPlauso = setTimeout(() => d.classList.remove('su'), 2200); }
   function finale() { const { A, B } = p.squadre, [a, b] = [Math.max(A.punti, B.punti), Math.min(A.punti, B.punti)]; return !esito ? `Pareggio, ${a} pari` : a === b ? `${a} pari: vince la squadra ${NOME[esito]} per Hype, ${Math.max(A.hype, B.hype)} a ${Math.min(A.hype, B.hype)}` : `Vince la squadra ${NOME[esito]}, ${a} a ${b}`; }
@@ -309,24 +309,23 @@ export function avviaGioco(E) {
     if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil || !!spon; $('sponsor').hidden = p.fase !== 'sponsor' || !mia; $('scelta').hidden = p.fase !== 'scelta'; if (p.fase === 'scelta') carteCampioni(mia);
     if (inTiro) { $('azioni').replaceChildren(); return; }
     coloraZone(); ped.forEach((k, i) => { k.spento = p.fase === 'attivazioni' && q(i).fatto; });
-    const nome = computer === sq ? 'Il computer' : `Squadra ${NOME[sq]}`, x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
+    const nome = computer === sq ? 'Il computer' : `Squadra ${NOME[sq]}`, ultimo = p.attiva === scelto && p.attacchi === ATTACCHI - 1 && p.puoLibera(), x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
     if (p.fase === 'fine') t = finale();
     else if (p.fase === 'scelta') t = computer === sq ? 'Il computer sceglie un campione' : `${nome}: prendi un campione, ne ${p.scelti[sq].length === 3 ? 'manca 1' : `mancano ${4 - p.scelti[sq].length}`}`;
     else if (p.fase === 'sponsor') t = computer === sq ? 'Il computer sceglie il suo sponsor' : `${nome}: scegli lo sponsor. Il suo colpo di scena costa ${COSTO.colpo} Hype e si usa una volta a partita`;
     else if (p.fase === 'reazione') { const c = q(p.reazione.chi[0]); t = computer === sq ? `Il computer decide se ${c.nome} reagisce` : `${nome}: ${q(p.attiva).nome} passa accanto a ${c.nome}. Reagire? Poi ${c.nome} avrà 2 azioni invece di 3`; }
     else if (computer === sq) t = p.fase === 'schieramento' ? 'Il computer schiera un campione' : p.fase === 'rientro' ? 'Il computer rimette in arena un campione' : p.attiva >= 0 ? `Il computer gioca con ${q(p.attiva).nome}` : 'Tocca al computer';
     else if (piazza()) t = x ? meta !== null ? `${x.nome} ${p.fase === 'rientro' ? 'rientra' : 'parte'} da qui?` : `${nome}: tocca un esagono per ${p.fase === 'rientro' ? 'far rientrare ' : ''}${x.nome}` : `${nome}: scegli chi schierare`;
-    else if (p.fase === 'regia') t = `${nome}: chi comincia il round ${p.round + 1}?`;
     else if (!x) t = `${nome}: scegli chi attivare`;
     else if (spon) t = testoSponsor();
     else if (abil) t = testoAbilita();
-    else if (mira) t = mira.t.scambio ? `${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : `${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : COPERTURE[p.pianta.copertura(...rc(mira.k))]}: ${mira.t.arma.nome}`;
+    else if (mira) t = mira.t.scambio ? `${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : `${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : COPERTURE[p.pianta.copertura(...rc(mira.k))]}: ${mira.t.arma.nome}${ultimo ? `. Con il secondo attacco non può più usare ${x.tecno.nome}` : ''}`;
     else if (gratis()) t = `${x.nome} può spostarsi gratis di 1 esagono`;
     else if (p.attiva >= 0 && !p.azioni) t = `${x.nome} ha finito le azioni. ${[p.puoLibera() && `Può ancora usare ${x.tecno.nome}`, p.puoAzione() && `Con ${COSTO.azione} Hype può farne un'altra`, !p.colpo().no && 'Puoi ancora chiamare lo sponsor'].filter(Boolean).join('. ')}`;
     else { const a = p.attiva >= 0 ? p.azioni : p.azioniDi(scelto); t = v ? `${x.nome} si muove di ${v.celle.length - 1} (costo ${v.passi} su ${p.passo(scelto)})${v.danno ? `, cadendo perde ${v.danno} Integrità` : ''}${avvisoReazioni(v.celle)}` : `${x.nome}: ${a === 1 ? 'resta 1 azione' : `restano ${a} azioni`}. Tocca dove andare${bersagli.size ? ' o chi colpire' : ''}${x.ruolo === 'Bastione' && !x.inGuardia && Object.values(p.zone).some((z) => z.includes(p.cella(scelto))) ? '. In Guardia conta come 2 nella zona' : ''}`; }
     $('cosa').textContent = t; $('cosa').className = p.fase === 'fine' ? esito || '' : sq;
 
-    const lista = p.pedine.map((_, i) => i).filter((i) => q(i).sq === sq); $('squadra').replaceChildren(...(p.fase === 'fine' || p.fase === 'regia' ? [] : lista.map((i) => {
+    const lista = p.pedine.map((_, i) => i).filter((i) => q(i).sq === sq); $('squadra').replaceChildren(...(p.fase === 'fine' ? [] : lista.map((i) => {
       const y = q(i), b = document.createElement('button'), via = piazza() ? y.r >= 0 : y.fatto; b.disabled = !mia || via || (p.attiva >= 0 && p.attiva !== i); b.setAttribute('aria-pressed', scelto === i); b.title = scheda(y, i);
       const f = document.createElement('i'), n = document.createElement('strong'), d = document.createElement('small'); f.style.backgroundImage = `url(${E.foto(y.id)})`; n.textContent = y.nome.split(' ')[0]; d.textContent = p.fase === 'schieramento' && via ? 'schierato' : y.ko ? 'K.O.' : via && p.fase === 'attivazioni' ? 'fatto' : `Int. ${y.integrita}/${y.massimo}`; b.append(f, n, d);
       if (y.r >= 0) { const g = document.createElement('em'); g.title = g.ariaLabel = `Vis ${y.energia} su ${y.vis}`; for (let z = 0; z < y.vis; z++) g.append(Object.assign(document.createElement('s'), { className: z < y.energia ? 'piena' : '' })); b.append(g); }
@@ -337,7 +336,6 @@ export function avviaGioco(E) {
     if (!mia) return;
     if (p.fase === 'scelta') { bottone(guardato ? `Prendi ${CAMPIONI[guardato].nome}` : 'Tocca un campione', () => { if (guardato) fai({ tipo: 'prendi', id: guardato }); }, true).disabled = !guardato; return; }
     if (p.fase === 'sponsor') { carteSponsor(); bottone(indicato ? `Scegli ${SPONSOR[indicato].nome}` : 'Tocca uno sponsor', () => { if (indicato) fai({ tipo: 'sponsor', id: indicato }); }, true).disabled = !indicato; return; }
-    if (p.fase === 'regia') { bottone(computer ? 'Comincio io' : `Squadra ${NOME[sq]}`, () => fai({ tipo: 'comincia', sq }), true); bottone(computer ? 'Comincia il computer' : `Squadra ${NOME[altra(sq)]}`, () => fai({ tipo: 'comincia', sq: altra(sq) })); return; }
     if (p.fase === 'reazione') { bottone('Reagisci', () => fai({ tipo: 'reagisci', si: true }), true); bottone('Lascia passare', () => fai({ tipo: 'reagisci', si: false })); return; }
     if (spon) { bottone(spon.id === 'zefirax' && spon.celle.length ? `Cala ${spon.celle.length === 1 ? '1 cassa' : `${spon.celle.length} casse`} · ${COSTO.colpo} Hype` : `Usa · ${COSTO.colpo} Hype`, conferma, true).disabled = !sponsorPronto(); bottone('Annulla', () => seleziona(scelto)); return; }
     if (abil) { if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone('Annulla', () => seleziona(scelto)); return; }
@@ -367,6 +365,9 @@ export function avviaGioco(E) {
     ped.forEach((k, i) => { if (!p) return; const on = i === scelto || i === p.attiva; k.anello.material.opacity = k.spento ? 0.35 : on ? 0.75 + 0.25 * Math.sin(t * 6) : 0.9; const g = on ? 1.18 + 0.06 * Math.sin(t * 6) : 1; k.anello.scale.set(g, g, 1); });
   }
 
+  // difficoltà: si ricorda l'ultima scelta, se il browser lo permette
+  const spiega = () => { $('dLivello').textContent = LIVELLI[$('gLivello').value].testo; }; try { const v = localStorage.getItem('hyperium-livello'); if (v && Object.hasOwn(LIVELLI, v)) $('gLivello').value = v; } catch { /* niente memoria: resta Normale */ } spiega();
+  $('gLivello').onchange = () => { spiega(); try { localStorage.setItem('hyperium-livello', $('gLivello').value); } catch { /* come sopra */ } };
   $('gComputer').onclick = () => nuova(true); $('gDue').onclick = () => nuova(false); $('esci').onclick = menu; $('almenu').onclick = menu;
   $('gLibera').onclick = async () => { giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };

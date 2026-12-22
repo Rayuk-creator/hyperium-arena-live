@@ -10,6 +10,8 @@ import { BUIO, COLPI, SPONSOR } from './sponsor.js';
 export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_MASSIMO = 10;
 // Hype: quanto si guadagna e quanto costa. ALTO: livelli di differenza che contano come «dall'alto»; RITIRA: quanti dadi al massimo
 export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3, colpo: 4 }, ALTO = 2, RITIRA = 2;
+// turni della scelta dei campioni, dal primo all'ottavo: true = prende la squadra estratta a sorte. Ordine 1-2-2-2-1, perché il primo campione vale di più
+export const ORDINE = [true, false, false, true, true, false, false, true];
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
@@ -165,9 +167,9 @@ export class Partita {
   fai(a) {
     const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
-      case 'prendi': { // un campione a testa, a turno; l'ultimo rimasto va da solo a chi manca
+      case 'prendi': { // a turno, nell'ordine 1-2-2-2-1; l'ultimo rimasto va da solo a chi manca
         if (this.fase !== 'scelta') no('Ora non si scelgono i campioni'); if (!this.liberi().includes(a.id)) no('Campione non disponibile'); let id = a.id;
-        do { const sq = this.turno; this.scelti[sq].push(id); ev.push({ tipo: 'preso', sq, id }); this.turno = altra(sq); const l = this.liberi(); id = Object.keys(CAMPIONI).length === 8 && l.length === 1 ? l[0] : null; } while (id && this.scelti[this.turno].length < 4);
+        do { const sq = this.turno; this.scelti[sq].push(id); ev.push({ tipo: 'preso', sq, id }); this.turno = ORDINE[this.scelti.A.length + this.scelti.B.length] ? this.primoSchiera : altra(this.primoSchiera); const l = this.liberi(); id = Object.keys(CAMPIONI).length === 8 && l.length === 1 ? l[0] : null; } while (id && this.scelti[this.turno].length < 4);
         if (this.scelti.A.length === 4 && this.scelti.B.length === 4) { this._pedine(); this.fase = 'sponsor'; this.turno = altra(this.primoSchiera); ev.push({ tipo: 'squadre' }); } break;
       }
       case 'sponsor': { // uno a testa, mai lo stesso
@@ -182,12 +184,8 @@ export class Partita {
         if (this.fase !== 'schieramento' || !p || p.sq !== this.turno || p.r >= 0) no('Non puoi schierare questo campione');
         if (!this.posti[p.sq].includes(chiave(a.r, a.c)) || this.chi(a.r, a.c) >= 0) no('Serve un esagono libero del tuo schieramento');
         p.r = a.r; p.c = a.c; ev.push({ tipo: 'schierato', i: a.i }); this.turno = altra(this.turno);
-        if (this.pedine.every((q) => q.r >= 0)) { this.fase = 'regia'; this.turno = this.primoSchiera; ev.push({ tipo: 'regia', sq: this.turno }); }
+        if (this.pedine.every((q) => q.r >= 0)) this._comincia(ev);
         break;
-      }
-      case 'comincia': {
-        if (this.fase !== 'regia' || (a.sq !== 'A' && a.sq !== 'B')) no('Ora non si sceglie chi comincia');
-        this.round++; this.pedine.forEach((q) => { q.fatto = q.reagito = q.ridotto = false; }); this.fase = 'attivazioni'; this.turno = a.sq; this.attiva = -1; ev.push({ tipo: 'round', n: this.round, sq: a.sq }); break;
       }
       case 'attiva': {
         if (this.fase !== 'attivazioni' || this.attiva >= 0 || !p || p.sq !== this.turno || p.fatto) no('Non puoi attivare questo campione');
@@ -259,7 +257,7 @@ export class Partita {
     if (sua && this.usate[quale]) return { no: `${x.nome}: già usata in questa attivazione` }; if (sua && this.azioni < 1 && !x.libera) return { no: 'Nessuna azione rimasta' };
     const vis = sua ? p.energia : Math.min(p.vis, p.energia + 1); if ((x.costo || 0) > vis) return { no: `${x.nome}: servono ${x.costo} Vis, ne ha ${vis}` };
     if (x.costo && this.aree.some((a) => a.tipo === 'ignifuga' && this.pedine[a.i].sq !== p.sq && a.celle.includes(this.cella(i)))) return { no: 'Nella Schiuma ignifuga nemica non può usare abilità tecnomagiche' };
-    if (A.attacco && sua && this.attacchi >= ATTACCHI) return { no: `Al massimo ${ATTACCHI} attacchi per attivazione` };
+    if (A.attacco && sua && this.attacchi >= ATTACCHI) return { no: x.libera ? `${x.nome}: prende il posto di un attacco, e ne ha già fatti ${ATTACCHI}` : `Al massimo ${ATTACCHI} attacchi per attivazione` };
     const scelte = A.scelte(this, i); return scelte.size ? { scelte } : { no: `${x.nome}: ${A.vuoto}` };
   }
   tiroReazione(i, j) { return this.tiro(i, j, true, { armi: this.pedine[i].armi.filter((w) => w.gittata === 1), reazione: true }); }
@@ -289,7 +287,7 @@ export class Partita {
 
   _attacca(i, j, t, ev, reazione = false) {
     if (this.pedine[j].doppione >= 0) { // la Vedova di Seta si scambia con il doppione prima del tiro
-      const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); return;
+      const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); if (reazione) this._riprendi(ev); return;
     }
     this._tira({ i, j, t, reazione }, ev);
   }
@@ -356,12 +354,16 @@ export class Partita {
   }
   _meglio(k) { const { A, B } = this.squadre; return A[k] === B[k] ? null : A[k] > B[k] ? 'A' : 'B'; }
   _finisci(ev) { this.fase = 'fine'; this.vince = this._meglio('punti') || this._meglio('hype'); ev.push({ tipo: 'finita', vince: this.vince }); }
-  // Rientro dei K.O.: piazza prima chi è in vantaggio, così l'altra squadra risponde; poi la regia
+  // Rientro dei K.O.: piazza prima chi è in vantaggio, così l'altra squadra risponde; poi comincia il round
   _rientri(ev) {
     const sq = this.ordine.find((s) => this.pedine.some((q) => q.sq === s && q.ko));
     if (sq) { if (this.fase !== 'rientro' || this.turno !== sq) ev.push({ tipo: 'rientro', sq }); this.fase = 'rientro'; this.turno = sq; return; }
-    const avanti = this._meglio('punti') || this._meglio('hype'); // decide chi è indietro; in parità il caso
-    this.fase = 'regia'; this.turno = avanti ? altra(avanti) : this.caso() < 0.5 ? 'A' : 'B'; ev.push({ tipo: 'regia', sq: this.turno });
+    this._comincia(ev);
+  }
+  // Comincia un round, da solo: il primo lo apre chi ha schierato per secondo, poi le squadre si alternano
+  _comincia(ev) {
+    this.round++; this.pedine.forEach((q) => { q.fatto = q.reagito = q.ridotto = false; }); this.fase = 'attivazioni'; this.attiva = -1;
+    this.turno = this.round % 2 ? altra(this.primoSchiera) : this.primoSchiera; ev.push({ tipo: 'round', n: this.round, sq: this.turno });
   }
   _chiudi(ev) {
     const p = this.pedine[this.attiva]; p.fatto = true; p.radicato = Math.max(0, p.radicato - 1);
