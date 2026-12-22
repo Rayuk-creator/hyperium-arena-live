@@ -484,6 +484,28 @@ small flying television camera drone seen from the front, boxy rectangular dark 
 
 **Controlli:** eliche riconoscibili, niente palla né ali ai lati; più largo che alto, simmetrico, intero e centrato; l'obiettivo si riconosce a grandezza vera; grigio scuro e un solo punto ciano; zero gialli, viola, rossi e arancioni; niente base né ombra; non somiglia a un insetto né al drone-lanterna.
 
+### 8b. Riflettore (64 × 64)
+
+Faro da studio su treppiede, **fuori dagli esagoni di gioco**, lungo il bordo del tetto: non blocca niente e non è una copertura. **Una sola direzione**, girato di tre quarti verso il basso a destra: così si vede il corpo a tamburo e non solo un cerchio, che somiglierebbe all'obiettivo del drone-telecamera. Specchiato punta a sinistra.
+
+**Dove va (proposta del 22 dicembre 2026):** il motore mostra solo i riflettori sui bordi lontani dalla telecamera: quelli a sinistra com'è il disegno, quelli a destra specchiati, così puntano sempre verso il centro. Quelli sul bordo vicino si nascondono: si vedrebbero da dietro e coprirebbero la vista.
+
+**Chi fa cosa:** PixelLab disegna il faro con la lente ciano tenue; fascio di luce, bagliore, accensione e ombra li fa il motore. Nessuna animazione prevista.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **oggetto a una direzione**, come il drone-telecamera |
+| Misura | **64 × 64** |
+| Vista | **low top-down** |
+| Contorno, ombreggiatura, dettaglio | scuro, media, alto |
+| Sfondo | **trasparente** |
+
+```
+single professional stage spotlight on a tripod stand, large short cylindrical dark gunmetal lamp housing with cooling fins on the back, tilted slightly downward and turned three-quarter toward the lower right, one big round glass lens with a soft pale cyan tint, four flat black metal flaps around the lens, U-shaped steel bracket holding the lamp, one straight central pole, three thin spread tripod legs, neutral gray metal, full object visible, no light beam, no glow, no rays, no cables, no person, no robot, no weapon, no ground, no shadow, no text, no red, no orange, no yellow, no purple, HD-2D pixel art
+```
+
+**Controlli:** si riconosce subito come faro da studio, anche a grandezza vera; intero, alto circa 54–62 pixel, con i tre piedi appoggiati e non tagliati; lente verso chi guarda, in basso a destra; grigio scuro neutro, ciano solo nella lente; niente fascio di luce, base, pavimento o ombra; zero gialli, viola, rossi e arancioni; sfondo trasparente anche tra le gambe, senza alone; non sembra un robot, un'arma o una telecamera.
+
 ### Prossimi pezzi
 
-Dopo il drone-telecamera: riflettore, tribune olografiche.
+Dopo il riflettore: tribune olografiche.

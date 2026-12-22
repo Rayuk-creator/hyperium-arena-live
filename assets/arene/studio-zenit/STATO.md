@@ -425,7 +425,8 @@ Anteprime: [`nodus/anteprima-attesa.gif`](nodus/anteprima-attesa.gif) e [`nodus/
 | Pezzo | Stato |
 |---|---|
 | Drone-telecamera (8a) | **OK** (secondo tentativo, senza animazione) |
-| Riflettore, tribune olografiche | Prompt da scrivere |
+| Riflettore (8b), 64 × 64 | Prompt pronto, da generare |
+| Tribune olografiche | Prompt da scrivere |
 
 ### Drone-telecamera – primo tentativo (22 dicembre 2026, scartato)
 
