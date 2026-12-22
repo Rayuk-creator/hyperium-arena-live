@@ -8,13 +8,19 @@ const VICINI = [
 ];
 export const vicino = (r, c, d) => { const v = VICINI[r & 1][d]; return [r + v[0], c + v[1]]; };
 export const dentro = (r, c) => r >= 0 && r < N && c >= 0 && c < N;
+// coperture: quanti colpi reggono e quanti dadi di difesa danno. Il maxischermo è un muro: niente dadi e non si rompe
+export const RESISTENZA = { vetrata: 1, cassa: 3, distributore: 3, muretto: 5 };
+export const RIPARO = { vetrata: 1, cassa: 1, distributore: 1, muretto: 2 };
+export const PETTO = 1.5; // altezza, in livelli, a cui passa il colpo: dal petto di chi attacca al petto del bersaglio
+export function cubo(k) { const r = Math.floor(k / N), x = (k % N) - (r - (r & 1)) / 2; return [x, r, -x - r]; }
+export function distanza(a, b) { const p = cubo(a), q = cubo(b); return Math.max(...p.map((v, i) => Math.abs(v - q[i]))); }
 export const BLOCCA = { cassa: 1, muretto: 1, distributore: 1, vetrata: 1, maxischermo: 1 };
 
 export class Pianta {
   constructor(mappa, stato = 'intatte') {
     this.mappa = mappa; this.seme = mappa.seme || 7; this.stato = stato;
     this.lv = mappa.livelli.map((r) => Array.from(r, Number));
-    this.oggetti = mappa.oggetti; this.per = new Map(); this.scale = new Map();
+    this.oggetti = mappa.oggetti; this.per = new Map(); this.scale = new Map(); this.colpi = new Map(); // colpi: punti di resistenza persi, per esagono
     for (const o of mappa.oggetti) {
       const k = o.r * N + o.c; if (!this.per.has(k)) this.per.set(k, []);
       this.per.get(k).push(o); if (o.tipo === 'scala') this.scale.set(k, o.verso);
@@ -24,8 +30,33 @@ export class Pianta {
   y(r, c) { return this.livello(r, c) * ALTO; }
   tipi(r, c) { return (this.per.get(r * N + c) || []).map((o) => o.tipo); }
   copertura(r, c) { return this.tipi(r, c).find((t) => BLOCCA[t]); }
-  rotta(t) { return this.stato === 'macerie' && t !== 'maxischermo'; }
-  bloccato(r, c) { const t = this.copertura(r, c); return !!t && !this.rotta(t); }
+  // resistenza rimasta della copertura in un esagono: 0 se rotta o assente
+  resta(r, c) { const t = this.copertura(r, c); if (!t) return 0; if (t === 'maxischermo') return Infinity; return this.stato === 'macerie' ? 0 : Math.max(0, RESISTENZA[t] - (this.colpi.get(r * N + c) || 0)); }
+  rovinata(r, c) { const t = this.copertura(r, c), x = this.resta(r, c); return x > 0 && (this.stato === 'danneggiate' || x < RESISTENZA[t]); }
+  bloccato(r, c) { return this.resta(r, c) > 0; }
+  macerie(r, c) { const t = this.copertura(r, c); return !!t && t !== 'vetrata' && this.resta(r, c) === 0; } // terreno difficile: 1 di movimento in più
+  colpisci(k, n = 1) { this.colpi.set(k, (this.colpi.get(k) || 0) + n); return this.resta(Math.floor(k / N), k % N); }
+
+  // Linea di vista da centro a centro. Se corre proprio sul bordo tra due esagoni si provano tutti e due i lati: basta che uno sia libero.
+  // La fermano i maxischermi e gli esagoni più alti della linea (che va da petto a petto). Le coperture non la fermano: proteggono chi ci sta dietro.
+  // Restituisce { libera, lati: ultimo esagono prima del bersaglio per ogni lato libero, muro: esagono che ferma la vista }
+  vista(a, b) {
+    const n = distanza(a, b), p = cubo(a), q = cubo(b), la = this.lv[Math.floor(a / N)][a % N], lb = this.lv[Math.floor(b / N)][b % N], lati = new Set(); let muro = null, libera = false;
+    if (n < 2) return { libera: true, lati: [], muro };
+    for (const s of [1, -1]) {
+      const e = [1e-4 * s, 2e-4 * s, -3e-4 * s]; let ultimo = -1, ferma = null, fuori = false;
+      for (let i = 1; i < n && ferma === null; i++) {
+        const v = p.map((x, j) => x + (q[j] - x) * i / n + e[j]), z = v.map(Math.round), d = z.map((x, j) => Math.abs(x - v[j]));
+        if (d[0] > d[1] && d[0] > d[2]) z[0] = -z[1] - z[2]; else if (d[1] > d[2]) z[1] = -z[0] - z[2];
+        const r = z[1], c = z[0] + (r - (r & 1)) / 2; if (!dentro(r, c)) { fuori = true; break; }
+        if (this.copertura(r, c) === 'maxischermo' || this.lv[r][c] > la + (lb - la) * i / n + PETTO + 1e-9) ferma = r * N + c;
+        ultimo = r * N + c;
+      }
+      if (fuori) continue;
+      if (ferma === null) { libera = true; lati.add(ultimo); } else muro ??= ferma;
+    }
+    return { libera, lati: [...lati], muro: libera ? null : muro };
+  }
   // costo di movimento minimo da un esagono: 1 per passo + 1 per ogni livello salito; 2+ livelli solo con la scala
   percorsi(r0, c0) {
     const costo = new Map([[r0 * N + c0, 0]]), da = new Map(), coda = [[0, r0, c0]];
@@ -38,7 +69,7 @@ export class Pianta {
         if (!dentro(rr, cc) || this.bloccato(rr, cc)) continue;
         const su = this.lv[rr][cc] - this.lv[r][c];
         if (su >= 2 && this.scale.get(k) !== dir) continue;
-        const kk = rr * N + cc, nd = d + 1 + Math.max(su, 0);
+        const kk = rr * N + cc, nd = d + 1 + Math.max(su, 0) + (this.macerie(rr, cc) ? 1 : 0);
         if (nd < (costo.get(kk) ?? 1e9)) { costo.set(kk, nd); da.set(kk, k); coda.push([nd, rr, cc]); }
       }
     }
