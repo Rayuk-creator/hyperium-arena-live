@@ -5,15 +5,18 @@ import fs from 'node:fs'; import path from 'node:path'; import { createRequire }
 import { Pianta } from '../../src/regole/pianta.js'; import { Partita, squadreACaso } from '../../src/regole/partita.js'; import { scegli as nuovo, SCENA } from '../../src/regole/computer.js'; import { CAMPIONI as C } from '../../src/regole/campioni.js'; import { ABILITA as X } from '../../src/regole/abilita.js'; import { SPONSOR } from '../../src/regole/sponsor.js';
 const { generaArena, casuale } = createRequire(import.meta.url)('../../src/arene/generatore.js'), serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url))), [, , da = 1, a = 101, altro] = process.argv;
 const vecchio = altro ? (await import(pathToFileURL(path.resolve(altro)))).scegli : nuovo; if (process.env.MOD) eval(process.env.MOD);
-const vinte = [0, 0, 0], per = {}, perS = {}, coppie = Object.keys(SPONSOR).flatMap((x) => Object.keys(SPONSOR).filter((y) => y !== x).map((y) => [x, y])); // sponsor: a rotazione, tutte le coppie; con SPONSOR=no si gioca senza
+const primi = [0, 0], vinte = [0, 0, 0], per = {}, perS = {}, coppie = Object.keys(SPONSOR).flatMap((x) => Object.keys(SPONSOR).filter((y) => y !== x).map((y) => [x, y])); // sponsor: a rotazione, tutte le coppie; con SPONSOR=no si gioca senza
  let diff = 0, n = 0;
 for (let s = +da; s < +a; s++) for (const lato of ['A', 'B']) {
-  const caso = casuale(s), p = new Partita(new Pianta(s % 2 ? serata : generaArena(s)), squadreACaso(caso), caso), di = (i) => { const q = p.pedine[i]; return per[q.id + (altro && q.sq !== lato ? ' (altro)' : '')] ||= { n: 0, danni: 0, subiti: 0, vinte: 0 }; };
+  const caso = casuale(s), p = new Partita(new Pianta(s % 2 ? serata : generaArena(s)), process.env.SCELTA === 'si' ? null : squadreACaso(caso), caso), di = (i) => { const q = p.pedine[i]; return per[q.id + (altro && q.sq !== lato ? ' (altro)' : '')] ||= { n: 0, danni: 0, subiti: 0, vinte: 0 }; };
+  while (p.fase === 'scelta') p.fai(nuovo(p)); // SCELTA=si: le squadre si scelgono a turno
   if (process.env.SPONSOR === 'no') Object.assign(p, { fase: 'schieramento', turno: p.primoSchiera }); else { const l = coppie[s % coppie.length]; p.fai({ tipo: 'sponsor', id: l[p.turno === lato ? 0 : 1] }); p.fai({ tipo: 'sponsor', id: l[p.turno === lato ? 0 : 1] }); }
   while (p.fase !== 'fine') for (const e of p.fai((p.turno === lato ? nuovo : vecchio)(p))) { if (e.tipo === 'attacco' && e.j !== undefined) di(e.i).danni += e.danno; if (e.tipo === 'ko') di(e.i).subiti++; }
   for (const sq of 'AB') { const S = p.squadre[sq]; if (!S.sponsor) continue; const x = perS[S.sponsor] ||= { n: 0, vinte: 0, pari: 0, usato: 0, conUso: 0, punti: 0 }; x.n++; if (p.vince === sq) x.vinte++; if (!p.vince) x.pari++; if (S.usato) { x.usato++; if (p.vince === sq) x.conUso++; } x.punti += S.punti - p.squadre[sq === 'A' ? 'B' : 'A'].punti; }
+  if (p.vince) primi[p.vince === p.primoSchiera ? 0 : 1]++;
   n++; p.pedine.forEach((q, i) => { di(i).n++; if (p.vince === q.sq) di(i).vinte++; }); vinte[!p.vince ? 2 : p.vince === lato ? 0 : 1]++; diff += (p.squadre.A.punti - p.squadre.B.punti) * (lato === 'A' ? 1 : -1);
 }
 console.log(`${n} partite${altro ? `: nuovo ${vinte[0]}, altro ${vinte[1]}, pari ${vinte[2]}; differenza punti ${(diff / n).toFixed(2)}` : ''}`);
 console.table(Object.fromEntries(Object.entries(per).sort().map(([k, x]) => [k, { 'vinte %': Math.round(x.vinte / x.n * 100), danni: +(x.danni / x.n).toFixed(1), 'K.O. subiti': +(x.subiti / x.n).toFixed(2) }])));
 console.table(Object.fromEntries(Object.entries(perS).sort().map(([k, x]) => [k, { partite: x.n, 'vinte %': Math.round((x.vinte + x.pari / 2) / x.n * 100), 'usato %': Math.round(x.usato / x.n * 100), 'vinte % se usato': Math.round(x.conUso / x.usato * 100), 'differenza punti': +(x.punti / x.n).toFixed(2) }])));
+console.log(`Vince chi prende il primo campione e schiera per primo: ${Math.round(primi[0] / (primi[0] + primi[1]) * 100)}%`);

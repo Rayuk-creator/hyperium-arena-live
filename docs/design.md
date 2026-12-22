@@ -146,6 +146,16 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
+## Scelta della squadra
+
+Decisa dall'utente il 22 dicembre 2026: a turno, un campione a testa, finché ogni squadra ne ha 4. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo.
+
+- **Chi comincia:** la squadra estratta a sorte, la stessa che schiera per prima. Così chi comincia si alterna: una squadra prende il primo campione, l'altra sceglie per prima lo sponsor, poi la prima schiera.
+- **Ultimo campione:** con 8 campioni l'ultimo rimasto va da solo a chi manca.
+- **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
+- **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
+- **Equilibrio:** in 720 partite tra computer chi prende il primo campione vince il 55% (incertezza ±4 punti). Se giocando pesa troppo, si può passare all'ordine 1-2-2-2-1.
+
 ## Schieramento
 
 Lo schieramento è manuale: ogni giocatore sceglie dove mettere i propri campioni, dentro gli esagoni di schieramento della sua squadra (12 nella pianta «Prima serata»).
@@ -242,7 +252,7 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 - I salti che manderebbero K.O. il campione non vengono proposti.
 - Regia: chi decide sceglie quale squadra comincia il round.
 - Il campione scelto si può cambiare finché non fa la prima azione.
-- Squadre: per ora gli 8 campioni divisi a caso in due gruppi da 4.
+- Squadre: vedi «Scelta della squadra».
 
 ### Attacchi: precisazioni (22 dicembre 2026)
 
@@ -347,7 +357,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
-- [ ] Scelta della squadra: libera o a turni alterni tra i giocatori (draft).
+- [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
 - [x] Nomi e colpi di scena dei primi 4 sponsor: Zefirax, Noctelia, Frizzalume, Tutelior (22 dicembre 2026).
 - [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.

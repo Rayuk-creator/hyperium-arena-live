@@ -1,5 +1,6 @@
 // La partita sullo schermo: collega le regole (src/regole/) al motore 3D. Qui solo comandi e presentazione.
 import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
+import { CAMPIONI } from '../regole/campioni.js';
 import { Partita, squadreACaso, altra, ROUND, ATTACCHI, COSTO, RITIRA } from '../regole/partita.js';
 import { scegli } from '../regole/computer.js';
 import { almeno, previsione } from '../regole/dadi.js';
@@ -26,22 +27,26 @@ const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x154
 const danni = (n) => (n === 1 ? '1 danno' : `${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
-  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null; // spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
+  let p = null, ped = [], computer = null, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null; // guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
   const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && p.turno !== computer && !occupato && p.fase !== 'fine';
   const piazza = () => p.fase === 'schieramento' || p.fase === 'rientro', posti = () => (p.fase === 'rientro' ? p.postiRientro(p.turno) : p.posti[p.turno].filter((k) => p.libero(k))), gratis = () => p.gratis && p.attiva === scelto && !saltato;
 
   async function nuova(contro) {
-    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; abil = spon = indicato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
+    const mio = ++giro; occupato = true; computer = contro ? 'B' : null; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su');
     document.body.classList.remove('menu'); document.body.classList.add('partita');
     const mappa = $('gArena').value === 'caso' ? globalThis.HyperiumArene.generaArena(1 + Math.floor(Math.random() * 99999)) : E.serata;
     E.pedine.slice().forEach(E.togliPedina); E.primoPiano(null); E.monta(mappa); pulisci(); $('segni').replaceChildren();
-    p = new Partita(new Pianta(mappa), squadreACaso()); ped = []; vita = p.pedine.map((x) => x.integrita);
-    etichette = p.pedine.map((x) => { const d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'), s = document.createElement('span'); d.className = 'vita ' + x.sq; d.hidden = true; b.append(i, document.createElement('u')); d.append(b, s); $('segni').append(d); return d; });
-    for (const [i, x] of p.pedine.entries()) { const k = await E.creaPedina(x.id, E.COLORI[x.sq]); if (mio !== giro) { E.togliPedina(k); return; } k.i = i; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.mostraPedina(k, false); ped.push(k); }
+    p = new Partita(new Pianta(mappa), $('gSquadre').value === 'caso' ? squadreACaso() : null); ped = []; vita = []; etichette = []; if (p.pedine.length && !(await mettiPedine())) return;
     E.gira(Math.PI); inquadrata = null; // si guarda dal lato dei blu
     occupato = false; E.vista.zoomA = Math.max(0.6, Math.min(1.3, innerWidth / 640)); prossimo();
+  }
+  // le squadre sono fatte: si creano i campioni in arena, ancora nascosti. Falso se intanto la partita è stata chiusa
+  async function mettiPedine() {
+    const mio = giro; vita = p.pedine.map((x) => x.integrita);
+    etichette = p.pedine.map((x) => { const d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'), s = document.createElement('span'); d.className = 'vita ' + x.sq; d.hidden = true; b.append(i, document.createElement('u')); d.append(b, s); $('segni').append(d); return d; });
+    for (const [i, x] of p.pedine.entries()) { const k = await E.creaPedina(x.id, E.COLORI[x.sq]); if (mio !== giro) { E.togliPedina(k); return false; } k.i = i; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.mostraPedina(k, false); ped.push(k); } return true;
   }
   function pulisci() { for (const n of ['arrivi', 'danno', 'meta', 'strada', 'posti', 'nemici', 'mira', 'riparo', 'abil', 'area']) E.evidenzia(n, null); E.fx?.linea(null); }
   function menu() { giro++; p = null; occupato = inTiro = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
@@ -127,6 +132,8 @@ export function avviaGioco(E) {
   // quello che resta dopo un'abilità, evento per evento
   const torna = () => { const k = ped[p.attiva]; if (k) guarda(k.pos.x, k.pos.z); }; // la vista torna su chi sta giocando
   const EFFETTI = {
+    preso: async (e) => { guardato = null; if (e.sq === computer) E.avviso(`Il computer prende ${CAMPIONI[e.id].nome}`); disegna(); await attesa(e.sq === computer ? 500 : 200); },
+    squadre: async () => { await mettiPedine(); },
     sponsor: async (e) => { indicato = null; if (e.sq === computer) { const s = SPONSOR[e.id]; E.avviso(`Il computer sceglie ${s.nome}. ${s.colpo}: ${s.testo}`); disegna(); await attesa(900); } },
     colpo: async (e) => {
       hype[e.sq] -= e.costo; tabellone(); const s = SPONSOR[e.id], d = $('annuncio'); d.replaceChildren(marchio(e.id), Object.assign(document.createElement('b'), { textContent: s.colpo }), Object.assign(document.createElement('span'), { textContent: `offerto da ${s.nome} alla squadra ${NOME[e.sq]}` })); d.className = `hud insala su ${e.sq}`; $('cosa').textContent = `${s.colpo}: ${s.testo}`; $('cosa').className = e.sq; $('azioni').replaceChildren(); E.esulta(e.sq);
@@ -294,16 +301,17 @@ export function avviaGioco(E) {
 
   // ---------- pannello ----------
   const bottone = (t, f, si) => { const b = document.createElement('button'); b.textContent = t; if (si) b.className = 'si'; b.onclick = f; $('azioni').append(b); return b; };
-  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${SPONSOR[S.sponsor].colpo}: ${SPONSOR[S.sponsor].testo}${S.usato ? '. Già usato' : ''}` : ''; } $('quando').textContent = p.fase === 'sponsor' ? 'Sponsor' : p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, p.fase === 'regia' ? p.round + 1 : p.round)} di ${ROUND}${p.buio ? ', al buio' : ''}`; }
+  function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${SPONSOR[S.sponsor].colpo}: ${SPONSOR[S.sponsor].testo}${S.usato ? '. Già usato' : ''}` : ''; } $('quando').textContent = p.fase === 'scelta' ? 'Squadre' : p.fase === 'sponsor' ? 'Sponsor' : p.fase === 'schieramento' ? 'Schieramento' : p.fase === 'fine' ? 'Finita' : `Round ${Math.max(1, p.fase === 'regia' ? p.round + 1 : p.round)} di ${ROUND}${p.buio ? ', al buio' : ''}`; }
   // il pubblico applaude: perché la squadra guadagna Hype
   function plauso(e) { const d = $('plauso'), [uno, tanti] = PLAUSO[e.perche]; d.textContent = `+${e.n} Hype, ${e.n > 1 && tanti ? tanti : uno}`; d.className = `hud insala su ${e.sq}`; clearTimeout(tPlauso); tPlauso = setTimeout(() => d.classList.remove('su'), 2200); }
   function finale() { const { A, B } = p.squadre, [a, b] = [Math.max(A.punti, B.punti), Math.min(A.punti, B.punti)]; return !esito ? `Pareggio, ${a} pari` : a === b ? `${a} pari: vince la squadra ${NOME[esito]} per Hype, ${Math.max(A.hype, B.hype)} a ${Math.min(A.hype, B.hype)}` : `Vince la squadra ${NOME[esito]}, ${a} a ${b}`; }
   function disegna() {
-    if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil || !!spon; $('sponsor').hidden = p.fase !== 'sponsor' || !mia;
+    if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil || !!spon; $('sponsor').hidden = p.fase !== 'sponsor' || !mia; $('scelta').hidden = p.fase !== 'scelta'; if (p.fase === 'scelta') carteCampioni(mia);
     if (inTiro) { $('azioni').replaceChildren(); return; }
     coloraZone(); ped.forEach((k, i) => { k.spento = p.fase === 'attivazioni' && q(i).fatto; });
     const nome = computer === sq ? 'Il computer' : `Squadra ${NOME[sq]}`, x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
     if (p.fase === 'fine') t = finale();
+    else if (p.fase === 'scelta') t = computer === sq ? 'Il computer sceglie un campione' : `${nome}: prendi un campione, ne ${p.scelti[sq].length === 3 ? 'manca 1' : `mancano ${4 - p.scelti[sq].length}`}`;
     else if (p.fase === 'sponsor') t = computer === sq ? 'Il computer sceglie il suo sponsor' : `${nome}: scegli lo sponsor. Il suo colpo di scena costa ${COSTO.colpo} Hype e si usa una volta a partita`;
     else if (p.fase === 'reazione') { const c = q(p.reazione.chi[0]); t = computer === sq ? `Il computer decide se ${c.nome} reagisce` : `${nome}: ${q(p.attiva).nome} passa accanto a ${c.nome}. Reagire? Poi ${c.nome} avrà 2 azioni invece di 3`; }
     else if (computer === sq) t = p.fase === 'schieramento' ? 'Il computer schiera un campione' : p.fase === 'rientro' ? 'Il computer rimette in arena un campione' : p.attiva >= 0 ? `Il computer gioca con ${q(p.attiva).nome}` : 'Tocca al computer';
@@ -327,6 +335,7 @@ export function avviaGioco(E) {
     $('azioni').replaceChildren();
     if (p.fase === 'fine') { bottone('Rigioca', () => nuova(computer !== null), true); bottone('Menu', menu); return; }
     if (!mia) return;
+    if (p.fase === 'scelta') { bottone(guardato ? `Prendi ${CAMPIONI[guardato].nome}` : 'Tocca un campione', () => { if (guardato) fai({ tipo: 'prendi', id: guardato }); }, true).disabled = !guardato; return; }
     if (p.fase === 'sponsor') { carteSponsor(); bottone(indicato ? `Scegli ${SPONSOR[indicato].nome}` : 'Tocca uno sponsor', () => { if (indicato) fai({ tipo: 'sponsor', id: indicato }); }, true).disabled = !indicato; return; }
     if (p.fase === 'regia') { bottone(computer ? 'Comincio io' : `Squadra ${NOME[sq]}`, () => fai({ tipo: 'comincia', sq }), true); bottone(computer ? 'Comincia il computer' : `Squadra ${NOME[altra(sq)]}`, () => fai({ tipo: 'comincia', sq: altra(sq) })); return; }
     if (p.fase === 'reazione') { bottone('Reagisci', () => fai({ tipo: 'reagisci', si: true }), true); bottone('Lascia passare', () => fai({ tipo: 'reagisci', si: false })); return; }
@@ -339,6 +348,14 @@ export function avviaGioco(E) {
       if (meta === null && !p.colpo(scelto).no) bottone(`${SPONSOR[p.squadre[sq].sponsor].colpo} · ${COSTO.colpo} Hype`, apriSponsor).classList.add('hype');
       if (p.puoAzione()) bottone(`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite).classList.add('hype');
       if (!finite && (!x.inGuardia || p.attiva < 0)) bottone('Guardia', () => agisci(scelto, { tipo: 'guardia' })); bottone('Fine attivazione', () => agisci(scelto, { tipo: 'fine' })); }
+  }
+  // gli 8 campioni: chi è già preso ha il colore della squadra; quello toccato mostra la sua scheda
+  function carteCampioni(mia) {
+    const l = p.liberi(), di = (id) => (p.scelti.A.includes(id) ? 'A' : p.scelti.B.includes(id) ? 'B' : ''), el = (tag, t, c) => Object.assign(document.createElement(tag), { textContent: t, className: c || '' });
+    const griglia = el('div', '', 'griglia'); griglia.append(...Object.entries(CAMPIONI).map(([id, x]) => { const b = el('button', '', di(id)), f = el('i', ''); f.style.backgroundImage = `url(${E.foto(id)})`; b.disabled = !mia || !l.includes(id); b.setAttribute('aria-pressed', guardato === id); b.append(f, el('strong', x.nome.split(' ')[0]), el('small', di(id) ? NOME[di(id)] : x.ruolo)); b.onclick = () => { guardato = id; disegna(); }; return b; }));
+    const s = el('div', '', 'dati'), x = CAMPIONI[guardato], riga = (n, t) => { const r = el('p', ''); r.append(el('b', n), ` ${t}`); return r; }, frase = (t) => t[0].toUpperCase() + t.slice(1);
+    if (x) s.append(el('h3', `${x.nome}, ${x.ruolo}`), el('p', `Passo ${x.passo} · Guardia ${x.guardia} · Integrità ${x.integrita} · Vis ${x.vis}`), ...x.armi.map((w) => riga(w.nome, `${w.dadi} dadi, ${w.gittata > 1 ? `gittata ${w.gittata}` : 'mischia'}`)), riga(x.base.nome, frase(TESTI[x.base.id])), riga(`${x.tecno.nome} · ${x.tecno.costo} Vis`, frase(TESTI[x.tecno.id])));
+    $('scelta').replaceChildren(griglia, ...(x ? [s] : []));
   }
   function carteSponsor() {
     const preso = p.squadre[altra(p.turno)].sponsor; $('sponsor').replaceChildren(...Object.entries(SPONSOR).map(([id, s]) => {

@@ -2,10 +2,13 @@
 // Sempre un'azione valida. Ricalcola dopo ogni azione, perché i dadi cambiano la situazione.
 import { N, distanza, vicino, dentro, DIREZIONI } from './pianta.js';
 import { altra, ALTO, ATTACCHI, HYPE_MASSIMO, ROUND } from './partita.js';
+import { CAMPIONI } from './campioni.js';
 import { almeno, previsione } from './dadi.js';
 import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
+// quante partite su 100 vince ogni campione, dal torneo tra computer (tools/regole/torneo.mjs)
+const FORZA = { 'lupo-rovente': 58, mastodonte: 51, riavvolgitore: 50, 'lanterna-palude': 50, 'campana-di-schiuma': 47, 'serra-viva': 47, 'vedova-di-seta': 46, controcorrente: 44 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 const passi = (g, k) => { const v = g.get(k); return v ? v.mosse * 10 + v.passi : 999; }, rc = (k) => ({ r: Math.floor(k / N), c: k % N });
 const zone = (p, sq) => Object.keys(p.zone).reduce((s, z) => { const x = p.controllo(z); return s + (x === sq ? 1 : x ? -1 : 0); }, 0);
@@ -21,6 +24,9 @@ function piazza(p, i, posti, mete) {
 }
 export function scegli(p) {
   const sq = p.turno, io = p.daFare(sq), nomi = Object.keys(p.zone);
+  if (p.fase === 'scelta') { // i più forti, ma con ruoli diversi e un po' di caso
+    const miei = p.scelti[sq].map((id) => CAMPIONI[id].ruolo), voto = (id) => (FORZA[id] ?? 50) - (miei.includes(CAMPIONI[id].ruolo) ? 5 : 0) + p.caso() * 8; return { tipo: 'prendi', id: p.liberi().map((id) => [voto(id), id]).sort((a, b) => b[0] - a[0])[0][1] };
+  }
   if (p.fase === 'sponsor') { // il blackout conviene se gli avversari tirano da lontano più di noi; per il resto a caso
     const lontani = (s) => p.pedine.filter((q) => q.sq === s && q.armi[0].gittata > BUIO).length, preso = p.squadre[altra(sq)].sponsor;
     return { tipo: 'sponsor', id: Object.keys(SPONSOR).filter((x) => x !== preso).map((x) => [p.caso() * 2 + (x === 'noctelia' ? lontani(altra(sq)) - lontani(sq) : 0), x]).sort((a, b) => b[0] - a[0])[0][1] };

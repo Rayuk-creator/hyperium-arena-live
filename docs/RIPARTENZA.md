@@ -35,8 +35,9 @@ Dove siamo (22 dicembre 2026):
 - Strumenti: node tools/regole/prova_partite.mjs 400 (regole e numeri), node tools/regole/torneo.mjs 1 201 (equilibrio, o confronto tra due computer).
 - Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
 - Sponsor: fatti (22 dicembre 2026). Zefirax (casse dai droni), Noctelia (blackout oltre 3 esagoni), Frizzalume (1 Integrità e 1 Vis a tutti), Tutelior (un avversario vale 2 punti). Si scelgono prima dello schieramento, mai lo stesso per le due squadre (deciso dall'utente). Regole in src/regole/sponsor.js, dettagli in docs/design.md, «Sponsor e colpi di scena». Tra il 48% e il 53% di vittorie in 720 partite tra computer. I marchi sono disegnati dal codice: si possono rifare in PixelLab.
-- Mancano: scelta della squadra, livelli di difficoltà, online.
-- Prossimo passo proposto: la scelta della squadra (libera o a turni alterni), oggi le squadre sono a caso.
+- Scelta della squadra: fatta (22 dicembre 2026), a turno, un campione a testa (deciso dall'utente); dal menu anche a caso. Chi prende il primo campione vince il 55% tra computer: da tenere d'occhio, alternativa pronta l'ordine 1-2-2-2-1. Prova: SCELTA=si node tools/regole/torneo.mjs 1 361.
+- Mancano: livelli di difficoltà, online.
+- Prossimo passo proposto: i livelli di difficoltà del computer.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -46,5 +47,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo dalla scelta della squadra.
+Continuiamo dai livelli di difficoltà.
 ```

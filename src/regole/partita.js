@@ -1,5 +1,5 @@
 // Regole della partita, senza grafica. Tutto passa da fai(azione): online basterà inviare le azioni.
-// Ci sono: schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, Hype, sponsor, zone, 5 round.
+// Ci sono: scelta della squadra, schieramento, attivazioni, movimento, dadi e attacchi, coperture, Reazione, abilità, K.O. e rientro, Vis, Hype, sponsor, zone, 5 round.
 // I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: portali, console, Nucleo.
 import { DIREZIONI, N, RIPARO, dentro, distanza, vicino } from './pianta.js';
 import { almeno, confronta, lancia, previsione, ritiroMigliore } from './dadi.js';
@@ -17,21 +17,25 @@ const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.re
 const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, doppione: -1, reagito: false, ridotto: false };
 
 export class Partita {
-  // squadre: { A: [4 id], B: [4 id] }; caso: funzione che dà numeri tra 0 e 1
+  // squadre: { A: [4 id], B: [4 id] }, oppure null: si comincia scegliendo i campioni a turno; caso: funzione che dà numeri tra 0 e 1
   constructor(pianta, squadre, caso = Math.random) {
     Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], buio: false, premi: { A: -1, B: -1 } });
     // buio: il blackout di Noctelia, fino a fine round; premi: per squadra, l'avversario che vale 2 punti (Tutelior)
     // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga', i, k: centro, celle }; reazione: movimento in sospeso mentre l'altra squadra decide
     // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
     this.squadre = { A: { punti: 0, hype: 0, sponsor: null, usato: false }, B: { punti: 0, hype: 0, sponsor: null, usato: false } };
-    this.pedine = ['A', 'B'].flatMap((sq) => squadre[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false })));
+    this.scelti = squadre || { A: [], B: [] }; this.pedine = []; if (squadre) this._pedine();
     this.zone = {}; this.posti = { A: [], B: [] };
     for (const o of pianta.oggetti) {
       if (o.tipo === 'zona') (this.zone[o.zona] ||= []).push(chiave(o.r, o.c));
       if (o.tipo === 'schieramento') this.posti[o.squadra].push(chiave(o.r, o.c));
     }
     this.primoSchiera = caso() < 0.5 ? 'A' : 'B'; this.turno = altra(this.primoSchiera); // lo sponsor lo sceglie prima chi schiera dopo
+    if (!squadre) { this.fase = 'scelta'; this.turno = this.primoSchiera; } // il primo campione lo prende chi schiera per primo: così chi comincia si alterna a ogni fase
   }
+  _pedine() { this.pedine = ['A', 'B'].flatMap((sq) => this.scelti[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false }))); }
+  // campioni ancora da prendere: al massimo 2 dello stesso ruolo in una squadra
+  liberi(sq = this.turno) { const { A, B } = this.scelti, ruoli = this.scelti[sq].map((id) => CAMPIONI[id].ruolo); return Object.keys(CAMPIONI).filter((id) => !A.includes(id) && !B.includes(id) && ruoli.filter((r) => r === CAMPIONI[id].ruolo).length < 2); }
   chi(r, c) { return this.pedine.findIndex((p) => p.r === r && p.c === c && r >= 0); }
   daFare(sq) { return this.pedine.map((p, i) => i).filter((i) => this.pedine[i].sq === sq && (this.fase === 'schieramento' || this.fase === 'rientro' ? this.pedine[i].r < 0 : !this.pedine[i].fatto)); }
   libero(k) { return this.chi(Math.floor(k / N), k % N) < 0 && !this.pianta.bloccato(Math.floor(k / N), k % N) && !this.pedine.some((p) => p.doppione === k); }
@@ -161,6 +165,11 @@ export class Partita {
   fai(a) {
     const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
+      case 'prendi': { // un campione a testa, a turno; l'ultimo rimasto va da solo a chi manca
+        if (this.fase !== 'scelta') no('Ora non si scelgono i campioni'); if (!this.liberi().includes(a.id)) no('Campione non disponibile'); let id = a.id;
+        do { const sq = this.turno; this.scelti[sq].push(id); ev.push({ tipo: 'preso', sq, id }); this.turno = altra(sq); const l = this.liberi(); id = Object.keys(CAMPIONI).length === 8 && l.length === 1 ? l[0] : null; } while (id && this.scelti[this.turno].length < 4);
+        if (this.scelti.A.length === 4 && this.scelti.B.length === 4) { this._pedine(); this.fase = 'sponsor'; this.turno = altra(this.primoSchiera); ev.push({ tipo: 'squadre' }); } break;
+      }
       case 'sponsor': { // uno a testa, mai lo stesso
         if (this.fase !== 'sponsor') no('Ora non si sceglie lo sponsor'); if (!Object.hasOwn(SPONSOR, a.id) || this.squadre[altra(this.turno)].sponsor === a.id) no('Sponsor non disponibile');
         const sq = this.turno; this.squadre[sq].sponsor = a.id; ev.push({ tipo: 'sponsor', sq, id: a.id }); this.turno = altra(sq); if (this.squadre[this.turno].sponsor) { this.fase = 'schieramento'; this.turno = this.primoSchiera; } break;

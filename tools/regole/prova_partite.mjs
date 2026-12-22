@@ -143,6 +143,9 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({}), { 0: [5, 2], 4: [5, 7] }, [], 'A', 0, 7); for (let n = 0; n < 2; n++) { p.fai({ tipo: 'attacca', j: 4 }); if (p.fase === 'ritiro') p.fai({ tipo: 'ritira', dadi: [] }); } p.fai({ tipo: 'guardia' }); assert.deepEqual([p.attiva, p.azioni, p.puoAzione()], [0, 0, true]); p.fai({ tipo: 'azione' }); assert.deepEqual([p.azioni, p.squadre.A.hype], [1, 4]); assert.throws(() => p.fai({ tipo: 'attacca', j: 4 }), /massimo/); assert.throws(() => p.fai({ tipo: 'azione' }), /Hype/); p.pedine[0].energia = 0; p.fai({ tipo: 'muovi', r: 5, c: 1 }); assert.equal(p.attiva, -1);
   p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0, 3); p.fai({ tipo: 'fine' }); assert.equal(p.attiva, -1);
 }
+// scelta della squadra: a turno, nessun doppione, l'ultimo va da solo, poi gli sponsor
+{ const p = new Partita(new Pianta(serata), null, () => 0.3), ids = Object.keys(CAMPIONI); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['scelta', 'A', 0]); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'zefirax' })); let ev; ids.slice(0, 7).forEach((id, i) => { assert.equal(p.turno, i % 2 ? 'B' : 'A'); ev = p.fai({ tipo: 'prendi', id }); if (i < 6) assert.throws(() => p.fai({ tipo: 'prendi', id }), /disponibile/); });
+  assert.deepEqual(ev.map((e) => e.tipo), ['preso', 'preso', 'squadre']); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['sponsor', 'B', 8]); assert.deepEqual(p.pedine.map((q) => q.id), [0, 2, 4, 6, 1, 3, 5, 7].map((i) => ids[i])); assert.throws(() => p.fai({ tipo: 'prendi', id: ids[0] })); }
 // sponsor: scelta e colpi di scena
 { const vuota = (righe = {}, oggetti = []) => ({ livelli: Array.from({ length: 16 }, (_, r) => righe[r] || '0'.repeat(16)), terreno: [], oggetti }), h = (r, c) => r * N + c, m = (t, r, c) => ({ tipo: t, r, c }), tipi = (ev) => ev.map((e) => e.tipo).join(' ');
   const S = { A: ['riavvolgitore', 'mastodonte', 'lupo-rovente', 'vedova-di-seta'], B: ['serra-viva', 'controcorrente', 'lanterna-palude', 'campana-di-schiuma'] };
@@ -170,7 +173,7 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   const g = p.arrivi(0); assert.equal(g.get(12 * N + 2).danno, 0, 'scala'); assert.equal(g.get(14 * N + 2).danno, 2, 'salto'); }
 const quante = +process.argv[2] || 300, conta = { A: 0, B: 0, pari: 0 }, primo = { si: 0, no: 0 }; let azioni = 0, tMax = 0, punti = 0, danni = 0; const round = [0, 0, 0, 0, 0, 0], c = { attacchi: 0, colpiti: 0, danno: 0, ko: 0, rientri: 0, dietro: 0, rovinate: 0, rotte: {}, spinti: 0, caduti: 0 }, perId = {}, abil = {}, reaz = { chieste: 0, fatte: 0, ko: 0 }, hype = { critico: 0, alto: 0, ko: 0, copertura: 0, chiesti: 0, ritiri: 0, azioni: 0, resta: 0 }, colpi = {};
 for (let s = 1; s <= quante; s++) {
-  const caso = casuale(s), P0 = new Pianta(s % 2 ? serata : generaArena(s)), p = new Partita(P0, squadreACaso(caso), caso); let giri = 0;
+  const caso = casuale(s), P0 = new Pianta(s % 2 ? serata : generaArena(s)), p = new Partita(P0, s % 3 ? squadreACaso(caso) : null, caso); let giri = 0;
   while (p.fase !== 'fine') {
     assert(++giri < 500, 'partita infinita, seme ' + s); const t = performance.now(), a = scegli(p); tMax = Math.max(tMax, performance.now() - t);
     const passi = p.pedine.map((q, i) => p.passo(i)), ev = p.fai(a); azioni++; if (a.tipo === 'ritira') hype.chiesti++; for (const e of ev) if (e.tipo === 'colpo') colpi[e.nome] = (colpi[e.nome] || 0) + 1;
