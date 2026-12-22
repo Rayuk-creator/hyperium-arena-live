@@ -202,7 +202,7 @@ Strumento: **Create S-XL image (Pro)**, immagine di stile `terreno/lati/lato-1-1
 | Distributore, davanti intatto | **OK** (4 su 16, primo tentativo) |
 | Distributore, davanti danneggiato | **OK** (4, uno per ogni intatto) |
 | Vetrata | Deciso: pannello disegnato con PixelLab, trasparenza ed effetto olografico del motore; **OK** (4 intatte e una incrinata, 60 × 48, ricostruite) |
-| Maxischermo | Prompt 4a pronto, 60 × 80, **da generare** |
+| Maxischermo | Generato e rifinito, **in attesa di approvazione** (vedi sotto) |
 
 ### Cassa, lato intatto (21 dicembre 2026, approvato: 4 su 49)
 
@@ -322,6 +322,27 @@ Anteprima (con prova di trasparenza): [`coperture/vetrata/anteprima.png`](copert
 
 `python3 tools/arene/ricostruisci_vetrata.py assets/arene/studio-zenit/coperture/vetrata/sorgenti/vetrata-foglio-pixellab.png assets/arene/studio-zenit/coperture/vetrata/vetrata 4-1 2-2 3-1 3-3 --crepa assets/arene/studio-zenit/coperture/distributore/sorgenti/distributore-danneggiato-foglio-pixellab.png`
 
+## Maxischermo
+
+### Maxischermo, faccia (22 dicembre 2026, rifinita, in attesa di approvazione)
+
+Prompt 4a, primo tentativo. Uscita 256 × 240 con celle **64 × 80** (4 per riga, 9 varianti); foglio in `maxischermo/sorgenti/maxischermo-foglio-pixellab.png`. Zero gialli, viola, rossi; ciano solo nelle spie.
+
+| Cella | Esito |
+|---|---|
+| 2-1 | **Proposta:** cornice piena con angolari e bulloni, base con griglia; manca solo lo schermo (trasparente) |
+| 1-3 | **Proposta:** cornice piena a pannelli, base con tre griglie e spie; schermo trasparente e qualche fessura nella cornice |
+| 1-2 | Scartata: cornice buona ma bucata, filo intorno allo schermo irregolare |
+| 1-1, 1-4, 2-2, 2-3, 2-4, 3-1 | Scartate: manca la cornice di metallo (trasparente) |
+
+**Rifinitura** con `tools/arene/rifinisci_maxischermo.py`: metà destra specchiata (faccia simmetrica, larga 60 togliendo le colonne centrali), schermo riempito, filo ciano tenue di 1 pixel, fessure riempite con acciaio scuro. 0 pixel trasparenti; luminosità della cornice 51–57.
+
+**Regola per il motore:** il colore `#10172a` c'è solo nello schermo ed è la maschera su cui animare logo e diretta (2-1: x 6–53, y 5–60 con gli angoli coperti dagli angolari; 1-3: x 6–53, y 6–60).
+
+Anteprima: [`maxischermo/anteprima.png`](maxischermo/anteprima.png). Comando per salvare dopo l'approvazione:
+
+`python3 tools/arene/rifinisci_maxischermo.py assets/arene/studio-zenit/maxischermo/sorgenti/maxischermo-foglio-pixellab.png assets/arene/studio-zenit/maxischermo/maxischermo 2-1 1-3`
+
 ## Altre famiglie
 
-Maxischermo: prompt 4a pronto. Scala, insegna gigante, Nodus Resonans e decorazioni: prompt da scrivere.
+Scala, insegna gigante, Nodus Resonans e decorazioni: prompt da scrivere.
