@@ -150,11 +150,11 @@ Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 9
 
 Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo.
 
-- **Ordine 1-2-2-2-1:** la squadra estratta a sorte ne prende 1, poi l'altra 2, e così via; l'ultimo va alla prima. All'inizio era uno a testa: provando, l'utente ha confermato che chi cominciava aveva troppo vantaggio. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
+- **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
 - **Ultimo campione:** con 8 campioni l'ultimo rimasto va da solo a chi manca.
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
-- **Equilibrio:** con le regole di adesso chi prende il primo campione vince il 54-55% (1920 partite tra computer, incertezza circa ±2 punti); con un campione a testa e la vecchia regia era tra il 55% e il 59%.
+- **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.
 
 ## Schieramento
 
@@ -379,7 +379,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [ ] Effetti visivi della Vis (gialla) e dei Nodus Resonans (viola).
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
-- [x] Scelta della squadra: a turno, nell'ordine 1-2-2-2-1 (22 dicembre 2026).
+- [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
 - [x] Nomi e colpi di scena dei primi 4 sponsor: Zefirax, Noctelia, Frizzalume, Tutelior (22 dicembre 2026).
 - [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.

@@ -10,8 +10,6 @@ import { BUIO, COLPI, SPONSOR } from './sponsor.js';
 export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_MASSIMO = 10;
 // Hype: quanto si guadagna e quanto costa. ALTO: livelli di differenza che contano come «dall'alto»; RITIRA: quanti dadi al massimo
 export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3, colpo: 4 }, ALTO = 2, RITIRA = 2;
-// turni della scelta dei campioni, dal primo all'ottavo: true = prende la squadra estratta a sorte. Ordine 1-2-2-2-1, perché il primo campione vale di più
-export const ORDINE = [true, false, false, true, true, false, false, true];
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
@@ -167,9 +165,9 @@ export class Partita {
   fai(a) {
     const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
-      case 'prendi': { // a turno, nell'ordine 1-2-2-2-1; l'ultimo rimasto va da solo a chi manca
+      case 'prendi': { // a turno, un campione a testa (deciso dall'utente); l'ultimo rimasto va da solo a chi manca
         if (this.fase !== 'scelta') no('Ora non si scelgono i campioni'); if (!this.liberi().includes(a.id)) no('Campione non disponibile'); let id = a.id;
-        do { const sq = this.turno; this.scelti[sq].push(id); ev.push({ tipo: 'preso', sq, id }); this.turno = ORDINE[this.scelti.A.length + this.scelti.B.length] ? this.primoSchiera : altra(this.primoSchiera); const l = this.liberi(); id = Object.keys(CAMPIONI).length === 8 && l.length === 1 ? l[0] : null; } while (id && this.scelti[this.turno].length < 4);
+        do { const sq = this.turno; this.scelti[sq].push(id); ev.push({ tipo: 'preso', sq, id }); this.turno = altra(sq); const l = this.liberi(); id = Object.keys(CAMPIONI).length === 8 && l.length === 1 ? l[0] : null; } while (id && this.scelti[this.turno].length < 4);
         if (this.scelti.A.length === 4 && this.scelti.B.length === 4) { this._pedine(); this.fase = 'sponsor'; this.turno = altra(this.primoSchiera); ev.push({ tipo: 'squadre' }); } break;
       }
       case 'sponsor': { // uno a testa, mai lo stesso
