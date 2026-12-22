@@ -364,7 +364,7 @@ Flat rectangular texture of the front face of a tall heavy LED video wall on a f
 
 **Controlli:** faccia piena 60 × 80, cornice sui 4 lati; schermo un solo rettangolo, vuoto e il più grande possibile (almeno 46 × 50); metallo neutro e più scuro del muretto; ciano piccolo e tenue; niente testo o immagini; zero gialli, viola, rossi e arancioni; parti trasparenti da riempire.
 
-**Risultato (22 dicembre 2026):** 9 varianti in celle 64 × 80, proposte 2-1 e 1-3 rifinite con `tools/arene/rifinisci_maxischermo.py`, in attesa di approvazione: vedi STATO.md.
+**Risultato (22 dicembre 2026):** 9 varianti in celle 64 × 80, approvate 2-1 e 1-3, rifinite con `tools/arene/rifinisci_maxischermo.py`: vedi STATO.md.
 
 ## Famiglia 5 – Scala
 
