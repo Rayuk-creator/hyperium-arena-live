@@ -214,9 +214,9 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 - Il campione scelto si può cambiare finché non fa la prima azione.
 - Squadre: per ora gli 8 campioni divisi a caso in due gruppi da 4.
 
-### Attacchi: precisazioni (22 dicembre 2026, da confermare giocando)
+### Attacchi: precisazioni (22 dicembre 2026)
 
-Dove questo documento non diceva abbastanza, nel gioco vale così:
+Confermate dall'utente il 22 dicembre 2026: colpire apposta una copertura, il muretto che non ferma la vista, la mischia fino a 1 livello di differenza, le macerie che costano 1 di movimento in più. Le altre sono scelte fatte dove questo documento non diceva abbastanza, da rivedere giocando.
 
 - **Vista:** il colpo passa all'altezza del petto (1,5 livelli sopra il pavimento) di chi attacca e del bersaglio. Lo fermano i maxischermi e gli esagoni più alti della linea: un rialzo di 1 livello non copre, uno di 2 sì. Se la linea corre sul bordo tra due esagoni, basta che un lato sia libero. Chi vede è sempre visto.
 - **Coperture:** nessuna ferma la vista, nemmeno il muretto (altrimenti i suoi +2 dadi non servirebbero mai). Proteggono solo se stanno nell'esagono subito prima del bersaglio, non più in basso di lui. Vale la migliore, non si sommano. Un campione in mezzo vale come copertura leggera (+1).

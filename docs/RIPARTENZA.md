@@ -23,7 +23,7 @@ Dove siamo (22 dicembre 2026):
 - Primo turno giocabile: fatto. Menu (contro il computer, in due, prova libera), schieramento a turno, regia, 3 azioni (Muovi, Guardia, fine), cadute, Vis e Nodus, zone, 5 round. Regole senza grafica in src/regole/ (pianta, campioni, partita, computer), presentazione in src/motore/gioco.js, motore in src/motore/prova.js. Prova: node tools/regole/prova_partite.mjs 300.
 - Regole di movimento confermate (22 dicembre 2026): si passa attraverso gli alleati ma non i nemici, squadre a caso per ora, salti da K.O. non proposti.
 - Dadi e attacchi: fatti. Linea di vista, armi degli 8 campioni con i loro effetti (spinta, trazione, Radicato, critico doppio, Mira ferma, passo gratis di Ren), coperture che si rompono, K.O. e rientro, anteprima con probabilità, dadi animati, computer che attacca. File nuovi: src/regole/dadi.js, src/motore/tiro.js, src/motore/effetti.js.
-- Da confermare: le regole in docs/design.md, «Attacchi: precisazioni», soprattutto colpire apposta una copertura (regola nuova) e il muretto che non ferma la vista.
+- Regole d'attacco confermate (22 dicembre 2026): colpire apposta una copertura, muretto che non ferma la vista, mischia fino a 1 livello di differenza, macerie a 1 di movimento in più. Dettagli in docs/design.md, «Attacchi: precisazioni».
 - Risposte che aspetto dall'utente: tablet usato e fluidità, cosa cambierebbe.
 - Dati di 400 partite tra computer: 44 attacchi e 6,4 K.O. a partita, 17 punti in tutto, vittorie 193 a 202. Ren va K.O. 2,3 volte a partita, Okoro quasi mai: da riguardare quando ci saranno le abilità.
 - Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
