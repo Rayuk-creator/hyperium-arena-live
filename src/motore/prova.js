@@ -5,6 +5,7 @@ import * as M from './materiali.js';
 import { avviaGioco } from './gioco.js';
 import { creaEffetti } from './effetti.js';
 import { creaScena } from './scena.js';
+import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
@@ -153,7 +154,7 @@ function passoConsegne(dt) {
   for (const o of consegne) {
     o.t += dt / v; if (o.t < 0) continue; const giu = Math.min(1, o.t / 0.75), su = Math.max(0, o.t - 0.85), alto = 230 * (1 - giu) ** 2; o.s.gruppo.visible = true; if (!o.posata) { o.m.visible = true; o.m.position.set(o.x, o.y + alto, o.z); }
     o.s.gruppo.position.set(o.x, o.y + 50 + (o.posata ? su * su * 420 : alto), o.z);
-    if (giu === 1 && !o.posata) { o.posata = true; o.m.visible = false; pianta.consegna(o.k); rifai(); fx.scintille(v3(o.x, o.y + 6, o.z), [0xb9c2d0, 0xffffff, 0x3ee0d0], 16, 80, 3); }
+    if (giu === 1 && !o.posata) { o.posata = true; suona('cassa'); o.m.visible = false; pianta.consegna(o.k); rifai(); fx.scintille(v3(o.x, o.y + 6, o.z), [0xb9c2d0, 0xffffff, 0x3ee0d0], 16, 80, 3); }
     if (o.t > 1.5) { o.via = true; togliConsegna(o); o.fine(); }
   }
   render.shadowMap.needsUpdate = true; consegne = consegne.filter((o) => !o.via);
@@ -339,7 +340,7 @@ function muoviPedina(k, dt, t) {
   if (k.azione && !k.via.length) { azioneSprite(k, dt); return luceSprite(k, dt); }
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
-    while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; k.via.shift(); v = k.via[0]; }
+    while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
     if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
   const j = lato(k), lista = (k.info[anim] || k.info.corsa)[j], v0 = k.via[0], n = Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length; mostraFrame(k, lista[anim === 'abilita' ? Math.min(4, lista.length - 1) : v0?.indietro ? lista.length - 1 - n : n], j); luceSprite(k, dt);
@@ -486,11 +487,15 @@ function interfaccia() {
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
   $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso('Valori di partenza rimessi'); };
   $('copia').onclick = async () => { const s = 'Studio Zenit, valori scelti: ' + VOCI.map(([k, n]) => `${n} ${String(val[k]).replace('.', ',')}`).join('; '); try { await navigator.clipboard.writeText(s); avviso('Valori copiati: incollali nella chat'); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
+  // suoni: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M li spegne e li riaccende
+  let prima = volume() === 'spenti' ? 'medi' : volume(); const manopole = document.querySelectorAll('.suoni select'), mostraVolume = () => manopole.forEach((s) => { s.value = volume(); }), suoni = (v) => { if (v !== 'spenti') prima = v; cambiaVolume(v); mostraVolume(); setTimeout(() => suona('dadiFermi', { fisso: true }), 60); };
+  manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (b && !b.disabled) suona('tasto'); }, true);
   $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
   $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = `Arena casuale, seme ${st.seme}`; };
   $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = 'Prima serata (tutorial)'; };
-  const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
+  const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; suona('boato', { ogni: 1 }); }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
 
   const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0, destro = null;
   tela.oncontextmenu = (e) => e.preventDefault();
@@ -505,7 +510,7 @@ function interfaccia() {
   const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY, e.pointerType === 'mouse'); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
   tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
-    c: () => $('centra').click(), r: () => pannello(), n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
+    c: () => $('centra').click(), r: () => pannello(), m: () => { suoni(volume() === 'spenti' ? prima : 'spenti'); avviso(`Suoni: ${VOLUMI[volume()][0].toLowerCase()}`); }, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden) return; const k = e.key.toLowerCase();
     if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
