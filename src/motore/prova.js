@@ -7,15 +7,14 @@ const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
 
 // ---------- valori da regolare insieme ----------
-// scelti dall'utente il 22 dicembre 2026 dopo la prova su smartphone e tablet
-const BASE = { l1: 1.28, l2: 1.74, l3: 1.6, coperchio: 1.25, ombra: 0.34, led: 0.6, bagliore: 0.9, sfocatura: 0.85, inclina: 56 };
+const BASE = { l1: 1.15, l2: 1.32, l3: 1.52, coperchio: 1.25, ombra: 0.5, led: 0.6, bagliore: 0.7, sfocatura: 0.45, inclina: 40 };
 const VOCI = [['l1', 'Luminosità livello 1', 1, 2, 0.01], ['l2', 'Luminosità livello 2', 1, 2.2, 0.01], ['l3', 'Luminosità livello 3', 1, 2.4, 0.01],
   ['coperchio', 'Coperchio delle casse', 1, 2, 0.01], ['ombra', 'Luce nelle ombre', 0.2, 0.9, 0.01], ['led', 'LED del pavimento', 0, 2, 0.05],
   ['bagliore', 'Bagliore', 0, 2, 0.05], ['sfocatura', 'Sfocatura in alto e in basso', 0, 1, 0.05], ['inclina', 'Inclinazione telecamera (gradi)', 25, 65, 1]];
-let salvati = {}; try { salvati = JSON.parse(localStorage.getItem('zenit-prova') || '{}'); } catch { /* memoria non disponibile */ }
+let salvati = {}; try { salvati = JSON.parse(localStorage.getItem('zenit-prova-2') || '{}'); } catch { /* memoria non disponibile */ }
 const val = { ...BASE, ...salvati.val };
 const st = { qualita: salvati.qualita || 'alta', scelta: !!salvati.qualita, stato: 'intatte', campione: salvati.campione || 'mastodonte', seme: 0, griglia: true };
-const salva = () => { try { localStorage.setItem('zenit-prova', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, campione: st.campione })); } catch { /* */ } };
+const salva = () => { try { localStorage.setItem('zenit-prova-2', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, campione: st.campione })); } catch { /* */ } };
 
 const uni = { uTempo: { value: 0 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
   uLogo: { value: null }, uDiretta: { value: null }, uMix: { value: 0 }, uSchermo: { value: 1.25 } };
@@ -374,6 +373,8 @@ function applica() {
   const alta = st.qualita === 'alta', mis = alta ? 2048 : 1024; if (sole.shadow.mapSize.x !== mis) { sole.shadow.mapSize.set(mis, mis); if (sole.shadow.map) { sole.shadow.map.dispose(); sole.shadow.map = null; } }
   luciPunto.forEach((l) => { l.visible = alta; }); if (mat.struttura) mat.struttura.uniforms.luce.value.setScalar(0.95);
   render.shadowMap.needsUpdate = true; orienta(); $('qualita').value = st.qualita; salva();
+  // bagliore e sfocatura esistono solo in qualità alta: in bassa i cursori si spengono e lo dicono
+  for (const k of ['bagliore', 'sfocatura']) { const e = $('v-' + k); if (!e) continue; e.disabled = !alta; $('o-' + k).textContent = alta ? String(val[k]).replace('.', ',') : 'solo in qualità alta'; }
 }
 function interfaccia() {
   $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${c.ruolo}" aria-label="${c.nome}, ${c.ruolo}"><i style="background-image:url(${M.dato(`dati/campioni/${c.id}.png`)})"></i></button>`).join('');

@@ -509,6 +509,8 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Da PC:** mouse (clic muove, trascina sposta, tasto destro gira, rotella zoom verso il puntatore, esagono evidenziato con dati e costo) e tastiera (elenco nel pannello «Regola»). `python3 tools/motore/file_unico.py USCITA.html` fa la prova in un solo file, che si apre con un doppio clic senza internet; non si salva nel repository, si rigenera.
 
-**Valori scelti (22 dicembre 2026, dopo la prova su smartphone e tablet), ora di partenza nel motore:** livello 1 ×1,28, livello 2 ×1,74, livello 3 ×1,60, coperchio delle casse ×1,25, luce nelle ombre 0,34, LED del pavimento 0,6, bagliore 0,9, sfocatura 0,85, telecamera inclinata di 56°.
+**Valori di partenza nel motore (confermati il 22 dicembre 2026):** livello 1 ×1,15, livello 2 ×1,32, livello 3 ×1,52, coperchio delle casse ×1,25, luce nelle ombre 0,5, LED del pavimento 0,6, bagliore 0,7, sfocatura 0,45, telecamera inclinata di 40°. L'utente ha solo provato altri valori, non li ha scelti.
 
-**Da confermare:** con questi valori il livello 3 è più scuro del livello 2 (luminosità sullo schermo: 63, 83, 130, 103 dal livello 0 al 3), contro la regola «più è alto, più è chiaro». Proposta: livello 3 a ×2,10 (137).
+**Cursori controllati (22 dicembre 2026):** ognuno mosso in 5 punti dal minimo al massimo e misurato sullo schermo, in qualità alta e bassa: l'effetto cresce sempre nella direzione giusta e tornando al valore di partenza l'immagine è identica. Bagliore e sfocatura esistono solo in qualità alta: in bassa i loro cursori sono spenti e lo dicono.
+
+**Fluidità:** ottima su smartphone (detto dall'utente); tablet da provare.
