@@ -128,4 +128,4 @@ Le macerie sono una texture esagonale come il terreno (faccia superiore dell'esa
 
 ## Prossimo passo
 
-La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). Proposta: montare l'arena in 3D nel browser (Three.js), partendo dalla pianta «Prima serata», per provare misure, luci e telecamera.
+La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). La prima prova nel motore è pronta (`index.html`, sezione «Prova nel motore» di STATO.md): ora si scelgono luci, misure e le tre osservazioni aperte.

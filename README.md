@@ -4,7 +4,7 @@ Gioco tattico a turni a squadre in stile HD-2D pixel art: due squadre di 4 campi
 
 ## Stato
 
-In fase di design. Il codice non c'è ancora.
+Design e grafica della prima arena completi. Prima prova nel motore: `index.html` (arena Studio Zenit in 3D), codice in `src/`, dati preparati in `dati/`, Three.js in `lib/three/`.
 
 - [Documento di design](docs/design.md)
 - Schede dei campioni: [docs/campioni/](docs/campioni/)

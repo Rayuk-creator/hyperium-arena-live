@@ -1,0 +1,412 @@
+// Prima prova nel motore: Studio Zenit montato in 3D, telecamera a 3/4, un campione per controllare misure e luci.
+import * as THREE from 'three';
+import * as G from './geometria.js';
+import * as M from './materiali.js';
+
+const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
+const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
+
+// ---------- valori da regolare insieme ----------
+const BASE = { l1: 1.15, l2: 1.32, l3: 1.52, coperchio: 1.25, ombra: 0.5, led: 0.6, bagliore: 0.7, sfocatura: 0.45, inclina: 40 };
+const VOCI = [['l1', 'Luminosità livello 1', 1, 2, 0.01], ['l2', 'Luminosità livello 2', 1, 2.2, 0.01], ['l3', 'Luminosità livello 3', 1, 2.4, 0.01],
+  ['coperchio', 'Coperchio delle casse', 1, 2, 0.01], ['ombra', 'Luce nelle ombre', 0.2, 0.9, 0.01], ['led', 'LED del pavimento', 0, 2, 0.05],
+  ['bagliore', 'Bagliore', 0, 2, 0.05], ['sfocatura', 'Sfocatura in alto e in basso', 0, 1, 0.05], ['inclina', 'Inclinazione telecamera (gradi)', 25, 65, 1]];
+let salvati = {}; try { salvati = JSON.parse(localStorage.getItem('zenit-prova') || '{}'); } catch { /* memoria non disponibile */ }
+const val = { ...BASE, ...salvati.val };
+const st = { qualita: salvati.qualita || 'alta', scelta: !!salvati.qualita, stato: 'intatte', campione: salvati.campione || 'mastodonte', seme: 0, griglia: true };
+const salva = () => { try { localStorage.setItem('zenit-prova', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, campione: st.campione })); } catch { /* */ } };
+
+const uni = { uTempo: { value: 0 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
+  uLogo: { value: null }, uDiretta: { value: null }, uMix: { value: 0 }, uSchermo: { value: 1.25 } };
+
+let render, scena, cam, sole, ambiente, luciPunto = [], pianta, arena, gruppo, dati, texArena, tex = {}, elencoCampioni, foglioInfo, campione, post, camDiretta, rtDiretta;
+const vista = { az: 0, azA: 0, zoom: 1, zoomA: 1, x: 0, z: 0, xA: 0, zA: 0 };
+const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
+
+// ---------- avvio ----------
+async function avvia() {
+  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 19 * 100) + '%'; return v; }); })();
+  const img = (u) => passo(M.immagine(u)), json = (u) => passo(fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
+  const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
+  const [mappa, tj, cj, ti, no, rif, dr, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'),
+    img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'),
+    img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`))]);
+  dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
+
+  render = new THREE.WebGLRenderer({ canvas: $('tela'), antialias: true, powerPreference: 'high-performance' });
+  render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFShadowMap; render.shadowMap.autoUpdate = false;
+  scena = new THREE.Scene(); scena.background = new THREE.Color(0x060a14);
+  cam = new THREE.PerspectiveCamera(20, 1, 200, 9000);
+  ambiente = new THREE.AmbientLight(0xffffff, 1); sole = new THREE.DirectionalLight(0xffffff, 1);
+  sole.position.copy(VERSO_SOLE).multiplyScalar(1200); sole.castShadow = true;
+  Object.assign(sole.shadow.camera, { left: -720, right: 720, top: 620, bottom: -620, near: 300, far: 2300 }); sole.shadow.normalBias = 1.2; sole.shadow.bias = -0.0006;
+  scena.add(ambiente, sole);
+
+  texArena = M.textureArena(ti, tj);
+  tex.nodus = M.textura(no); tex.rif = M.textura(rif); tex.drone = M.textura(dr); tex.struttura = M.textura(ts); tex.pubblico = [t1, t2, t3].map(M.textura);
+  tex.pubblico.forEach((t) => { t.magFilter = t.minFilter = THREE.NearestFilter; });
+  tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
+  preparaSchermi(); preparaMateriali(); creaCitta(); creaDecorazioni();
+  post = creaPost(); await cambiaCampione(st.campione); monta(mappa); interfaccia(); applica(); misura();
+  vista.zoom = vista.zoomA = zoomIniziale();
+  addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
+  window.prova = { st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
+  requestAnimationFrame(ciclo);
+}
+
+const mat = {};
+function preparaMateriali() {
+  mat.arena = M.materialeArena(texArena, uni);
+  mat.vetrate = Object.fromEntries(Object.entries(tex.vetrate).map(([n, t]) => [n, M.materialeVetrata(t, { uTempo: uni.uTempo })]));
+  mat.alone = M.materialeAlone();
+  mat.nodus = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodus.uniforms.luce.value.setScalar(1.15);
+  const zona = { VERDE, BLU, ROSSO };
+  for (const k in zona) { mat[k] = M.materialeLuce(zona[k], 0.95); mat[k].color.multiplyScalar(1.15); mat[k + 'f'] = M.materialeLuce(zona[k], 0.09); }
+  mat.anello = M.materialeLuce(VIOLA, 0.85);
+}
+
+// ---------- maxischermi: logo dello show e diretta ----------
+const LETTERE = { H: '101101111101101', Y: '101101010010010', P: '110101110100100', E: '111100110100111', R: '110101110101101', I: '111010010010111', U: '101101101101111', A: '010101111101101', L: '100100100100111', V: '101101101101010', M: '1000111011101011000110001', N: '1001110110111001', S: '011100010001110', T: '111010010010010', Z: '111001010100111', O: '111101101101111' };
+let logo;
+function scrivi(g, testo, x, y, s) {
+  for (const l of testo) {
+    const b = LETTERE[l]; if (!b) { x += 2 * s; continue; }
+    const w = l === 'M' ? 5 : l === 'N' ? 4 : 3, righe = b.length / w;
+    for (let i = 0; i < b.length; i++) if (b[i] === '1') g.fillRect(x + (i % w) * s, y + Math.floor(i / w) * s + (righe < 5 ? 0 : 0), s, s);
+    if (l === 'N') { g.fillRect(x, y + 4 * s, s, s); g.fillRect(x + 3 * s, y + 4 * s, s, s); }
+    x += (w + 1) * s;
+  }
+}
+function preparaSchermi() {
+  mat.schermi = {};
+  for (const n of ['maxischermo-2-1', 'maxischermo-1-3']) {
+    const s = dati.facce[n][0], a = new Uint8Array(60 * 80 * 4), g = texArena.grezzi;
+    for (let y = 0; y < 80; y++) for (let x = 0; x < 60; x++) { const i = (s * 96 * 64 + y * 64 + x) * 4; a[(y * 60 + x) * 4] = g[i] === 0x10 && g[i + 1] === 0x17 && g[i + 2] === 0x2a ? 255 : 0; }
+    const t = new THREE.DataTexture(a, 60, 80); t.needsUpdate = true; mat.schermi[n] = M.materialeSchermo(t, uni);
+  }
+  const c = document.createElement('canvas'); c.width = 48; c.height = 56; logo = { c, g: c.getContext('2d'), t: M.textura(c) };
+  logo.t.magFilter = logo.t.minFilter = THREE.NearestFilter; uni.uLogo.value = logo.t;
+  rtDiretta = new THREE.WebGLRenderTarget(48, 56, { magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter, type: THREE.HalfFloatType });
+  uni.uDiretta.value = rtDiretta.texture; camDiretta = new THREE.PerspectiveCamera(30, 48 / 56, 20, 3000); camDiretta.layers.enable(0);
+  disegnaLogo(0);
+}
+function disegnaLogo(t) {
+  const g = logo.g, f = Math.floor(t * 8); g.fillStyle = '#0a1c2c'; g.fillRect(0, 0, 48, 56);
+  g.fillStyle = '#0f3a48'; for (let i = -1; i < 8; i++) { const x = i * 12 + (f % 12); for (let y = 0; y < 56; y++) g.fillRect(x + ((y / 4) | 0), y, 3, 1); }
+  g.fillStyle = '#0a1c2c'; g.fillRect(0, 8, 48, 41); g.fillStyle = '#3ee0d0'; g.fillRect(0, 8, 48, 1); g.fillRect(0, 48, 48, 1);
+  g.fillStyle = '#1b7c80'; scrivi(g, 'HYPER', 6, 13, 2); scrivi(g, 'IUM', 11, 26, 2);
+  g.fillStyle = '#e8fffb'; scrivi(g, 'HYPER', 5, 12, 2); scrivi(g, 'IUM', 10, 25, 2);
+  g.fillStyle = '#3ee0d0'; scrivi(g, 'ARENA LIVE', 4, 40, 1);
+  logo.t.needsUpdate = true;
+}
+
+// ---------- aloni ----------
+function aggiungiAlone(b, centro, a, c, colore, forza) { // ellisse sfumata: centro, semiassi a e c
+  const n = b.p.length / 3, k = new THREE.Color(colore).multiplyScalar(forza);
+  b.p.push(centro.x, centro.y, centro.z); b.c.push(k.r, k.g, k.b);
+  for (let i = 0; i <= 14; i++) {
+    const t = i / 14 * Math.PI * 2, s = Math.sin(t), o = Math.cos(t);
+    b.p.push(centro.x + a.x * o + c.x * s, centro.y + a.y * o + c.y * s, centro.z + a.z * o + c.z * s); b.c.push(0, 0, 0);
+    if (i < 14) b.i.push(n, n + 1 + i, n + 2 + i);
+  }
+}
+const geoAloni = (b) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3)); g.setIndex(b.i); return g; };
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------- montaggio di un'arena ----------
+let nodi = [], sprite = [];
+function monta(mappa) {
+  if (gruppo) { scena.remove(gruppo); gruppo.traverse((o) => o.geometry && o.geometry.dispose()); sprite = sprite.filter((s) => !s.arena); }
+  gruppo = new THREE.Group(); scena.add(gruppo); pianta = new G.Pianta(mappa, st.stato);
+  const p = G.costruisci(pianta, dati.facce);
+  arena = new THREE.Mesh(p.geometria, mat.arena); arena.castShadow = arena.receiveShadow = true; gruppo.add(arena);
+
+  const gv = new THREE.PlaneGeometry(60, 48).translate(0, 24, 0);
+  if (st.stato !== 'macerie') for (const o of p.vetrate) { const m = new THREE.Mesh(gv, mat.vetrate[o.faccia]); m.position.set(o.x, o.y, o.z); m.rotation.y = o.ang; m.renderOrder = 3; gruppo.add(m); }
+  const gs = new THREE.PlaneGeometry(60, 80).translate(0, 40, 8.2), aloni = { p: [], c: [], i: [] };
+  for (const o of p.schermi) for (const g of [0, Math.PI]) {
+    const m = new THREE.Mesh(gs, mat.schermi[o.faccia]); m.position.set(o.x, o.y, o.z); m.rotation.y = o.ang + g; m.renderOrder = 1; m.name = 'schermo'; gruppo.add(m);
+    const f = v3(Math.sin(o.ang + g), 0, Math.cos(o.ang + g)), a = v3(f.z, 0, -f.x);
+    aggiungiAlone(aloni, v3(o.x + f.x * 34, o.y + 1, o.z + f.z * 34), a.multiplyScalar(52), f.clone().multiplyScalar(34), CIANO, 0.075);
+  }
+  for (const o of p.insegne) aggiungiAlone(aloni, v3(o.x + o.dx * 14, 1, o.z + o.dz * 14), v3(-o.dz * 44, 0, o.dx * 44), v3(o.dx * 40, 0, o.dz * 40), CIANO, 0.11);
+
+  nodi = p.nodus.map((o, i) => {
+    const an = new THREE.Mesh(new THREE.RingGeometry(15, 18, 6, 1, Math.PI / 6), mat.anello); an.rotation.x = -Math.PI / 2; an.position.set(o.x, o.y + 0.9, o.z); an.renderOrder = 2; gruppo.add(an);
+    aggiungiAlone(aloni, v3(o.x, o.y + 1.1, o.z), v3(40, 0, 0), v3(0, 0, 40), VIOLA, 0.3);
+    const s = creaSprite(mat.nodus, 48, 48, 46, null, true); s.gruppo.position.set(o.x, o.y, o.z);
+    return { ...o, s, alto: 0, i };
+  });
+  const al = new THREE.Mesh(geoAloni(aloni), mat.alone); al.renderOrder = 2; gruppo.add(al);
+
+  const zone = {}, sch = { A: [], B: [] };
+  for (const o of pianta.oggetti) { if (o.tipo === 'zona') (zone[o.zona] ||= []).push([o.r, o.c]); if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]); }
+  const segna = (celle, k) => { const a = new THREE.Mesh(G.contorno(pianta, celle), mat[k]), b = new THREE.Mesh(G.riempimento(pianta, celle), mat[k + 'f']); a.renderOrder = b.renderOrder = 2; gruppo.add(a, b); };
+  Object.values(zone).forEach((z) => segna(z, 'VERDE')); segna(sch.A, 'BLU'); segna(sch.B, 'ROSSO');
+
+  luciPunto.forEach((l) => scena.remove(l)); luciPunto = [];
+  const punto = (c, x, y, z, i, d) => { const l = new THREE.PointLight(c, i, d, 1.6); l.position.set(x, y, z); l.userData.i = i; luciPunto.push(l); scena.add(l); };
+  p.nodus.forEach((o) => punto(VIOLA, o.x, o.y + 26, o.z, 420, 120));
+  new Set(p.insegne.map((o) => Math.sign(o.x + o.z * 0.01))).forEach((s) => { const g = p.insegne.filter((o) => Math.sign(o.x + o.z * 0.01) === s), m = (k) => g.reduce((t, o) => t + o[k], 0) / g.length; punto(CIANO, m('x') - Math.sign(m('x')) * 45, 60, m('z') - Math.sign(m('z')) * 30, 900, 190); });
+  luciPunto.forEach((l) => { l.visible = st.qualita === 'alta'; });
+
+  mettiCampione(); orienta(true); render.shadowMap.needsUpdate = true;
+}
+
+// ---------- sprite girati verso la telecamera ----------
+// Il cartello resta verticale (così passa davanti e dietro agli oggetti nel punto giusto) ed è allungato di 1/cos(inclinazione),
+// quindi sullo schermo il disegno mantiene le sue proporzioni vere.
+function creaSprite(materiale, w, h, piede, avanti = 9, inArena = false) {
+  const g = new THREE.Group(), geo = new THREE.PlaneGeometry(w, h).translate(0, piede - h / 2, 0), m = new THREE.Mesh(geo, materiale);
+  g.add(m); (inArena ? gruppo : scena).add(g); const s = { gruppo: g, m, geo, w, h, avanti: avanti ?? 9, arena: inArena, alza: 0 }; sprite.push(s); return s;
+}
+function fotogramma(s, i, j, col, righe) {
+  const u = s.geo.attributes.uv, a = i / col, b = (i + 1) / col, c = 1 - j / righe, d = 1 - (j + 1) / righe;
+  u.setXY(0, a, c); u.setXY(1, b, c); u.setXY(2, a, d); u.setXY(3, b, d); u.needsUpdate = true;
+}
+const cosI = () => Math.cos(val.inclina * Math.PI / 180);
+
+// ---------- decorazioni fuori dagli esagoni ----------
+let riflettori = [], tribune = [], fasci, drone;
+function creaDecorazioni() {
+  const mr = M.materialeSprite(tex.rif, 64, 64); mr.uniforms.luce.value.setScalar(1.1);
+  const posti = [...[1, 5, 10, 14].flatMap((c) => [[-1, c, 0, -1], [16, c, 0, 1]]), ...[3, 8, 12].flatMap((r) => [[r, -1, -1, 0], [r, 16, 1, 0]])];
+  for (const [r, c, nx, nz] of posti) { const [x, z] = G.centro(r, c), s = creaSprite(mr, 64, 64, 62); s.gruppo.position.set(x, 0, z); riflettori.push({ s, x, z, nx, nz }); }
+  const ms = M.materialeSprite(tex.struttura, 96, 96), mp = tex.pubblico.map((t, i) => M.materialePubblico(t, i + 1, uni));
+  mat.struttura = ms;
+  for (let i = 0; i < 15; i++) {
+    const s = creaSprite(ms, 96, 96, 90, 0);
+    mp.forEach((m, k) => { const f = new THREE.Mesh(s.geo, m); f.position.z = 0.3 + k * 0.2; f.renderOrder = 1; s.gruppo.add(f); });
+    tribune.push(s);
+  }
+  const md = M.materialeSprite(tex.drone, 32, 32); drone = creaSprite(md, 32, 32, 16, 0);
+  fasci = new THREE.Mesh(new THREE.BufferGeometry(), mat.alone); fasci.renderOrder = 4; fasci.frustumCulled = false; scena.add(fasci);
+}
+const SEMI = [16.5 * 32 + 64, 8 * G.PASSO + G.RAGGIO + 20];
+function orienta(ora) { // tutto quello che dipende dal lato da cui si guarda
+  const az = vista.azA, fx = -Math.sin(az), fz = -Math.cos(az), dx = Math.cos(az), dz = -Math.sin(az), b = { p: [], c: [], i: [] };
+  for (const o of riflettori) {
+    const vede = o.nx * fx + o.nz * fz > -0.1; o.s.gruppo.visible = vede; if (!vede) continue;
+    const lato = o.x * dx + o.z * dz, sp = lato > 0 ? -1 : 1; o.s.m.scale.x = sp; // a destra specchiato, così punta al centro
+    const h = 1 / cosI(), lente = v3(o.x + dx * 12 * sp, 38 * h, o.z + dz * 12 * sp), meta = v3(o.x * 0.55, 0, o.z * 0.55).addScaledVector(v3(dx, 0, dz), sp * 30), dir = meta.clone().sub(lente);
+    const lungo = Math.min(1, 300 / dir.length()), tr = v3(dx, 0, dz).cross(dir).cross(dir).normalize(), fine = lente.clone().addScaledVector(dir, lungo), n = b.p.length / 3, k = new THREE.Color(0xbfeeee).multiplyScalar(0.085);
+    for (const [q, w, i] of [[lente, 0, 1], [fine, -46, 0], [fine, 0, 0], [fine, 46, 0], [lente, -7, 0], [lente, 7, 0]]) { b.p.push(q.x + tr.x * w, q.y + tr.y * w, q.z + tr.z * w); b.c.push(k.r * i, k.g * i, k.b * i); }
+    b.i.push(n, n + 1, n + 2, n, n + 2, n + 3, n, n + 4, n + 1, n, n + 3, n + 5);
+    aggiungiAlone(b, lente.clone().add(v3(-fx * 12, 0, -fz * 12)), v3(dx * 24, 0, dz * 24), v3(0, 24, 0), 0xbfeeee, 0.3);
+  }
+  fasci.geometry.dispose(); fasci.geometry = geoAloni(b);
+  // tribune: una fila affiancata ogni 92 pixel, appena oltre il bordo lontano del tetto
+  tribune.forEach((s, i) => {
+    const t = (i - 7) * 92, ox = dx * t, oz = dz * t; let k = -1;
+    for (let q = 1200; q > 0; q -= 4) if (Math.abs(ox + fx * q) < SEMI[0] && Math.abs(oz + fz * q) < SEMI[1]) { k = q; break; }
+    s.gruppo.visible = k > 0; if (k < 0) return;
+    k += 62; s.gruppo.position.set(ox + fx * k, 14, oz + fz * k); s.m.scale.x = i % 2 ? -1 : 1; s.gruppo.children.forEach((c) => { c.scale.x = i % 2 ? -1 : 1; });
+  });
+}
+function creaCitta() {
+  const n = 420, m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, -0.5, 0), M.materialeCitta(), n), t = new THREE.Matrix4(); let i = 0;
+  for (let k = 0; i < n; k++) {
+    const x = (G.caso(k, 1) - 0.5) * 7600, z = (G.caso(k, 2) - 0.5) * 7600; if (Math.abs(x) < 720 && Math.abs(z) < 660) continue;
+    const d = Math.hypot(x, z), w = 110 + G.caso(k, 3) * 190; t.makeScale(w, 1400, 110 + G.caso(k, 4) * 190); t.setPosition(x, -330 - G.caso(k, 5) * 620 + Math.min(120, d * 0.03), z); m.setMatrixAt(i++, t);
+  }
+  m.name = 'citta'; m.frustumCulled = false; scena.add(m);
+}
+
+// ---------- campione ----------
+async function cambiaCampione(id) {
+  const info = elencoCampioni.find((c) => c.id === id) || elencoCampioni[0], im = await M.immagine(`dati/campioni/${info.id}.png`);
+  const vecchio = campione, L = foglioInfo.cella, t = M.textura(im), W = im.width, H = im.height;
+  if (vecchio) { scena.remove(vecchio.s.gruppo, vecchio.ombra, vecchio.anello); sprite = sprite.filter((s) => s !== vecchio.s); vecchio.t.dispose(); }
+  const m = M.materialeSprite(t, W, H), s = creaSprite(m, L, L, info.piede), sagoma = new THREE.Mesh(s.geo, M.materialeSagoma(t, W, H, 0x7fb0ff)); sagoma.renderOrder = 8; s.gruppo.add(sagoma);
+  // ombra: lo stesso disegno girato verso la luce
+  const ombra = new THREE.Mesh(s.geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); ombra.castShadow = true;
+  ombra.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide }); ombra.rotation.y = Math.atan2(VERSO_SOLE.x, VERSO_SOLE.z); scena.add(ombra);
+  const anello = new THREE.Mesh(new THREE.RingGeometry(20, 23, 6, 1, Math.PI / 6), M.materialeLuce(BLU, 0.95)); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
+  campione = { info, t, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], anim: 'attesa', luce: 1, ultimo: -1 };
+  if (vecchio) { for (const k of ['r', 'c', 'dir']) campione[k] = vecchio[k]; campione.pos.copy(vecchio.pos); }
+  st.campione = info.id; if (render) render.shadowMap.needsUpdate = true;
+}
+function mettiCampione() {
+  const c = campione; c.via = []; c.anim = 'attesa';
+  if (pianta.bloccato(c.r, c.c)) { // cerca il primo esagono libero vicino al centro
+    const l = []; for (let r = 0; r < 16; r++) for (let q = 0; q < 16; q++) if (!pianta.bloccato(r, q)) l.push([Math.hypot(r - 8, q - 7), r, q]);
+    l.sort((a, b) => a[0] - b[0]); [, c.r, c.c] = l[0];
+  }
+  const [x, z] = G.centro(c.r, c.c); c.pos.set(x, pianta.y(c.r, c.c), z); c.luce = luceIn(c.pos); mostraPercorso(null);
+}
+function vai(r, c) {
+  const k = campione; if (k.via.length) return 'In movimento';
+  if (pianta.bloccato(r, c)) return 'Occupato da: ' + NOMI[pianta.copertura(r, c)];
+  const { costo, da } = pianta.percorsi(k.r, k.c), fine = r * 16 + c; if (!costo.has(fine)) return 'Non raggiungibile';
+  const celle = [fine]; while (da.has(celle[0])) celle.unshift(da.get(celle[0]));
+  let p = k.pos.clone(); k.via = [];
+  for (let i = 1; i < celle.length; i++) {
+    const a = [Math.floor(celle[i - 1] / 16), celle[i - 1] % 16], b = [Math.floor(celle[i] / 16), celle[i] % 16], [x, z] = G.centro(...b), q = v3(x, pianta.y(...b), z), su = pianta.livello(...b) - pianta.livello(...a), d = q.clone().sub(p); d.y = 0; d.normalize();
+    const passo = (da2, a2, t, arco, anim = 'corsa') => k.via.push({ da: da2, a: a2, t, arco, dir: [d.x, d.z], anim, r: b[0], c: b[1] });
+    if (su >= 2) { const m1 = p.clone().addScaledVector(d, 20), m2 = m1.clone().setY(q.y); passo(p, m1, 0.1, 0); passo(m1, m2, 0.34 * su, 0); passo(m2, q, 0.16, 0); }
+    else passo(p, q, 0.3 + Math.abs(su) * 0.06, su ? 10 + Math.abs(su) * 4 : 0);
+    p = q;
+  }
+  k.tp = 0; mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
+}
+let segnoPercorso;
+function mostraPercorso(celle) {
+  if (segnoPercorso) { scena.remove(segnoPercorso); segnoPercorso.geometry.dispose(); segnoPercorso = null; }
+  if (!celle || !celle.length) return;
+  segnoPercorso = new THREE.Mesh(G.contorno(pianta, [[Math.floor(celle.at(-1) / 16), celle.at(-1) % 16]], 3, 7), M.materialeLuce(0xffffff, 0.9)); segnoPercorso.renderOrder = 2; scena.add(segnoPercorso);
+}
+const raggio = new THREE.Raycaster();
+function luceIn(p) { raggio.set(v3(p.x, p.y + 26, p.z), VERSO_SOLE); raggio.far = 600; return raggio.intersectObject(arena).length ? 0 : 1; }
+function muoviCampione(dt, t) {
+  const k = campione; let anim = 'attesa';
+  if (k.via.length) {
+    k.tp += dt; let v = k.via[0];
+    while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; k.via.shift(); v = k.via[0]; }
+    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = 'corsa'; } else mostraPercorso(null);
+  }
+  // direzione dello sprite: quella del mondo, vista dalla telecamera
+  const az = vista.az, destra = k.dir[0] * Math.cos(az) - k.dir[1] * Math.sin(az), verso = k.dir[0] * Math.sin(az) + k.dir[1] * Math.cos(az);
+  const j = (Math.round(Math.atan2(destra, verso) / (Math.PI / 4) + 1e-4) + 8) % 8, lista = k.info[anim][j], i = lista[Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length], chiave = j * 100 + i;
+  if (chiave !== k.ultimo) { fotogramma(k.s, i, j, foglioInfo.colonne, 8); k.ultimo = chiave; if (st.qualita === 'alta' || k.via.length) render.shadowMap.needsUpdate = true; }
+  k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1 / cosI(); k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
+  k.luce += (luceIn(k.pos) - k.luce) * Math.min(1, dt * 10); k.m.uniforms.luce.value.setScalar(Math.pow(val.ombra + (1.06 - val.ombra) * k.luce, 1));
+}
+
+// ---------- effetti sull'immagine finale ----------
+function creaPost() {
+  const rt = (tipo = THREE.HalfFloatType, extra = {}) => new THREE.WebGLRenderTarget(4, 4, { type: tipo, depthBuffer: false, ...extra });
+  const p = { a: rt(THREE.HalfFloatType, { depthBuffer: true, samples: 4 }), m1: rt(), m2: rt(), q1: rt(), q2: rt(), o1: rt(), o2: rt() };
+  const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); tri.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
+  const V = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', mk = (f, u) => new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: 'varying vec2 vUv;' + f, uniforms: u, depthTest: false, depthWrite: false });
+  p.luci = mk('uniform sampler2D t; uniform vec2 d; void main(){ vec3 s=vec3(0.); for(int x=0;x<2;x++) for(int y=0;y<2;y++){ vec3 c=min(texture2D(t,vUv+(vec2(x,y)-.5)*d).rgb,vec3(6.)); float m=max(c.r,max(c.g,c.b)); s+=c*smoothstep(.75,1.5,m); } gl_FragColor=vec4(s*.25,1.); }', { t: { value: null }, d: { value: new THREE.Vector2() } });
+  p.sfoca = mk('uniform sampler2D t; uniform vec2 d; void main(){ vec4 c=texture2D(t,vUv)*.227; c+=(texture2D(t,vUv+d*1.385)+texture2D(t,vUv-d*1.385))*.316; c+=(texture2D(t,vUv+d*3.231)+texture2D(t,vUv-d*3.231))*.0703; gl_FragColor=c; }', { t: { value: null }, d: { value: new THREE.Vector2() } });
+  p.unisci = mk(`uniform sampler2D a,m,q,o; uniform float bag,sfo; void main(){ float y=abs(vUv.y-.5)*2.; float s=smoothstep(.55,1.05,y)*sfo; vec3 c=mix(texture2D(a,vUv).rgb,texture2D(m,vUv).rgb,min(1.,s*1.6));
+    c+=(texture2D(q,vUv).rgb*.75+texture2D(o,vUv).rgb*.9)*bag; vec2 v=vUv-.5; c*=1.-dot(v,v)*.45; gl_FragColor=vec4(c,1.); #include <colorspace_fragment>
+    }`.replace('#include', '\n#include'), { a: { value: p.a.texture }, m: { value: p.m2.texture }, q: { value: p.q2.texture }, o: { value: p.o2.texture }, bag: { value: 1 }, sfo: { value: 1 } });
+  p.mesh = new THREE.Mesh(tri, p.luci); p.mesh.frustumCulled = false; p.sc = new THREE.Scene().add(p.mesh); p.cam = new THREE.Camera();
+  p.misura = (w, h) => { p.a.setSize(w, h); for (const [k, d] of [['m', 2], ['q', 4], ['o', 12]]) for (const n of [1, 2]) p[k + n].setSize(Math.max(1, w / d | 0), Math.max(1, h / d | 0)); p.w = w; p.h = h; };
+  const giro = (materiale, da, verso, dx, dy) => { p.mesh.material = materiale; if (da) { materiale.uniforms.t.value = da.texture; materiale.uniforms.d.value.set(dx, dy); } render.setRenderTarget(verso); render.render(p.sc, p.cam); };
+  p.fai = () => {
+    render.setRenderTarget(p.a); render.render(scena, cam);
+    if (val.sfocatura > 0) { const k = Math.max(1, p.h / 1100); giro(p.sfoca, p.a, p.m1, 1.3 * k / p.m1.width, 0); giro(p.sfoca, p.m1, p.m2, 0, 1.3 * k / p.m1.height); }
+    giro(p.luci, p.a, p.q1, 2 / p.w, 2 / p.h); giro(p.sfoca, p.q1, p.q2, 1 / p.q1.width, 0); giro(p.sfoca, p.q2, p.q1, 0, 1 / p.q1.height);
+    giro(p.sfoca, p.q1, p.o1, 1 / p.o1.width, 0); giro(p.sfoca, p.o1, p.o2, 0, 1 / p.o1.height); giro(p.sfoca, p.o2, p.o1, 2 / p.o1.width, 0); giro(p.sfoca, p.o1, p.o2, 0, 2 / p.o1.height);
+    giro(p.sfoca, p.q1, p.q2, 1.5 / p.q1.width, 0);
+    p.unisci.uniforms.bag.value = val.bagliore; p.unisci.uniforms.sfo.value = val.sfocatura; giro(p.unisci, null, null);
+  };
+  return p;
+}
+
+// ---------- telecamera ----------
+const largo = () => innerWidth, altoF = () => innerHeight;
+function zoomIniziale() { return Math.max(0.55, Math.min(1.6, Math.min(largo() / 620, altoF() / 520))); }
+function misura() {
+  const px = Math.min(devicePixelRatio || 1, st.qualita === 'alta' ? 2 : 1.25); render.setPixelRatio(px); render.setSize(largo(), altoF(), false);
+  cam.aspect = largo() / altoF(); cam.updateProjectionMatrix(); post.misura(Math.round(largo() * px), Math.round(altoF() * px));
+}
+function mettiCam() {
+  const i = val.inclina * Math.PI / 180, d = altoF() / (2 * Math.tan(10 * Math.PI / 180) * vista.zoom), o = Math.cos(i) * d;
+  cam.near = Math.max(50, d - 1800); cam.far = d + 6500; cam.updateProjectionMatrix();
+  cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z);
+}
+const LIM = 560;
+function sposta(dx, dy) { // trascinamento in pixel dello schermo
+  const z = vista.zoom, a = vista.az, sx = -dx / z, sy = -dy / z / Math.sin(val.inclina * Math.PI / 180);
+  vista.xA = THREE.MathUtils.clamp(vista.xA + Math.cos(a) * sx + Math.sin(a) * sy, -LIM, LIM); vista.zA = THREE.MathUtils.clamp(vista.zA - Math.sin(a) * sx + Math.cos(a) * sy, -LIM, LIM);
+}
+function gira(k) { vista.azA += k * Math.PI / 3; vista.girando = 1; }
+function ingrandisci(f) { vista.zoomA = THREE.MathUtils.clamp(vista.zoomA * f, 0.3, 5); }
+function proietta(x, y, z) { const p = v3(x, y, z).project(cam); return [(p.x + 1) / 2 * largo(), (1 - p.y) / 2 * altoF()]; }
+
+// ---------- ciclo ----------
+let prima = 0, fermo = false, contaDiretta = 0, lento = { n: 0, t: 0 }, festa = 0;
+function ciclo(ms) { if (fermo) return; requestAnimationFrame(ciclo); const dt = Math.min(0.1, (ms - prima) / 1000 || 0.016); velocita(ms - prima); prima = ms; if (!document.hidden) disegna(ms / 1000, dt); }
+function velocita(ms) { // se il dispositivo non ce la fa, passa da solo alla qualità bassa (una volta)
+  if (st.scelta || st.qualita === 'bassa' || document.hidden || ms > 1000) return; lento.n++; lento.t += ms;
+  if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; applica(); misura(); avviso('Passato alla qualità bassa: più fluida su questo dispositivo'); } lento = { n: 0, t: 0 }; }
+}
+function disegna(t, dt = 0.016) {
+  uni.uTempo.value = t; const k = 1 - Math.exp(-dt * 9);
+  if (vista.girando) { // le tribune svaniscono, si gira, ricompaiono dal lato giusto
+    const d = vista.azA - vista.az; vista.az += Math.abs(d) < 0.004 ? d : d * k; const resta = Math.abs(vista.azA - vista.az);
+    uni.uVelo.value = 0; tribune.forEach((s) => { s.gruppo.visible = false; }); riflettori.forEach((o) => { o.s.gruppo.visible = false; }); fasci.visible = false;
+    if (resta < 0.05) { vista.girando = 0; vista.az = vista.azA; orienta(); fasci.visible = true; }
+  } else uni.uVelo.value = Math.min(1, uni.uVelo.value + dt * 3);
+  vista.zoom += (vista.zoomA - vista.zoom) * k; vista.x += (vista.xA - vista.x) * Math.min(1, k * 2); vista.z += (vista.zA - vista.z) * Math.min(1, k * 2);
+  muoviCampione(dt, t);
+  const bx = Math.sin(vista.az), bz = Math.cos(vista.az), sy = 1 / cosI();
+  for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s === campione.s) m.position.z = s.avanti; s.m.position.z = s.avanti; }
+  const fr = Math.floor(t / 0.15);
+  for (const n of nodi) {
+    const sopra = campione.r === n.r && campione.c === n.c && !campione.via.length, meta = sopra ? campione.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
+    n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, (fr + n.i * 2) % 7, 0, 7, 1);
+  }
+  const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
+  uni.uInsegna.value = Math.sin(t * 1.7) > 0.992 || G.caso(Math.floor(t * 14)) > 0.985 ? 0.45 : 1;
+  festa = Math.max(0, festa - dt); uni.uFesta.value = Math.min(1, festa * 1.5);
+  // schermi: 6 secondi di logo, 6 di diretta, con una tendina a scatti
+  const f = t % 12, m = f < 6 ? (f < 0.5 && t > 6 ? 1 - f * 2 : 0) : Math.min(1, (f - 6) * 2); uni.uMix.value = Math.floor(m * 8) / 8;
+  if (Math.floor(t * 8) !== contaDiretta) { contaDiretta = Math.floor(t * 8); if (m < 1) disegnaLogo(t); if (m > 0 && contaDiretta % 2 === 0) diretta(t); }
+  mettiCam();
+  if (st.qualita === 'alta') post.fai(); else { render.setRenderTarget(null); render.render(scena, cam); }
+}
+function diretta(t) { // la telecamera del drone riprende il campione
+  const c = campione.pos, a = vista.az + Math.sin(t * 0.25) * 0.5, d = 300, i = 0.45, nascondi = [];
+  camDiretta.position.set(c.x + Math.sin(a) * d * Math.cos(i), c.y + 44 + Math.sin(i) * d, c.z + Math.cos(a) * d * Math.cos(i)); camDiretta.lookAt(c.x, c.y + 44, c.z);
+  gruppo.traverse((o) => { if (o.name === 'schermo') { o.visible = false; nascondi.push(o); } }); drone.gruppo.visible = false;
+  render.setRenderTarget(rtDiretta); render.render(scena, camDiretta); render.setRenderTarget(null); nascondi.forEach((o) => { o.visible = true; }); drone.gruppo.visible = true;
+}
+
+// ---------- interfaccia ----------
+const NOMI = { cassa: 'cassa', muretto: 'muretto blindato', distributore: 'distributore', vetrata: 'vetrata olografica', maxischermo: 'maxischermo', scala: 'scala', nodus: 'Nodus Resonans', zona: 'zona', schieramento: 'schieramento' };
+const TERRENI = { 'pista-led': 'pista LED', tetto: 'tetto', palco: 'palco', pedana: 'pedana', passerella: 'passerella', 'tetto-insegna': "tetto dell'insegna" };
+let tAvviso; function avviso(s) { $('avviso').textContent = s; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => $('avviso').classList.remove('su'), 3200); }
+function applica() {
+  uni.uFattori.value = [1, +val.l1, +val.l2, +val.l3, 1, +val.coperchio]; uni.uLed.value = val.led;
+  // calibrazione: un pavimento di livello 0 in piena luce ha esattamente il colore del disegno
+  ambiente.intensity = Math.PI * val.ombra; ambiente.color.set(0xeef2ff); sole.intensity = Math.PI * (1.03 - val.ombra) / VERSO_SOLE.y;
+  const alta = st.qualita === 'alta', mis = alta ? 2048 : 1024; if (sole.shadow.mapSize.x !== mis) { sole.shadow.mapSize.set(mis, mis); if (sole.shadow.map) { sole.shadow.map.dispose(); sole.shadow.map = null; } }
+  luciPunto.forEach((l) => { l.visible = alta; }); if (mat.struttura) mat.struttura.uniforms.luce.value.setScalar(0.95);
+  render.shadowMap.needsUpdate = true; orienta(); $('qualita').value = st.qualita; salva();
+}
+function interfaccia() {
+  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" aria-label="${c.nome}, ${c.ruolo}"><i style="background-image:url(dati/campioni/${c.id}.png)"></i></button>`).join('');
+  const segna = () => { document.querySelectorAll('#campioni button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.campione)); $('chi').textContent = `${campione.info.nome}, ${campione.info.ruolo}`; };
+  $('campioni').onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; await cambiaCampione(b.dataset.id); mettiCampione(); segna(); salva(); }; segna();
+  $('sx').onclick = () => gira(1); $('dx').onclick = () => gira(-1); $('piu').onclick = () => ingrandisci(1.3); $('meno').onclick = () => ingrandisci(1 / 1.3);
+  $('zoom').onclick = () => { const l = [1, 2, 3]; vista.zoomA = l.find((v) => v > vista.zoomA + 0.02) || 1; };
+  $('centra').onclick = () => { vista.xA = campione.pos.x; vista.zA = campione.pos.z; };
+  $('apri').onclick = () => { const a = $('pannello').classList.toggle('aperto'); $('apri').setAttribute('aria-expanded', a); };
+  $('chiudi').onclick = () => { $('pannello').classList.remove('aperto'); $('apri').setAttribute('aria-expanded', false); };
+  $('voci').innerHTML = VOCI.map(([k, n, a, b, s]) => `<label for="v-${k}"><span>${n}</span><output id="o-${k}"></output><input id="v-${k}" type="range" min="${a}" max="${b}" step="${s}"></label>`).join('');
+  const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = String(val[k]).replace('.', ','); });
+  $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
+  $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso('Valori di partenza rimessi'); };
+  $('copia').onclick = async () => { const s = 'Studio Zenit, valori scelti: ' + VOCI.map(([k, n]) => `${n} ${String(val[k]).replace('.', ',')}`).join('; '); try { await navigator.clipboard.writeText(s); avviso('Valori copiati: incollali nella chat'); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
+  $('stato').onchange = (e) => { st.stato = e.target.value; monta(pianta.mappa); };
+  $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
+  $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = `Arena casuale, seme ${st.seme}`; };
+  $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = 'Prima serata (tutorial)'; };
+  const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
+
+  const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0;
+  tela.onpointerdown = (e) => { tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 1) mosso = 0; pizzico = 0; };
+  tela.onpointermove = (e) => {
+    const p = dita.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; dita.set(e.pointerId, [e.clientX, e.clientY]); mosso += Math.hypot(dx, dy);
+    if (dita.size === 1) { if (mosso > 8) sposta(dx, dy); } else { const [a, b] = [...dita.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pizzico) { ingrandisci(d / pizzico); vista.zoom = vista.zoomA; } pizzico = d; mosso = 99; sposta(dx / 2, dy / 2); }
+  };
+  const su = (e) => { if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
+  tela.addEventListener('wheel', (e) => { e.preventDefault(); ingrandisci(Math.exp(-e.deltaY * 0.0014)); }, { passive: false });
+  addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), ArrowLeft: () => sposta(60, 0), ArrowRight: () => sposta(-60, 0), ArrowUp: () => sposta(0, 60), ArrowDown: () => sposta(0, -60) }[e.key]; if (k) { k(); e.preventDefault(); } });
+  setInterval(() => { $('zoom').textContent = vista.zoom.toFixed(1).replace('.', ',') + '×'; }, 200);
+}
+function cellaIn(x, y) {
+  raggio.setFromCamera(new THREE.Vector2(x / largo() * 2 - 1, 1 - y / altoF() * 2), cam); raggio.far = Infinity;
+  const h = raggio.intersectObject(arena)[0], k = h ? arena.geometry.celle[h.faceIndex] : -1; return k >= 0 ? [Math.floor(k / 16), k % 16] : null;
+}
+function tocca(x, y) {
+  const p = cellaIn(x, y); if (!p) return; const [r, c] = p, t = pianta.tipi(r, c).map((k) => NOMI[k]);
+  avviso(`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}. ${vai(r, c)}`);
+}
+
+avvia().catch((e) => { console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });

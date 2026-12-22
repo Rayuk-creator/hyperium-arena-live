@@ -3,7 +3,7 @@
 Frase da incollare in una nuova chat per riprendere il lavoro:
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans e Decorazioni) e docs/arene/prompt-pixellab.md (Famiglie 3–8). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans, Decorazioni e Prova nel motore) e docs/arene/prompt-pixellab.md (Famiglie 3–8). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
 
 Dove siamo (22 dicembre 2026):
 - Gli 8 campioni del lancio sono tutti pronti (schede, sprite, animazioni): Okoro Varr, Varek Sund, Reel-9, Vesna Thale, Nerine Valk, Ilka Moor, Thessa Mord, Ren Kasuda. La guerriera rossa (Occhio Cremisi) è in riserva.
@@ -16,7 +16,9 @@ Dove siamo (22 dicembre 2026):
 - Drone-telecamera (oggetto 32 × 32, una direzione, prompt 8a): finito e approvato, senza animazione, in assets/arene/studio-zenit/decorazioni/drone-telecamera/.
 - Riflettore (oggetto 64 × 64, una direzione, prompt 8b): finito, rifinito e approvato, in assets/arene/studio-zenit/decorazioni/riflettore/. Sta fuori dagli esagoni, solo sui bordi lontani dalla telecamera, specchiato a destra.
 - Tribune olografiche (96 × 96, prompt 8c): finite e approvate, in assets/arene/studio-zenit/decorazioni/tribune/ (struttura e tre file di pubblico in PNG separati; il pubblico prende il colore della squadra che segna).
-- La grafica dello Studio Zenit è completa. Prossimo passo proposto: prima prova nel motore (Three.js nel browser), con «Prima serata» montata in 3D con le texture vere, telecamera a 3/4 con rotazione di 60° e zoom, e un campione sopra per controllare misure e luci.
+- La grafica dello Studio Zenit è completa.
+- Prima prova nel motore: fatta (index.html, src/motore/, dati/ generati da tools/motore/prepara_dati.py; Three.js in lib/three/). «Prima serata» in 3D con texture vere, telecamera a 3/4 con rotazione di 60° e zoom, 8 campioni a scelta che si muovono sugli esagoni, pannello «Regola» per luci e luminosità. Pagina pubblicata: https://claude.ai/artifact/2ZQgeWZ5tEPJeG575YhoHX (per aggiornarla: ripubblicare gli stessi file sullo stesso indirizzo)
+- Da decidere (STATO.md, «Prova nel motore»): valori di luci e livelli, altezza delle coperture rispetto ai campioni (74–78 pixel), leggibilità della scritta ZENIT, retro del distributore.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -26,5 +28,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Cominciamo la prima prova nel motore dello Studio Zenit.
+Continuiamo dalla prova nel motore dello Studio Zenit.
 ```

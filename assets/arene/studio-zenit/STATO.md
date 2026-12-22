@@ -481,3 +481,28 @@ In tutte e due il pubblico era un intreccio di puntini ciano: da vicino sembrava
 - Quando una squadra segna, per un attimo il pubblico prende il suo colore (blu `#2f7bff` o rosso `#ff4a4a`).
 
 Anteprima (la trasparenza è solo una prova): [`decorazioni/tribune/anteprima.png`](decorazioni/tribune/anteprima.png).
+
+## Prova nel motore
+
+### Prima prova (22 dicembre 2026, da valutare insieme)
+
+Pagina: `index.html` nella radice del repository (Three.js 0.188, copiato in `lib/three/`). Per provarla in locale serve un piccolo server: `python3 -m http.server` nella radice, poi `http://localhost:8000`.
+
+| File | Cosa fa |
+|---|---|
+| `tools/motore/prepara_dati.py` | Impacchetta texture, Nodus e campioni in `dati/`. **Va rilanciato dopo ogni modifica agli asset** |
+| `src/motore/geometria.js` | Dalla pianta JSON ai prismi, coperture, scale, insegne, contorni; percorsi e costi di movimento |
+| `src/motore/materiali.js` | Pixel nitidi a ogni zoom, LED, vetrate, schermi, pubblico, città |
+| `src/motore/prova.js` | Luci, telecamera, campione, effetti, pannello «Regola» |
+
+Regole di questo file già applicate: fattori di luminosità per livello senza toccare i LED ciano, varianti «di rado» con peso basso, lati del palco con una sola riga LED, niente botola sotto il Nodus, insegne in 3 direzioni alternate, maxischermi con logo e diretta sulla maschera `#10172a`, trasparenza delle vetrate dalla luminosità, riflettori e tribune solo sui bordi lontani e specchiati, pubblico con il colore della squadra, Nodus che sale sopra il campione, ovest specchiati e frame da saltare dei campioni (attesa e corsa).
+
+Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia, quelli singoli est-ovest; vetrina del distributore verso il centro dell'arena; un anello di tetto non giocabile intorno alla griglia per i riflettori; sagoma azzurra del campione dietro gli ostacoli; telecamera inclinata di 40°; città notturna sotto il tetto.
+
+**Controlli fatti** (browser senza scheda grafica): distanze dallo schieramento uguali alla tabella di `docs/arene/studio-zenit.md` (zone 7/7, Nodus 9/17 e 6/8), 36 tra coperture e maxischermi, 6 viste, scala 1→3 percorsa, coperture intatte, danneggiate e macerie, 41 arene casuali montate senza errori, pagina a misura di telefono. Luminosità media sullo schermo senza effetti: pista 68, pedana 76, passerella 91 su 255. **Non misurata:** la fluidità sui dispositivi veri.
+
+**Osservazioni da decidere:**
+
+1. I campioni sono alti 74–78 pixel, non 50–60 come previsto nelle misure delle coperture: cassa e muretto (32) arrivano sotto la metà.
+2. La scritta ZENIT si legge male: le facce degli esagoni sono sempre girate di almeno 30° e le lettere, larghe 18 e alte 11, inclinate sembrano «NWZHT».
+3. Il distributore visto da dietro è un blocco scuro anonimo (metallo dei lati).
