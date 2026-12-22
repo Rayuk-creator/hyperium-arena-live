@@ -1,7 +1,9 @@
 // Texture e materiali: pixel nitidi a qualunque zoom, luci, ologrammi, schermi.
 import * as THREE from 'three';
 
-export const immagine = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Immagine non caricata: ' + url)); i.src = url; });
+// Nella versione in un solo file i dati sono già dentro la pagina (globalThis.DATI)
+export const dato = (url) => globalThis.DATI?.[url] ?? url;
+export const immagine = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Immagine non caricata: ' + url)); i.src = dato(url); });
 export function pixel(img, x = 0, y = 0, w = img.width, h = img.height) {
   const t = document.createElement('canvas'); t.width = w; t.height = h;
   const g = t.getContext('2d', { willReadFrequently: true }); g.drawImage(img, -x, -y); return g.getImageData(0, 0, w, h);

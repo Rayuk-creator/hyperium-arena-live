@@ -18,7 +18,8 @@ Dove siamo (22 dicembre 2026):
 - Tribune olografiche (96 × 96, prompt 8c): finite e approvate, in assets/arene/studio-zenit/decorazioni/tribune/ (struttura e tre file di pubblico in PNG separati; il pubblico prende il colore della squadra che segna).
 - La grafica dello Studio Zenit è completa.
 - Prima prova nel motore: fatta (index.html, src/motore/, dati/ generati da tools/motore/prepara_dati.py; Three.js in lib/three/). «Prima serata» in 3D con texture vere, telecamera a 3/4 con rotazione di 60° e zoom, 8 campioni a scelta che si muovono sugli esagoni, pannello «Regola» per luci e luminosità. Pagina pubblicata: https://claude.ai/artifact/2ZQgeWZ5tEPJeG575YhoHX (per aggiornarla: ripubblicare gli stessi file sullo stesso indirizzo)
-- Da decidere (STATO.md, «Prova nel motore»): valori di luci e livelli, altezza delle coperture rispetto ai campioni (74–78 pixel), leggibilità della scritta ZENIT, retro del distributore.
+- Decisi e applicati dopo la prova: muretto 64 × 20 × 40, distributore 40 × 24 × 60 con vetrina sui due lati, ZENIT a lettere strette. Da PC: mouse, tastiera e file unico (tools/motore/file_unico.py).
+- Da scegliere: valori di luci e livelli (pannello «Regola», «Copia i valori») e fluidità sui dispositivi veri.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 

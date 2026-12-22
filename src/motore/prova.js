@@ -26,7 +26,7 @@ const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 // ---------- avvio ----------
 async function avvia() {
   const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 19 * 100) + '%'; return v; }); })();
-  const img = (u) => passo(M.immagine(u)), json = (u) => passo(fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
+  const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
   const [mappa, tj, cj, ti, no, rif, dr, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'),
     img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'),
@@ -347,7 +347,7 @@ function disegna(t, dt = 0.016) {
   // schermi: 6 secondi di logo, 6 di diretta, con una tendina a scatti
   const f = t % 12, m = f < 6 ? (f < 0.5 && t > 6 ? 1 - f * 2 : 0) : Math.min(1, (f - 6) * 2); uni.uMix.value = Math.floor(m * 8) / 8;
   if (Math.floor(t * 8) !== contaDiretta) { contaDiretta = Math.floor(t * 8); if (m < 1) disegnaLogo(t); if (m > 0 && contaDiretta % 2 === 0) diretta(t); }
-  mettiCam();
+  mettiCam(); comandiPC(dt);
   if (st.qualita === 'alta') post.fai(); else { render.setRenderTarget(null); render.render(scena, cam); }
 }
 function diretta(t) { // la telecamera del drone riprende il campione
@@ -370,14 +370,17 @@ function applica() {
   render.shadowMap.needsUpdate = true; orienta(); $('qualita').value = st.qualita; salva();
 }
 function interfaccia() {
-  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" aria-label="${c.nome}, ${c.ruolo}"><i style="background-image:url(dati/campioni/${c.id}.png)"></i></button>`).join('');
+  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${c.ruolo}" aria-label="${c.nome}, ${c.ruolo}"><i style="background-image:url(${M.dato(`dati/campioni/${c.id}.png`)})"></i></button>`).join('');
   const segna = () => { document.querySelectorAll('#campioni button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.campione)); $('chi').textContent = `${campione.info.nome}, ${campione.info.ruolo}`; };
-  $('campioni').onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; await cambiaCampione(b.dataset.id); mettiCampione(); segna(); salva(); }; segna();
+  const scegli = async (id) => { await cambiaCampione(id); mettiCampione(); segna(); salva(); };
+  $('campioni').onclick = (e) => { const b = e.target.closest('button'); if (b) scegli(b.dataset.id); }; segna();
+  const altro = (k) => { const n = elencoCampioni.length, i = elencoCampioni.findIndex((c) => c.id === st.campione); scegli(elencoCampioni[(i + k + n) % n].id); };
   $('sx').onclick = () => gira(1); $('dx').onclick = () => gira(-1); $('piu').onclick = () => ingrandisci(1.3); $('meno').onclick = () => ingrandisci(1 / 1.3);
   $('zoom').onclick = () => { const l = [1, 2, 3]; vista.zoomA = l.find((v) => v > vista.zoomA + 0.02) || 1; };
   $('centra').onclick = () => { vista.xA = campione.pos.x; vista.zA = campione.pos.z; };
-  $('apri').onclick = () => { const a = $('pannello').classList.toggle('aperto'); $('apri').setAttribute('aria-expanded', a); };
-  $('chiudi').onclick = () => { $('pannello').classList.remove('aperto'); $('apri').setAttribute('aria-expanded', false); };
+  const pannello = (a = !$('pannello').classList.contains('aperto')) => { $('pannello').classList.toggle('aperto', a); $('apri').setAttribute('aria-expanded', a); };
+  $('apri').onclick = () => pannello();
+  $('chiudi').onclick = () => pannello(false);
   $('voci').innerHTML = VOCI.map(([k, n, a, b, s]) => `<label for="v-${k}"><span>${n}</span><output id="o-${k}"></output><input id="v-${k}" type="range" min="${a}" max="${b}" step="${s}"></label>`).join('');
   const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = String(val[k]).replace('.', ','); });
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
@@ -389,24 +392,51 @@ function interfaccia() {
   $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = 'Prima serata (tutorial)'; };
   const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
 
-  const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0;
-  tela.onpointerdown = (e) => { tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 1) mosso = 0; pizzico = 0; };
+  const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0, destro = null;
+  tela.oncontextmenu = (e) => e.preventDefault();
+  tela.onpointerleave = () => { mouse.su = false; };
+  tela.onpointerdown = (e) => { mouse.su = false; if (e.pointerType === 'mouse' && e.button === 2) { destro = e.clientX; tela.setPointerCapture(e.pointerId); return; } if (e.button > 1) return; tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 1) mosso = 0; pizzico = 0; };
   tela.onpointermove = (e) => {
+    if (destro !== null) { if (Math.abs(e.clientX - destro) > 90) { gira(e.clientX > destro ? -1 : 1); destro = e.clientX; } return; } // tasto destro: trascina per girare a scatti
+    if (e.pointerType === 'mouse' && !dita.size) { mouse.su = true; mouse.x = e.clientX; mouse.y = e.clientY; mouse.nuovo = true; }
     const p = dita.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; dita.set(e.pointerId, [e.clientX, e.clientY]); mosso += Math.hypot(dx, dy);
     if (dita.size === 1) { if (mosso > 8) sposta(dx, dy); } else { const [a, b] = [...dita.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pizzico) { ingrandisci(d / pizzico); vista.zoom = vista.zoomA; } pizzico = d; mosso = 99; sposta(dx / 2, dy / 2); }
   };
-  const su = (e) => { if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
-  tela.addEventListener('wheel', (e) => { e.preventDefault(); ingrandisci(Math.exp(-e.deltaY * 0.0014)); }, { passive: false });
-  addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), ArrowLeft: () => sposta(60, 0), ArrowRight: () => sposta(-60, 0), ArrowUp: () => sposta(0, 60), ArrowDown: () => sposta(0, -60) }[e.key]; if (k) { k(); e.preventDefault(); } });
+  const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
+  tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
+  const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
+    c: () => $('centra').click(), r: () => pannello(), n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase();
+    if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
+    if (/^(arrow(left|right|up|down)|[wasd])$/.test(k)) { premuti.add(k); e.preventDefault(); } else if (TASTI[k] && !e.repeat) { TASTI[k](); e.preventDefault(); }
+  });
+  addEventListener('keyup', (e) => premuti.delete(e.key.toLowerCase())); addEventListener('blur', () => premuti.clear());
+  if (document.fullscreenEnabled) $('intero').onclick = schermoIntero; else $('intero').hidden = true;
   setInterval(() => { $('zoom').textContent = vista.zoom.toFixed(1).replace('.', ',') + '×'; }, 200);
+}
+// ---------- mouse e tastiera (PC) ----------
+const mouse = { su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
+function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso('Schermo intero non permesso qui')); }
+const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => NOMI[k]); return `Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
+function comandiPC(dt) {
+  const t = (...l) => l.some((k) => premuti.has(k)) ? 1 : 0, dx = t('a', 'arrowleft') - t('d', 'arrowright'), dy = t('w', 'arrowup') - t('s', 'arrowdown'); if (dx || dy) { sposta(dx * 620 * dt, dy * 620 * dt); mouse.nuovo = true; }
+  if (mouse.su && !mouse.nuovo && !campione.via.length && mouse.fermo) return; // niente da ricalcolare
+  const p = mouse.su ? cellaIn(mouse.x, mouse.y) : null, k = p ? p[0] * 16 + p[1] : -1, da = campione.r * 16 + campione.c, chiave = `${k}/${da}/${campione.via.length > 0}/${pianta.seme}/${pianta.stato}`;
+  mouse.fermo = Math.abs(vista.zoomA - vista.zoom) + Math.abs(vista.xA - vista.x) + Math.abs(vista.zA - vista.z) < 0.01 && !vista.girando; mouse.nuovo = false;
+  if (chiave === mouse.chiave) return; mouse.chiave = chiave;
+  if (segnoMouse) { scena.remove(segnoMouse); segnoMouse.geometry.dispose(); segnoMouse.material.dispose(); segnoMouse = null; }
+  if (!p) { $('sotto').textContent = ''; return; }
+  const costo = pianta.bloccato(...p) ? undefined : pianta.percorsi(campione.r, campione.c).costo.get(k);
+  segnoMouse = new THREE.Mesh(G.contorno(pianta, [p], 2, 5), M.materialeLuce(costo === undefined ? 0x8494ad : 0xffffff, 0.75)); segnoMouse.renderOrder = 2; scena.add(segnoMouse);
+  $('sotto').textContent = descrivi(...p) + (costo === undefined ? '. Non raggiungibile' : costo ? `. Costo ${costo}` : '');
 }
 function cellaIn(x, y) {
   raggio.setFromCamera(new THREE.Vector2(x / largo() * 2 - 1, 1 - y / altoF() * 2), cam); raggio.far = Infinity;
   const h = raggio.intersectObject(arena)[0], k = h ? arena.geometry.celle[h.faceIndex] : -1; return k >= 0 ? [Math.floor(k / 16), k % 16] : null;
 }
 function tocca(x, y) {
-  const p = cellaIn(x, y); if (!p) return; const [r, c] = p, t = pianta.tipi(r, c).map((k) => NOMI[k]);
-  avviso(`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}. ${vai(r, c)}`);
+  const p = cellaIn(x, y); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
 }
 
 avvia().catch((e) => { console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });

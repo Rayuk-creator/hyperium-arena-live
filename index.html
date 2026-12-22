@@ -26,6 +26,8 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 .hud{visibility:hidden}.pronto .hud{visibility:visible}
 #alto{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 #alto>*{pointer-events:auto}#alto p{margin:0;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none;font-size:14px;color:var(--tenue)}#alto b{display:block;font-size:18px;color:var(--ink)}
+#destra{display:flex;gap:8px;flex:none}#sotto{color:var(--ink)}.pulito .hud{visibility:hidden}
+#tasti{display:none;grid-template-columns:auto 1fr;gap:4px 12px;margin:18px 0 0;font-size:14px}#tasti dt{color:var(--ciano)}#tasti dd{margin:0}@media(hover:hover) and (pointer:fine){#tasti{display:grid}}@media(hover:none),(max-width:700px){#intero{display:none}}
 #avviso{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--piano);border:1px solid var(--riga);border-radius:6px;padding:8px 14px;font-size:14px;max-width:min(520px,calc(100vw - 24px));width:max-content;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}#avviso.su{opacity:1}
 #basso{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none}#basso>*{pointer-events:auto}
 #campioni{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -35,7 +37,7 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 #vista{display:flex;gap:6px}#vista button{background:#1d2743e6;font-size:20px;padding:0 10px}#zoom{font-size:15px!important;min-width:58px}#centra{font-size:15px!important}
 @media(max-width:560px){#basso{flex-direction:column-reverse}#vista{justify-content:center}}
 </style>
-<div id="alto" class="hud"><p><b>Studio Zenit</b><span id="quale">Prima serata (tutorial)</span><br><span id="chi"></span></p><button id="apri" aria-expanded="false" aria-controls="pannello">Regola</button></div>
+<div id="alto" class="hud"><p><b>Studio Zenit</b><span id="quale">Prima serata (tutorial)</span><br><span id="chi"></span><br><span id="sotto"></span></p><span id="destra"><button id="intero" title="Schermo intero (F)">Schermo intero</button><button id="apri" title="Regolazioni (R)" aria-expanded="false" aria-controls="pannello">Regola</button></span></div>
 <div id="avviso" class="hud" role="status"></div>
 <div id="basso" class="hud"><div id="campioni" role="group" aria-label="Campione"></div>
 <div id="vista"><button id="sx" aria-label="Gira la vista a sinistra di 60 gradi">⟲</button><button id="dx" aria-label="Gira la vista a destra di 60 gradi">⟳</button><button id="meno" aria-label="Rimpicciolisci">−</button><button id="zoom" aria-label="Zoom: passa a 1, 2 o 3 volte">1×</button><button id="piu" aria-label="Ingrandisci">+</button><button id="centra">Centra</button></div></div>
@@ -52,6 +54,7 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 <div class="campo"><label for="stato">Coperture</label><select id="stato"><option value="intatte">Intatte</option><option value="danneggiate">Danneggiate</option><option value="macerie">Macerie</option></select></div>
 <div class="campo"><label for="qualita">Qualità</label><select id="qualita"><option value="alta">Alta</option><option value="bassa">Bassa</option></select></div>
 <div class="due"><button id="serata">Prima serata</button><button id="caso">Arena casuale</button><button id="festaA">Segna la squadra blu</button><button id="festaB">Segna la squadra rossa</button></div>
+<dl id="tasti"><dt>Clic</dt><dd>muove il campione</dd><dt>Trascina</dt><dd>sposta la vista (anche WASD o frecce)</dd><dt>Tasto destro</dt><dd>trascina per girare di 60° (anche Q ed E)</dd><dt>Rotella</dt><dd>zoom verso il puntatore (anche + e −)</dd><dt>1, 2, 3</dt><dd>zoom a pixel interi</dd><dt>N, B</dt><dd>campione dopo, prima</dd><dt>C</dt><dd>centra sul campione</dd><dt>R</dt><dd>apre e chiude questo pannello</dd><dt>H</dt><dd>nasconde i pulsanti</dd><dt>F</dt><dd>schermo intero</dd></dl>
 </aside>
 <script src="src/arene/generatore.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>

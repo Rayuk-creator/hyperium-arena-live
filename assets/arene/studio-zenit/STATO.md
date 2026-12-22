@@ -261,7 +261,7 @@ Salvati in `coperture/muretto/` come `muretto-RIGA-COLONNA.png` (64 × 40):
 | `muretto-4-2.png` | Quattro piastre, led | 102 | 7 |
 | `muretto-2-3.png` | Tre piastre, quella a destra divisa in due, led | 100 | 1 |
 
-Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (sopra 64 × 40, sotto 56 × 35 come nel motore). Rimpicciolendo a «pixel più vicino» le file di rivetti perdono qualche pixel: nel motore provare anche il filtro a media. Davanti e dietro dello stesso muretto: due varianti diverse, oppure la stessa specchiata.
+Anteprima: [`coperture/muretto/anteprima.png`](coperture/muretto/anteprima.png) (sopra 64 × 40 come nel motore, sotto 56 × 35 come nella prima proposta). Rimpicciolendo a «pixel più vicino» le file di rivetti perdono qualche pixel: nel motore provare anche il filtro a media. Davanti e dietro dello stesso muretto: due varianti diverse, oppure la stessa specchiata.
 
 ### Muretto, davanti danneggiato (21 dicembre 2026, approvato: 4, ricostruiti)
 
@@ -378,7 +378,7 @@ Prompt 6a, primo tentativo. Uscita 80 × 192, 4 celle 40 × 96; foglio in `inseg
 | 1-1 | Scartata: traverse in parte trasparenti |
 | 2-2 | Scartata: cornice spezzata e trasparente |
 
-**Rifinitura** con `tools/arene/rifinisci_insegna.py`: tolta la colonna centrale (da 37 a 36, così le lettere sono centrate), lettere 18 × 11 disegnate dallo script nei 5 riquadri. Nessun pixel di cornice inventato.
+**Rifinitura** con `tools/arene/rifinisci_insegna.py`: tolta la colonna centrale (da 37 a 36, così le lettere sono centrate), lettere disegnate dallo script nei 5 riquadri (prima 18 × 11, dal 22 dicembre 2026 8 × 11 dopo la prova nel motore). Nessun pixel di cornice inventato.
 
 **Regola per il motore:** faccia **36 × 93** a grandezza vera (non 96: PixelLab ha lasciato un margine), appesa a 1 pixel dal bordo alto della parete. Il colore `#3ee0d0` c'è solo nelle lettere ed è la maschera per accensione, sfarfallio e bagliore. Basta una faccia: le 3 scritte di un'insegna sono uguali.
 
@@ -501,8 +501,12 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 **Controlli fatti** (browser senza scheda grafica): distanze dallo schieramento uguali alla tabella di `docs/arene/studio-zenit.md` (zone 7/7, Nodus 9/17 e 6/8), 36 tra coperture e maxischermi, 6 viste, scala 1→3 percorsa, coperture intatte, danneggiate e macerie, 41 arene casuali montate senza errori, pagina a misura di telefono. Luminosità media sullo schermo senza effetti: pista 68, pedana 76, passerella 91 su 255. **Non misurata:** la fluidità sui dispositivi veri.
 
-**Osservazioni da decidere:**
+**Osservazioni della prima prova, decise il 22 dicembre 2026 (approvate e applicate):**
 
-1. I campioni sono alti 74–78 pixel, non 50–60 come previsto nelle misure delle coperture: cassa e muretto (32) arrivano sotto la metà.
-2. La scritta ZENIT si legge male: le facce degli esagoni sono sempre girate di almeno 30° e le lettere, larghe 18 e alte 11, inclinate sembrano «NWZHT».
-3. Il distributore visto da dietro è un blocco scuro anonimo (metallo dei lati).
+1. I campioni sono alti 74–78 pixel, non 50–60 come previsto: muretto e distributore passano a grandezza vera, **64 × 20 × 40** e **40 × 24 × 60**, senza più rimpicciolire le texture. La cassa resta 36 × 36 × 32.
+2. La scritta ZENIT a lettere larghe (18 × 11) sembrava «NWZHT», perché le facce si vedono sempre girate di almeno 30°: ora le lettere sono **8 × 11**, stessa cornice e stesso colore maschera.
+3. Il distributore da dietro era un blocco scuro: ora ha la **vetrina su tutti e due i lati**.
+
+**Da PC:** mouse (clic muove, trascina sposta, tasto destro gira, rotella zoom verso il puntatore, esagono evidenziato con dati e costo) e tastiera (elenco nel pannello «Regola»). `python3 tools/motore/file_unico.py USCITA.html` fa la prova in un solo file, che si apre con un doppio clic senza internet; non si salva nel repository, si rigenera.
+
+**Ancora da scegliere:** i valori definitivi di luci e livelli (pannello «Regola», «Copia i valori») e la fluidità sui dispositivi veri.

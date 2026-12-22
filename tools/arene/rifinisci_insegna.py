@@ -5,7 +5,7 @@ Uso: python3 tools/arene/rifinisci_insegna.py FOGLIO.png PREFISSO_USCITA RIGA-CO
 Il foglio del 22 dicembre 2026 ha celle 40 × 96. Per ogni cella:
 1. si ritaglia la faccia (la parte piena) e si toglie la colonna centrale se la larghezza è dispari, così le lettere sono centrate;
 2. si cercano i 5 riquadri spenti e si controlla che siano 5;
-3. in ogni riquadro si scrive una lettera 18 × 11, di un colore solo, LETTERA, usato soltanto lì:
+3. in ogni riquadro si scrive una lettera 8 × 11, di un colore solo, LETTERA, usato soltanto lì:
    nel motore quel colore è la maschera per accensione, sfarfallio e bagliore.
 Si ferma se restano pixel trasparenti.
 """
@@ -14,13 +14,12 @@ import numpy as np
 from PIL import Image
 
 LETTERA, SCURO = (62, 224, 208), 40
-LETTERE = {
-'Z': ['##################']*3 + ['...........#####..', '.........#####....', '.......####.......', '....#####.........', '..#####...........'] + ['##################']*3,
-'E': ['##################']*3 + ['####..............', '###############...', '###############...', '###############...', '####..............'] + ['##################']*3,
-'N': ['######........####', '#######.......####', '########......####', '####.####.....####', '####..####....####', '####...####...####',
-      '####....####..####', '####.....####.####', '####......########', '####.......#######', '####........######'],
-'I': ['##################']*3 + ['.......####.......']*5 + ['##################']*3,
-'T': ['##################']*3 + ['.......####.......']*8,
+LETTERE = {  # 8 × 11, strette: le facce si vedono sempre inclinate di almeno 30° e quelle larghe (18) sembravano «NWZHT»
+'Z': ['########', '########', '......##', '.....##.', '....##..', '...##...', '..##....', '.##.....', '##......', '########', '########'],
+'E': ['########', '########', '##......', '##......', '######..', '######..', '##......', '##......', '##......', '########', '########'],
+'N': ['##....##', '###...##', '###...##', '####..##', '##.#..##', '##.##.##', '##..#.##', '##..####', '##...###', '##...###', '##....##'],
+'I': ['..####..', '..####..', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...', '..####..', '..####..'],
+'T': ['########', '########', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...', '...##...'],
 }
 src, out, *celle = sys.argv[1:]
 foglio = np.array(Image.open(src).convert('RGBA')).astype(int)
@@ -43,14 +42,14 @@ for nome in celle:
             if y - y0 >= 11: riquadri.append((y0, y - 1))
         y += 1
     assert len(riquadri) == 5, f'{nome}: riquadri trovati {len(riquadri)}'
-    x0 = w//2 - 9
+    x0 = w//2 - 4
     for (a, b), ch in zip(riquadri, 'ZENIT'):
         m = np.array([[p == '#' for p in riga] for riga in LETTERE[ch]])
-        assert m.shape == (11, 18), ch
+        assert m.shape == (11, 8), ch
         # centrata nella parte blu, senza contare il filo nero sopra e sotto
         interno = [y for y in range(a, b + 1) if f[y, w//2, 2] > 30]
         y0 = interno[0] + (len(interno) - 11)//2
-        f[y0:y0+11, x0:x0+18][m] = LETTERA
+        f[y0:y0+11, x0:x0+8][m] = LETTERA
         print('  ', ch, 'riquadro', (a, b), 'blu', (interno[0], interno[-1]), 'lettera', (y0, y0 + 10))
     Image.fromarray(np.dstack([f, np.full((h, w), 255)]).astype(np.uint8), 'RGBA').save(f'{out}-{nome}.png')
     R, G, B = f[..., 0], f[..., 1], f[..., 2]

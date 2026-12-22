@@ -187,10 +187,10 @@ export function costruisci(pianta, facce) {
       m.scatola(x, y, z, 36, 32, 36, 0, { davanti: l(0), destra: l(1), dietro: l(2), sinistra: l(3), sopra: `cassa-coperchio-${danno ? 'danneggiato-' : ''}${cop[Math.floor(h(2) * cop.length)]}` }, s, { cella });
     } else if (o.tipo === 'muretto') {
       const v = danno ? ['1-4', '2-4', '3-3', '4-2'] : ['3-1', '2-1', '4-2', '2-3'], g = Math.floor(h(1) * 4), n = (k) => `muretto-${danno ? 'danneggiato-' : ''}${v[(g + k) % 4]}`;
-      m.scatola(x, y, z, 56, 32, 20, pianta.angolo(o), { davanti: n(0), dietro: n(1) }, s, { cella });
+      m.scatola(x, y, z, 64, 40, 20, pianta.angolo(o), { davanti: n(0), dietro: n(1) }, s, { cella });
     } else if (o.tipo === 'distributore') {
       const n = `distributore-${['1-2', '2-3', '3-3', '4-4'][Math.floor(h(1) * 4)]}${danno ? '-danneggiato' : ''}`;
-      m.scatola(x, y, z, 36, 54, 24, z < 0 ? 0 : Math.PI, { davanti: n }, s, { cella, led: 1.3 }); // la vetrina guarda il centro dell'arena
+      m.scatola(x, y, z, 40, 60, 24, 0, { davanti: n, dietro: n }, s, { cella, led: 1.3 }); // vetrina su tutti e due i lati
     } else if (o.tipo === 'maxischermo') {
       const n = `maxischermo-${h(1) < 0.5 ? '2-1' : '1-3'}`, ang = pianta.angolo(o);
       m.scatola(x, y, z, 60, 80, 16, ang, { davanti: n, dietro: n }, s, { cella, led: 1 });

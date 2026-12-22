@@ -196,10 +196,10 @@ Le coperture sono scatole 3D (misure in `studio-zenit.md`, «Coperture e macerie
 |---|---|---|---|---|
 | Cassa | Lato (4 uguali) | 40 × 32 chiesto; PixelLab disegna un quadrato pieno 32 × 32 al centro (più gli angolari che sporgono di 1 pixel), che si ritaglia | 36 × 32 | Stirato in larghezza del 12,5%, come i lati dei prismi |
 | Cassa | Coperchio | 32 × 32 | 36 × 36 | Stesso stiramento del lato |
-| Muretto | Davanti e dietro | 64 × 40 (16:10) | 56 × 35 | Rimpicciolito del 12,5% in tutte e due le direzioni, senza deformare; muretto alto 35 invece di 32 (proposta) |
-| Muretto | Testate e sopra | – | 20 × 32, 56 × 20 | Riusano i lati di metallo |
-| Distributore | Davanti | 40 × 60 (2:3) | 36 × 54 | Rimpicciolito del 10% in tutte e due le direzioni, senza deformare |
-| Distributore | Fianchi, dietro e sopra | – | 24 × 54, 36 × 24 | Riusano i lati di metallo |
+| Muretto | Davanti e dietro | 64 × 40 (16:10) | 64 × 40 | Grandezza vera (deciso il 22 dicembre 2026 dopo la prova nel motore) |
+| Muretto | Testate e sopra | – | 20 × 40, 64 × 20 | Riusano i lati di metallo |
+| Distributore | Davanti e dietro | 40 × 60 (2:3) | 40 × 60 | Grandezza vera, vetrina sui due lati (deciso il 22 dicembre 2026) |
+| Distributore | Fianchi e sopra | – | 24 × 60, 40 × 24 | Riusano i lati di metallo |
 | Vetrata | Pannello | 60 × 48 (5:4) | 60 × 48 | Senza ridimensionare (proposta del 22 dicembre 2026, prima 52 × 48). Deciso il 21 dicembre 2026: PixelLab disegna solo il pannello (cornice, trama a esagoni o a griglia; incrinature nello stato danneggiato), il motore lo rende trasparente con retinatura, 3–4 tonalità di ciano, bagliore e righe di disturbo che scorrono a scatti, alla risoluzione vera senza sfumare. Base di metallo dai lati |
 
 **Misura minima: 40 pixel per lato** (in PixelLab non si scende sotto; il muretto chiesto 64 × 36 è uscito in celle 64 × 40). **La misura la decide l'immagine di stile:** PixelLab porta la tela alla grandezza dell'immagine di stile (con `lato-1-1.png`, 32 × 32, il lato della cassa chiesto 40 × 32 è uscito 32 × 32). Per ogni faccia si usa quindi un'immagine di stile **della stessa misura**: in [`assets/arene/studio-zenit/coperture/riferimenti-stile/`](../../assets/arene/studio-zenit/coperture/riferimenti-stile/) ci sono `lato-1-1.png` stirato a 64 × 40 (`stile-muretto-davanti-64x40.png`) e a 40 × 60 (`stile-distributore-davanti-40x60.png`); per la cassa (lato e coperchio 32 × 32) va bene `lato-1-1.png` così com'è.
@@ -246,7 +246,7 @@ Flat square texture of the top lid of a battered road flight case for TV show eq
 
 ### 3e. Muretto – davanti intatto (64 × 40)
 
-Il muretto blindato è un muro basso largo quanto l'esagono (nel motore 56 × 20 × 32): davanti e dietro hanno questa texture (dietro specchiata in orizzontale), testate e sopra riusano i lati di metallo. Resistenza 5, la più alta: deve sembrare **pesante e corazzato**, diverso a colpo d'occhio dalla cassa (antracite e alluminio lucido) e dal distributore (bianco).
+Il muretto blindato è un muro basso largo quanto l'esagono (nel motore 64 × 20 × 40): davanti e dietro hanno questa texture (dietro specchiata in orizzontale), testate e sopra riusano i lati di metallo. Resistenza 5, la più alta: deve sembrare **pesante e corazzato**, diverso a colpo d'occhio dalla cassa (antracite e alluminio lucido) e dal distributore (bianco).
 
 | Impostazione | Valore |
 |---|---|
@@ -282,7 +282,7 @@ Flat rectangular texture of the front face of a battered low armored barrier wal
 
 ### 3g. Distributore – davanti intatto (40 × 60)
 
-Il distributore automatico di bibite (nel motore 36 × 24 × 54): solo il davanti ha un carattere, fianchi, dietro e sopra riusano i lati di metallo. Resistenza 3. Deve distinguersi a colpo d'occhio dalla cassa (antracite e alluminio) e dal muretto (grigio canna di fucile con piastre): **corpo bianco**, vetrina scura con lattine argento, pannello ciano. Niente lattine o marchi colorati: le bibite reali sono spesso rosse, gialle o arancioni.
+Il distributore automatico di bibite (nel motore 40 × 24 × 60): davanti e dietro hanno la vetrina, fianchi e sopra riusano i lati di metallo. Resistenza 3. Deve distinguersi a colpo d'occhio dalla cassa (antracite e alluminio) e dal muretto (grigio canna di fucile con piastre): **corpo bianco**, vetrina scura con lattine argento, pannello ciano. Niente lattine o marchi colorati: le bibite reali sono spesso rosse, gialle o arancioni.
 
 | Impostazione | Valore |
 |---|---|
