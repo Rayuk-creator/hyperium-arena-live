@@ -68,6 +68,7 @@ Confermate il 21 dicembre 2026.
 
 - **Maxischermo:** muro indistruttibile. Blocca passaggio e linea di vista, non dà dadi di difesa a chi ci sta dietro (è un muro, non una copertura: non si può sparare da dietro senza uscire). È alto: nel motore 3D supera la testa dei campioni.
 - **Scala:** sta su un esagono e punta verso un esagono vicino di almeno 2 livelli più alto. Si sale solo da quella parte; salire costa come al solito 1 esagono in più per ogni livello. Scendere si può sempre (saltando giù valgono le solite regole di caduta).
+- **Nodus Resonans:** non blocca il passaggio, un campione ci sta sopra. Con l'esagono libero il cristallo fluttua al centro; quando arriva un campione si alza sopra la sua testa, così il campione resta visibile e si capisce chi prende il Vis (deciso il 22 dicembre 2026).
 - **Coperture:** occupano l'esagono e bloccano il passaggio finché non si rompono (poi diventano macerie, o spariscono le vetrate). Danno dadi di difesa a chi è in un esagono vicino, come nel documento di design.
 
 Da verificare con le prime partite: se il palco centrale è troppo esposto (4 vetrate da 1 di resistenza) e se l'insegna gigante è troppo forte per il Cecchino.

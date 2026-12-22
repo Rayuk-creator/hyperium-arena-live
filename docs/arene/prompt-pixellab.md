@@ -424,7 +424,7 @@ Flat rectangular texture of the front face of a tall narrow vertical sign box on
 
 Sprite girato verso la telecamera, come i campioni. È l'unica cosa viola dell'arena: deve saltare all'occhio. Il cristallo è quasi uguale da ogni lato, quindi basta **una direzione**, come il drone-lanterna.
 
-**Campione e cristallo nello stesso esagono:** il Vis in più si prende finendo l'attivazione sul Nodus, quindi il campione ci sta sopra. Proposta del 22 dicembre 2026, da confermare: con l'esagono libero il cristallo fluttua al centro; quando arriva un campione il motore lo alza sopra la sua testa.
+**Campione e cristallo nello stesso esagono:** il Vis in più si prende finendo l'attivazione sul Nodus, quindi il campione ci sta sopra. Deciso il 22 dicembre 2026: con l'esagono libero il cristallo fluttua al centro; quando arriva un campione il motore lo alza sopra la sua testa.
 
 **Chi fa cosa:** PixelLab disegna il cristallo e il battito della luce; il motore aggiunge il su e giù, l'anello viola a terra, il bagliore e l'effetto quando dà il Vis. Niente ombra e niente base nel disegno.
 

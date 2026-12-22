@@ -12,7 +12,7 @@ Dove siamo (22 dicembre 2026):
 - Maxischermo (60 × 80, prompt 4a): finito, facce 2-1 e 1-3 approvate e salvate. Il colore #10172a è solo dello schermo: è la maschera su cui il motore anima logo e diretta.
 - Scala (32 × 64, prompt 5a): finita, facce 1-2 e 3-1 approvate e salvate.
 - Insegna gigante (36 × 93, prompt 6a): finita, faccia 2-1 con ZENIT in verticale approvata e salvata.
-- Nodus Resonans (oggetto 48 × 48, una direzione, come il drone-lanterna): prompt 7a (cristallo fermo) e 7b (attesa, 6 frame) pronti, da generare.
+- Nodus Resonans (oggetto 48 × 48, una direzione, come il drone-lanterna): prompt 7a (cristallo fermo) e 7b (attesa, 6 frame) pronti, da generare. Quando un campione è sull'esagono il cristallo si alza sopra la sua testa.
 - Poi: decorazioni (drone-telecamera, riflettore, tribune olografiche).
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
