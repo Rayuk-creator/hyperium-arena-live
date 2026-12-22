@@ -23,6 +23,12 @@ button:hover{background:#28355a}:focus-visible{outline:2px solid var(--ciano);ou
 </style>
 <div id="carica"><h1>Studio Zenit</h1><div><i id="barra"></i></div><p id="errore" role="alert"></p></div>
 <style>
+#guida{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--bg);padding:24px}#guida>div{max-width:560px;margin:6vh auto}#guida h1{font-size:32px;line-height:1.1;margin:0 0 12px}#guida li{margin:8px 0}#guida code{color:var(--ciano);-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
+</style>
+<div id="guida" role="alert" hidden><div><h1>La grafica 3D è spenta in questo browser</h1><p>Il gioco usa la scheda grafica, ma il browser non la mette a disposizione. Di solito basta riaccenderla:</p>
+<ol><li>Apri una nuova scheda e vai a <code>chrome://settings/system</code> (con Edge <code>edge://settings/system</code>).</li><li>Accendi «Usa accelerazione grafica quando disponibile».</li><li>Chiudi tutte le finestre del browser, riaprilo e torna qui.</li></ol>
+<p>Se era già accesa, la scheda grafica può essersi bloccata: chiudi del tutto il browser e riaprilo. Se non cambia nulla, prova con un altro browser, per esempio Firefox. Su un PC gestito dalla scuola la voce può essere bloccata: in quel caso chiedi a chi lo gestisce.</p><button id="riprova">Riprova</button></div></div>
+<style>
 .hud{visibility:hidden}.pronto .hud{visibility:visible}
 #alto{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 #alto>*{pointer-events:auto}#alto p{margin:0;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none;font-size:14px;color:var(--tenue)}#alto b{display:block;font-size:18px;color:var(--ink)}

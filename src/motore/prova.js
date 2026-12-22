@@ -24,6 +24,7 @@ const vista = { az: 0, azA: 0, zoom: 1, zoomA: 1, x: 0, z: 0, xA: 0, zA: 0 };
 const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 
 // ---------- avvio ----------
+function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
   const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 19 * 100) + '%'; return v; }); })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
@@ -33,7 +34,12 @@ async function avvia() {
     img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`))]);
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
 
-  render = new THREE.WebGLRenderer({ canvas: $('tela'), antialias: true, powerPreference: 'high-performance' });
+  if (!haWebGL()) throw new Error('senza3D');
+  // se l'ultima volta la scheda grafica si è bloccata all'avvio, si riparte in qualità bassa
+  let bloccata = false; try { bloccata = localStorage.getItem('zenit-avvio') === '1'; localStorage.setItem('zenit-avvio', '1'); setTimeout(() => localStorage.removeItem('zenit-avvio'), 8000); } catch { /* */ }
+  if (bloccata) { st.qualita = 'bassa'; st.scelta = false; }
+  render = new THREE.WebGLRenderer({ canvas: $('tela'), antialias: true });
+  $('tela').addEventListener('webglcontextlost', () => { fermo = true; $('guida').hidden = false; });
   render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFShadowMap; render.shadowMap.autoUpdate = false;
   scena = new THREE.Scene(); scena.background = new THREE.Color(0x060a14);
   cam = new THREE.PerspectiveCamera(20, 1, 200, 9000);
@@ -439,4 +445,5 @@ function tocca(x, y) {
   const p = cellaIn(x, y); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
 }
 
-avvia().catch((e) => { console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });
+$('riprova').onclick = () => location.reload();
+avvia().catch((e) => { if (e.message === 'senza3D') { $('carica').remove(); $('guida').hidden = false; return; } console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });
