@@ -148,9 +148,9 @@ export class Partita {
     let min = 99, l = []; for (let k = 0; k < N * N; k++) { if (!this.libero(k)) continue; const d = Math.min(...this.posti[sq].map((x) => distanza(x, k))); if (d < min) { min = d; l = []; } if (d === min) l.push(k); } return l;
   }
 
-  // Chi controlla una zona adesso: più campioni dentro, il Bastione vale 2, in parità nessuno
+  // Chi controlla una zona adesso: più campioni dentro, il Bastione in Guardia vale 2, in parità nessuno
   controllo(nome) {
-    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += (p.sq === 'A' ? 1 : -1) * (p.ruolo === 'Bastione' ? 2 : 1);
+    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += (p.sq === 'A' ? 1 : -1) * (p.ruolo === 'Bastione' && p.inGuardia ? 2 : 1);
     return s > 0 ? 'A' : s < 0 ? 'B' : null;
   }
 
@@ -180,7 +180,7 @@ export class Partita {
       }
       case 'abilita': {
         if (this.attiva < 0) no('Prima attiva un campione'); const o = this.opzioni(this.attiva, a.quale); if (o.no) no(o.no); const v = o.scelte.get(a.k); if (!v) no('Qui non si può usare');
-        const x = p[a.quale]; this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
+        const x = p[a.quale]; if (!x.libera) this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
       }
       case 'reagisci': {
         if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = this.attiva, q = this.pedine[i]; R.qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
@@ -220,15 +220,18 @@ export class Partita {
       case 'fine': if (this.attiva < 0) no('Nessun campione attivo'); this.azioni = 0; this.gratis = false; this._chiudi(ev); return ev;
       default: no('Azione sconosciuta: ' + a.tipo);
     }
-    if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAzione()) this._chiudi(ev); // con abbastanza Hype si aspetta: può comprare un'altra azione
+    if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAncora()) this._chiudi(ev); // finite le azioni si aspetta, se può comprarne un'altra con l'Hype o usare un'abilità che non ne costa
     return ev;
   }
+  puoAncora() { return this.puoAzione() || this.puoLibera(); }
+  // un'abilità senza azione ancora da usare (Riavvolgi)
+  puoLibera() { return this.attiva >= 0 && !!this.pedine[this.attiva].tecno.libera && !this.pedine[this.attiva].ko && !this.opzioni(this.attiva, 'tecno').no; }
   puoAzione() { const p = this.pedine[this.attiva]; return this.fase === 'attivazioni' && !!p && !p.ko && !this.usate.hype && this.squadre[p.sq].hype >= COSTO.azione; }
   // Un'abilità: { no: motivo } oppure { scelte: Map da esagono a dettagli }. Vale anche per un campione non ancora attivato, come se lo fosse
   opzioni(i, quale) {
     const p = this.pedine[i], x = p[quale], A = ABILITA[x?.id], sua = this.attiva === i; if (!A) return { no: 'Abilità sconosciuta' };
     if (this.fase !== 'attivazioni' || p.r < 0 || p.fatto || (this.attiva >= 0 && !sua)) return { no: 'Non è il suo momento' };
-    if (sua && this.usate[quale]) return { no: `${x.nome}: già usata in questa attivazione` }; if (sua && this.azioni < 1) return { no: 'Nessuna azione rimasta' };
+    if (sua && this.usate[quale]) return { no: `${x.nome}: già usata in questa attivazione` }; if (sua && this.azioni < 1 && !x.libera) return { no: 'Nessuna azione rimasta' };
     const vis = sua ? p.energia : Math.min(p.vis, p.energia + 1); if ((x.costo || 0) > vis) return { no: `${x.nome}: servono ${x.costo} Vis, ne ha ${vis}` };
     if (x.costo && this.aree.some((a) => a.tipo === 'ignifuga' && this.pedine[a.i].sq !== p.sq && a.celle.includes(this.cella(i)))) return { no: 'Nella Schiuma ignifuga nemica non può usare abilità tecnomagiche' };
     if (A.attacco && sua && this.attacchi >= ATTACCHI) return { no: `Al massimo ${ATTACCHI} attacchi per attivazione` };

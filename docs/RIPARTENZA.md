@@ -29,14 +29,13 @@ Dove siamo (22 dicembre 2026):
 - Deciso e fatto: la Carica sfonda le coperture sulla linea (non muretti e maxischermi), il Fendente ignora il dado dell'azione Guardia.
 - Siepe di neon, blocco di schiuma, fiori e schiuma a terra sono disegnati dal codice: si possono rifare in PixelLab.
 - Hype completo: fatto. Guadagno (critici, dall'alto di 2 livelli, K.O., copertura rotta con un avversario dietro) e spesa (2: ritirare fino a 2 dadi; 3: un'azione in più). Manca solo il colpo di scena dello sponsor (4). Scelte minori da confermare in docs/design.md, «Hype: precisazioni».
-- Computer più furbo: spende l'Hype, valuta meglio il pericolo, finisce i feriti, Ren si attiva dopo gli altri. Contro quello di prima vince circa 57-60 partite su 100. Usa ancora pochissimo Riavvolgi, Salto della cascata e Scivolata: provato un piano «entra, colpisci, torna indietro», non rende.
-- Equilibrio, ritocchi fatti: Varek Integrità 8 e asce a 3 dadi; Ren Guardia 1, Integrità 8, lame a 4 dadi; Nerine Integrità 9 e Fioritura a 2 Vis; Vesna Integrità 9. In 500 partite tra computer vincono: Ilka e Varek 50%, Thessa e Vesna 45%, Ren, Reel-9 e Nerine 43%, Okoro 74%.
-- DA DECIDERE con l'utente: Okoro. Il suo vantaggio viene dal contare 2 nelle zone, non dalle statistiche (abbassarle non cambia niente). Proposta provata su 500 partite: conta 2 solo se è in Guardia; Okoro scende al 54% e gli altri stanno tra 39 e 56%.
-- DA DECIDERE con l'utente: Riavvolgi, che oggi costa 1 azione + 2 Vis; proposta: solo 2 Vis (non ancora provata).
+- Computer più furbo: spende l'Hype, valuta meglio il pericolo, finisce i feriti, Ren si attiva dopo gli altri. Contro quello di prima vince circa 57-60 partite su 100. Usa ancora pochissimo Salto della cascata e Scivolata: provato un piano «entra, colpisci, torna indietro», non rende.
+- Equilibrio: Varek Integrità 8 e asce a 3 dadi; Ren Guardia 1, Integrità 8, lame a 4 dadi; Nerine Integrità 9 e Fioritura a 2 Vis; Vesna Integrità 9. Deciso dall'utente: un Bastione conta 2 nelle zone solo in Guardia. Riavvolgi costa solo 2 Vis, senza azione (provato su richiesta dell'utente, da confermare giocando): si usa circa 0,3 volte a partita invece di quasi mai, l'equilibrio non cambia. In 500 partite tra computer tutti vincono tra il 44% (Nerine) e il 56% (Varek); Okoro 51%.
+- L'utente ha provato il gioco: il lancio dei dadi automatico va bene; l'attacco in mischia lo vorrebbe NON automatico. Da chiarire con lui che cosa intende prima di cambiare le regole.
 - Strumenti: node tools/regole/prova_partite.mjs 400 (regole e numeri), node tools/regole/torneo.mjs 1 201 (equilibrio, o confronto tra due computer).
 - Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
 - Mancano: sponsor, scelta della squadra, livelli di difficoltà, online.
-- Prossimo passo proposto: decidere Okoro e Riavvolgi, poi gli sponsor con i colpi di scena.
+- Prossimo passo proposto: attacco in mischia non automatico, poi gli sponsor con i colpi di scena.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -46,5 +45,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo dalle decisioni su Okoro e Riavvolgi, poi gli sponsor.
+Continuiamo dall'attacco in mischia, poi gli sponsor.
 ```

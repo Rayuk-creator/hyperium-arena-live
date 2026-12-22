@@ -282,7 +282,7 @@ Vince chi ha più punti dopo 5 round; chi arriva a 15 punti vince subito. In cas
 
 ### Zone
 
-Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra con più campioni dentro; un Bastione conta come 2. In parità nessuno la controlla.
+Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra con più campioni dentro; un Bastione conta come 2 finché è in Guardia, altrimenti 1 (deciso il 22 dicembre 2026). In parità nessuno la controlla.
 
 ### Console
 

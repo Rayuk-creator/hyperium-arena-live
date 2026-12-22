@@ -12,7 +12,7 @@ const TESTI = {
   muro: 'gli alleati accanto hanno 1 dado di difesa in più contro i colpi da lontano, fino alla sua prossima attivazione', balzo: 'salta fino a 3 esagoni, anche 1 livello in su o in giù, senza Reazioni',
   registrazione: 'le coperture danno a un nemico 1 dado in meno fino a fine round', filo: 'fino a 3 esagoni e 2 livelli in su, senza Reazioni né danni da caduta', siepe: 'fa crescere una copertura leggera entro 3 esagoni',
   gel: 'ridà 2 Integrità e toglie Radicato, oppure ripara una copertura di 2', schiuma: 'crea entro 3 esagoni un gradino che fa anche da copertura', scivolata: 'fino a 4 esagoni, attraverso nemici e macerie, senza Reazioni',
-  carica: 'corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce', fendente: "colpisce con 2 dadi in più e ignora l'azione Guardia", riavvolgi: "torna dove ha iniziato l'attivazione", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
+  carica: 'corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce', fendente: "colpisce con 2 dadi in più e ignora l'azione Guardia", riavvolgi: "torna dove ha iniziato l'attivazione, senza spendere azioni", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
   fioritura: '7 esagoni fioriti: i nemici dentro o che entrano sono Radicati', lanterna: '7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l\'attivazione', ignifuga: '7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche', salto: 'salta entro 2 esagoni, a qualsiasi livello',
 };
 const DIVIETI = { muro: 'Muro spento', doppione: 'Doppione spento', fioritura: 'Fioritura spenta', lanterna: 'Lanterna spenta' };
@@ -275,8 +275,8 @@ export function avviaGioco(E) {
     else if (abil) t = testoAbilita();
     else if (mira) t = mira.t.scambio ? `${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : `${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : COPERTURE[p.pianta.copertura(...rc(mira.k))]}: ${mira.t.arma.nome}`;
     else if (gratis()) t = `${x.nome} può spostarsi gratis di 1 esagono`;
-    else if (p.attiva >= 0 && !p.azioni) t = `${x.nome} ha finito le azioni. Con ${COSTO.azione} Hype può farne un'altra`;
-    else { const a = p.attiva >= 0 ? p.azioni : p.azioniDi(scelto); t = v ? `${x.nome} si muove di ${v.celle.length - 1} (costo ${v.passi} su ${p.passo(scelto)})${v.danno ? `, cadendo perde ${v.danno} Integrità` : ''}${avvisoReazioni(v.celle)}` : `${x.nome}: ${a === 1 ? 'resta 1 azione' : `restano ${a} azioni`}. Tocca dove andare${bersagli.size ? ' o chi colpire' : ''}`; }
+    else if (p.attiva >= 0 && !p.azioni) t = `${x.nome} ha finito le azioni. ${[p.puoLibera() && `Può ancora usare ${x.tecno.nome}`, p.puoAzione() && `Con ${COSTO.azione} Hype può farne un'altra`].filter(Boolean).join('. ')}`;
+    else { const a = p.attiva >= 0 ? p.azioni : p.azioniDi(scelto); t = v ? `${x.nome} si muove di ${v.celle.length - 1} (costo ${v.passi} su ${p.passo(scelto)})${v.danno ? `, cadendo perde ${v.danno} Integrità` : ''}${avvisoReazioni(v.celle)}` : `${x.nome}: ${a === 1 ? 'resta 1 azione' : `restano ${a} azioni`}. Tocca dove andare${bersagli.size ? ' o chi colpire' : ''}${x.ruolo === 'Bastione' && !x.inGuardia && Object.values(p.zone).some((z) => z.includes(p.cella(scelto))) ? '. In Guardia conta come 2 nella zona' : ''}`; }
     $('cosa').textContent = t; $('cosa').className = p.fase === 'fine' ? esito || '' : sq;
 
     const lista = p.pedine.map((_, i) => i).filter((i) => q(i).sq === sq); $('squadra').replaceChildren(...(p.fase === 'fine' || p.fase === 'regia' ? [] : lista.map((i) => {
@@ -293,8 +293,8 @@ export function avviaGioco(E) {
     if (abil) { if (meta !== null) bottone('Usa', conferma, true); bottone('Annulla', () => seleziona(scelto)); return; }
     if (mira) { bottone('Attacca', conferma, true); bottone('Annulla', togliMeta); return; }
     if (meta !== null) bottone(p.fase === 'rientro' ? 'Rientra qui' : p.fase === 'schieramento' ? 'Schiera qui' : 'Muovi qui', conferma, true);
-    if (gratis()) { bottone('Resta qui', () => { if (!p.azioni && !p.puoAzione()) return agisci(scelto, { tipo: 'fine' }); saltato = true; seleziona(scelto); }); return; }
-    if (p.fase === 'attivazioni' && x) { const finite = p.attiva >= 0 && !p.azioni; if (meta === null && !finite) for (const quale of ['base', 'tecno']) { const o = p.opzioni(scelto, quale), y = x[quale], b = bottone(y.nome + (y.costo ? ` · ${y.costo} Vis` : ''), () => apri(quale)); b.classList.add(quale); if (o.no) { b.classList.add('no'); b.title = o.no; } }
+    if (gratis()) { bottone('Resta qui', () => { if (!p.azioni && !p.puoAncora()) return agisci(scelto, { tipo: 'fine' }); saltato = true; seleziona(scelto); }); return; }
+    if (p.fase === 'attivazioni' && x) { const finite = p.attiva >= 0 && !p.azioni; if (meta === null) for (const quale of finite ? (p.puoLibera() ? ['tecno'] : []) : ['base', 'tecno']) { const o = p.opzioni(scelto, quale), y = x[quale], b = bottone(y.nome + (y.costo ? ` · ${y.costo} Vis` : ''), () => apri(quale)); b.classList.add(quale); if (o.no) { b.classList.add('no'); b.title = o.no; } }
       if (p.puoAzione()) bottone(`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite).classList.add('hype');
       if (!finite && (!x.inGuardia || p.attiva < 0)) bottone('Guardia', () => agisci(scelto, { tipo: 'guardia' })); bottone('Fine attivazione', () => agisci(scelto, { tipo: 'fine' })); }
   }

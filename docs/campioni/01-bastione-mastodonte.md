@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 3 | 3 | 12 | 3 |
 
-Come tutti i Bastioni, in una zona conta come 2 campioni.
+Come tutti i Bastioni, in una zona conta come 2 campioni finché è in Guardia, altrimenti come 1 (deciso il 22 dicembre 2026: prima contava sempre 2 e vinceva il 74% delle partite tra computer).
 
 ## Attacco: Mazza d'urto
 

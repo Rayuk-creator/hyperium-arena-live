@@ -1,6 +1,6 @@
 // Statistiche e armi degli 8 campioni del lancio, dalle schede in docs/campioni/
 // Armi: critico = danni di un critico passato; fermo = +1 dado se non si è mosso; lontano = non si usa con un nemico adiacente;
-// reazione = in Reazione non perde il dado; abilità: base (1 azione) e tecno (1 azione + costo in Vis), gli effetti sono in abilita.js
+// reazione = in Reazione non perde il dado; abilità: base (1 azione) e tecno (1 azione + costo in Vis; libera: solo Vis, nessuna azione), gli effetti sono in abilita.js
 // effetto: spinta (se passa un critico), trazione, radicato, passo (se fa almeno 1 danno)
 export const CAMPIONI = {
   mastodonte: { nome: 'Okoro Varr', ruolo: 'Bastione', passo: 3, guardia: 3, integrita: 12, vis: 3, armi: [{ nome: "Mazza d'urto", dadi: 4, gittata: 1, effetto: 'spinta' }],
@@ -8,7 +8,7 @@ export const CAMPIONI = {
   'lupo-rovente': { nome: 'Varek Sund', ruolo: 'Lama', passo: 5, guardia: 1, integrita: 8, vis: 3, armi: [{ nome: 'Asce termiche', dadi: 3, gittata: 1, critico: 2 }],
     base: { id: 'balzo', nome: 'Balzo del lupo' }, tecno: { id: 'fendente', nome: 'Fendente rovente', costo: 2 } },
   riavvolgitore: { nome: 'Reel-9', ruolo: 'Cecchino', passo: 4, guardia: 1, integrita: 7, vis: 3, armi: [{ nome: 'Fucile a bobina', dadi: 4, gittata: 8, fermo: true, lontano: true }, { nome: 'Calcio del fucile', dadi: 3, gittata: 1, reazione: true }],
-    base: { id: 'registrazione', nome: 'Registrazione' }, tecno: { id: 'riavvolgi', nome: 'Riavvolgi', costo: 2 } },
+    base: { id: 'registrazione', nome: 'Registrazione' }, tecno: { id: 'riavvolgi', nome: 'Riavvolgi', costo: 2, libera: true } },
   'vedova-di-seta': { nome: 'Vesna Thale', ruolo: 'Arcanista', passo: 4, guardia: 1, integrita: 9, vis: 3, armi: [{ nome: 'Filo uncinato', dadi: 3, gittata: 6, effetto: 'trazione' }],
     base: { id: 'filo', nome: "Filo d'ascesa" }, tecno: { id: 'doppione', nome: 'Doppione in scena', costo: 2 } },
   'serra-viva': { nome: 'Nerine Valk', ruolo: 'Arcanista', passo: 4, guardia: 1, integrita: 9, vis: 4, armi: [{ nome: 'Seme spinato', dadi: 3, gittata: 5, effetto: 'radicato' }],

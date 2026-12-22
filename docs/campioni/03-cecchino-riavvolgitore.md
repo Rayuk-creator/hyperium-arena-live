@@ -33,7 +33,7 @@
 
 ## Abilità tecnomagica: Riavvolgi
 
-- **Costo:** 1 azione + 2 Vis, una volta per attivazione
+- **Costo:** 2 Vis, nessuna azione, una volta per attivazione, anche dopo aver finito le azioni (cambiato il 22 dicembre 2026: prima costava anche 1 azione)
 - **Effetto:** torna nell'esagono (e al livello) in cui ha iniziato l'attivazione. Non provoca Reazioni, non subisce danni da caduta e non passa per gli esagoni in mezzo. Se l'esagono di partenza è occupato, non si può usare.
 - **A cosa serve:** esce dalla copertura, spara e torna al riparo; oppure scende a hackerare una console e ritorna sul tetto. Parte con 1 Vis e ne guadagna 1 per attivazione, quindi può riavvolgere dalla seconda attivazione in poi, circa un'attivazione sì e una no.
 

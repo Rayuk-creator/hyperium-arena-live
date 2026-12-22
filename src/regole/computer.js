@@ -36,8 +36,9 @@ export function scegli(p) {
   }
   if (p.fase === 'rientro') { const i = io[0], mete = nomi.filter((z) => p.controllo(z) !== sq); return { tipo: 'rientra', i, ...rc(piazza(p, i, p.postiRientro(sq), (mete.length ? mete : nomi).flatMap((z) => p.zone[z]))) }; }
   if (p.attiva >= 0) {
-    if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni && !p.puoAzione()) return { tipo: 'fine' }; }
+    if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni && !p.puoAncora()) return { tipo: 'fine' }; }
     if (!p.azioni) { // finite le azioni: ne compra un'altra se rende abbastanza
+      if (p.puoLibera() && posto(p, p.attiva, p.inizio) - spesa(p.pedine[p.attiva], 1.5) > posto(p, p.attiva, p.cella(p.attiva))) return { tipo: 'abilita', quale: 'tecno', k: p.inizio };
       if (!p.puoAzione()) return { tipo: 'fine' }; p.azioni = 1; const m = piano(p, p.attiva, 1, ATTACCHI - p.attacchi, p.mosso); p.azioni = 0; return { tipo: m.v - m.fermo > soglia(p, sq, VALE.azione) ? 'azione' : 'fine' };
     }
     return piano(p, p.attiva, p.azioni, ATTACCHI - p.attacchi, p.mosso).a;
@@ -56,24 +57,34 @@ function piano(p, i, az, att, mosso) {
   const base = p.opzioni(i, 'base').scelte, tecno = p.opzioni(i, 'tecno').scelte, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
-  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: x.costo ? spesa(q, x.costo - 0.5) : 0.1, a: usa(quale, k) }]);
+  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: x.costo ? spesa(q, x.costo - 0.5) : 0.1, a: usa(quale, k) }]);
+  // Riavvolgi non costa azioni: ovunque vada, può contare di finire dove ha iniziato
+  const sua = p.attiva === i, inizio = sua ? p.inizio : k0, torna = q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
+  // la Guardia di un Bastione in una zona può cambiarne il controllo
+  const scudi = new Map(), scudoIn = (k) => { if (q.inGuardia) return 0; if (q.ruolo !== 'Bastione') return VALE.guardia; let v = scudi.get(k); if (v === undefined) scudi.set(k, v = VALE.guardia + guardiaInZona(p, i, k) * VALE.zona); return v; };
   const cerca = (az, att, senza = false) => {
-    let m = null; const scudo = q.inGuardia ? 0 : VALE.guardia;
+    let m = null;
     for (const [k, v] of mete) {
-      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const s = sta(p, i, k, M) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, true, M) : qui) : null;
-      const n = t ? Math.min(att, resto) : 0, val = s + (n ? t.v[n] : 0) + (resto > n ? scudo : 0);
-      if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) };
-      if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) if (s + qui.v[x] > m.v) m = { v: s + qui.v[x], a: { tipo: 'attacca', j: qui.j[x] } }; // prima colpisce, poi si sposta
+      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), s = (k === inizio ? sta(p, i, k, M) : Math.max(sta(p, i, k, M), torna)) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, true, M) : qui) : null;
+      for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = s + (n ? t.v[n] : 0) + (resto > n ? scudo : 0); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
+      if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) if (s + qui.v[x] + (resto > x ? scudo : 0) > m.v) m = { v: s + qui.v[x] + (resto > x ? scudo : 0), a: { tipo: 'attacca', j: qui.j[x] } }; // prima colpisce, poi si sposta
     }
     return m;
   };
-  const m = cerca(az, att); m.fermo = sta(p, i, k0, M); if (!az) return m;
+  const m = cerca(az, att);
+  if (tecno && q.tecno.libera && az && inizio !== k0) { const t = att ? tiri(p, i, inizio, true, M) : null, v = torna + (t ? t.v[Math.min(att, az)] : 0); if (v > m.v + 0.05) { m.v = v; m.a = usa('tecno', inizio); } } // torna subito e continua da lì
+  m.fermo = sta(p, i, k0, M); if (!az) return m;
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
   if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * VALE.effetto, 0, usa('base', x.k)); }
   if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
   return m;
+}
+// quanto cambia il controllo della zona in k se i ci sta in Guardia: 0, 1 o 2
+function guardiaInZona(p, i, k) {
+  const q = p.pedine[i], z = Object.keys(p.zone).find((x) => p.zone[x].includes(k)); if (!z) return 0; const { r, c } = q, v = () => { const x = p.controllo(z); return x === q.sq ? 1 : x ? -1 : 0; };
+  Object.assign(q, rc(k)); const prima = v(); q.inGuardia = true; const dopo = v(); Object.assign(q, { r, c, inGuardia: false }); return dopo - prima;
 }
 const spesa = (q, n) => VALE.vis * n * (q.energia >= q.vis ? 0.3 : 1); // con la Vis al massimo conviene usarla: se no si perde quella nuova
 const sta = (p, i, k, M) => { let v = M.posti.get(k); if (v === undefined) M.posti.set(k, v = posto(p, i, k)); return v; };
