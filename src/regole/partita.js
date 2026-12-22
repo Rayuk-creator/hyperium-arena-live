@@ -38,8 +38,8 @@ export class Partita {
   // azioni di un campione quando si attiva: 2 se ha già reagito
   azioniDi(i) { return AZIONI - (this.pedine[i].ridotto ? 1 : 0); }
   // danno da caduta di un passo da un esagono al vicino: scendere dalla scala non ne fa
-  caduta(da, a) {
-    const P = this.pianta, giu = P.lv[Math.floor(da / N)][da % N] - P.lv[Math.floor(a / N)][a % N]; if (giu < 2) return 0;
+  caduta(da, a, giu = this.pianta.lv[Math.floor(da / N)][da % N] - this.pianta.lv[Math.floor(a / N)][a % N]) {
+    const P = this.pianta; if (giu < 2) return 0;
     const s = P.scale.get(a); if (s && chiave(...vicino(Math.floor(a / N), a % N, s)) === da) return 0; return giu - 1;
   }
   // chi può fare una Reazione contro i se entra nell'esagono k: nemici accanto con un'arma da mischia, non ancora attivati, una volta per round
@@ -108,6 +108,7 @@ export class Partita {
   }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
+  // e ignoraGuardia (il dado in più dell'azione Guardia non vale)
   tiro(i, j, mosso = this.attiva === i && this.mosso, opz) {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
@@ -122,7 +123,7 @@ export class Partita {
     if (riparo) meno.push([copertura !== null ? 'Copertura' : `Dietro ${this.pedine[chi].nome}`, riparo]);
     if (riparo && q.registrato) meno.push(['Registrato', -1]);
     if (d > 1 && this.pedine.some((x) => x.muro && x !== q && x.sq === q.sq && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) meno.push(['Muro di zanne', 1]);
-    if (q.inGuardia) meno.push(['In guardia', 1]);
+    if (q.inGuardia && !opz?.ignoraGuardia) meno.push(['In guardia', 1]);
     const attacco = Math.max(1, arma.dadi + somma(piu)), difesa = Math.max(0, q.guardia + somma(meno)), prev = previsione(attacco, difesa, arma.critico || 1);
     return { arma, attacco, difesa, piu, meno, copertura, distanza: d, prev, ko: almeno(prev.danni, q.integrita), scambio: q.doppione >= 0 };
   }
@@ -228,9 +229,11 @@ export class Partita {
   tiroReazione(i, j) { return this.tiro(i, j, true, { armi: this.pedine[i].armi.filter((w) => w.gittata === 1), reazione: true }); }
   // Cammina lungo esagoni vicini. A ogni passo: cadute, Fioritura nemica, Reazioni (se reazioni è vero la partita si ferma e decide l'altra squadra)
   _cammina(i, celle, opz, ev, rinuncia = []) {
-    const p = this.pedine[i], fatte = [celle[0]]; let danno = 0, preso = false; const scrivi = () => { if (fatte.length > 1) ev.push({ tipo: 'mosso', i, celle: [...fatte], danno, modo: opz.modo }); if (preso) ev.push({ tipo: 'radicato', i }); };
+    const p = this.pedine[i]; let fatte = [celle[0]], danno = 0, preso = false; const scrivi = () => { if (fatte.length > 1) ev.push({ tipo: 'mosso', i, celle: [...fatte], danno, modo: opz.modo }); if (preso) ev.push({ tipo: 'radicato', i }); };
     for (let n = 1; n < celle.length; n++) {
-      const k = celle[n], giu = opz.cade ? this.caduta(celle[n - 1], k) : 0; [p.r, p.c] = [Math.floor(k / N), k % N]; fatte.push(k); danno += giu; p.integrita -= giu;
+      const k = celle[n], [r, c] = [Math.floor(k / N), k % N];
+      if (opz.sfonda && this.pianta.resta(r, c) > 0) { scrivi(); fatte = [celle[n - 1]]; danno = 0; preso = false; const cosa = this.pianta.copertura(r, c); this.pianta.colpisci(k, this.pianta.resta(r, c)); ev.push({ tipo: 'copertura', k, cosa, resta: 0, sfondata: true }); }
+      const giu = opz.cade ? this.caduta(celle[n - 1], k) : 0; [p.r, p.c] = [r, c]; fatte.push(k); danno += giu; p.integrita -= giu;
       if (p.integrita <= 0) { scrivi(); this._ko(i, ev); return; }
       if (this._fiorito(i)) { preso ||= !p.radicato; p.radicato = 2; }
       const chi = opz.reazioni ? this.reagenti(i, k).filter((j) => !rinuncia.includes(j)) : [];

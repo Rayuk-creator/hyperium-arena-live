@@ -25,9 +25,10 @@ Dove siamo (22 dicembre 2026):
 - Dadi e attacchi: fatti. Linea di vista, armi degli 8 campioni con i loro effetti (spinta, trazione, Radicato, critico doppio, Mira ferma, passo gratis di Ren), coperture che si rompono, K.O. e rientro, anteprima con probabilità, dadi animati, computer che attacca. File nuovi: src/regole/dadi.js, src/motore/tiro.js, src/motore/effetti.js.
 - Regole d'attacco confermate (22 dicembre 2026): colpire apposta una copertura, muretto che non ferma la vista, mischia fino a 1 livello di differenza, macerie a 1 di movimento in più. Dettagli in docs/design.md, «Attacchi: precisazioni».
 - Reazione e abilità: fatte tutte e 16 (8 base, 8 tecnomagiche), con comandi, effetti e computer che le usa. File nuovi: src/regole/abilita.js, src/motore/scena.js. Confermati: reagisce solo chi ha un'arma da mischia, scambio automatico del doppione. Altre scelte da confermare in docs/design.md, «Reazione e abilità: precisazioni».
-- Risposte che aspetto dall'utente: tablet usato e fluidità (attacchi e aree delle abilità), cosa cambierebbe, le scelte da confermare, cosa fare delle due frasi sulla copertura di Carica e Fendente (in mischia non hanno effetto).
+- Risposte che aspetto dall'utente: tablet usato e fluidità (attacchi e aree delle abilità), cosa cambierebbe, le altre scelte minori da confermare.
+- Deciso e fatto: la Carica sfonda le coperture sulla linea (non muretti e maxischermi), il Fendente ignora il dado dell'azione Guardia.
 - Siepe di neon, blocco di schiuma, fiori e schiuma a terra sono disegnati dal codice: si possono rifare in PixelLab.
-- Dati di 400 partite tra computer, con le abilità: 44 attacchi e 6,2 K.O. a partita, 17 punti in tutto, vittorie 210 a 187, 1,2 Reazioni. Ren va ancora K.O. 2,3 volte a partita, Okoro quasi mai, Varek fa più danni di tutti (18): da bilanciare. Il computer non usa quasi mai Riavvolgi e Salto della cascata, e poco la Scivolata.
+- Dati di 400 partite tra computer, con le abilità: 44 attacchi e 6,3 K.O. a partita, 17 punti in tutto, vittorie 202 a 195, 1,1 Reazioni. Ren va ancora K.O. 2,3 volte a partita, Okoro quasi mai, Varek fa più danni di tutti (18): da bilanciare. Il computer non usa quasi mai Riavvolgi e Salto della cascata, e poco la Scivolata.
 - Il computer non colpisce apposta le coperture e non ha ancora livelli di difficoltà.
 - Mancano: Hype completo (guadagno e spesa), sponsor, scelta della squadra, online.
 - Prossimo passo proposto: Hype completo (guadagno e spesa), poi bilanciamento e computer più furbo con Ren e Reel-9.

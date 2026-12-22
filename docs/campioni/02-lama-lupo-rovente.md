@@ -27,7 +27,7 @@
 ## Abilità tecnomagica: Fendente rovente
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione
-- **Effetto:** attacca con le Asce termiche tirando 2 dadi in più (6 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Se il bersaglio è dietro una copertura, la copertura non gli dà dadi di difesa.
+- **Effetto:** attacca con le Asce termiche tirando 2 dadi in più (6 in tutto). L'attacco conta come uno dei 2 attacchi dell'attivazione. Ignora il dado di difesa in più dell'azione Guardia (cambiato il 22 dicembre 2026).
 
 ## Conti (calcolati con le regole dei dadi del documento di design)
 

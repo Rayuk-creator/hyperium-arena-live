@@ -248,7 +248,7 @@ Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Confermati 
 - **Siepi e blocchi di schiuma:** non si creano su Nodus e scale; sulle macerie sì. Il blocco è sia gradino sia copertura e non ferma mai la vista.
 - **Doppione:** gli alleati ci passano attraverso ma non si fermano; i nemici no. Lo scambio è automatico al primo attacco (confermato), anche se è una Reazione.
 - **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono.
-- **Da decidere:** in mischia non c'è mai una copertura in mezzo, quindi «la copertura perde 1 punto» (Carica) e «la copertura non dà dadi» (Fendente) oggi non hanno effetto.
+- **Carica e Fendente (deciso dall'utente il 22 dicembre 2026):** in mischia non c'è mai una copertura in mezzo, quindi le vecchie frasi non avevano effetto. Ora la Carica sfonda le coperture sulla linea, tranne muretti e maxischermi, e il Fendente ignora il dado in più dell'azione Guardia.
 
 ### K.O. e rientro
 

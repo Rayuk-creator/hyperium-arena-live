@@ -29,7 +29,7 @@ Come tutti i Bastioni, in una zona conta come 2 campioni.
 ## Abilità tecnomagica: Carica del Mastodonte
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione
-- **Effetto:** si muove fino a 3 esagoni in linea retta, poi attacca con la Mazza d'urto. L'attacco conta come uno dei 2 attacchi dell'attivazione. Se il bersaglio è dietro una copertura, la copertura perde 1 punto di resistenza prima che si tirino i dadi.
+- **Effetto:** si muove fino a 3 esagoni in linea retta, poi attacca con la Mazza d'urto. L'attacco conta come uno dei 2 attacchi dell'attivazione. Sfonda vetrate, casse, distributori, siepi di neon e blocchi di schiuma che trova sulla linea, senza spendere movimento in più, e può fermarsi dove stavano; muretti e maxischermi lo fermano (cambiato il 22 dicembre 2026).
 
 ## Conti (dalla tabella «Danno atteso» del documento di design)
 

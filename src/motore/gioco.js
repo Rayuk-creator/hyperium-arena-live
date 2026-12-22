@@ -12,7 +12,7 @@ const TESTI = {
   muro: 'gli alleati accanto hanno 1 dado di difesa in più contro i colpi da lontano, fino alla sua prossima attivazione', balzo: 'salta fino a 3 esagoni, anche 1 livello in su o in giù, senza Reazioni',
   registrazione: 'le coperture danno a un nemico 1 dado in meno fino a fine round', filo: 'fino a 3 esagoni e 2 livelli in su, senza Reazioni né danni da caduta', siepe: 'fa crescere una copertura leggera entro 3 esagoni',
   gel: 'ridà 2 Integrità e toglie Radicato, oppure ripara una copertura di 2', schiuma: 'crea entro 3 esagoni un gradino che fa anche da copertura', scivolata: 'fino a 4 esagoni, attraverso nemici e macerie, senza Reazioni',
-  carica: 'corre in linea retta fino a 3 esagoni e colpisce', fendente: 'colpisce con 2 dadi in più', riavvolgi: "torna dove ha iniziato l'attivazione", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
+  carica: 'corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce', fendente: "colpisce con 2 dadi in più e ignora l'azione Guardia", riavvolgi: "torna dove ha iniziato l'attivazione", doppione: 'mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto',
   fioritura: '7 esagoni fioriti: i nemici dentro o che entrano sono Radicati', lanterna: '7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l\'attivazione', ignifuga: '7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche', salto: 'salta entro 2 esagoni, a qualsiasi livello',
 };
 const DIVIETI = { muro: 'Muro spento', doppione: 'Doppione spento', fioritura: 'Fioritura spenta', lanterna: 'Lanterna spenta' };
@@ -140,8 +140,8 @@ export function avviaGioco(E) {
   async function copertura(e) {
     const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = e.cosa === 'siepe' || e.cosa === 'schiuma', mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
     if (e.resta > 0) { E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(`Danneggiata ${COPERTURE[e.cosa].replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco)/, 'Danneggiato $1')); }
-    else { if (e.cosa === 'vetrata') { E.incrina(e.k); await attesa(300); } E.fx.scintille(su, colori, 46, 150, 5, 420); mostra(); const n = COPERTURE[e.cosa]; E.avviso(`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : ': restano macerie'}`); }
-    await attesa(650);
+    else { if (e.cosa === 'vetrata' && !e.sfondata) { E.incrina(e.k); await attesa(300); } E.fx.scintille(su, colori, 46, 150, 5, 420); mostra(); const n = COPERTURE[e.cosa]; E.avviso(`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : ': restano macerie'}`); }
+    await attesa(e.sfondata ? 90 : 650);
   }
   async function sfarfalla(k, si) { for (const v of [!si, si, !si, si]) { E.mostraPedina(k, v); await attesa(90); } }
   function coloraZone(ora) { for (const z in p.zone) E.coloraZona(z, p.fase === 'schieramento' ? null : ora ? ora[z] : p.controllo(z)); }
@@ -196,7 +196,7 @@ export function avviaGioco(E) {
   const avvisoReazioni = (celle) => { const l = p.reazioniSu(scelto, celle); return l.length ? `. Può reagire ${l.map((j) => q(j).nome).join(' e ')}` : ''; };
   function testoAbilita() {
     const { x, scelte } = abil, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (!v) return `${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
-    if (v.t) return `${x.nome} contro ${q(v.j).nome}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? `recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? ' e ' : ''}${q(v.j).radicato ? 'non è più Radicato' : ''}`;
+    if (v.t) return `${x.nome} contro ${q(v.j).nome}${v.sfonda?.length ? `, sfondando ${v.sfonda.map((c) => COPERTURE[c]).join(' e ')}` : ''}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? `recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? ' e ' : ''}${q(v.j).radicato ? 'non è più Radicato' : ''}`;
     if (v.ripara) return `${x.nome}: ripara ${COPERTURE[v.cosa]} di ${v.ripara}`; if (v.j !== undefined) return `${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return `${x.nome}: ${y.nome} arriva qui${v.danno ? `, cadendo perde ${v.danno} Integrità` : ''}`; return `${x.nome}: ${TESTI[x.id]}`;
   }
   const puoTirare = () => umano() && scelto >= 0 && p.fase === 'attivazioni' && !gratis() && (p.attiva !== scelto || (p.azioni > 0 && p.attacchi < ATTACCHI));
