@@ -366,6 +366,30 @@ Flat rectangular texture of the front face of a tall heavy LED video wall on a f
 
 **Risultato (22 dicembre 2026):** 9 varianti in celle 64 × 80, proposte 2-1 e 1-3 rifinite con `tools/arene/rifinisci_maxischermo.py`, in attesa di approvazione: vedi STATO.md.
 
+## Famiglia 5 – Scala
+
+### 5a. Scala a pioli – faccia (40 × 64)
+
+Scala di metallo fissata al lato del prisma. Deve leggersi subito come **«qui si sale»**, quindi pioli e montanti chiari su un fondo quasi nero, staccati dalle pareti blu ardesia. Un solo stato.
+
+**Misure (proposta del 22 dicembre 2026, da regolare con le prime prove nel motore):** 32 × 4 × 64. Tutte le scale salgono di 2 livelli esatti (0→2 passerella, 1→3 insegna; controllato su «Prima serata» e su 2000 arene casuali), quindi basta una faccia alta 2 × 32 = 64 pixel. Il lato dell'esagono è largo 37 pixel: la scala da 32 ci sta con circa 2,5 pixel di parete per parte. PixelLab non scende sotto 40 di larghezza: dalla cella si tolgono 8 colonne al centro (i pioli sono orizzontali, non si vede) e la texture si usa a grandezza vera.
+
+**Chi fa cosa:** PixelLab disegna montanti, pioli, staffe e colori; il passo dei pioli lo regolarizza uno script (8 pioli, uno ogni 8 pixel). Il fondo tra i pioli è un pannello pieno e scuro, non un buco: così le feritoie della parete dietro non confondono il disegno.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **40 × 64** |
+| No background | **spento** |
+| Immagine di stile | `coperture/riferimenti-stile/stile-scala-40x64.png`, copiando solo **contorno e ombreggiatura** (non il dettaglio, non i colori) |
+| Immagini di riferimento | nessuna |
+
+```
+Flat rectangular texture of a straight vertical metal ladder mounted on a wall panel, viewed straight from the front, no perspective, filling the whole image from the top edge to the bottom edge. Two thick vertical side rails in light brushed steel, one along the left border and one along the right border, perfectly straight and parallel. Eight thick horizontal rungs in light brushed steel, evenly spaced, perfectly straight, joined to both rails with small bolts. Behind the rungs a plain solid very dark charcoal steel panel. Light neutral gray metal with a brighter top edge on every rung, a few light scuffs. Solid opaque, no transparent areas. Flat even lighting, no cast shadows, no glare, no background, no floor, no people, no hooks, no ropes, no lights, no text, no letters, no logos, no hazard stripes, no yellow, no purple, no red, no orange.
+```
+
+**Controlli:** montanti dritti sui due bordi, dall'alto in basso; pioli orizzontali spessi 2–3 pixel che arrivano ai montanti; fondo scuro e uniforme (se esce trasparente si riempie); metallo grigio neutro, molto più chiaro delle pareti (luminosità 55–68); zero gialli, viola, rossi e arancioni.
+
 ### Prossimi pezzi
 
-Dopo il maxischermo: scala, insegna gigante, Nodus Resonans, decorazioni.
+Dopo la scala: insegna gigante, Nodus Resonans, decorazioni.

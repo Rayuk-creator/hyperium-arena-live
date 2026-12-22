@@ -343,6 +343,10 @@ Anteprima: [`maxischermo/anteprima.png`](maxischermo/anteprima.png). Comando per
 
 `python3 tools/arene/rifinisci_maxischermo.py assets/arene/studio-zenit/maxischermo/sorgenti/maxischermo-foglio-pixellab.png assets/arene/studio-zenit/maxischermo/maxischermo 2-1 1-3`
 
+## Scala
+
+Prompt 5a di `prompt-pixellab.md` pronto (22 dicembre 2026), **da generare**: 40 × 64, stile `coperture/riferimenti-stile/stile-scala-40x64.png` (`lato-1-1.png` ingrandito a pixel più vicino). Nel motore 32 × 64 a grandezza vera, togliendo 8 colonne al centro.
+
 ## Altre famiglie
 
-Scala, insegna gigante, Nodus Resonans e decorazioni: prompt da scrivere.
+Insegna gigante, Nodus Resonans e decorazioni: prompt da scrivere.
