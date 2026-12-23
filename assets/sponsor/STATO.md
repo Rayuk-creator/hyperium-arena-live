@@ -7,7 +7,7 @@ Prompt in `docs/arene/prompt-pixellab.md`, Famiglia 10. Oggetti 32 × 32 a una d
 | Zefirax (10a) | **OK**, nel gioco |
 | Noctelia (10b) | **OK**, nel gioco (la C, approvata dall'utente il 23 dicembre 2026) |
 | Fizzalume (10c) | **OK**, nel gioco (la D, approvata dall'utente il 23 dicembre 2026) |
-| Tutelior (10d) | **OK**, nel gioco (montata la D, in attesa del parere dell'utente) |
+| Tutelior (10d) | **OK**, nel gioco (la D, approvata dall'utente il 23 dicembre 2026) |
 
 ## Zefirax (23 dicembre 2026, approvato: seconda generazione, rifinita)
 
@@ -35,7 +35,7 @@ File: `frizzalume.png` (da usare), `sorgenti/frizzalume-pixellab.zip` (com'è us
 
 Anteprima: [`anteprime/frizzalume.png`](anteprime/frizzalume.png) (montata la D).
 
-## Tutelior (23 dicembre 2026, montato: ridisegnato sul modello di PixelLab)
+## Tutelior (23 dicembre 2026, approvato: ridisegnato sul modello di PixelLab)
 
 File: `tutelior.png` (da usare), `sorgenti/tutelior-pixellab.zip` (la prima di quattro generazioni). In tutte e quattro PixelLab ha messo l'ombrello dentro una medaglia (acciaio, bronzo o oro, colpa della parola «emblem»), alto solo 20 pixel: medaglia fuori stile, oro riservato alla Vis, ombrello più piccolo degli altri marchi.
 
