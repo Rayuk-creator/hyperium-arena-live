@@ -3,7 +3,7 @@
 Frase da incollare in una nuova chat per riprendere il lavoro:
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans, Decorazioni, Siepe di neon e Prova nel motore) e docs/arene/prompt-pixellab.md (Famiglie 9 e 10; 3–8 solo se servono). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live e leggi docs/arene/studio-zenit.md, assets/arene/studio-zenit/STATO.md (sezioni Coperture, Maxischermo, Scala, Insegna gigante, Nodus Resonans, Decorazioni, Siepe di neon, Schiuma indurita e Prova nel motore) e docs/arene/prompt-pixellab.md (Famiglie 9 e 10; 3–8 solo se servono). Apri docs/design.md, le schede in docs/campioni/ e gli STATO.md di assets/sprites/ solo quando servono, così la chat resta leggera.
 
 Dove siamo (23 dicembre 2026):
 - Gli 8 campioni del lancio sono tutti pronti (schede, sprite, animazioni): Okoro Varr, Varek Sund, Reel-9, Vesna Thale, Nerine Valk, Ilka Moor, Thessa Mord, Ren Kasuda. La guerriera rossa (Occhio Cremisi) è in riserva.
@@ -27,7 +27,7 @@ Dove siamo (23 dicembre 2026):
 - Reazione e abilità: fatte tutte e 16 (8 base, 8 tecnomagiche), con comandi, effetti e computer che le usa. File nuovi: src/regole/abilita.js, src/motore/scena.js. Confermati: reagisce solo chi ha un'arma da mischia, scambio automatico del doppione. Altre scelte da confermare in docs/design.md, «Reazione e abilità: precisazioni».
 - Fluidità confermata dall'utente (22 dicembre 2026). Provati e promossi: Hype (richiesta di ritiro e azione in più) e i quattro sponsor.
 - Deciso e fatto: la Carica sfonda le coperture sulla linea (non muretti e maxischermi), il Fendente ignora il dado dell'azione Guardia.
-- Blocco di schiuma, fiori e schiuma a terra sono disegnati dal codice: si possono rifare in PixelLab.
+- Fiori e schiuma a terra sono disegnati dal codice: si possono rifare in PixelLab.
 - Hype completo: fatto. Guadagno (critici, dall'alto di 2 livelli, K.O., copertura rotta con un avversario dietro) e spesa (2: ritirare fino a 2 dadi; 3: un'azione in più). Il colpo di scena dello sponsor (4) è nella voce «Sponsor». Scelte minori da confermare in docs/design.md, «Hype: precisazioni».
 - Computer più furbo: spende l'Hype, valuta meglio il pericolo, finisce i feriti, Ren si attiva dopo gli altri. Contro quello di prima vince circa 57-60 partite su 100. Usa ancora pochissimo Salto della cascata e Scivolata: provato un piano «entra, colpisci, torna indietro», non rende.
 - Equilibrio: Varek Integrità 8 e asce a 3 dadi; Ren Guardia 1, Integrità 8, lame a 4 dadi; Nerine Integrità 9 e Fioritura a 2 Vis; Vesna Integrità 9. Deciso dall'utente: un Bastione conta 2 nelle zone solo in Guardia. In 720 partite tra computer tutti vincono tra il 43% (Nerine) e il 54% (Varek); Reel-9 46%.
@@ -52,7 +52,7 @@ Dove siamo (23 dicembre 2026):
 - Deciso dall'utente: più avanti il gioco va su itch.io (per questo serve l'inglese). Manca lo zip per itch.io con i soli file che servono al gioco.
 - Cosa rimane:
   1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, online con una chiamata vera o senza internet; scelte minori di «Reazione e abilità: precisazioni»; e ora lezione, app, inglese, Nodus.
-  2. PixelLab: siepe, schiuma e marchi degli sponsor, prompt in docs/arene/prompt-pixellab.md (Famiglie 9 e 10), uno alla volta. Siepe finita: 9a intatta e 9b rovinata approvate e nel gioco dal 23 dicembre 2026 (STATO.md «Siepe di neon»). Prossima: 9c, schiuma indurita di Thessa, trama intatta, con «Create S-XL image (Pro)» 64 × 64 senza «No background».
+  2. PixelLab: siepe, schiuma e marchi degli sponsor, prompt in docs/arene/prompt-pixellab.md (Famiglie 9 e 10), uno alla volta. Siepe finita: 9a intatta e 9b rovinata approvate e nel gioco dal 23 dicembre 2026 (STATO.md «Siepe di neon»). Schiuma: 9c intatta approvata e nel gioco dal 23 dicembre 2026 (STATO.md «Schiuma indurita»). Prossima: 9d, schiuma rovinata, con «Create S-XL image (Pro)» 64 × 64 senza «No background» e assets/arene/studio-zenit/schiuma/schiuma.png come riferimento; poi va resa ripetibile e messa al posto delle crepe disegnate da tramaBolle in src/motore/scena.js.
   3. Gli altri 3 scenari (Furto in diretta, Segnale disturbato, Gran finale): mancano Nucleo, console, portali, campi di forza, piattaforme mobili e ascensori, sia regole sia grafica.
   4. Facoltativi: musica, campioni di riserva.
 

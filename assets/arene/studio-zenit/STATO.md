@@ -507,6 +507,25 @@ Prompt 9b, una generazione, con `siepe.png` (rifinita) come riferimento. In `sie
 
 Anteprima: [`siepe/anteprima-rovinata.png`](siepe/anteprima-rovinata.png).
 
+## Schiuma indurita (abilità di Thessa)
+
+| Pezzo | Stato |
+|---|---|
+| Trama intatta (9c), 64 × 64 | **OK** (ricomposta) |
+| Trama rovinata (9d), 64 × 64 | Da fare, con `schiuma.png` come riferimento |
+
+### Trama intatta (23 dicembre 2026, approvata: cella 1-3 su 16, ricomposta)
+
+Prompt 9c, una generazione: foglio 256 × 256, 16 celle 64 × 64 con 60 × 60 pixel utili (bordo trasparente di 2). In `schiuma/`: `schiuma.png` (da usare) e `sorgenti/schiuma-foglio-pixellab.png`. Buone 1-3 e 1-4; 2-2 e 2-3 con bolle troppo grandi, 2-1 e 3-1 troppo fitte; le altre con pixel trasparenti.
+
+**Ricomposizione** con `tools/arene/ripeti_schiuma.py`: tenute le 22 bolle intere, tolte quelle tagliate dal bordo, aggiunte 14 bolle intere della stessa cella infilate dietro alle altre. Si ripete senza bordi; 0 pixel trasparenti, zero gialli, viola e rossi. Fessure schiarite a metà verso `#a5cce2`: scure facevano sembrare il blocco di sassi. Comando:
+
+`python3 tools/arene/ripeti_schiuma.py assets/arene/studio-zenit/schiuma/sorgenti/schiuma-foglio-pixellab.png 1-3 assets/arene/studio-zenit/schiuma/schiuma.png 3a5c7d 0.5`
+
+**Regola per il motore:** stessa trama su tutte le facce, a grandezza vera (36 pixel per lato, 32 in altezza); colore × 0,74 ed emissione 0,1, altrimenti con le luci dell'arena il bianco si brucia. Resistenza 3 → intatta; 2 o 1 → rovinata (per ora la stessa trama con crepe disegnate dal codice, fino alla 9d); a 0 sparisce.
+
+Anteprima: [`schiuma/anteprima.png`](schiuma/anteprima.png) (scelta la B).
+
 ## Prova nel motore
 
 ### Prima prova (22 dicembre 2026, da valutare insieme)
@@ -556,7 +575,7 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 ### Reazione e abilità (22 dicembre 2026)
 
-- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: blocco di schiuma (la siepe di neon è di PixelLab dal 23 dicembre 2026), fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
+- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: fiori, schiuma a terra e crepe del blocco di schiuma rovinato (siepe di neon e trama del blocco sono di PixelLab dal 23 dicembre 2026). Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
 - **Fogli dei campioni:** 7 colonne in più (26–32) con l'animazione dell'abilità base di Okoro, Vesna, Nerine, Ilka, Thessa e Ren; direzioni specchiate e frame saltati come nei loro STATO.md. Il resto è identico, pixel per pixel. `dati/` pesa circa 7,4 MB.
 - **Colori:** pulsanti e scelte ciano per le abilità base, gialli per quelle tecnomagiche (Vis); il bordo delle aree ha il colore della squadra.
 - **Controlli:** prove delle regole per la Reazione e per ognuna delle 16 abilità (`tools/regole/prova_partite.mjs`), 400 partite tra computer, 6 partite intere nel browser con abilità a caso confrontando schermo e regole a ogni azione: nessuna differenza. Toccati i pulsanti a misura di telefono. **Non misurata** la fluidità su telefono e tablet veri.

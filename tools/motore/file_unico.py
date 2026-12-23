@@ -17,7 +17,7 @@ os.chdir(R)
 js = subprocess.run(["npx", "--yes", "esbuild@0.25.0", "src/motore/prova.js", "--bundle", "--format=iife", "--minify-whitespace", "--charset=utf8",
                      "--legal-comments=inline", "--alias:three=./lib/three/three.module.js"], check=True, capture_output=True, text=True).stdout
 dati = {f: json.load(open(f, encoding="utf-8")) for f in [Z + "prima-serata.json", "dati/texture.json", "dati/campioni.json"]}
-png = ["dati/texture.png", "dati/nodus.png", *glob.glob("dati/campioni/*.png"), Z + "siepe/siepe.png", Z + "siepe/siepe-rovinata.png", Z + "decorazioni/riflettore/riflettore.png",
+png = ["dati/texture.png", "dati/nodus.png", *glob.glob("dati/campioni/*.png"), Z + "siepe/siepe.png", Z + "siepe/siepe-rovinata.png", Z + "schiuma/schiuma.png", Z + "decorazioni/riflettore/riflettore.png",
        Z + "decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png", "assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png", *glob.glob(Z + "decorazioni/tribune/tribuna-*.png"),
        *glob.glob(Z + "coperture/vetrata/vetrata-*.png")]
 for f in png:

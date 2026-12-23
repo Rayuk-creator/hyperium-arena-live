@@ -33,10 +33,10 @@ const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 // ---------- avvio ----------
 function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
-  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 22 * 100) + '%'; return v; }); })();
+  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 23 * 100) + '%'; return v; }); })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
-  const [mappa, tj, cj, ti, no, si, sr, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'),
+  const [mappa, tj, cj, ti, no, si, sr, sch, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'),
     img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'), img('assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png'),
     img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`))]);
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
@@ -61,7 +61,7 @@ async function avvia() {
   tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
   preparaSchermi(); preparaMateriali(); creaCitta(); creaDecorazioni();
   fx = creaEffetti(scena); post = creaPost();
-  opere = creaScena({ scena, uni, fx: () => fx, pianta: () => pianta, creaSprite: (m, w, h, p, a) => creaSprite(m, w, h, p, a), togliSprite: (s) => { scena.remove(s.gruppo); sprite = sprite.filter((x) => x !== s); s.geo.dispose(); }, fotogramma, colori: { A: BLU, B: ROSSO }, drone: M.textura(dl), siepe: M.textura(si), siepeRotta: M.textura(sr),
+  opere = creaScena({ scena, uni, fx: () => fx, pianta: () => pianta, creaSprite: (m, w, h, p, a) => creaSprite(m, w, h, p, a), togliSprite: (s) => { scena.remove(s.gruppo); sprite = sprite.filter((x) => x !== s); s.geo.dispose(); }, fotogramma, colori: { A: BLU, B: ROSSO }, drone: M.textura(dl), siepe: M.textura(si), siepeRotta: M.textura(sr), schiuma: sch,
     info: (id) => { const c = elencoCampioni.find((x) => x.id === id), f = pedine.find((k) => k.info.id === id); return { ...f.foglio, L: foglioInfo.cella, piede: c.piede, attesa: c.attesa[0], colonne: foglioInfo.colonne, righe: foglioInfo.righe }; } });
   await cambiaCampione(st.campione); monta(mappa); interfaccia(); applica(); misura();
   vista.zoom = vista.zoomA = zoomIniziale();
