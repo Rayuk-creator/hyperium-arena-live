@@ -86,6 +86,11 @@ GUARDA = """async () => {
   const t = document.getElementById('tabella'); if (si(c) && si(t)) { const a = c.getBoundingClientRect(), b = t.getBoundingClientRect(); if (a.top < b.bottom - 1 && a.left < b.right && a.right > b.left) fuori.push('riquadro in basso sopra il tabellone'); }
   return { it, fuori, lingua: document.documentElement.lang, scorre: document.documentElement.scrollWidth > innerWidth };
 }"""
+# il campione scelto si deve vedere: testa, petto e piedi dentro lo schermo e non sotto tabellone, riquadro o pulsanti
+SCOPERTO = """() => { const g = prova.gioco, k = prova.motore.pedine.find((x) => x.i === (g.partita.attiva >= 0 ? g.partita.attiva : g.partita.pedine.findIndex((x) => x.nome.split(' ')[0] === document.querySelector('#squadra [aria-pressed=true] strong')?.textContent)));
+  if (!k) return 'nessun campione scelto'; const l = [['testa', k.info.altezza - 4], ['petto', k.info.altezza / 2], ['piedi', 2]].filter(([, h]) => { const [x, y] = prova.proietta(k.pos.x, k.pos.y + h, k.pos.z); if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return true;
+    return ['tabella', 'comando', 'vista', 'destra'].some((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width && x > r.left && x < r.right && y > r.top && y < r.bottom; }); });
+  return l.length ? `${k.info.nome} coperto (${l.map((x) => x[0]).join(', ')})` : ''; }"""
 STATO = "() => { const g = prova.gioco, p = g.partita; return p && { fase: p.fase, turno: p.turno, attiva: p.attiva, occupato: g.occupato, round: p.round, schierati: p.pedine.filter((x) => x.sq === 'A' && x.r >= 0).length }; }"
 AUDIO = "(() => { const V = globalThis.AudioContext; globalThis.__audio = []; if (V) globalThis.AudioContext = class extends V { constructor(...a) { super(...a); __audio.push(this); } }; })()"
 BLOCCA = "Object.defineProperty(globalThis, 'localStorage', { get() { throw new DOMException('bloccata', 'SecurityError'); } })"
@@ -177,6 +182,9 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
             premi(f.locator("#squadra button:not(:disabled)").first)
             pg.wait_for_timeout(900)
             controlla("campione scelto", l)
+            coperto = f.evaluate(SCOPERTO)
+            if coperto:
+                male(f"campione scelto: {coperto}")
             foto(f"{len(fatte)}-campione")
             premi(f.locator("#azioni [data-fa=guardia]"))
             pg.wait_for_timeout(300)
@@ -214,8 +222,8 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--host-resolver-rules=MAP *.localhost 127.0.0.1", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     PC, TEL, TEL_L = {"width": 1366, "height": 768}, {"width": 390, "height": 760}, {"width": 800, "height": 360}
-    TEL_P = {"width": 667, "height": 375}
-    CASI = [("pc-it", "it-IT", PC, False), ("pc-en", "en-US", PC, False), ("telefono-it", "it-IT", TEL, True), ("telefono-en", "en-US", TEL, True), ("telefono-disteso-it", "it-IT", TEL_P, True), ("telefono-disteso-en", "en-US", TEL_L, True), ("pc-en-memoria-bloccata", "en-US", PC, False, True)]
+    TEL_P, TEL_G = {"width": 667, "height": 375}, {"width": 861, "height": 407}  # TEL_G: il telefono dell'utente dentro itch.io
+    CASI = [("pc-it", "it-IT", PC, False), ("pc-en", "en-US", PC, False), ("telefono-it", "it-IT", TEL, True), ("telefono-en", "en-US", TEL, True), ("telefono-disteso-it", "it-IT", TEL_P, True), ("telefono-disteso-en", "en-US", TEL_L, True), ("telefono-disteso-grande-it", "it-IT", TEL_G, True), ("pc-en-memoria-bloccata", "en-US", PC, False, True)]
     for caso in CASI:
         if os.environ.get("SOLO") and os.environ["SOLO"] not in caso[0]:
             continue

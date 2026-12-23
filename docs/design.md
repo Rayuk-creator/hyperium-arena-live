@@ -411,6 +411,15 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 In vista: suoni, qualità, comandi della partita, «Come funziona l'Hype» e tasti. I nove cursori di luci e telecamera, con «Copia i valori» e «Valori di partenza», stanno nella parte chiusa «Luci e telecamera» (deciso dall'utente).
 
+### Telefono in orizzontale (23 dicembre 2026)
+
+Vale con lo schermo alto fino a 480 e largo almeno 600, da quando comincia lo schieramento; scelta di campioni e sponsor e lezione tengono il riquadro largo. Classe `disteso`, messa da `mettiCam()` in `src/motore/prova.js`, regole in `index.html`.
+
+- **Colonna a sinistra** (460, o il 53% della larghezza): tabellone in alto, avvisi sotto, riquadro dei comandi in basso. A destra c'è solo l'arena, con «Regola» e i pulsanti della vista.
+- **Telecamera** centrata tra il riquadro e i pulsanti della vista, zoom di partenza secondo l'altezza (0,8 invece di 1,3 sul telefono dell'utente).
+- **Stato dei campioni** (su tutti gli schermi): sta sotto la barra; se coprirebbe la barra o lo stato di un altro, va sopra la testa. Sotto lo zoom 0,65 le barre si stringono, da 40 fino a 30.
+- **Tacca della fotocamera:** pulsanti e riquadri le lasciano posto quando il gioco usa tutto lo schermo.
+
 ### itch.io (23 dicembre 2026)
 
 - **Zip:** `python3 tools/itch/fai_zip.py USCITA.zip`. Parte da `index.html`, segue gli import e i percorsi nominati nel codice, aggiunge le licenze delle librerie; si ferma se manca un file o si superano i limiti di itch.io (1000 file, 500 MB, 200 MB per file, nomi di 240 caratteri). Restano fuori `sw.js`, manifest e icone, che servono solo all'app installata dal sito.

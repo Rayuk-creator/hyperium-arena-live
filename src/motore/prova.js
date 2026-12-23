@@ -414,12 +414,17 @@ function misura() {
   const px = Math.min(devicePixelRatio || 1, st.qualita === 'alta' ? 2 : 1.25); render.setPixelRatio(px); render.setSize(largo(), altoF(), false);
   cam.aspect = largo() / altoF(); cam.updateProjectionMatrix(); post.misura(Math.round(largo() * px), Math.round(altoF() * px));
 }
+// telefono in orizzontale a partita cominciata: comandi a sinistra e arena a destra (regole .disteso in index.html). La lezione e le scelte prima della partita hanno il riquadro largo
+const telefonoDisteso = () => !!(st.gioco && altoF() <= 480 && largo() >= 600 && gioco?.partita && !gioco.lezione && !/^(scelta|sponsor)$/.test(gioco.partita.fase));
 function mettiCam() {
   const i = val.inclina * Math.PI / 180, d = altoF() / (2 * Math.tan(10 * Math.PI / 180) * vista.zoom), o = Math.cos(i) * d;
   // in partita il centro dell'inquadratura sta nella parte libera, sopra il pannello
-  const giu = st.gioco ? ($('basso').offsetHeight - 60) / 2 : 0; vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12;
+  // (telefono in orizzontale: a destra del riquadro, fino ai pulsanti della vista; il campione sta un po' sotto la metà, sopra di lui serve posto per la figura)
+  const lato = telefonoDisteso(), giu = lato ? -14 : st.gioco ? ($('basso').offsetHeight - 60) / 2 : 0, fianco = lato ? ($('comando').getBoundingClientRect().right + $('vista').getBoundingClientRect().left - largo()) / 2 : 0;
+  if (document.body.classList.contains('disteso') !== lato) document.body.classList.toggle('disteso', lato);
+  vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12; vista.fianco = (vista.fianco || 0) + (fianco - (vista.fianco || 0)) * 0.12;
   const q = scossaT < 0.32 ? scossaForza * (1 - scossaT / 0.32) ** 2 * Math.min(1.4, Math.max(0.7, vista.zoom)) : 0, sx = Math.sin(scossaT * 95) * q, sy = Math.cos(scossaT * 77) * q * 0.8;
-  if (vista.giu > 0.5 || q) cam.setViewOffset(largo(), altoF(), sx, (vista.giu > 0.5 ? vista.giu : 0) + sy, largo(), altoF()); else cam.clearViewOffset();
+  if (Math.abs(vista.giu) > 0.5 || Math.abs(vista.fianco) > 0.5 || q) cam.setViewOffset(largo(), altoF(), sx - vista.fianco, vista.giu + sy, largo(), altoF()); else cam.clearViewOffset();
   cam.near = Math.max(50, d - 1800); cam.far = d + 6500; cam.updateProjectionMatrix();
   cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z);
 }

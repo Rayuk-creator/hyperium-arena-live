@@ -57,7 +57,7 @@ export function avviaGioco(E) {
     for (const [k] of p.pianta.colpi) E.rovina(k, p.pianta.restaFissa(...rc(k))); esito = p.vince || null;
     p.pedine.forEach((x, i) => { if (x.r >= 0) { E.posa(ped[i], x.r, x.c); Object.assign(ped[i], { r: x.r, c: x.c }); } });
     E.gira(altrui === 'A' ? 0 : Math.PI); inquadrata = null; // si guarda dal lato della propria squadra
-    occupato = false; E.vista.zoomA = Math.max(0.6, Math.min(1.3, innerWidth / 640)); prossimo();
+    occupato = false; E.vista.zoomA = Math.max(0.6, Math.min(1.3, innerWidth / 640, innerHeight <= 480 && innerWidth >= 600 ? innerHeight / 520 : 1.3)); prossimo();
   }
   // le squadre sono fatte: si creano i campioni in arena, ancora nascosti. Falso se intanto la partita è stata chiusa
   async function mettiPedine() {
@@ -265,10 +265,13 @@ export function avviaGioco(E) {
   function metti(d) { const [x, y] = E.proietta(d.dove.x, d.dove.y, d.dove.z); d.style.transform = `translate(${Math.max(d.mezza, Math.min(innerWidth - d.mezza, x))}px,${y}px)`; } // le scritte lunghe non escono dallo schermo
   function segni() { // Integrità e stati sotto i piedi di ogni campione; a ogni fotogramma seguono la telecamera
     if (!p) return; for (const d of $('segni').children) if (d.dove) metti(d);
+    const z = E.vista.zoom, visti = []; $('segni').style.setProperty('--barra', `${Math.round(Math.max(30, Math.min(40, z * 62)))}px`); // da lontano le barre si stringono, così due campioni vicini non se le coprono
     ped.forEach((k, i) => {
-      const d = etichette[i], x = q(i), via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * E.vista.zoom).toFixed(1)}px)`;
-      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.ridotto}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`].filter(Boolean).join(' · ');
+      const d = etichette[i], x = q(i), via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * z).toFixed(1)}px)`; visti.push({ d, x: a, y: b + 15 * z, su: (k.info.altezza + 15) * z + 31 });
+      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.ridotto}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`].filter(Boolean).join(' · '); d.mezzo = d.lastChild.offsetWidth / 2;
     });
+    // lo stato («Radicato», «Guardia»…) sta sotto la barra; se lì coprirebbe la barra o lo stato di un altro campione, va sopra la testa
+    for (const v of visti) { if (!v.d.mezzo) continue; const copre = visti.some((o) => o !== v && Math.abs(o.x - v.x) < v.d.mezzo + Math.max(20, o.d.mezzo || 0) && o.y < v.y + 29 && o.y + (o.d.mezzo ? 29 : 15) > v.y + 15); v.d.lastChild.style.translate = copre ? `0 ${-v.su.toFixed(1)}px` : ''; }
   }
 
   // ---------- scelte del giocatore ----------
@@ -383,7 +386,7 @@ export function avviaGioco(E) {
     coloraZone(); queueMicrotask(() => { if (p) maestro(); }); ped.forEach((k, i) => { k.spento = p.fase === 'attivazioni' && q(i).fatto; });
     const nome = computer === sq ? LUI() : rete ? T`Tocca a te` : T`Squadra ${NOME[sq]}`, ultimo = p.attiva === scelto && p.attacchi === ATTACCHI - 1 && p.puoLibera(), x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
     if (p.fase === 'fine') t = finale();
-    else if (p.fase === 'scelta') t = computer === sq ? T`${LUI()} sceglie un campione` : T`${nome}: prendi un campione, ne ${p.scelti[sq].length === 3 ? T`manca 1` : T`mancano ${4 - p.scelti[sq].length}`}`;
+    else if (p.fase === 'scelta') t = computer === sq ? T`${LUI()} sceglie un campione` : computer && !p.scelti[sq].length && p.scelti[computer].length ? T`${LUI()} ha cominciato e ha preso ${CAMPIONI[p.scelti[computer][0]].nome}. Ora tocca a te: prendi un campione, ne mancano 4` : T`${nome}: prendi un campione, ne ${p.scelti[sq].length === 3 ? T`manca 1` : T`mancano ${4 - p.scelti[sq].length}`}`;
     else if (p.fase === 'sponsor') t = computer === sq ? T`${LUI()} sceglie il suo sponsor` : T`${nome}: scegli lo sponsor. Il suo colpo di scena costa ${COSTO.colpo} Hype e si usa una volta a partita`;
     else if (p.fase === 'reazione') { const c = q(p.reazione.chi[0]); t = computer === sq ? T`${LUI()} decide se ${c.nome} reagisce` : T`${nome}: ${q(p.attiva).nome} passa accanto a ${c.nome}. Reagire? Poi ${c.nome} avrà 2 azioni invece di 3`; }
     else if (computer === sq) t = p.fase === 'schieramento' ? T`${LUI()} schiera un campione` : p.fase === 'rientro' ? T`${LUI()} rimette in arena un campione` : p.attiva >= 0 ? T`${LUI()} gioca con ${q(p.attiva).nome}` : rete ? T`Tocca all'avversario` : T`Tocca al computer`;
