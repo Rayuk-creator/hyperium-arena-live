@@ -5,8 +5,8 @@ Prompt in `docs/arene/prompt-pixellab.md`, Famiglia 10. Oggetti 32 × 32 a una d
 | Marchio | Stato |
 |---|---|
 | Zefirax (10a) | **OK**, nel gioco |
-| Noctelia (10b) | Prompt dato all'utente |
-| Frizzalume (10c) | Da fare |
+| Noctelia (10b) | **OK**, nel gioco (montata la C, in attesa del parere dell'utente) |
+| Frizzalume (10c) | Prompt dato all'utente |
 | Tutelior (10d) | Da fare |
 
 ## Zefirax (23 dicembre 2026, approvato: seconda generazione, rifinita)
@@ -17,8 +17,17 @@ File: `zefirax.png` (da usare), `sorgenti/zefirax-pixellab.zip` (com'è uscito).
 
 Anteprima: [`anteprime/zefirax.png`](anteprime/zefirax.png) (scelta la F).
 
+## Noctelia (23 dicembre 2026, montata: prima di due generazioni, rifinita)
+
+File: `noctelia.png` (da usare), `sorgenti/noctelia-pixellab.zip` (com'è uscita). Due generazioni senza difetti; scartata la seconda: le stelline nel vetro a 32 pixel sembrano sporco.
+
+**Rifinitura** con `tools/arene/rifinisci_noctelia.py`: solo il colore del vetro, dal verde menta `#93e9c4` al verde acqua `#5ee0c8`, così la luna bianca si stacca. Forma, luna, attacco e contorno sono di PixelLab. Occupa x 4–27, y 2–30; 0 pixel semitrasparenti.
+
+Anteprima: [`anteprime/noctelia.png`](anteprime/noctelia.png) (montata la C).
+
 ## Regole per il motore
 
 - Sempre a grandezza vera (32 × 32) nelle carte e nel riquadro del colpo di scena (48 × 48 con 8 pixel di margine), mai a misure intermedie.
-- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`), togliendo il disegno da `MARCHI`. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 22).
+- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`), togliendo il disegno da `MARCHI`. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 23).
+- Prove da rifare a ogni marchio: carte della scelta e riquadro del colpo di scena, su PC e a grandezza telefono, senza rete e nel file unico.
 - In questa cartella solo i marchi: anteprime e sorgenti stanno nelle sottocartelle, altrimenti finiscono nel file unico.

@@ -594,7 +594,7 @@ Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di la
 simple flat emblem icon seen from the front, a square parcel box carried by two small propellers above it, light sky blue with white highlights, bold clean shapes, centered, symmetrical, readable at tiny size, no text, no letters, no arrow, no smile, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
-**10b. Noctelia**, energia elettrica, verde acqua `#5ee0c8`:
+**10b. Noctelia**, energia elettrica, verde acqua `#5ee0c8` (**fatto**, 23 dicembre 2026):
 
 ```
 simple flat emblem icon seen from the front, one big round light bulb with light teal green glass, a bold white crescent moon inside the glass, short gray screw base at the bottom, teal green with white highlights, bold clean shapes, centered, symmetrical bulb, readable at tiny size, no text, no letters, no face, no light rays, no glow, no filament, no lightning bolt, no background, no shadow, no red, no yellow, no purple, pixel art
@@ -603,7 +603,7 @@ simple flat emblem icon seen from the front, one big round light bulb with light
 **10c. Frizzalume**, bibite luminose, verde lime `#b8f55e`:
 
 ```
-simple flat emblem icon seen from the front, a tapered drinking glass full of glowing lime green soda with three round bubbles rising above the rim, lime green with white highlights, bold clean shapes, centered, readable at tiny size, no text, no letters, no straw, no bottle, no can, no background, no shadow, no red, no yellow, no purple, pixel art
+simple flat emblem icon seen from the front, one big wide tapered drinking glass full of bright lime green soda, a white foam line at the top of the drink, three big round lime green bubbles of different sizes rising above the rim, lime green with white highlights, bold clean shapes, centered, readable at tiny size, no text, no letters, no face, no glow, no light rays, no small dots, no ice cubes, no fruit slice, no straw, no bottle, no can, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
 **10d. Tutelior**, polizze per campioni, rosa `#ff9ecb`:

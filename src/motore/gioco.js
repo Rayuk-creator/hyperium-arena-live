@@ -25,9 +25,9 @@ const TESTI = {
 };
 const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };
-// marchi degli sponsor: quelli di PixelLab (32 × 32, sempre a grandezza vera), gli altri disegnati qui su una griglia di 16, finché non ci sono i pezzi PixelLab: lampadina spenta, bicchiere con bollicine, ombrello
-export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png' };
-const MARCHI = { noctelia: ['#5ee0c8', 'M5 1h6v2h2v5h-2v2H5V8H3V3h2zM6 11h4v2H6zM7 14h2v1H7z'], frizzalume: ['#b8f55e', 'M3 5h10v3h-1v7H4V8H3zM5 1h2v2H5zM9 0h2v2H9zM8 3h1v1H8z'], tutelior: ['#ff9ecb', 'M7 0h2v1h3v1h2v2h1v4h-2V7h-2v1H9v5H8v2H5v-3h2V8H5V7H3v1H1V4h1V2h2V1h3z'] };
+// marchi degli sponsor: quelli di PixelLab (32 × 32, sempre a grandezza vera), gli altri disegnati qui su una griglia di 16, finché non ci sono i pezzi PixelLab: bicchiere con bollicine, ombrello
+export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png', noctelia: 'assets/sponsor/noctelia.png' };
+const MARCHI = { frizzalume: ['#b8f55e', 'M3 5h10v3h-1v7H4V8H3zM5 1h2v2H5zM9 0h2v2H9zM8 3h1v1H8z'], tutelior: ['#ff9ecb', 'M7 0h2v1h3v1h2v2h1v4h-2V7h-2v1H9v5H8v2H5v-3h2V8H5V7H3v1H1V4h1V2h2V1h3z'] };
 const marchio = (id) => { if (MARCHI_PNG[id]) return Object.assign(new Image(32, 32), { src: dato(MARCHI_PNG[id]), alt: '', draggable: false }); const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('shape-rendering', 'crispEdges'); t.setAttribute('d', MARCHI[id][1]); t.setAttribute('fill', MARCHI[id][0]); t.setAttribute('fill-rule', 'evenodd'); s.append(t); return s; };
 const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x15403a], frizzalume: [0xb8f55e, 0xffffff], tutelior: [0xff9ecb, 0xffffff] };
 // suoni: di che cosa è fatta ogni copertura, cosa si sente quando un'abilità lascia qualcosa in arena, e gli eventi che ne hanno sempre lo stesso
