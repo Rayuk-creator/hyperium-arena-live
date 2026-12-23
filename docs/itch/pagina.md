@@ -28,7 +28,7 @@ Sono scene del gioco vero, 1920 × 1080; posizioni, punteggi e dadi sono prepara
 - **Tags:** turn-based, tactical, pixel-art, dice, cyberpunk, hex-based, arena, sci-fi (se itch.io ne suggerisce uno quasi uguale, si usa il suo)
 - **AI disclosure:** sì, per Graphics, Text & Dialog e Code
 - **Colori (Edit theme):** sfondo `#060a14`, riquadro `#131a2e`, testo `#e6edf7`, link e pulsanti `#3ee0d0`
-- **Visibility:** prima Draft per la prova su PC e telefono, poi Public
+- **Visibility:** Public dal 23 dicembre 2026 (https://rayukdev.itch.io/hyperium-arena-live)
 
 ## Testo (Description)
 

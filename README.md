@@ -2,6 +2,8 @@
 
 **▶ Gioca / Play:** https://rayuk-creator.github.io/hyperium-arena-live/
 
+**itch.io:** https://rayukdev.itch.io/hyperium-arena-live
+
 Gioco tattico a turni a squadre in stile HD-2D pixel art: due squadre di 4 campioni si sfidano in arene a esagoni su più piani, in un torneo-spettacolo televisivo del futuro, con dadi, obiettivi e il favore del pubblico.
 
 Turn-based team tactics in HD-2D pixel art, playable in English and Italian: pick the language in the menu.
