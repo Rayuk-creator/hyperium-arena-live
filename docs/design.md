@@ -114,7 +114,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 
 - Ogni campione inizia la partita con 1 Vis.
 - Guadagna 1 Vis all'inizio di ogni sua attivazione, senza superare il massimo.
-- Chi finisce l'attivazione su un **Nodus Resonans** dell'arena guadagna 1 Vis in più. I Nodus sono punti luminosi viola, contesi, sparsi sulla mappa.
+- Chi finisce l'attivazione su un **Nodus Resonans** dell'arena guadagna 1 Vis in più. I Nodus sono punti luminosi viola, contesi, sparsi sulla mappa. Regola confermata dall'utente il 23 dicembre 2026: il Nodus resta com'è.
 
 ### Ruoli
 
@@ -363,7 +363,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Qualità Bassa** per i tablet più vecchi: senza profondità di campo, meno particelle, ombre semplici.
 - **Repository:** nuovo, separato dagli altri giochi (questo).
 
-### Partita online (22 dicembre 2026, da provare su due dispositivi veri)
+### Partita online (22 dicembre 2026, provata su due dispositivi veri)
 
 - **Per cominciare:** dal menu «Online» uno crea la partita e riceve un codice di 5 lettere (senza I e O) o un link; l'altro entra con il codice. La partita parte da sola. Chi crea sceglie arena e squadre dal menu ed è la squadra blu; l'amico è la rossa e vede l'arena dal suo lato. Chi comincia resta a sorte.
 - **Chi decide:** la pagina di chi ospita controlla ogni azione, tira i dadi e invia azione e numeri usciti; l'altra li ripete. L'invitato non può truccare i dadi né muovere i campioni altrui; di chi ospita ci si fida.
@@ -371,6 +371,8 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Collegamento perso:** nessuno può muovere, si riprova da soli e si ricevono le azioni mancanti. Chi chiude o ricarica la pagina riprende con «Riprendi la partita» entro 24 ore; vale per tutti e due.
 - **Fine:** la rivincita parte quando la chiedono tutti e due. «Lascia la partita» la chiude per entrambi, dopo una conferma.
 - **Versioni:** si gioca solo tra pagine con le stesse regole (`src/rete/versione.js`).
+- **Provata dall'utente (22 dicembre 2026):** tablet Lenovo e smartphone, funziona. Non provati dal vero: chiamata in arrivo e internet che si stacca.
+- **Interruzioni simulate (23 dicembre 2026):** due browser sullo stesso computer con un server locale. Internet giù 25 secondi, prima per l'invitato e poi per chi ospita: collegamento ripreso da solo in 2–3 secondi dal ritorno della rete, stesso codice. Pagina messa in pausa 40 secondi (come durante una chiamata), per tutti e due: collegamento ancora buono al ritorno. Un telefono vero può comportarsi diversamente, per esempio passando dal Wi-Fi alla rete mobile.
 - **Limiti:** niente tempo massimo per turno. Serve il gioco aperto da un sito: la pagina su Claude blocca i collegamenti esterni. Alcune reti molto chiuse (scuole, aziende) possono impedire il collegamento diretto.
 
 ### Suoni (22 dicembre 2026, da ascoltare insieme)
@@ -399,6 +401,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 ## Domande aperte
 
 - [x] Nome dello show: **Vis-à-Vis** (deciso dall'utente il 23 dicembre 2026); il gioco resta Hyperium: Arena Live. Sui maxischermi si alterna al logo del gioco, è nel menu e nel benvenuto della lezione.
+- [x] Regola dei Nodus Resonans: resta com'è, 1 Vis a chi ci finisce l'attivazione (deciso dall'utente il 23 dicembre 2026).
 - [x] Effetti visivi dei Nodus Resonans (viola): fatti (23 dicembre 2026), da valutare insieme.
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).

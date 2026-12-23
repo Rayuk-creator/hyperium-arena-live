@@ -44,14 +44,15 @@ Dove siamo (22 dicembre 2026):
 - Partita online: fatta (22 dicembre 2026), provata con due browser sullo stesso computer (partita intera, pagine ricaricate a metà, rivincita, abbandono), da provare su due dispositivi veri. Menu «Online», codice di 5 lettere o link. File nuovi: src/rete/incontro.js (protocollo), src/rete/filo.js (PeerJS), src/motore/online.js (schermate), lib/peerjs/. Dettagli in docs/design.md, «Partita online». Prova: node tools/rete/prova_online.mjs 100.
 - Dopo ogni modifica a src/regole/, al generatore, alla pianta «Prima serata» o a incontro.js: node tools/rete/versione.mjs (altrimenti prova_online si ferma).
 - L'online non funziona dalla pagina su Claude (blocca i collegamenti esterni): serve un sito. GitHub Pages è attivo (22 dicembre 2026): https://rayuk-creator.github.io/hyperium-arena-live/ ; si aggiorna da solo a ogni push su main. Il link è in cima al README, come per Smokestack Symphony.
-- Prossimo passo: provare l'online su due dispositivi, dal sito.
+- Online provato dall'utente su Lenovo e smartphone (22 dicembre 2026): funziona. Chiamata in arrivo e internet che si stacca provati solo simulandoli, si ricollega da solo; dal vero restano da provare.
+- Nodus Resonans: la regola resta com'è, 1 Vis a chi ci finisce l'attivazione (deciso dall'utente il 23 dicembre 2026).
 - Fatti il 23 dicembre 2026, da provare dall'utente: lezione guidata «Impara a giocare», app installabile e gioco senza rete, inglese in tutto il gioco, effetti dei Nodus. Dettagli in docs/design.md, «Lezione guidata, app e lingua».
 - Dopo ogni testo aggiunto o cambiato: node tools/lingua/controlla.mjs (testi nuovi tra T`…`, traduzione in src/motore/inglese.js). Dopo ogni modifica alle regole o alla lezione: node tools/regole/prova_lezione.mjs.
 - Nome dello show deciso dall'utente (23 dicembre 2026): Vis-à-Vis, già su maxischermi, menu e lezione.
 - Deciso dall'utente: più avanti il gioco va su itch.io (per questo serve l'inglese). Manca lo zip per itch.io con i soli file che servono al gioco.
 - Cosa rimane:
-  1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, prova online su due dispositivi; scelte minori di «Reazione e abilità: precisazioni»; e ora lezione, app, inglese, Nodus.
-  2. PixelLab: siepe, schiuma e marchi degli sponsor, prompt in docs/arene/prompt-pixellab.md (Famiglie 9 e 10), uno alla volta, cominciando da 9a.
+  1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, online con una chiamata vera o senza internet; scelte minori di «Reazione e abilità: precisazioni»; e ora lezione, app, inglese, Nodus.
+  2. PixelLab: siepe, schiuma e marchi degli sponsor, prompt in docs/arene/prompt-pixellab.md (Famiglie 9 e 10), uno alla volta. La 9a (siepe intatta) è arrivata il 23 dicembre 2026 ed è stata provata nell'arena: anteprima mostrata, aspetta l'approvazione dell'utente, poi si salva e si passa alla 9b.
   3. Gli altri 3 scenari (Furto in diretta, Segnale disturbato, Gran finale): mancano Nucleo, console, portali, campi di forza, piattaforme mobili e ascensori, sia regole sia grafica.
   4. Facoltativi: musica, campioni di riserva.
 
