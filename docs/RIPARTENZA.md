@@ -38,13 +38,19 @@ Dove siamo (22 dicembre 2026):
 - Scelta della squadra: a turno, un campione a testa (deciso dall'utente dopo la prova, al posto di 1-2-2-2-1); dal menu anche a caso. Chi comincia ogni round è automatico (deciso dall'utente): il round 1 lo apre chi ha schierato per secondo, poi ci si alterna. Chi prende il primo campione vince il 57% tra computer (55% con l'ordine di prima: differenza dentro l'incertezza). Prova: SCELTA=si node tools/regole/torneo.mjs 1 361.
 - Livelli di difficoltà: fatti (22 dicembre 2026), Facile, Normale (di partenza) e Difficile, dal menu. Valori in LIVELLI, src/regole/computer.js; dettagli in docs/design.md, «Livelli di difficoltà del computer». Confronto: LIVELLI=normale,difficile node tools/regole/torneo.mjs 1 151.
 - Riavvolgi di Reel-9: 2 Vis, senza azione, ma prende il posto di uno dei 2 attacchi (prima era troppo forte). Il computer lo usa poco.
-- Risposte dell'utente (22 dicembre 2026): Riavvolgi di Reel-9 va benissimo; round automatici e alternati vanno benissimo; al momento non cambierebbe altro. Facile e Normale non ancora provati. Aspetto: difficoltà di Facile e Normale, prova online su due dispositivi.
+- Risposte dell'utente (22 dicembre 2026): Riavvolgi di Reel-9 va benissimo; round automatici e alternati vanno benissimo; al momento non cambierebbe altro. Facile e Normale provati: difficoltà equilibrata, non si tocca (23 dicembre 2026).
 - Suoni: fatti (22 dicembre 2026), creati dal codice in src/motore/suoni.js, dettagli in docs/design.md, «Suoni». Aspetto che l'utente li ascolti e dica quali cambiare. Volumi: node tools/motore/misura_suoni.mjs --scrivi.
 - Effetti visivi: fatti (23 dicembre 2026), dettagli in docs/design.md, «Effetti visivi». Aspetto il giudizio dell'utente e la fluidità sul Lenovo (qualità Bassa).
 - Partita online: fatta (22 dicembre 2026), provata con due browser sullo stesso computer (partita intera, pagine ricaricate a metà, rivincita, abbandono), da provare su due dispositivi veri. Menu «Online», codice di 5 lettere o link. File nuovi: src/rete/incontro.js (protocollo), src/rete/filo.js (PeerJS), src/motore/online.js (schermate), lib/peerjs/. Dettagli in docs/design.md, «Partita online». Prova: node tools/rete/prova_online.mjs 100.
 - Dopo ogni modifica a src/regole/, al generatore, alla pianta «Prima serata» o a incontro.js: node tools/rete/versione.mjs (altrimenti prova_online si ferma).
 - L'online non funziona dalla pagina su Claude (blocca i collegamenti esterni): serve un sito. GitHub Pages è attivo (22 dicembre 2026): https://rayuk-creator.github.io/hyperium-arena-live/ ; si aggiorna da solo a ogni push su main. Il link è in cima al README, come per Smokestack Symphony.
 - Prossimo passo: provare l'online su due dispositivi, dal sito.
+- Cosa rimane (controllato nel codice il 23 dicembre 2026):
+  1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, prova online su due dispositivi; scelte minori di «Reazione e abilità: precisazioni» in docs/design.md.
+  2. Tutorial: c'è solo la pianta fissa «Prima serata», mancano i passi guidati.
+  3. App installabile: mancano manifest, icone e service worker.
+  4. Gli altri 3 scenari (Furto in diretta, Segnale disturbato, Gran finale): mancano Nucleo, console, portali, campi di forza, piattaforme mobili e ascensori, sia regole sia grafica.
+  5. Facoltativi: siepe, schiuma e marchi degli sponsor in PixelLab, musica, nome dello show, effetti dei Nodus, campioni di riserva.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 

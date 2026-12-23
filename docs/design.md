@@ -340,7 +340,7 @@ In ogni scenario i Nodus Resonans sono 2–4, sempre in posizioni simmetriche pe
 
 ## Livelli di difficoltà del computer
 
-Confermati dall'utente il 22 dicembre 2026. Si scelgono dal menu e il gioco ricorda l'ultimo. Regole nel gioco: `LIVELLI` in `src/regole/computer.js`. I dadi sono uguali per tutti: il computer non bara mai, né per vincere né per perdere.
+Confermati dall'utente il 22 dicembre 2026; Facile e Normale provati e giudicati equilibrati il 23 dicembre 2026. Si scelgono dal menu e il gioco ricorda l'ultimo. Regole nel gioco: `LIVELLI` in `src/regole/computer.js`. I dadi sono uguali per tutti: il computer non bara mai, né per vincere né per perdere.
 
 | Livello | Come gioca | Contro Difficile | Contro Normale |
 |---|---|---|---|
