@@ -8,7 +8,7 @@ Turn-based team tactics in HD-2D pixel art, playable in English and Italian: pic
 
 ## Stato
 
-Design e grafica della prima arena completi. Prima prova nel motore: `index.html` (arena Studio Zenit in 3D), si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
+Prima arena completa (Studio Zenit, in 3D) e 8 campioni. Da `index.html` si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
 
 - [Documento di design](docs/design.md)
 - Schede dei campioni: [docs/campioni/](docs/campioni/)
@@ -18,8 +18,10 @@ Design e grafica della prima arena completi. Prima prova nel motore: `index.html
   - [Vesna Thale, «la Vedova di Seta»](docs/campioni/04-arcanista-vedova-di-seta.md) (Arcanista)
   - [Nerine Valk, «la Serra Viva»](docs/campioni/05-arcanista-serra-viva.md) (Arcanista)
   - [Ilka Moor, «la Lanterna della Palude»](docs/campioni/06-tecnico-lanterna-palude.md) (Tecnico)
+  - [Thessa Mord, «la Campana di Schiuma»](docs/campioni/07-tecnico-campana-di-schiuma.md) (Tecnico)
+  - [Ren Kasuda, «il Controcorrente»](docs/campioni/08-corridore-controcorrente.md) (Corridore)
 
-## Struttura prevista
+## Struttura
 
 - `docs/`: documento di design e schede dei campioni
 - `assets/sprites/`: sprite PixelLab dei campioni
@@ -28,3 +30,6 @@ Design e grafica della prima arena completi. Prima prova nel motore: `index.html
   - `riavvolgitore/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `vedova-di-seta/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
   - `serra-viva/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
+  - `lanterna-palude/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
+  - `campana-di-schiuma/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)
+  - `controcorrente/`: 80 × 80, 8 direzioni (completo, vedi `STATO.md`)

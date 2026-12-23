@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import * as G from './geometria.js';
 import * as M from './materiali.js';
 import { avviaGioco, MARCHI_PNG } from './gioco.js';
-import { creaEffetti } from './effetti.js';
+import { creaEffetti, curva } from './effetti.js';
 import { creaScena } from './scena.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
 import { preparaApp } from './app.js';
@@ -510,7 +510,7 @@ function interfaccia() {
   const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = virgola(val[k]); });
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
   $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso(T`Valori di partenza rimessi`); };
-  $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; '); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati: incollali nella chat`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
+  $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; '); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
   // suoni: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M li spegne e li riaccende
   let prima = volume() === 'spenti' ? 'medi' : volume(); const manopole = document.querySelectorAll('.suoni select'), mostraVolume = () => manopole.forEach((s) => { s.value = volume(); }), suoni = (v) => { if (v !== 'spenti') prima = v; cambiaVolume(v); mostraVolume(); setTimeout(() => suona('dadiFermi', { fisso: true }), 60); };
   manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
@@ -585,9 +585,24 @@ function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, 
   if (riga) luci[nome].push(new THREE.Mesh(G.contorno(pianta, l, spesso, dentro), M.materialeLuce(colore, riga))); if (fondo) luci[nome].push(new THREE.Mesh(G.riempimento(pianta, l, 3), M.materialeLuce(colore, fondo)));
   for (const m of luci[nome]) { m.renderOrder = 2; m.position.y = 0.3; scena.add(m); }
 }
+// di quanto deve alzarsi un colpo da `da` ad `a` per scavalcare le coperture e gli spigoli che trova sulla linea: 0 se passa già
+function arco(da, a) {
+  const dx = a.x - da.x, dz = a.z - da.z, l2 = dx * dx + dz * dz, l = Math.sqrt(l2); let alza = 0; if (l < 1) return 0;
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) {
+    const [x, z] = G.centro(r, c), f = ((x - da.x) * dx + (z - da.z) * dz) / l2; if (f <= 0 || f >= 1 || Math.hypot(x - a.x, z - a.z) < 30) continue;
+    const lato = Math.hypot(da.x + dx * f - x, da.z + dz * f - z), su = pianta.resta(r, c) > 0 ? G.INGOMBRO[pianta.copertura(r, c)]?.[1] || 0 : 0;
+    for (const [cima, largo] of [[pianta.y(r, c), 30], [su ? pianta.y(r, c) + su : -1, 22]]) if (cima >= 0 && lato < largo) for (const g of [f - largo * 0.8 / l, f, f + largo * 0.8 / l]) if (g > 0.02 && g < 0.98) alza = Math.max(alza, (cima + 5 - da.y - (a.y - da.y) * g) / curva(g));
+  } return Math.min(alza, 110);
+}
+// il punto della copertura in k dove si ferma un colpo che arriva da `da`: sulla faccia da quella parte, a 7 decimi dell'altezza
+function facciata(k, da) {
+  const r = Math.floor(k / 16), c = k % 16, tipo = pianta.copertura(r, c), [x, z] = G.centro(r, c), [w, h, p] = G.INGOMBRO[tipo], dx = da.x - x, dz = da.z - z, l = Math.hypot(dx, dz) || 1;
+  const ang = tipo === 'muretto' || tipo === 'vetrata' ? pianta.angolo({ r, c, tipo }) : 0, u = Math.abs(dx * Math.cos(ang) - dz * Math.sin(ang)) / l, v = Math.abs(dx * Math.sin(ang) + dz * Math.cos(ang)) / l, fuori = Math.min(w / 2 / (u || 1e-6), p / 2 / (v || 1e-6)) + 3;
+  return v3(x + dx / l * fuori, pianta.y(r, c) + (h ? h * 0.7 : -10), z + dz / l * fuori);
+}
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

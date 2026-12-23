@@ -99,9 +99,9 @@ export class Partita {
   // chi potrebbe reagire lungo un percorso
   reazioniSu(i, celle) { return [...new Set(celle.slice(1).flatMap((k) => this.reagenti(i, k)))]; }
 
-  // Arma, distanza, vista e dadi d'attacco di i verso l'esagono b (un nemico o una copertura). Se non si può, { no: motivo }
-  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false } = {}) {
-    const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
+  // Arma, distanza, vista e dadi d'attacco di i verso l'esagono b (un nemico, o una copertura se cosa è vero: allora conta il piano su cui poggia). Se non si può, { no: motivo }
+  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false } = {}) {
+    const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = cosa ? P.base(Math.floor(b / N), b % N) : P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
     if (d > lunga) return { no: `Fuori gittata: è a ${d} esagoni, ${armi[0].nome} arriva a ${lunga}` };
     if (this.buio && d > BUIO) return { no: `Blackout: fino a fine round si colpisce entro ${BUIO} esagoni` };
     const attaccato = armi.some((w) => w.lontano) && this.pedine.some((x) => x.sq !== p.sq && x.r >= 0 && distanza(a, chiave(x.r, x.c)) === 1);
@@ -123,11 +123,11 @@ export class Partita {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
     if (arma.gittata === 1) { const n = this.pedine.filter((x) => x.sq === p.sq && x !== p && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1).length; if (n) piu.push(['Accerchiato', Math.min(2, n)]); }
-    // copertura: l'esagono subito prima del bersaglio, se non è più in basso di lui; vale solo la migliore. Un campione in mezzo conta come copertura leggera
+    // copertura: l'esagono subito prima del bersaglio, se il piano su cui poggia non è più in basso di lui (vale anche per la schiuma); vale solo la migliore. Un campione in mezzo conta come copertura leggera
     let copertura = null, riparo = 0, chi = -1;
     for (const k of v.lati) {
       const r = Math.floor(k / N), c = k % N, t = P.copertura(r, c); if (P.lv[r][c] < lb) continue;
-      if (P.resta(r, c) > 0 && RIPARO[t] > riparo) { riparo = RIPARO[t]; copertura = k; chi = -1; }
+      if (P.base(r, c) >= lb && P.resta(r, c) > 0 && RIPARO[t] > riparo) { riparo = RIPARO[t]; copertura = k; chi = -1; }
       const x = this.chi(r, c); if (x >= 0 && riparo < 1) { riparo = 1; chi = x; }
     }
     if (riparo) meno.push([copertura !== null ? 'Copertura' : `Dietro ${this.pedine[chi].nome}`, riparo]);
@@ -140,7 +140,7 @@ export class Partita {
   // Colpire apposta una copertura: nessun dado di difesa, ogni danno toglie 1 punto di resistenza; gli effetti dell'arma non valgono
   tiroCopertura(i, k, mosso = this.attiva === i && this.mosso) {
     const r = Math.floor(k / N), c = k % N, resta = this.pianta.resta(r, c), p = this.pedine[i]; if (p.r < 0 || !resta || resta === Infinity) return { no: 'Non si può rompere' };
-    const t = this._mira(i, k, mosso); if (t.no) return t; const attacco = Math.max(1, t.arma.dadi + somma(t.piu)), prev = previsione(attacco, 0, t.arma.critico || 1);
+    const t = this._mira(i, k, mosso, { cosa: true }); if (t.no) return t; const attacco = Math.max(1, t.arma.dadi + somma(t.piu)), prev = previsione(attacco, 0, t.arma.critico || 1);
     return { arma: t.arma, attacco, difesa: 0, piu: t.piu, meno: [], copertura: k, distanza: t.d, prev, ko: almeno(prev.danni, resta), resta };
   }
   // nemici che il campione i può attaccare adesso: Map da indice a tiro
@@ -318,7 +318,7 @@ export class Partita {
   _dietro(a, k, sq) { return this.pedine.some((q) => q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && distanza(this.#k(q), a) > distanza(k, a)); }
 
   _colpisce({ i, j, k, t, A, D, reazione, chiesto }, ev) {
-    const e = confronta(A, D, t.arma.critico), a = this.cella(i), x = this.pedine[i], lv = this.pianta.lv; ev.push({ tipo: 'attacco', i, j, k, arma: t.arma, A, D, piu: t.piu, meno: t.meno, tirato: chiesto, ...e });
+    const e = confronta(A, D, t.arma.critico), a = this.cella(i), x = this.pedine[i], lv = this.pianta.lv; ev.push({ tipo: 'attacco', i, j, k, arma: t.arma, A, D, piu: t.piu, meno: t.meno, tirato: chiesto, riparo: k === undefined ? t.copertura : null, ...e }); // riparo: la copertura del bersaglio, che ferma i colpi andati a vuoto
     if (k !== undefined) { if (e.danno) this._rovina(k, e.danno, ev, i); return; }
     const q = this.pedine[j]; if (e.critici) this._hype(x.sq, 'critico', e.critici, ev); if (lv[x.r][x.c] - lv[q.r][q.c] >= ALTO) this._hype(x.sq, 'alto', 1, ev);
     // un colpo a vuoto con almeno un 6 rovina la copertura

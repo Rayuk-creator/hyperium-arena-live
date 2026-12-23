@@ -21,7 +21,7 @@ export function salottoOnline(G) {
   function chiudi(ultimo) { filo?.chiudi(ultimo); filo = inc = null; luce?.release().catch(() => {}); }
   function apri() {
     pannello(false); const qui = /claude/.test(location.hostname); $('rCrea').disabled = qui; $('rForma').lastElementChild.disabled = qui; // le pagine di Claude non permettono collegamenti verso l'esterno
-    stato(qui ? T`Dalla pagina su Claude l'online non può funzionare: serve il gioco aperto dal suo sito.` : ''); $('rete').hidden = false; const s = leggi(); $('rRiprendi').hidden = !s; if (s) $('rRiprendi').textContent = T`Riprendi la partita ${s.codice}`;
+    stato(qui ? T`Da questa pagina l'online non può funzionare: apri il gioco dal suo sito.` : ''); $('rete').hidden = false; const s = leggi(); $('rRiprendi').hidden = !s; if (s) $('rRiprendi').textContent = T`Riprendi la partita ${s.codice}`;
     const c = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (valido(c)) $('rScrivi').value = c; ($('rRiprendi').hidden ? $('rCrea') : $('rRiprendi')).focus();
   }
   function comincia(lato, { codice = nuovoCodice(), segno = nuovoSegno(), altro = null, partita = null } = {}) {

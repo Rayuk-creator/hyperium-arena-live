@@ -259,7 +259,7 @@ Ogni campione attivato spende 3 azioni, in qualsiasi ordine. La stessa azione si
 Confermate dall'utente il 22 dicembre 2026: colpire apposta una copertura, il muretto che non ferma la vista, la mischia fino a 1 livello di differenza, le macerie che costano 1 di movimento in più. Le altre sono scelte fatte dove questo documento non diceva abbastanza, da rivedere giocando.
 
 - **Vista:** il colpo passa all'altezza del petto (1,5 livelli sopra il pavimento) di chi attacca e del bersaglio. Lo fermano i maxischermi e gli esagoni più alti della linea: un rialzo di 1 livello non copre, uno di 2 sì. Se la linea corre sul bordo tra due esagoni, basta che un lato sia libero. Chi vede è sempre visto.
-- **Coperture:** nessuna ferma la vista, nemmeno il muretto (altrimenti i suoi +2 dadi non servirebbero mai). Proteggono solo se stanno nell'esagono subito prima del bersaglio, non più in basso di lui. Vale la migliore, non si sommano. Un campione in mezzo vale come copertura leggera (+1).
+- **Coperture:** nessuna ferma la vista, nemmeno il muretto (altrimenti i suoi +2 dadi non servirebbero mai). Proteggono solo se stanno nell'esagono subito prima del bersaglio, non più in basso di lui. Vale la migliore, non si sommano. Un campione in mezzo vale come copertura leggera (+1). Per il blocco di schiuma conta il piano su cui poggia, come per una cassa (corretto il 23 dicembre 2026: prima riparava anche chi stava 1 livello più in alto e dal piano di sotto non si poteva colpire in mischia).
 - **Colpire apposta una copertura (regola nuova):** costa un attacco, nessun dado di difesa, ogni danno toglie 1 punto di resistenza; gli effetti dell'arma non valgono. Serve perché con la sola regola del 6 le coperture quasi non si rompono: 4 in 400 partite di prova. La regola del 6 resta.
 - **Macerie:** entrarci costa 1 di movimento in più.
 - **Mischia:** si arriva a 1 livello di differenza, non di più; niente gittata lunga. L'accerchiamento conta solo in mischia.
@@ -390,6 +390,12 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Vis:** prima di ogni abilità tecnomagica un esagono giallo si stringe intorno al campione.
 - **Le 8 abilità tecnomagiche:** Carica (copie che restano indietro e onda all'arrivo), Fendente (falce di fuoco), Riavvolgi (cerchi che si stringono dove parte e si allargano dove arriva), Doppione (filo e colonna ciano), Fioritura (sboccia dal centro verso fuori), Lanterna (luce e vapore verdi), Schiuma ignifuga (getto e onda bianca), Salto della cascata (colonna d'acqua e schizzo all'arrivo).
 - **Tecnica:** `fx.anello`, `fx.fascio`, `fx.falce`, `fx.pioggia` in `src/motore/effetti.js`; `lampo`, `scossa` e copie in `src/motore/prova.js`; quando partono, in `src/motore/gioco.js`. In qualità Bassa le copie sono la metà.
+
+### Colpi e ostacoli sullo schermo (23 dicembre 2026)
+
+- **I colpi non attraversano più le coperture:** se sulla linea c'è una copertura o uno spigolo più alto del colpo, il colpo (raggio, seme o getto) e la linea di mira ci passano sopra (`arco` in `src/motore/prova.js`, `curva` in `src/motore/effetti.js`).
+- **Colpo a vuoto contro chi è al riparo:** si ferma sulla faccia della copertura rivolta a chi attacca, con le schegge del suo materiale (`facciata`); le regole lo dicono con `riparo` nell'evento `attacco`.
+- **Prova:** `node tools/regole/prova_ostacoli.mjs`. Confronta la vista con le forme vere in 3D (973.635 coppie di esagoni su 41 arene: chi vede è sempre visto, nessun maxischermo attraversato, al massimo uno spigolo sfiorato per 4,4 pixel), la schiuma con la cassa (96 casi), spinte e trazioni (20.486 casi).
 
 ### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)
 

@@ -198,7 +198,7 @@ export function avviaGioco(E) {
     registrato: async (e, k) => { scritta(k, T`Registrato`); E.fx.scintille(petto(k), IMPATTO.riavvolgitore, 12, 50); await attesa(400); },
     creata: mostraOpere, sciolta: mostraOpere,
     // Vesna tende un filo fino al punto, e lì si accende l'ologramma
-    doppione: async (e, k) => { const c = E.centro(e.k); await E.fx.colpo('vedova-di-seta', petto(k, 6), c.clone().setY(c.y + 40)); E.fx.fascio(c, 0x3ee0d0, { largo: 54, alto: 150, d: 0.9 }); for (const t of [0, 0.14, 0.28]) E.fx.anello(c, 0x3ee0d0, { a: 46, d: 0.5, t }); await mostraOpere(); },
+    doppione: async (e, k) => { const c = E.centro(e.k); await tira('vedova-di-seta', petto(k, 6), c.clone().setY(c.y + 40)); E.fx.fascio(c, 0x3ee0d0, { largo: 54, alto: 150, d: 0.9 }); for (const t of [0, 0.14, 0.28]) E.fx.anello(c, 0x3ee0d0, { a: 46, d: 0.5, t }); await mostraOpere(); },
     area: async (e, k) => {
       const c = E.centro(e.k), giro = e.celle.filter((x) => x !== e.k).map((x) => E.centro(x));
       if (e.cosa === 'fioritura') { // sboccia dal centro verso fuori
@@ -206,7 +206,7 @@ export function avviaGioco(E) {
       } else if (e.cosa === 'lanterna') { // la lanterna si accende in alto e il vapore sale da tutta l'area
         E.fx.fascio(c, 0x7dffc4, { largo: 130, alto: 190, d: 1.2, forza: 0.7 }); for (const t of [0, 0.2]) E.fx.anello(c, 0x7dffc4, { a: 118, d: 0.8, t }); for (const x of [c, ...giro]) E.fx.pioggia(x, [0x7dffc4, 0xd8ffee], 7, { su: 45, peso: -12, vita: 1.3, lato: 5 });
       } else { // il getto di Thessa arriva al centro e la schiuma si spande
-        const neve = [0xffffff, 0xd3f1ff, 0xa9c9dc]; await E.fx.colpo('campana-di-schiuma', petto(k), c.clone().setY(c.y + 6)); E.scossa(1.5); E.fx.anello(c, 0xd3f1ff, { a: 118, d: 0.55 }); E.fx.onda(c.clone().setY(c.y + 6), neve, 34, 190); for (const x of [c, ...giro]) E.fx.pioggia(x, neve, 9, { su: 70, peso: 150, lato: 6, vita: 0.9 });
+        const neve = [0xffffff, 0xd3f1ff, 0xa9c9dc]; await tira('campana-di-schiuma', petto(k), c.clone().setY(c.y + 6)); E.scossa(1.5); E.fx.anello(c, 0xd3f1ff, { a: 118, d: 0.55 }); E.fx.onda(c.clone().setY(c.y + 6), neve, 34, 190); for (const x of [c, ...giro]) E.fx.pioggia(x, neve, 9, { su: 70, peso: 150, lato: 6, vita: 0.9 });
       }
       await mostraOpere(); await attesa(200);
     },
@@ -220,13 +220,15 @@ export function avviaGioco(E) {
     scambio: async (e, a, x) => {
       const v = ped[e.j], da = petto(v); E.volta(a, v.pos.x, v.pos.z); $('cosa').textContent = T`${x.nome} attacca ${q(e.j).nome}`; $('cosa').className = x.sq; inTiro = false; disegna(); await attesa(200);
       E.sincronizza(p); E.posa(v, ...rc(e.k)); E.fx.scintille(petto(v), IMPATTO['vedova-di-seta'], 24, 80);
-      await new Promise((fatto) => { E.anima(a, 'attacco', { fps: 12, colpo: async () => { sparo(e, x); await E.fx.colpo(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, da), da); suona('scambio'); E.fx.scintille(da, [0x3ee0d0, 0xffffff], 34, 110); fatto(); } }); });
+      await new Promise((fatto) => { E.anima(a, 'attacco', { fps: 12, colpo: async () => { sparo(e, x); await tira(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, da), da); suona('scambio'); E.fx.scintille(da, [0x3ee0d0, 0xffffff], 34, 110); fatto(); } }); });
       scritta(v, T`Era il doppione!`); E.avviso(T`${q(e.j).nome} si scambia con il doppione: l'attacco va a vuoto`); coloraZone(); await attesa(700);
     },
   };
   const sparo = (e, x) => suona(e.arma.nome === 'Calcio del fucile' ? 'arma-calcio' : `arma-${x.id}`);
   const petto = (k, su = 0) => k.pos.clone().setY(k.pos.y + 44 + su);
   function bocca(k, a) { const da = petto(k), d = a.clone().sub(da).setY(0).normalize(); return da.addScaledVector(d, 24); }
+  // il colpo di x: scavalca quello che trova sulla linea
+  const tira = (id, da, a) => E.fx.colpo(id, da, a, E.arco(da, a));
   const bersaglio = (e) => (e.k === undefined ? petto(ped[e.j]) : E.centro(e.k).setY(E.centro(e.k).y + 20));
   // i dadi rotolano e si annullano; il colpo parte dopo, quando nessuno ritira più
   async function dadi(e) {
@@ -236,13 +238,13 @@ export function avviaGioco(E) {
     await tiro.lancia(e, x.sq, attesa, b ? T`Guardia ${q(e.j).guardia}` : '');
   }
   async function attacco(e) {
-    if (!e.tirato) await dadi(e); const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), segno = bersaglio(e); tiro.lascia(); $('azioni').replaceChildren();
+    if (!e.tirato) await dadi(e); const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), fermo = !e.danno && e.riparo !== null, segno = fermo ? E.facciata(e.riparo, a.pos) : bersaglio(e); tiro.lascia(); $('azioni').replaceChildren();
     const testo = e.danno ? (b ? danni(e.danno) : T`Resistenza −${Math.min(e.danno, E.pianta.resta(...rc(e.k)))}`) : e.A.some((d) => d > 3) ? T`Parato` : T`Mancato`; E.fx.linea(null); E.evidenzia('mira', null);
     await new Promise((fatto, no) => {
       const mio = giro, vai = setTimeout(() => { if (mio !== giro) no(FERMA); }, 6000), colpo = async () => {
         if (e.arma.nome === 'Fendente rovente') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xff8a2a, { specchia: lato, gira: lato ? 0.35 : -0.35 }); E.fx.pioggia(segno.clone().setY(segno.y - 20), [0xffa24a, 0xffd9a0, 0xffffff], 20, { su: 90, peso: 120, lato: 3 }); E.scossa(2.5); }
-        sparo(e, x); await E.fx.colpo(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, segno), segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === T`Parato` ? 'parato' : 'mancato'); tiro.esito(testo, e.danno); // sulle coperture suona la copertura
-        const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, colori, 6, 55, 2.5); }
+        sparo(e, x); await tira(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, segno), segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === T`Parato` ? 'parato' : 'mancato'); tiro.esito(testo, e.danno); // sulle coperture suona la copertura
+        const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, fermo ? SCHEGGE[E.pianta.copertura(...rc(e.riparo))] : colori, fermo ? 12 : 6, 55, 2.5); }
         clearTimeout(vai); fatto();
       };
       E.anima(a, 'attacco', { fps: 12, colpo });
@@ -291,7 +293,7 @@ export function avviaGioco(E) {
   // mostra il tiro prima di confermare: m = { j } per un nemico, { k } per una copertura
   function indicaTiro(m) {
     togliMeta(); mira = m; const e = bersaglio(m), k = m.k ?? p.cella(m.j); E.evidenzia('mira', [k], MIRA, { fondo: 0.42, spesso: 4 }); if (m.k === undefined && m.t.copertura !== null) E.evidenzia('riparo', [m.t.copertura], 0xffffff, { fondo: 0.3 });
-    E.fx.linea(petto(ped[scelto]), e, MIRA); const x = q(scelto); tiro.anteprima(m.t, x.sq, { base: x, bersaglio: m.k === undefined ? q(m.j) : null }); disegna();
+    E.fx.linea(petto(ped[scelto]), e, MIRA, E.arco(petto(ped[scelto]), e)); const x = q(scelto); tiro.anteprima(m.t, x.sq, { base: x, bersaglio: m.k === undefined ? q(m.j) : null }); disegna();
   }
   // ---------- abilità: si sceglie il pulsante, poi un esagono tra quelli illuminati, poi si conferma ----------
   function apri(quale) {
