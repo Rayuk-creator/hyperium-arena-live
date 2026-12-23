@@ -395,6 +395,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 - **I colpi non attraversano più le coperture:** se sulla linea c'è una copertura o uno spigolo più alto del colpo, il colpo (raggio, seme o getto) e la linea di mira ci passano sopra (`arco` in `src/motore/prova.js`, `curva` in `src/motore/effetti.js`).
 - **Colpo a vuoto contro chi è al riparo:** si ferma sulla faccia della copertura rivolta a chi attacca, con le schegge del suo materiale (`facciata`); le regole lo dicono con `riparo` nell'evento `attacco`.
+- **Forma vera (corretto il 23 dicembre 2026):** l'arco conta la forma e il verso veri di coperture ed esagoni. Prima, poco più del 2% dei tiri possibili tagliava ancora il bordo di una copertura (soprattutto vetrate) o lo spigolo di un gradino. Prova: `python3 tools/motore/prova_colpi.py` (874.750 tiri su 41 arene, nessuno dentro una copertura o il pavimento).
 - **Prova:** `node tools/regole/prova_ostacoli.mjs`. Confronta la vista con le forme vere in 3D (973.635 coppie di esagoni su 41 arene: chi vede è sempre visto, nessun maxischermo attraversato, al massimo uno spigolo sfiorato per 4,4 pixel), la schiuma con la cassa (96 casi), spinte e trazioni (20.486 casi).
 
 ### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)

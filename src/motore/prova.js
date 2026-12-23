@@ -585,19 +585,30 @@ function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, 
   if (riga) luci[nome].push(new THREE.Mesh(G.contorno(pianta, l, spesso, dentro), M.materialeLuce(colore, riga))); if (fondo) luci[nome].push(new THREE.Mesh(G.riempimento(pianta, l, 3), M.materialeLuce(colore, fondo)));
   for (const m of luci[nome]) { m.renderOrder = 2; m.position.y = 0.3; scena.add(m); }
 }
+// di quanto è girata una copertura: solo muretti e vetrate seguono la linea della pianta
+const giro = (r, c, tipo) => (tipo === 'muretto' || tipo === 'vetrata' ? pianta.angolo({ r, c, tipo }) : 0);
+// tratto di un colpo dentro una forma vista dall'alto, da 0 a 1, o null: ogni lato è [distanza del punto di partenza, quanto cambia fino all'arrivo, mezza misura]
+function tratto(lati) {
+  let t0 = 0, t1 = 1;
+  for (const [q, v, m] of lati) { if (Math.abs(v) < 1e-6) { if (Math.abs(q) >= m) return null; continue; } const g = (-m - q) / v, h = (m - q) / v; t0 = Math.max(t0, Math.min(g, h)); t1 = Math.min(t1, Math.max(g, h)); }
+  return t0 < t1 ? [t0, t1] : null;
+}
+const VERSI = [0, 1, 2].map((i) => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)]); // i tre versi dei lati di un esagono
 // di quanto deve alzarsi un colpo da `da` ad `a` per scavalcare le coperture e gli spigoli che trova sulla linea: 0 se passa già
+// conta la forma vera di esagoni e coperture, un po' più larga: il colpo dev'essere sopra la cima dove ci entra e dove ne esce
 function arco(da, a) {
-  const dx = a.x - da.x, dz = a.z - da.z, l2 = dx * dx + dz * dz, l = Math.sqrt(l2); let alza = 0; if (l < 1) return 0;
+  const dx = a.x - da.x, dz = a.z - da.z, l2 = dx * dx + dz * dz; let alza = 0; if (l2 < 1) return 0;
   for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) {
-    const [x, z] = G.centro(r, c), f = ((x - da.x) * dx + (z - da.z) * dz) / l2; if (f <= 0 || f >= 1 || Math.hypot(x - a.x, z - a.z) < 30) continue;
-    const lato = Math.hypot(da.x + dx * f - x, da.z + dz * f - z), su = pianta.resta(r, c) > 0 ? G.INGOMBRO[pianta.copertura(r, c)]?.[1] || 0 : 0;
-    for (const [cima, largo] of [[pianta.y(r, c), 30], [su ? pianta.y(r, c) + su : -1, 22]]) if (cima >= 0 && lato < largo) for (const g of [f - largo * 0.8 / l, f, f + largo * 0.8 / l]) if (g > 0.02 && g < 0.98) alza = Math.max(alza, (cima + 5 - da.y - (a.y - da.y) * g) / curva(g));
+    const [x, z] = G.centro(r, c), ox = da.x - x, oz = da.z - z, f = -(ox * dx + oz * dz) / l2; if (Math.hypot(ox, oz) < 30 || Math.hypot(x - a.x, z - a.z) < 30 || Math.hypot(ox + dx * f, oz + dz * f) > 40) continue;
+    const pav = pianta.y(r, c), tipo = pianta.resta(r, c) > 0 ? pianta.copertura(r, c) : null, [w, h, p] = G.INGOMBRO[tipo] || [0, 0, 0], sopra = [[pav, tratto(VERSI.map(([u, v]) => [ox * u + oz * v, dx * u + dz * v, 33]))]];
+    if (h) { const an = giro(r, c, tipo), co = Math.cos(an), si = Math.sin(an); sopra.push([pav + h, tratto([[ox * co - oz * si, dx * co - dz * si, w / 2 + 3], [ox * si + oz * co, dx * si + dz * co, p / 2 + 3]])]); }
+    for (const [cima, t] of sopra) for (const g of t || []) if (g > 0.02 && g < 0.98) alza = Math.max(alza, (cima + 5 - da.y - (a.y - da.y) * g) / curva(g));
   } return Math.min(alza, 110);
 }
 // il punto della copertura in k dove si ferma un colpo che arriva da `da`: sulla faccia da quella parte, a 7 decimi dell'altezza
 function facciata(k, da) {
   const r = Math.floor(k / 16), c = k % 16, tipo = pianta.copertura(r, c), [x, z] = G.centro(r, c), [w, h, p] = G.INGOMBRO[tipo], dx = da.x - x, dz = da.z - z, l = Math.hypot(dx, dz) || 1;
-  const ang = tipo === 'muretto' || tipo === 'vetrata' ? pianta.angolo({ r, c, tipo }) : 0, u = Math.abs(dx * Math.cos(ang) - dz * Math.sin(ang)) / l, v = Math.abs(dx * Math.sin(ang) + dz * Math.cos(ang)) / l, fuori = Math.min(w / 2 / (u || 1e-6), p / 2 / (v || 1e-6)) + 3;
+  const ang = giro(r, c, tipo), u = Math.abs(dx * Math.cos(ang) - dz * Math.sin(ang)) / l, v = Math.abs(dx * Math.sin(ang) + dz * Math.cos(ang)) / l, fuori = Math.min(w / 2 / (u || 1e-6), p / 2 / (v || 1e-6)) + 3;
   return v3(x + dx / l * fuori, pianta.y(r, c) + (h ? h * 0.7 : -10), z + dz / l * fuori);
 }
 // quello che la partita può usare
