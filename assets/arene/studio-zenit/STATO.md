@@ -487,7 +487,7 @@ Anteprima (la trasparenza è solo una prova): [`decorazioni/tribune/anteprima.pn
 | Pezzo | Stato |
 |---|---|
 | Siepe intatta (9a), 64 × 64 | **OK** (rifinita) |
-| Siepe rovinata (9b), 64 × 64 | Da fare: per ora il disegno del codice |
+| Siepe rovinata (9b), 64 × 64 | **OK** (com'è uscita) |
 
 ### Siepe intatta (23 dicembre 2026, approvata: 1 su 1, rifinita)
 
@@ -498,6 +498,14 @@ Prompt 9a, una generazione. In `siepe/`: `siepe.png` (da usare) e `sorgenti/siep
 **Regola per il motore:** punto d'appoggio x 32, y 54; sempre rivolta alla telecamera, stesso disegno da tutti i lati.
 
 Anteprima: [`siepe/anteprima.png`](siepe/anteprima.png).
+
+### Siepe rovinata (23 dicembre 2026, approvata: 1 su 1, senza ritocchi)
+
+Prompt 9b, una generazione, con `siepe.png` (rifinita) come riferimento. In `siepe/`: `siepe-rovinata.png` (da usare) e `sorgenti/siepe-rovinata-pixellab.zip`. Larga 62 e alta 45 (x 1–62, y 10–54): stessa larghezza e stessa base dell'intatta, quindi quando viene colpita non si sposta. Non è più bassa come chiesto: accettato, il danno si legge dal bordo alto strappato, dal buio dentro, dal ramo spezzato e dai fiori (3 invece di 7). Sfondo trasparente senza alone, zero gialli, viola, rossi e arancioni; ramo grigio scuro.
+
+**Regola per il motore:** resistenza 2 → intatta; 1 → rovinata; a 0 sparisce senza macerie. Stesso punto d'appoggio dell'intatta (x 32, y 54).
+
+Anteprima: [`siepe/anteprima-rovinata.png`](siepe/anteprima-rovinata.png).
 
 ## Prova nel motore
 
@@ -548,7 +556,7 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 ### Reazione e abilità (22 dicembre 2026)
 
-- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: siepe di neon rovinata (l'intatta è di PixelLab dal 23 dicembre 2026), blocco di schiuma, fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
+- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: blocco di schiuma (la siepe di neon è di PixelLab dal 23 dicembre 2026), fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
 - **Fogli dei campioni:** 7 colonne in più (26–32) con l'animazione dell'abilità base di Okoro, Vesna, Nerine, Ilka, Thessa e Ren; direzioni specchiate e frame saltati come nei loro STATO.md. Il resto è identico, pixel per pixel. `dati/` pesa circa 7,4 MB.
 - **Colori:** pulsanti e scelte ciano per le abilità base, gialli per quelle tecnomagiche (Vis); il bordo delle aree ha il colore della squadra.
 - **Controlli:** prove delle regole per la Reazione e per ognuna delle 16 abilità (`tools/regole/prova_partite.mjs`), 400 partite tra computer, 6 partite intere nel browser con abilità a caso confrontando schermo e regole a ogni azione: nessuna differenza. Toccati i pulsanti a misura di telefono. **Non misurata** la fluidità su telefono e tablet veri.

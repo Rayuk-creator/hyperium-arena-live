@@ -1,6 +1,6 @@
 // Quello che le abilità lasciano in arena: siepi, blocchi di schiuma, aree a terra, drone-lanterna, doppione.
 // Segue lo stato della partita: aggiorna(p) mostra quello che c'è e toglie quello che non c'è più.
-// La siepe intatta è di PixelLab (E.siepe); siepe rovinata, fiori e schiuma sono disegnati qui, a pixel, finché non ci sono i pezzi PixelLab.
+// La siepe è di PixelLab (E.siepe, E.siepeRotta); fiori e schiuma sono disegnati qui, a pixel, finché non ci sono i pezzi PixelLab.
 import * as THREE from 'three';
 import * as G from './geometria.js';
 import * as M from './materiali.js';
@@ -10,23 +10,15 @@ function tela(w, h, f) { const c = document.createElement('canvas'); c.width = w
 // disco a pixel, con luce dall'alto a sinistra
 function palla(q, cx, cy, r, colori) { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = Math.hypot(x, y); if (d > r + 0.3) continue; const l = (-x - y) / (r * 1.5 || 1); q(cx + x, cy + y, 1, d > r - 0.7 ? colori[0] : l > 0.45 ? colori[3] : l > -0.25 ? colori[2] : colori[1]); } }
 function fiore(q, x, y, i) { const k = PALETTE.fiori[i % 3]; q(x - 2, y - 1, 5, k, 3); q(x - 1, y - 2, 3, k, 5); q(x - 1, y + 2, 3, '#4b93b8', 1); q(x - 1, y - 1, 2, '#ffe27a'); }
-// siepe rovinata, nello stesso riquadro di quella intatta (64 x 64, base alla riga 54)
-const disegnaSiepe = () => tela(64, 64, (g, q) => {
-  for (let i = 0; i < 46; i++) { const a = G.caso(i, 1) * Math.PI * 2, d = Math.sqrt(G.caso(i, 2)); palla(q, 32 + Math.cos(a) * d * 21, 45 + Math.sin(a) * d * 9, 4 + Math.floor(G.caso(i, 3) * 3), PALETTE.siepe); }
-  for (let i = 0; i < 5; i++) { const a = G.caso(i, 5) * Math.PI * 2, d = Math.sqrt(G.caso(i, 6)); fiore(q, 32 + Math.round(Math.cos(a) * d * 21), 44 + Math.round(Math.sin(a) * d * 11), i); }
-  // contorno scuro
-  const im = g.getImageData(0, 0, 64, 64), s = im.data.slice(), pieno = (x, y) => x >= 0 && y >= 0 && x < 64 && y < 64 && s[(y * 64 + x) * 4 + 3] > 0;
-  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (!pieno(x, y) && (pieno(x - 1, y) || pieno(x + 1, y) || pieno(x, y - 1) || pieno(x, y + 1))) im.data.set([6, 18, 20, 255], (y * 64 + x) * 4); g.putImageData(im, 0, 0);
-});
 const dentroEsagono = (x, y, m) => { const a = Math.abs(x - 32), b = Math.abs(y - 37); return a < 32 - m && b < 37 - m - a * 0.577; };
 const disegnaFiori = (v) => tela(64, 74, (g, q) => { for (let i = 0; i < 46; i++) { const x = Math.floor(G.caso(i, v, 1) * 60) + 2, y = Math.floor(G.caso(i, v, 2) * 70) + 2; if (!dentroEsagono(x, y, 6)) continue; if (i < 30) { q(x - 3, y, 6, PALETTE.siepe[2], 2); q(x - 1, y - 2, 3, PALETTE.siepe[3], 3); } else fiore(q, x, y, i); } });
 const disegnaSchiumaTerra = (v) => tela(64, 74, (g, q) => { for (let i = 0; i < 130; i++) { const x = Math.floor(G.caso(i, v, 3) * 64), y = Math.floor(G.caso(i, v, 4) * 74), r = 1 + Math.floor(G.caso(i, v, 5) * 4); if (dentroEsagono(x, y, 5 + r)) palla(q, x, y, r, PALETTE.schiuma); } });
 const disegnaBolle = (rovinata) => tela(64, 64, (g, q) => { q(0, 0, 64, PALETTE.schiuma[1]); for (let i = 0; i < 90; i++) { const x = Math.floor(G.caso(i, 7) * 64), y = Math.floor(G.caso(i, 8) * 64), r = 2 + Math.floor(G.caso(i, 9) * 6); for (const dx of [0, 64, -64]) for (const dy of [0, 64, -64]) palla(q, x + dx, y + dy, r, PALETTE.schiuma); } if (rovinata) for (let i = 0; i < 16; i++) { const x = Math.floor(G.caso(i, 11) * 64), y = Math.floor(G.caso(i, 12) * 64); q(x, y, 5, '#54758c', 2); q(x + 2, y + 1, 2, '#3f5c72', 5); } });
 
 export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaSprite, togliSprite, fotogramma, foglio, info, colori, drone
-  const cose = new Map(), t = { siepeRotta: disegnaSiepe(), fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), bolle: disegnaBolle(false), bolleRotte: disegnaBolle(true) };
+  const cose = new Map(), t = { fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), bolle: disegnaBolle(false), bolleRotte: disegnaBolle(true) };
   for (const x of [t.bolle, t.bolleRotte]) x.wrapS = x.wrapT = THREE.RepeatWrapping;
-  const mSiepe = { si: M.materialeSprite(E.siepe, 64, 64), rotta: M.materialeSprite(t.siepeRotta, 64, 64) }; mSiepe.si.uniforms.luce.value.setScalar(1.1);
+  const mSiepe = { si: M.materialeSprite(E.siepe, 64, 64), rotta: M.materialeSprite(E.siepeRotta, 64, 64) }; for (const x of [mSiepe.si, mSiepe.rotta]) x.uniforms.luce.value.setScalar(1.1);
   const mBolle = { si: new THREE.MeshLambertMaterial({ map: t.bolle, emissive: 0xffffff, emissiveMap: t.bolle, emissiveIntensity: 0.22 }), rotta: new THREE.MeshLambertMaterial({ map: t.bolleRotte }) }, terra = (x) => new THREE.MeshBasicMaterial({ map: x, transparent: true, alphaTest: 0.5, depthWrite: false, side: THREE.DoubleSide, color: 0xd8dde6 });
   const mTerra = { fioritura: t.fiori.map(terra), ignifuga: t.schiuma.map(terra) }, piano = new THREE.PlaneGeometry(G.LARGO, 74).rotateX(-Math.PI / 2);
   const blocco = new THREE.CylinderGeometry(G.RAGGIO - 2.5, G.RAGGIO - 1, G.ALTO, 6, 1); { const u = blocco.attributes.uv; for (let i = 0; i < 14; i++) u.setXY(i, u.getX(i) * 4, u.getY(i) * 0.5); }
