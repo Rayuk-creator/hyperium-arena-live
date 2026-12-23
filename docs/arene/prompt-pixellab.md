@@ -584,7 +584,7 @@ Flat square texture, the same hardened white foam as the reference image, now da
 
 ## Famiglia 10 – Marchi degli sponsor (prompt del 23 dicembre 2026)
 
-Stato e regole in `assets/sponsor/STATO.md`. Finché non arrivano i PNG restano i disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
+Stato e regole in `assets/sponsor/STATO.md`. Famiglia finita il 23 dicembre 2026: i quattro PNG sono nel gioco e i disegni provvisori sono stati tolti dal codice. Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
 
 Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di lato** (side: con low top-down si vedrebbe il coperchio e non sarebbe più un marchio piatto; negli zip di 10a, 10b e 10c risulta però low top-down e i marchi sono usciti piatti lo stesso, quindi vanno bene tutte e due), contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
 
@@ -606,7 +606,7 @@ simple flat emblem icon seen from the front, one big round light bulb with light
 simple flat emblem icon seen from the front, one big wide tapered drinking glass full of bright lime green soda, a white foam line at the top of the drink, three big round lime green bubbles of different sizes rising above the rim, lime green with white highlights, bold clean shapes, centered, readable at tiny size, no text, no letters, no face, no glow, no light rays, no small dots, no ice cubes, no fruit slice, no straw, no bottle, no can, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
-**10d. Tutelior**, polizze per campioni, rosa `#ff9ecb` (stella dentro la cupola e non sotto: lì c'è il manico, e a 32 pixel si confonderebbero):
+**10d. Tutelior**, polizze per campioni, rosa `#ff9ecb` (**fatto**, 23 dicembre 2026; è uscito dentro una medaglia: per altri marchi scrivere «icon» al posto di «emblem icon» e aggiungere «no coin, no medal, no round badge, no frame»; stella dentro la cupola e non sotto: lì c'è il manico, e a 32 pixel si confonderebbero):
 
 ```
 simple flat emblem icon seen from the front, one big wide open umbrella with a soft pink rounded canopy and a scalloped lower edge, one bold white five-pointed star in the middle of the canopy, short thick gray handle with a small curved hook at the bottom, soft pink with white highlights, bold clean shapes, centered, symmetrical canopy, readable at tiny size, no text, no letters, no face, no shield, no rain, no glow, no light rays, no small dots, no stripes, no second star, no background, no shadow, no red, no yellow, no purple, pixel art

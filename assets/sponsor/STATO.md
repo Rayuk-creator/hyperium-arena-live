@@ -7,7 +7,7 @@ Prompt in `docs/arene/prompt-pixellab.md`, Famiglia 10. Oggetti 32 × 32 a una d
 | Zefirax (10a) | **OK**, nel gioco |
 | Noctelia (10b) | **OK**, nel gioco (la C, approvata dall'utente il 23 dicembre 2026) |
 | Fizzalume (10c) | **OK**, nel gioco (la D, approvata dall'utente il 23 dicembre 2026) |
-| Tutelior (10d) | Prompt dato all'utente |
+| Tutelior (10d) | **OK**, nel gioco (montata la D, in attesa del parere dell'utente) |
 
 ## Zefirax (23 dicembre 2026, approvato: seconda generazione, rifinita)
 
@@ -35,9 +35,17 @@ File: `frizzalume.png` (da usare), `sorgenti/frizzalume-pixellab.zip` (com'è us
 
 Anteprima: [`anteprime/frizzalume.png`](anteprime/frizzalume.png) (montata la D).
 
+## Tutelior (23 dicembre 2026, montato: ridisegnato sul modello di PixelLab)
+
+File: `tutelior.png` (da usare), `sorgenti/tutelior-pixellab.zip` (la prima di quattro generazioni). In tutte e quattro PixelLab ha messo l'ombrello dentro una medaglia (acciaio, bronzo o oro, colpa della parola «emblem»), alto solo 20 pixel: medaglia fuori stile, oro riservato alla Vis, ombrello più piccolo degli altri marchi.
+
+**Rifinitura** con `tools/arene/rifinisci_tutelior.py`: ombrello ridisegnato dallo script a misura piena sul modello di PixelLab (tre spicchi, puntale, festoni, stella bianca, manico grigio), con il gancio, nel rosa `#ff9ecb`. Occupa x 2–29, y 1–29; 0 pixel semitrasparenti. Con `ritaglio` lo script dà l'ombrello com'è uscito, solo senza medaglia (la C).
+
+Anteprima: [`anteprime/tutelior.png`](anteprime/tutelior.png) (montata la D).
+
 ## Regole per il motore
 
 - Sempre a grandezza vera (32 × 32) nelle carte e nel riquadro del colpo di scena (48 × 48 con 8 pixel di margine), mai a misure intermedie.
-- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`), togliendo il disegno da `MARCHI`. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 24).
+- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`); i marchi disegnati dal codice non ci sono più. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 25).
 - Prove da rifare a ogni marchio: carte della scelta e riquadro del colpo di scena, su PC e a grandezza telefono, senza rete e nel file unico.
 - In questa cartella solo i marchi: anteprime e sorgenti stanno nelle sottocartelle, altrimenti finiscono nel file unico.
