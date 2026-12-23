@@ -82,6 +82,8 @@ GUARDA = """async () => {
   while (g.nextNode()) { const t = g.currentNode.nodeValue.trim(); if (t && !/^(SCRIPT|STYLE)$/.test(g.currentNode.parentNode.tagName) && si(g.currentNode.parentNode) && Object.hasOwn(EN, t) && EN[t] !== t) it.push(t); }
   const menu = document.body.classList.contains('menu');
   for (const b of document.querySelectorAll('button,select')) { if (!si(b) || b.closest('#pannello:not(.aperto)') || (menu && !b.closest('#menu,#rete'))) continue; const r = b.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) fuori.push(b.textContent.trim() || b.id); }
+  const c = document.getElementById('comando'); if (si(c)) { const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 1) fuori.push(`riquadro in basso, da ${Math.round(r.top)} a ${Math.round(r.bottom)} su ${innerHeight}`); }
+  const t = document.getElementById('tabella'); if (si(c) && si(t)) { const a = c.getBoundingClientRect(), b = t.getBoundingClientRect(); if (a.top < b.bottom - 1 && a.left < b.right && a.right > b.left) fuori.push('riquadro in basso sopra il tabellone'); }
   return { it, fuori, lingua: document.documentElement.lang, scorre: document.documentElement.scrollWidth > innerWidth };
 }"""
 STATO = "() => { const g = prova.gioco, p = g.partita; return p && { fase: p.fase, turno: p.turno, attiva: p.attiva, occupato: g.occupato, round: p.round, schierati: p.pedine.filter((x) => x.sq === 'A' && x.r >= 0).length }; }"
@@ -127,7 +129,7 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
 
     l = lingua[:2]
     controlla("menu", l)
-    foto("1-menu")
+    foto("0-menu")
     # cambio lingua dal menu, andata e ritorno: la pagina dentro il riquadro si ricarica
     for nuova in ("en" if l == "it" else "it", l):
         f.evaluate("globalThis.vecchia = 1")
@@ -147,9 +149,13 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
             fatte.add(fase)
             pg.wait_for_timeout(700)
             controlla(fase, l)
-            foto(f"{len(fatte) + 1}-{fase}")
+            foto(f"{len(fatte)}-{fase}")
         if fase in ("scelta", "sponsor"):
             premi(f.locator("#scelta .griglia button:not(:disabled)" if fase == "scelta" else "#sponsor button:not(:disabled)").first)
+            if fase + "-toccato" not in fatte:  # con la scheda aperta il riquadro è più alto
+                fatte.add(fase + "-toccato")
+                controlla(fase + " toccato", l)
+                foto(f"{len(fatte)}-{fase}-toccato")
             premi(f.locator("#azioni button.si"))
         elif fase == "schieramento":
             premi(f.locator("#squadra button:not(:disabled)").first)
@@ -171,7 +177,7 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
             premi(f.locator("#squadra button:not(:disabled)").first)
             pg.wait_for_timeout(900)
             controlla("campione scelto", l)
-            foto(f"{len(fatte) + 2}-campione")
+            foto(f"{len(fatte)}-campione")
             premi(f.locator("#azioni [data-fa=guardia]"))
             pg.wait_for_timeout(300)
             premi(f.locator("#azioni [data-fa=fine]"))
@@ -185,7 +191,7 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
     premi(f.locator("#apri"))
     pg.wait_for_timeout(500)
     controlla("pannello Regola", l)
-    foto("8-regola")
+    foto("regola")
     premi(f.locator("#chiudi"))
     if f.evaluate("__audio.length && !__audio.some((a) => a.state === 'running')"):
         male("i suoni non partono")
@@ -194,7 +200,7 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
         pg.wait_for_timeout(600)
         if not f.evaluate("!!document.fullscreenElement"):
             male("lo schermo intero non parte")
-        foto("9-schermo-intero")
+        foto("schermo-intero")
     if not bloccata and f.evaluate("localStorage.getItem('hyperium-lingua')") != l:
         male("la lingua scelta non viene ricordata")
     if errori:
@@ -208,7 +214,8 @@ def prova(br, nome, lingua, vista, tocco, bloccata=False):
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--host-resolver-rules=MAP *.localhost 127.0.0.1", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     PC, TEL, TEL_L = {"width": 1366, "height": 768}, {"width": 390, "height": 760}, {"width": 800, "height": 360}
-    CASI = [("pc-it", "it-IT", PC, False), ("pc-en", "en-US", PC, False), ("telefono-it", "it-IT", TEL, True), ("telefono-en", "en-US", TEL, True), ("telefono-disteso-en", "en-US", TEL_L, True), ("pc-en-memoria-bloccata", "en-US", PC, False, True)]
+    TEL_P = {"width": 667, "height": 375}
+    CASI = [("pc-it", "it-IT", PC, False), ("pc-en", "en-US", PC, False), ("telefono-it", "it-IT", TEL, True), ("telefono-en", "en-US", TEL, True), ("telefono-disteso-it", "it-IT", TEL_P, True), ("telefono-disteso-en", "en-US", TEL_L, True), ("pc-en-memoria-bloccata", "en-US", PC, False, True)]
     for caso in CASI:
         if os.environ.get("SOLO") and os.environ["SOLO"] not in caso[0]:
             continue
