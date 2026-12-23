@@ -111,6 +111,10 @@ function disegnaLogo(t) {
   const g = logo.g, f = Math.floor(t * 8); g.fillStyle = '#0a1c2c'; g.fillRect(0, 0, 48, 56);
   g.fillStyle = '#0f3a48'; for (let i = -1; i < 8; i++) { const x = i * 12 + (f % 12); for (let y = 0; y < 56; y++) g.fillRect(x + ((y / 4) | 0), y, 3, 1); }
   g.fillStyle = '#0a1c2c'; g.fillRect(0, 8, 48, 41); g.fillStyle = '#3ee0d0'; g.fillRect(0, 8, 48, 1); g.fillRect(0, 48, 48, 1);
+  if (Math.floor(t / 12) % 2) { // una volta il gioco, una volta lo show: VIS / –À– / VIS
+    for (const [k, d] of [['#1b7c80', 1], ['#e8fffb', 0]]) { g.fillStyle = k; scrivi(g, 'VIS', 13 + d, 10 + d, 2); scrivi(g, 'VIS', 13 + d, 37 + d, 2); scrivi(g, 'A', 21 + d, 25 + d, 2); }
+    g.fillStyle = '#3ee0d0'; g.fillRect(21, 21, 2, 2); g.fillRect(23, 23, 2, 1); g.fillRect(7, 29, 10, 2); g.fillRect(31, 29, 10, 2); logo.t.needsUpdate = true; return;
+  }
   g.fillStyle = '#1b7c80'; scrivi(g, 'HYPER', 6, 13, 2); scrivi(g, 'IUM', 11, 26, 2);
   g.fillStyle = '#e8fffb'; scrivi(g, 'HYPER', 5, 12, 2); scrivi(g, 'IUM', 10, 25, 2);
   g.fillStyle = '#3ee0d0'; scrivi(g, 'ARENA LIVE', 4, 40, 1);

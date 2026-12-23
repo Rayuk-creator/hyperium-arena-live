@@ -398,7 +398,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ## Domande aperte
 
-- [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live). Proposte del 23 dicembre 2026: Vis-à-Vis, Resonance, Vertigo Live.
+- [x] Nome dello show: **Vis-à-Vis** (deciso dall'utente il 23 dicembre 2026); il gioco resta Hyperium: Arena Live. Sui maxischermi si alterna al logo del gioco, è nel menu e nel benvenuto della lezione.
 - [x] Effetti visivi dei Nodus Resonans (viola): fatti (23 dicembre 2026), da valutare insieme.
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
