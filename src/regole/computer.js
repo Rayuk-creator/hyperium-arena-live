@@ -8,14 +8,14 @@ import { almeno, previsione } from './dadi.js';
 import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
-// quante partite su 100 vince ogni campione, dal torneo tra computer (tools/regole/torneo.mjs)
-const FORZA = { 'lupo-rovente': 58, mastodonte: 51, riavvolgitore: 50, 'lanterna-palude': 50, 'campana-di-schiuma': 47, 'serra-viva': 47, 'vedova-di-seta': 46, controcorrente: 44 };
+// quante partite su 100 vince ogni campione: 2400 partite tra computer del 23 dicembre 2026 (tools/regole/torneo.mjs). Da rifare se cambia l'equilibrio
+const FORZA = { 'lupo-rovente': 56, mastodonte: 54, 'lanterna-palude': 50, 'vedova-di-seta': 49, riavvolgitore: 48, 'campana-di-schiuma': 47, controcorrente: 47, 'serra-viva': 45 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni
 export const LIVELLI = {
   facile: { nome: 'Facile', testo: 'Sbaglia spesso e usa poco Hype e abilità', errore: 22, mira: 1, pericolo: 0, abilita: 0.3, hype: 0.2, sponsor: 0.3, schiera: 10, scelta: 60 },
-  normale: { nome: 'Normale', testo: 'Gioca bene, ma non sempre fa la mossa migliore', errore: 8, mira: 0.5, pericolo: 0.6, abilita: 0.7, hype: 0.6, sponsor: 0.7, schiera: 3, scelta: 20 },
+  normale: { nome: 'Normale', testo: 'Gioca bene, ma non sempre fa la mossa migliore', errore: 8, mira: 0.5, pericolo: 0.6, abilita: 0.7, hype: 0.6, sponsor: 0.7, schiera: 3, scelta: 35 },
   difficile: { nome: 'Difficile', testo: 'Sceglie sempre la mossa che vale di più', errore: 0, mira: 0, pericolo: 1, abilita: 1, hype: 1, sponsor: 1, schiera: 0, scelta: 8 },
 };
 let L = LIVELLI.difficile, seme = 0; // il livello di chi sta scegliendo; il seme cambia a ogni round

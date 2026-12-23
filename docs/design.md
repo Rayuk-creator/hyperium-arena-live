@@ -350,6 +350,8 @@ Confermati dall'utente il 22 dicembre 2026; Facile e Normale provati e giudicati
 
 Percentuali su 300 partite tra computer per coppia; il resto fino a 100 sono pareggi. Gli errori restano gli stessi per tutto il round: il campione segue un'idea sbagliata, non va avanti e indietro.
 
+**Come il computer sceglie i campioni (23 dicembre 2026, deciso dall'utente):** ogni campione ha un voto (`FORZA`, quante partite su 100 vince tra computer), 5 punti in meno se in squadra c'è già quel ruolo, più un numero a caso (fino a 60 a Facile, 35 a Normale, 8 a Difficile). Voti rifatti su 2400 partite e caso a Normale da 20 a 35, perché le scelte erano troppo prevedibili. Se comincia il computer, a Normale prende per primo Varek nel 32% dei casi (prima 58%), Okoro 24%, Reel-9 7%; a Difficile Varek 71%, Okoro 28%. Contro la versione di prima, scegliendo le squadre: Normale vince 47% e perde 53% (1200 partite, pareggi esclusi), Difficile 51% e 49% (1120 partite).
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
