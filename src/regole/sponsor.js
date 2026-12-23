@@ -2,10 +2,11 @@
 // no(p, sq): perché adesso non serve a niente; fai(p, sq, a, ev): l'effetto. a.celle: esagoni delle casse (Zefirax); a.j: l'avversario (Tutelior)
 import { DIREZIONI, N, dentro, distanza, vicino } from './pianta.js';
 
+// il nome di Fizzalume (prima Frizzalume) è cambiato il 23 dicembre 2026; la sigla interna resta frizzalume, anche nei file
 export const SPONSOR = {
   zefirax: { nome: 'Zefirax', settore: 'consegne con i droni', colpo: 'Pioggia di pacchi', testo: 'i droni calano fino a 3 casse vicine tra loro, dove vuoi' },
   noctelia: { nome: 'Noctelia', settore: 'energia elettrica', colpo: 'Blackout in sala', testo: 'fino a fine round nessuno, nemmeno tu, colpisce oltre 3 esagoni' },
-  frizzalume: { nome: 'Frizzalume', settore: 'bibite luminose', colpo: 'Pausa pubblicitaria', testo: 'i tuoi campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati' },
+  frizzalume: { nome: 'Fizzalume', settore: 'bibite luminose', colpo: 'Pausa pubblicitaria', testo: 'i tuoi campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati' },
   tutelior: { nome: 'Tutelior', settore: 'polizze per campioni', colpo: 'Premio assicurato', testo: 'scegli un avversario: se va K.O. entro fine round vale 2 punti invece di 1' },
 };
 export const CASSE = 3, RAGGIO_CASSE = 2, BUIO = 3; // casse calate, distanza dal punto scelto, gittata massima nel blackout

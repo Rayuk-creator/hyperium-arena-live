@@ -221,7 +221,7 @@ Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate. Confermat
 |---|---|---|---|
 | Zefirax | Consegne con i droni | Pioggia di pacchi | Fino a 3 casse normali (+1 dado di difesa, resistenza 3) in esagoni liberi, entro 2 esagoni da un punto a scelta |
 | Noctelia | Energia elettrica | Blackout in sala | Fino a fine round nessuno, nemmeno chi lo usa, colpisce oltre 3 esagoni |
-| Frizzalume | Bibite luminose | Pausa pubblicitaria | I propri campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati |
+| Fizzalume | Bibite luminose | Pausa pubblicitaria | I propri campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati |
 | Tutelior | Polizze per campioni | Premio assicurato | Si sceglie un avversario: se va K.O. entro fine round vale 2 punti invece di 1 |
 
 #### Sponsor: precisazioni (provate dall'utente il 22 dicembre 2026: li userebbe tutti e quattro)
@@ -229,7 +229,7 @@ Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate. Confermat
 - **Casse:** se ne possono calare anche 1 o 2. Mai su campioni, Nodus, scale, coperture o macerie; sulle zone sì. Non possono chiudere un passaggio se non resta un'altra strada. Rotte, diventano macerie.
 - **Blackout:** vale anche per i colpi alle coperture; non tocca le abilità che non attaccano. La mischia e la Carica restano possibili.
 - **Premio:** vale comunque l'avversario vada K.O., anche per una caduta. I 2 Hype del K.O. restano 2.
-- **Equilibrio:** in 720 partite tra computer, con tutte le coppie di sponsor, vincono Frizzalume 53%, Tutelior 52%, Noctelia 48%, Zefirax 48% (incertezza ±5 punti). Il computer usa le casse solo per ripararsi, non per sbarrare la strada.
+- **Equilibrio:** in 720 partite tra computer, con tutte le coppie di sponsor, vincono Fizzalume 53%, Tutelior 52%, Noctelia 48%, Zefirax 48% (incertezza ±5 punti). Il computer usa le casse solo per ripararsi, non per sbarrare la strada.
 - **Altri sponsor:** uno sponsor nuovo si aggiunge in `sponsor.js`, con il suo marchio (regole in `assets/sponsor/STATO.md`).
 
 ## Azioni
@@ -407,7 +407,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
 - [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).
 - [x] Ambientazione della prima arena: Studio Zenit, il set dello show su un tetto (21 dicembre 2026).
-- [x] Nomi e colpi di scena dei primi 4 sponsor: Zefirax, Noctelia, Frizzalume, Tutelior (22 dicembre 2026).
+- [x] Nomi e colpi di scena dei primi 4 sponsor: Zefirax, Noctelia, Fizzalume, Tutelior (22 dicembre 2026). Fizzalume si chiamava Frizzalume: nome in inglese in tutte e due le lingue, chiesto dall'utente il 23 dicembre 2026.
 - [ ] Dimensione dell'arena: confermare 16 × 16 dopo le prime prove.
 - [x] Disposizione dell'arena: casuale ma simmetrica, con palco centrale e insegne giganti sempre presenti; tutorial con pianta fissa (21 dicembre 2026).
 

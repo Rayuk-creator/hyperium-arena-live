@@ -1,4 +1,4 @@
-"""Rifinisce il marchio di Frizzalume (prompt 10c): porta la bibita dal verde acceso di PixelLab al verde lime dello sponsor (#b8f55e),
+"""Rifinisce il marchio di Fizzalume (prompt 10c): porta la bibita dal verde acceso di PixelLab al verde lime dello sponsor (#b8f55e),
 il contorno dal nero al verde scuro (come gli altri marchi), rende la schiuma alta 2 pixel e aggiunge la terza bollicina, quella piccola.
 Bicchiere, riflesso, ombra e le altre due bollicine sono di PixelLab.
 Uso: python3 tools/arene/rifinisci_frizzalume.py INGRESSO.png USCITA.png"""

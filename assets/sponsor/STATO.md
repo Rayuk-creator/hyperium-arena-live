@@ -5,8 +5,8 @@ Prompt in `docs/arene/prompt-pixellab.md`, Famiglia 10. Oggetti 32 × 32 a una d
 | Marchio | Stato |
 |---|---|
 | Zefirax (10a) | **OK**, nel gioco |
-| Noctelia (10b) | **OK**, nel gioco (montata la C, in attesa del parere dell'utente) |
-| Frizzalume (10c) | **OK**, nel gioco (montata la D, in attesa del parere dell'utente) |
+| Noctelia (10b) | **OK**, nel gioco (la C, approvata dall'utente il 23 dicembre 2026) |
+| Fizzalume (10c) | **OK**, nel gioco (la D, approvata dall'utente il 23 dicembre 2026) |
 | Tutelior (10d) | Prompt dato all'utente |
 
 ## Zefirax (23 dicembre 2026, approvato: seconda generazione, rifinita)
@@ -17,7 +17,7 @@ File: `zefirax.png` (da usare), `sorgenti/zefirax-pixellab.zip` (com'è uscito).
 
 Anteprima: [`anteprime/zefirax.png`](anteprime/zefirax.png) (scelta la F).
 
-## Noctelia (23 dicembre 2026, montata: prima di due generazioni, rifinita)
+## Noctelia (23 dicembre 2026, approvato: prima di due generazioni, rifinita)
 
 File: `noctelia.png` (da usare), `sorgenti/noctelia-pixellab.zip` (com'è uscita). Due generazioni senza difetti; scartata la seconda: le stelline nel vetro a 32 pixel sembrano sporco.
 
@@ -25,7 +25,9 @@ File: `noctelia.png` (da usare), `sorgenti/noctelia-pixellab.zip` (com'è uscita
 
 Anteprima: [`anteprime/noctelia.png`](anteprime/noctelia.png) (montata la C).
 
-## Frizzalume (23 dicembre 2026, montata: prima di tre generazioni, rifinita)
+## Fizzalume (23 dicembre 2026, approvato: prima di tre generazioni, rifinita)
+
+Prima si chiamava Frizzalume: nome in inglese chiesto dall'utente. File, script e sigla nel codice restano `frizzalume`; nell'anteprima si legge ancora il nome di prima.
 
 File: `frizzalume.png` (da usare), `sorgenti/frizzalume-pixellab.zip` (com'è uscita). Tre generazioni senza semitrasparenze; scartate la seconda (sfaccettature confuse a 32 pixel, una bollicina tagliata dal bordo) e la terza (schiuma alta, sembra una birra, niente bollicine).
 
