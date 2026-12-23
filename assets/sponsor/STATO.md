@@ -6,8 +6,8 @@ Prompt in `docs/arene/prompt-pixellab.md`, Famiglia 10. Oggetti 32 × 32 a una d
 |---|---|
 | Zefirax (10a) | **OK**, nel gioco |
 | Noctelia (10b) | **OK**, nel gioco (montata la C, in attesa del parere dell'utente) |
-| Frizzalume (10c) | Prompt dato all'utente |
-| Tutelior (10d) | Da fare |
+| Frizzalume (10c) | **OK**, nel gioco (montata la D, in attesa del parere dell'utente) |
+| Tutelior (10d) | Prompt dato all'utente |
 
 ## Zefirax (23 dicembre 2026, approvato: seconda generazione, rifinita)
 
@@ -25,9 +25,17 @@ File: `noctelia.png` (da usare), `sorgenti/noctelia-pixellab.zip` (com'è uscita
 
 Anteprima: [`anteprime/noctelia.png`](anteprime/noctelia.png) (montata la C).
 
+## Frizzalume (23 dicembre 2026, montata: prima di tre generazioni, rifinita)
+
+File: `frizzalume.png` (da usare), `sorgenti/frizzalume-pixellab.zip` (com'è uscita). Tre generazioni senza semitrasparenze; scartate la seconda (sfaccettature confuse a 32 pixel, una bollicina tagliata dal bordo) e la terza (schiuma alta, sembra una birra, niente bollicine).
+
+**Rifinitura** con `tools/arene/rifinisci_frizzalume.py`: bibita dal verde acceso `#6ef504` al verde lime `#b8f55e`, contorno dal nero al verde scuro come negli altri marchi, schiuma alta 2 pixel, terza bollicina piccola a sinistra. Bicchiere, riflesso e due bollicine sono di PixelLab. Occupa x 6–25, y 1–30; 0 pixel semitrasparenti.
+
+Anteprima: [`anteprime/frizzalume.png`](anteprime/frizzalume.png) (montata la D).
+
 ## Regole per il motore
 
 - Sempre a grandezza vera (32 × 32) nelle carte e nel riquadro del colpo di scena (48 × 48 con 8 pixel di margine), mai a misure intermedie.
-- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`), togliendo il disegno da `MARCHI`. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 23).
+- Un marchio nuovo: PNG in questa cartella e una voce in `MARCHI_PNG` (`src/motore/gioco.js`), togliendo il disegno da `MARCHI`. Caricamento, gioco senza rete e file unico lo prendono da soli; va solo alzato di 1 il contatore del caricamento in `src/motore/prova.js` (ora 24).
 - Prove da rifare a ogni marchio: carte della scelta e riquadro del colpo di scena, su PC e a grandezza telefono, senza rete e nel file unico.
 - In questa cartella solo i marchi: anteprime e sorgenti stanno nelle sottocartelle, altrimenti finiscono nel file unico.

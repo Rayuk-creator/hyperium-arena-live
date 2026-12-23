@@ -586,7 +586,7 @@ Flat square texture, the same hardened white foam as the reference image, now da
 
 Stato e regole in `assets/sponsor/STATO.md`. Finché non arrivano i PNG restano i disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
 
-Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di lato** (side: con low top-down si vedrebbe il coperchio e non sarebbe più un marchio piatto), contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
+Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di lato** (side: con low top-down si vedrebbe il coperchio e non sarebbe più un marchio piatto; negli zip di 10a, 10b e 10c risulta però low top-down e i marchi sono usciti piatti lo stesso, quindi vanno bene tutte e due), contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
 
 **10a. Zefirax**, consegne con i droni, azzurro `#7fb4ff` (**fatto**, 23 dicembre 2026):
 
@@ -600,16 +600,16 @@ simple flat emblem icon seen from the front, a square parcel box carried by two 
 simple flat emblem icon seen from the front, one big round light bulb with light teal green glass, a bold white crescent moon inside the glass, short gray screw base at the bottom, teal green with white highlights, bold clean shapes, centered, symmetrical bulb, readable at tiny size, no text, no letters, no face, no light rays, no glow, no filament, no lightning bolt, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
-**10c. Frizzalume**, bibite luminose, verde lime `#b8f55e`:
+**10c. Frizzalume**, bibite luminose, verde lime `#b8f55e` (**fatto**, 23 dicembre 2026):
 
 ```
 simple flat emblem icon seen from the front, one big wide tapered drinking glass full of bright lime green soda, a white foam line at the top of the drink, three big round lime green bubbles of different sizes rising above the rim, lime green with white highlights, bold clean shapes, centered, readable at tiny size, no text, no letters, no face, no glow, no light rays, no small dots, no ice cubes, no fruit slice, no straw, no bottle, no can, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
-**10d. Tutelior**, polizze per campioni, rosa `#ff9ecb`:
+**10d. Tutelior**, polizze per campioni, rosa `#ff9ecb` (stella dentro la cupola e non sotto: lì c'è il manico, e a 32 pixel si confonderebbero):
 
 ```
-simple flat emblem icon seen from the front, an open umbrella above a small five-pointed star, soft pink with white highlights, bold clean shapes, centered, symmetrical, readable at tiny size, no text, no letters, no shield, no background, no shadow, no red, no yellow, no purple, pixel art
+simple flat emblem icon seen from the front, one big wide open umbrella with a soft pink rounded canopy and a scalloped lower edge, one bold white five-pointed star in the middle of the canopy, short thick gray handle with a small curved hook at the bottom, soft pink with white highlights, bold clean shapes, centered, symmetrical canopy, readable at tiny size, no text, no letters, no face, no shield, no rain, no glow, no light rays, no small dots, no stripes, no second star, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
 **Controlli:** si capisce cos'è a 32 × 32; un solo colore principale più bianco e contorno scuro; centrato, con almeno 1 pixel libero sui bordi; niente lettere; i quattro si distinguono anche in grigio.
