@@ -482,6 +482,23 @@ In tutte e due il pubblico era un intreccio di puntini ciano: da vicino sembrava
 
 Anteprima (la trasparenza è solo una prova): [`decorazioni/tribune/anteprima.png`](decorazioni/tribune/anteprima.png).
 
+## Siepe di neon (abilità di Nerine)
+
+| Pezzo | Stato |
+|---|---|
+| Siepe intatta (9a), 64 × 64 | **OK** (rifinita) |
+| Siepe rovinata (9b), 64 × 64 | Da fare: per ora il disegno del codice |
+
+### Siepe intatta (23 dicembre 2026, approvata: 1 su 1, rifinita)
+
+Prompt 9a, una generazione. In `siepe/`: `siepe.png` (da usare) e `sorgenti/siepe-pixellab.zip` (com'è uscita). Sfondo trasparente senza alone, 0 pixel semitrasparenti, zero gialli, viola, rossi e arancioni. Uscita larga 62 e alta 49, più dei 52–60 × 36–46 chiesti: accettata, sta nell'esagono (64). Fiori 7 invece di una decina, leggibili anche alla distanza di gioco.
+
+**Rifinitura** con `tools/arene/rifinisci_siepe.py`: tolti il viticcio staccato a sinistra della base e i ciuffi sotto la base (41 pixel); fiori da bianco-grigi a ciano con centro bianco, filo di luce sulle foglie vicine. Finale: 62 × 46 (x 1–62, y 9–54).
+
+**Regola per il motore:** punto d'appoggio x 32, y 54; sempre rivolta alla telecamera, stesso disegno da tutti i lati.
+
+Anteprima: [`siepe/anteprima.png`](siepe/anteprima.png).
+
 ## Prova nel motore
 
 ### Prima prova (22 dicembre 2026, da valutare insieme)
@@ -531,7 +548,7 @@ Scelte nuove, da confermare: pannelli e muri a coppie orientati lungo la coppia,
 
 ### Reazione e abilità (22 dicembre 2026)
 
-- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: siepe di neon, blocco di schiuma, fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
+- **Disegni provvisori, fatti dal codice** in `src/motore/scena.js`: siepe di neon rovinata (l'intatta è di PixelLab dal 23 dicembre 2026), blocco di schiuma, fiori e schiuma a terra. Le schede di Nerine e Thessa hanno già i prompt PixelLab per siepe e blocco. Drone-lanterna e doppione usano gli sprite veri.
 - **Fogli dei campioni:** 7 colonne in più (26–32) con l'animazione dell'abilità base di Okoro, Vesna, Nerine, Ilka, Thessa e Ren; direzioni specchiate e frame saltati come nei loro STATO.md. Il resto è identico, pixel per pixel. `dati/` pesa circa 7,4 MB.
 - **Colori:** pulsanti e scelte ciano per le abilità base, gialli per quelle tecnomagiche (Vis); il bordo delle aree ha il colore della squadra.
 - **Controlli:** prove delle regole per la Reazione e per ognuna delle 16 abilità (`tools/regole/prova_partite.mjs`), 400 partite tra computer, 6 partite intere nel browser con abilità a caso confrontando schermo e regole a ogni azione: nessuna differenza. Toccati i pulsanti a misura di telefono. **Non misurata** la fluidità su telefono e tablet veri.

@@ -1,6 +1,6 @@
 // Quello che le abilità lasciano in arena: siepi, blocchi di schiuma, aree a terra, drone-lanterna, doppione.
 // Segue lo stato della partita: aggiorna(p) mostra quello che c'è e toglie quello che non c'è più.
-// Siepi, fiori e schiuma sono disegnati qui, a pixel, finché non ci sono i pezzi PixelLab.
+// La siepe intatta è di PixelLab (E.siepe); siepe rovinata, fiori e schiuma sono disegnati qui, a pixel, finché non ci sono i pezzi PixelLab.
 import * as THREE from 'three';
 import * as G from './geometria.js';
 import * as M from './materiali.js';
@@ -23,9 +23,9 @@ const disegnaSchiumaTerra = (v) => tela(64, 74, (g, q) => { for (let i = 0; i < 
 const disegnaBolle = (rovinata) => tela(64, 64, (g, q) => { q(0, 0, 64, PALETTE.schiuma[1]); for (let i = 0; i < 90; i++) { const x = Math.floor(G.caso(i, 7) * 64), y = Math.floor(G.caso(i, 8) * 64), r = 2 + Math.floor(G.caso(i, 9) * 6); for (const dx of [0, 64, -64]) for (const dy of [0, 64, -64]) palla(q, x + dx, y + dy, r, PALETTE.schiuma); } if (rovinata) for (let i = 0; i < 16; i++) { const x = Math.floor(G.caso(i, 11) * 64), y = Math.floor(G.caso(i, 12) * 64); q(x, y, 5, '#54758c', 2); q(x + 2, y + 1, 2, '#3f5c72', 5); } });
 
 export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaSprite, togliSprite, fotogramma, foglio, info, colori, drone
-  const cose = new Map(), t = { siepe: disegnaSiepe(false), siepeRotta: disegnaSiepe(true), fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), bolle: disegnaBolle(false), bolleRotte: disegnaBolle(true) };
+  const cose = new Map(), t = { siepeRotta: disegnaSiepe(true), fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), bolle: disegnaBolle(false), bolleRotte: disegnaBolle(true) };
   for (const x of [t.bolle, t.bolleRotte]) x.wrapS = x.wrapT = THREE.RepeatWrapping;
-  const mSiepe = { si: M.materialeSprite(t.siepe, 56, 44), rotta: M.materialeSprite(t.siepeRotta, 56, 44) }; mSiepe.si.uniforms.luce.value.setScalar(1.1);
+  const mSiepe = { si: M.materialeSprite(E.siepe, 64, 64), rotta: M.materialeSprite(t.siepeRotta, 56, 44) }; mSiepe.si.uniforms.luce.value.setScalar(1.1);
   const mBolle = { si: new THREE.MeshLambertMaterial({ map: t.bolle, emissive: 0xffffff, emissiveMap: t.bolle, emissiveIntensity: 0.22 }), rotta: new THREE.MeshLambertMaterial({ map: t.bolleRotte }) }, terra = (x) => new THREE.MeshBasicMaterial({ map: x, transparent: true, alphaTest: 0.5, depthWrite: false, side: THREE.DoubleSide, color: 0xd8dde6 });
   const mTerra = { fioritura: t.fiori.map(terra), ignifuga: t.schiuma.map(terra) }, piano = new THREE.PlaneGeometry(G.LARGO, 74).rotateX(-Math.PI / 2);
   const blocco = new THREE.CylinderGeometry(G.RAGGIO - 2.5, G.RAGGIO - 1, G.ALTO, 6, 1); { const u = blocco.attributes.uv; for (let i = 0; i < 14; i++) u.setXY(i, u.getX(i) * 4, u.getY(i) * 0.5); }
@@ -34,7 +34,7 @@ export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaS
 
   function crea(nome, d) {
     const o = { d, pezzi: [], sprite: [], nasce: 0 };
-    if (d.tipo === 'siepe') { const s = E.creaSprite(mSiepe.si, 56, 44, 40, 2); s.gruppo.position.copy(punto(d.k)); o.sprite.push(s); o.corpo = s.m; }
+    if (d.tipo === 'siepe') { const s = E.creaSprite(mSiepe.si, 64, 64, 54, 2); s.gruppo.position.copy(punto(d.k)); o.sprite.push(s); o.corpo = s.m; }
     else if (d.tipo === 'schiuma') { const m = new THREE.Mesh(blocco, mBolle.si), p = punto(d.k); m.position.set(p.x, p.y - G.ALTO / 2, p.z); m.castShadow = m.receiveShadow = true; m.userData.cella = d.k; m.userData.condiviso = true; o.y = m.position.y; o.pezzi.push(m); o.corpo = m; }
     else if (d.tipo === 'doppione') { const f = E.info(d.id), s = E.creaSprite(M.materialeOlogramma(f.t, f.W, f.H, { uTempo: E.uni.uTempo }), f.L, f.L, f.piede); s.gruppo.position.copy(punto(d.k)); s.m.renderOrder = 4; o.sprite.push(s); o.foglio = f; anello(o, d.k, d.sq); }
     else { // aree
