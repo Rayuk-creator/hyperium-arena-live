@@ -445,6 +445,6 @@ export function avviaGioco(E) {
   $('gComputer').onclick = () => nuova(true); $('gDue').onclick = () => nuova(false); $('esci').onclick = () => { const b = $('esci'); if (!rete || rete.uscito || p?.fase === 'fine' || b.sicuro) { b.sicuro = false; return menu(); } b.sicuro = true; b.textContent = T`Sicuro? La partita finisce per tutti e due`; setTimeout(() => { b.sicuro = false; if (rete) b.textContent = T`Lascia la partita`; }, 4000); }; $('almenu').onclick = menu;
   $('gLibera').onclick = async () => { giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };
-  addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && document.activeElement?.tagName !== 'BUTTON') conferma(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && !/^(BUTTON|SUMMARY)$/.test(document.activeElement?.tagName)) conferma(); });
   return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
 }

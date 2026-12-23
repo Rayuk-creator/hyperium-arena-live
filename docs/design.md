@@ -405,6 +405,10 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Inglese:** scelta nel menu; la prima volta vale la lingua del dispositivo. Nel codice i testi restano in italiano: ``T`testo ${x}` `` per quelli scritti nella grafica, `D(testo)` per quelli che arrivano da regole e rete, traduzioni in `src/motore/inglese.js`. Le regole non cambiano con la lingua, quindi online un italiano e un inglese possono giocare insieme.
 - **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; a fine attivazione il viola si stringe sul campione e diventa giallo (Vis).
 
+### Pannello «Regola» (23 dicembre 2026)
+
+In vista: suoni, qualità, comandi della partita, «Come funziona l'Hype» e tasti. I nove cursori di luci e telecamera, con «Copia i valori» e «Valori di partenza», stanno nella parte chiusa «Luci e telecamera» (deciso dall'utente).
+
 ### itch.io (23 dicembre 2026)
 
 - **Zip:** `python3 tools/itch/fai_zip.py USCITA.zip`. Parte da `index.html`, segue gli import e i percorsi nominati nel codice, aggiunge le licenze delle librerie; si ferma se manca un file o si superano i limiti di itch.io (1000 file, 500 MB, 200 MB per file, nomi di 240 caratteri). Restano fuori `sw.js`, manifest e icone, che servono solo all'app installata dal sito.

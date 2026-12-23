@@ -120,19 +120,19 @@ body:not(.partita) .insala,body.menu .hud{display:none!important}
 #pannello.aperto{transform:none;visibility:visible}
 #pannello header{display:flex;justify-content:space-between;align-items:center}#pannello h2{font-size:20px;margin:0}
 #voci label,.campo{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:10px;align-items:center;gap:0 8px}#voci input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--ciano)}#voci label:has(input:disabled){opacity:.55}#voci output{color:var(--ciano);font-variant-numeric:tabular-nums}
-#regoleHype{margin-top:14px;font-size:14px}#regoleHype summary{min-height:44px;line-height:44px;cursor:pointer;color:var(--ciano)}#regoleHype p{margin:0 0 8px}
+#pannello details{margin-top:14px;font-size:14px}#pannello summary{min-height:44px;line-height:44px;cursor:pointer;color:var(--ciano)}#regoleHype+#luciTelecamera{margin-top:0}#regoleHype p{margin:0 0 8px}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.due button{font-size:14px;padding:6px}#testo{width:100%;height:110px;margin-top:8px;font:14px/1.4 inherit;user-select:text}
 </style>
 <aside id="pannello" class="hud" aria-label="Regolazioni"><header><h2>Regola</h2><button id="chiudi">Chiudi</button></header>
 <div class="campo suoni"><label for="suoni">Suoni</label><select id="suoni"></select></div>
-<div id="voci"></div>
-<div class="due"><button id="copia">Copia i valori</button><button id="riparti">Valori di partenza</button></div><textarea id="testo" readonly hidden aria-label="Valori scelti"></textarea>
 <div class="campo libera"><label for="stato">Coperture</label><select id="stato"><option value="intatte">Intatte</option><option value="danneggiate">Danneggiate</option><option value="macerie">Macerie</option></select></div>
 <div class="campo"><label for="qualita">Qualità</label><select id="qualita"><option value="alta">Alta</option><option value="bassa">Bassa</option></select></div>
 <div class="due insala"><button id="esci">Torna al menu</button><button id="svelto" aria-pressed="false">Computer veloce</button></div>
 <div class="due libera"><button id="almenu">Torna al menu</button></div>
 <div class="due libera"><button id="serata">Prima serata</button><button id="caso">Arena casuale</button><button id="festaA">Segna la squadra blu</button><button id="festaB">Segna la squadra rossa</button></div>
 <details class="insala" id="regoleHype"><summary>Come funziona l'Hype</summary><p>È il favore del pubblico, da 0 a 10 per squadra. In parità di punti vince chi ne ha di più.</p><p><b>Si guadagna:</b> +1 per ogni critico che passa, +1 attaccando da almeno 2 livelli più in alto, +1 rompendo una copertura con un avversario dietro, +2 con un K.O.</p><p><b>Si spende:</b> 2 per ritirare fino a 2 propri dadi dopo un tiro, in attacco o in difesa; 3 per un'azione in più al campione attivo, una volta per attivazione; 4 per il colpo di scena dello sponsor, una volta a partita, durante l'attivazione di un proprio campione e senza spendere azioni.</p><p><b>Gli sponsor:</b> le due squadre ne scelgono uno prima dello schieramento, mai lo stesso. Il nome barrato in alto vuol dire già usato.</p></details>
+<details id="luciTelecamera"><summary>Luci e telecamera</summary><div id="voci"></div>
+<div class="due"><button id="copia">Copia i valori</button><button id="riparti">Valori di partenza</button></div><textarea id="testo" readonly hidden aria-label="Valori scelti"></textarea></details>
 <dl id="tasti"><dt>Clic</dt><dd>muove il campione; su un nemico o una copertura mostra il colpo, che parte con «Attacca»</dd><dt>Trascina</dt><dd>sposta la vista (anche WASD o frecce)</dd><dt>Tasto destro</dt><dd>trascina per girare di 60° (anche Q ed E)</dd><dt>Rotella</dt><dd>zoom verso il puntatore (anche + e −)</dd><dt class="insala">Invio</dt><dd class="insala">conferma la mossa o l'attacco indicato</dd><dt>1, 2, 3</dt><dd>zoom a pixel interi</dd><dt>N, B</dt><dd>campione dopo, prima</dd><dt>C</dt><dd>centra sul campione</dd><dt>R</dt><dd>apre e chiude questo pannello</dd><dt>M</dt><dd>spegne e riaccende i suoni</dd><dt>H</dt><dd>nasconde i pulsanti</dd><dt>F</dt><dd>schermo intero</dd></dl>
 </aside>
 <script src="src/arene/generatore.js"></script>
