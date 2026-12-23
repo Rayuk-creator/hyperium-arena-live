@@ -32,7 +32,7 @@ Sono scene del gioco vero, 1920 × 1080; posizioni, punteggi e dadi sono prepara
 
 ## Testo (Description)
 
-I titoli delle parti vanno in Header 2.
+I titoli delle parti vanno in Header 2. Per incollarlo già pronto: `descrizione.html`, nella vista HTML dell'editor di itch.io. Non copiarlo dalla pagina di GitHub: sotto ogni titolo resterebbe un collegamento invisibile.
 
 ---
 
