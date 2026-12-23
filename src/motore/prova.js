@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import * as G from './geometria.js';
 import * as M from './materiali.js';
-import { avviaGioco } from './gioco.js';
+import { avviaGioco, MARCHI_PNG } from './gioco.js';
 import { creaEffetti } from './effetti.js';
 import { creaScena } from './scena.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
@@ -33,12 +33,12 @@ const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 // ---------- avvio ----------
 function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
-  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 21 * 100) + '%'; return v; }); })();
+  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 22 * 100) + '%'; return v; }); })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
   const [mappa, tj, cj, ti, no, si, sr, sch, scr, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'),
     img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'), img('assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png'),
-    img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`))]);
+    img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`)), ...Object.values(MARCHI_PNG).map(img)]); // i marchi si caricano subito: pronti nelle schermate e tenuti per il gioco senza rete
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
 
   if (!haWebGL()) throw new Error('senza3D');

@@ -230,7 +230,7 @@ Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate. Confermat
 - **Blackout:** vale anche per i colpi alle coperture; non tocca le abilità che non attaccano. La mischia e la Carica restano possibili.
 - **Premio:** vale comunque l'avversario vada K.O., anche per una caduta. I 2 Hype del K.O. restano 2.
 - **Equilibrio:** in 720 partite tra computer, con tutte le coppie di sponsor, vincono Frizzalume 53%, Tutelior 52%, Noctelia 48%, Zefirax 48% (incertezza ±5 punti). Il computer usa le casse solo per ripararsi, non per sbarrare la strada.
-- **Altri sponsor:** uno sponsor nuovo si aggiunge in `sponsor.js`, con il suo marchio in `src/motore/gioco.js`.
+- **Altri sponsor:** uno sponsor nuovo si aggiunge in `sponsor.js`, con il suo marchio (regole in `assets/sponsor/STATO.md`).
 
 ## Azioni
 

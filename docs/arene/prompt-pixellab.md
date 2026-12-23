@@ -584,11 +584,11 @@ Flat square texture, the same hardened white foam as the reference image, now da
 
 ## Famiglia 10 – Marchi degli sponsor (prompt del 23 dicembre 2026)
 
-Oggi sono disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
+Stato e regole in `assets/sponsor/STATO.md`. Finché non arrivano i PNG restano i disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
 
 Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di lato** (side: con low top-down si vedrebbe il coperchio e non sarebbe più un marchio piatto), contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
 
-**10a. Zefirax**, consegne con i droni, azzurro `#7fb4ff`:
+**10a. Zefirax**, consegne con i droni, azzurro `#7fb4ff` (**fatto**, 23 dicembre 2026):
 
 ```
 simple flat emblem icon seen from the front, a square parcel box carried by two small propellers above it, light sky blue with white highlights, bold clean shapes, centered, symmetrical, readable at tiny size, no text, no letters, no arrow, no smile, no background, no shadow, no red, no yellow, no purple, pixel art
@@ -597,7 +597,7 @@ simple flat emblem icon seen from the front, a square parcel box carried by two 
 **10b. Noctelia**, energia elettrica, verde acqua `#5ee0c8`:
 
 ```
-simple flat emblem icon seen from the front, a round light bulb that is switched off with a thin crescent moon inside the glass, teal green with white highlights, bold clean shapes, centered, symmetrical bulb, readable at tiny size, no text, no letters, no lightning bolt, no background, no shadow, no red, no yellow, no purple, pixel art
+simple flat emblem icon seen from the front, one big round light bulb with light teal green glass, a bold white crescent moon inside the glass, short gray screw base at the bottom, teal green with white highlights, bold clean shapes, centered, symmetrical bulb, readable at tiny size, no text, no letters, no face, no light rays, no glow, no filament, no lightning bolt, no background, no shadow, no red, no yellow, no purple, pixel art
 ```
 
 **10c. Frizzalume**, bibite luminose, verde lime `#b8f55e`:
