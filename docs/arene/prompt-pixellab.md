@@ -534,7 +534,7 @@ one wide section of a floating futuristic spectator grandstand seen from the fro
 
 ## Famiglia 9 – Siepe e schiuma delle abilità (prompt del 23 dicembre 2026)
 
-Oggi le disegna il codice (`src/motore/scena.js`): questi pezzi le sostituiscono.
+Finita il 23 dicembre 2026: 9a, 9b, 9c e 9d sono nel gioco.
 
 ### 9a. Siepe di neon intatta (64 × 64)
 
@@ -586,7 +586,7 @@ Flat square texture, the same hardened white foam as the reference image, now da
 
 Oggi sono disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
 
-Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
+Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, vista **di lato** (side: con low top-down si vedrebbe il coperchio e non sarebbe più un marchio piatto), contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
 
 **10a. Zefirax**, consegne con i droni, azzurro `#7fb4ff`:
 

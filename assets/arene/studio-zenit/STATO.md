@@ -512,7 +512,7 @@ Anteprima: [`siepe/anteprima-rovinata.png`](siepe/anteprima-rovinata.png).
 | Pezzo | Stato |
 |---|---|
 | Trama intatta (9c), 64 × 64 | **OK** (ricomposta) |
-| Trama rovinata (9d), 64 × 64 | Generata e controllata; **manca la scelta dell'utente** tra A, B e C |
+| Trama rovinata (9d), 64 × 64 | **OK** (scelta la C) |
 
 ### Trama intatta (23 dicembre 2026, approvata: cella 1-3 su 16, ricomposta)
 
@@ -522,19 +522,21 @@ Prompt 9c, una generazione: foglio 256 × 256, 16 celle 64 × 64 con 60 × 60 pi
 
 `python3 tools/arene/ripeti_schiuma.py assets/arene/studio-zenit/schiuma/sorgenti/schiuma-foglio-pixellab.png 1-3 assets/arene/studio-zenit/schiuma/schiuma.png 3a5c7d 0.5`
 
-**Regola per il motore:** stessa trama su tutte le facce, a grandezza vera (36 pixel per lato, 32 in altezza); colore × 0,74 ed emissione 0,1, altrimenti con le luci dell'arena il bianco si brucia. Resistenza 3 → intatta; 2 o 1 → rovinata (per ora la stessa trama con crepe disegnate dal codice, fino alla 9d); a 0 sparisce.
+**Regola per il motore:** stessa trama su tutte le facce, a grandezza vera (36 pixel per lato, 32 in altezza); colore × 0,74 ed emissione 0,1, altrimenti con le luci dell'arena il bianco si brucia. Resistenza 3 → intatta; 2 o 1 → rovinata (`schiuma-rovinata.png`); a 0 sparisce.
 
 Anteprima: [`schiuma/anteprima.png`](schiuma/anteprima.png) (scelta la B).
 
-### Trama rovinata (23 dicembre 2026, in attesa della scelta)
+### Trama rovinata (23 dicembre 2026, approvata: scelta la C)
 
 Prompt 9d, una generazione, da non rifare: foglio 256 × 256, 16 celle 64 × 64, in `schiuma/sorgenti/schiuma-rovinata-foglio-pixellab.png`. Zero gialli, viola e rossi. Le bolle sono negli stessi posti dell'intatta, ma le fessure sono trasparenti: con `tools/arene/trapianta_danni_schiuma.py` si copiano solo crepe e buchi sulla trama approvata, così quando il blocco viene colpito cambiano solo i danni.
 
-Proposte: **A** = `1-4`, **B** = `2-4`, **C** = `3-3+1-2` (consigliata: è la più leggibile alla distanza di gioco). I lati del blocco usano solo la metà bassa della trama, quindi i danni devono stare anche lì. Comando (al posto di CELLE la scelta):
+Scelta dell'utente: **C** = `3-3+1-2` (scartate A = `1-4` e B = `2-4`). 311 pixel di danno (8%), 170 nella metà bassa, l'unica che si vede sui lati del blocco; 0 pixel trasparenti. Comando:
 
-`python3 tools/arene/trapianta_danni_schiuma.py assets/arene/studio-zenit/schiuma/sorgenti/schiuma-rovinata-foglio-pixellab.png CELLE assets/arene/studio-zenit/schiuma/schiuma.png assets/arene/studio-zenit/schiuma/schiuma-rovinata.png`
+`python3 tools/arene/trapianta_danni_schiuma.py assets/arene/studio-zenit/schiuma/sorgenti/schiuma-rovinata-foglio-pixellab.png 3-3+1-2 assets/arene/studio-zenit/schiuma/schiuma.png assets/arene/studio-zenit/schiuma/schiuma-rovinata.png`
 
-Anteprima: [`schiuma/anteprima-rovinata.png`](schiuma/anteprima-rovinata.png).
+**Provata nel gioco:** blocco creato da Thessa e colpito tre volte (3 → 2 → 1 → sparisce), in Alta, in Bassa e nel file unico, senza errori; crepe e buchi leggibili sopra e sui lati anche con zoom 1.
+
+Anteprime: [`schiuma/anteprima-rovinata.png`](schiuma/anteprima-rovinata.png) (le tre proposte), [`schiuma/anteprima-nel-gioco.png`](schiuma/anteprima-nel-gioco.png) (rovinata a sinistra, intatta a destra).
 
 ## Prova nel motore
 
