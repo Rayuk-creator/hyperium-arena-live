@@ -523,6 +523,7 @@ function interfaccia() {
 
   const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0, destro = null;
   tela.oncontextmenu = (e) => e.preventDefault();
+  tela.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }); // dopo un tocco il browser manda anche un clic: se intanto il riquadro in basso si è alzato, premerebbe un pulsante comparso sotto il dito
   tela.onpointerleave = () => { mouse.su = false; };
   tela.onpointerdown = (e) => { mouse.su = false; if (e.pointerType === 'mouse' && e.button === 2) { destro = e.clientX; tela.setPointerCapture(e.pointerId); return; } if (e.button > 1) return; tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 1) mosso = 0; pizzico = 0; };
   tela.onpointermove = (e) => {

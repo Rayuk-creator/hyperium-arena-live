@@ -7,6 +7,9 @@ const SITO = 'https://rayuk-creator.github.io/hyperium-arena-live/', DOVE = 'hyp
 const leggi = () => { try { const s = JSON.parse(localStorage.getItem(DOVE)); return s && Date.now() - s.quando < SCADE && valido(s.codice) ? s : null; } catch { return null; } };
 const scrivi = (s) => { try { if (s) localStorage.setItem(DOVE, JSON.stringify({ ...s, quando: Date.now() })); else localStorage.removeItem(DOVE); } catch { /* niente memoria: non si potrà riprendere */ } };
 
+// itch.io non dà ai giochi il permesso degli appunti: lì si copia alla vecchia maniera, da una casella di testo
+function copiaVecchia(testo) { const t = Object.assign(document.createElement('textarea'), { value: testo, readOnly: true }), prima = document.activeElement; t.style.cssText = 'position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text'; document.body.append(t); t.select(); const fatto = document.execCommand('copy'); t.remove(); prima?.focus(); if (!fatto) throw new Error('copia'); }
+
 // G: quello che serve dalla partita sullo schermo (gioco.js)
 export function salottoOnline(G) {
   const { $ } = G; let filo = null, inc = null, luce = null;
@@ -42,8 +45,9 @@ export function salottoOnline(G) {
   $('rScrivi').oninput = () => { $('rScrivi').value = $('rScrivi').value.toUpperCase().replace(/[^A-Z]/g, ''); };
   $('rForma').onsubmit = (e) => { e.preventDefault(); const c = $('rScrivi').value; if (!valido(c)) return stato(T`Il codice ha ${LUNGO} lettere, senza I e O.`); const s = leggi(); comincia('B', { codice: c, segno: s?.lato === 'B' && s.codice === c ? s.segno : undefined }); };
   $('rLink').onclick = async () => {
-    const url = `${/github\.io$|^localhost$|^127\./.test(location.hostname) ? location.href.split(/[?#]/)[0] : SITO}#${filo?.codice || ''}`; // dentro itch.io l'indirizzo della pagina non si può mandare a un amico if (navigator.share) { try { await navigator.share({ title: 'Hyperium: Arena Live', text: `Sfidami a Hyperium: Arena Live! Codice ${filo?.codice}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(url); stato(T`Link copiato: mandalo al tuo amico. Aspetto che si colleghi…`); } catch { stato(T`Non riesco a copiare il link: digli il codice ${filo?.codice}.`); }
+    const url = `${/github\.io$|^localhost$|^127\./.test(location.hostname) ? location.href.split(/[?#]/)[0] : SITO}#${filo?.codice || ''}`; // dentro itch.io l'indirizzo della pagina non si può mandare a un amico
+    if (navigator.share) { try { await navigator.share({ title: 'Hyperium: Arena Live', text: T`Sfidami a Hyperium: Arena Live! Codice ${filo?.codice}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { try { await navigator.clipboard.writeText(url); } catch { copiaVecchia(url); } stato(T`Link copiato: mandalo al tuo amico. Aspetto che si colleghi…`); } catch { stato(T`Non riesco a copiare il link: digli il codice ${filo?.codice}.`); }
   };
   $('rIndietro').onclick = () => { if (filo) { chiudi(); return apri(); } $('rete').hidden = true; $('gOnline').focus(); };
   if (location.hash && valido(location.hash.slice(1).toUpperCase())) apri(); // si arriva dal link di un amico: basta premere «Entra»
