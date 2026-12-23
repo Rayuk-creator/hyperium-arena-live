@@ -114,7 +114,11 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 
 - Ogni campione inizia la partita con 1 Vis.
 - Guadagna 1 Vis all'inizio di ogni sua attivazione, senza superare il massimo.
-- Chi finisce l'attivazione su un **Nodus Resonans** dell'arena guadagna 1 Vis in più. I Nodus sono punti luminosi viola, contesi, sparsi sulla mappa. Regola confermata dall'utente il 23 dicembre 2026: il Nodus resta com'è.
+- **Nodus Resonans** (regola nuova del 23 dicembre 2026, sera, chiesta dall'utente: «rendiamo più utile il Nodus, non l'ho mai usato»): i cristalli viola, 2 a terra e 2 in cima alle insegne. Chi durante la propria attivazione **si ferma** su un Nodus acceso lo assorbe subito, senza spendere azioni: **1 Vis** e la **Risonanza**, 1 dado in più al suo prossimo attacco. Poi il cristallo resta **spento fino al round dopo**.
+  - Passarci sopra senza fermarsi non basta; ci si può fermare e ripartire con un'altra azione. Chi comincia l'attivazione su un Nodus acceso lo assorbe in quel momento.
+  - La Risonanza resta finché non si usa, anche nei round dopo; vale anche in Reazione, con le abilità che attaccano e contro le coperture. Non si somma, e si perde con il K.O. Con la Vis al massimo resta solo il dado.
+  - Prima dava 1 Vis a chi ci finiva l'attivazione: il computer ci andava 0,1 volte a partita. Ora 5 volte a Difficile e 4 a Normale, quasi sempre su quelli a terra; quelli in cima restano rari, perché salire costa 3 azioni. Provati anche 2 Vis e 2 dadi: usati quasi uguale, quindi resta la versione più semplice.
+  - In 2400 partite tra computer: Varek 57%, Okoro 55%, Ilka 50%, Vesna 49%, Reel-9 48%, Ren 46%, Thessa 44%, Nerine 42% (prima 56, 54, 50, 49, 48, 47, 47, 45). Da tenere d'occhio Thessa e Nerine. Misure: `tools/regole/misura_risorse.mjs`; valori in `NODUS`, `src/regole/partita.js`.
 
 ### Ruoli
 
@@ -406,7 +410,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Lezione «Impara a giocare»:** 31 passi brevi su «Prima serata», due contro due (Okoro e Reel-9 contro Ren e Ilka), con mosse e dadi già decisi. Insegna punti, schieramento, movimento, zone e Guardia, abilità, Nodus e Vis, tiro e altezza, Hype e ritiro, Reazione, Carica, sponsor. I passi sono in `src/motore/lezione.js`, i comandi in `src/motore/gioco.js` (`maestro`). Finché non è stata finita una volta, è il pulsante in evidenza del menu.
 - **App installabile:** `manifest.webmanifest`, `icone/` (fatte da `tools/motore/fai_icone.py`), `sw.js` e `src/motore/app.js`. Si prova sempre prima la rete, quindi un push arriva subito; senza rete si gioca con la copia sul dispositivo (contro il computer, in due, lezione). Funziona solo dal sito, non dentro itch.io né dalla pagina su Claude. I caratteri ora sono nel repository (`lib/chakra-petch/`, licenza OFL).
 - **Inglese:** scelta nel menu; la prima volta vale la lingua del dispositivo. Nel codice i testi restano in italiano: ``T`testo ${x}` `` per quelli scritti nella grafica, `D(testo)` per quelli che arrivano da regole e rete, traduzioni in `src/motore/inglese.js`. Le regole non cambiano con la lingua, quindi online un italiano e un inglese possono giocare insieme.
-- **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; a fine attivazione il viola si stringe sul campione e diventa giallo (Vis).
+- **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; quando lo si assorbe il viola si stringe sul campione e diventa giallo (Vis). Fino al round dopo il cristallo è scuro e fermo, senza anello né luce. Sotto il campione c'è scritto «Risonanza» finché ha il dado, e il gioco avvisa prima di muoversi su un Nodus acceso.
 
 ### Pannello «Regola» (23 dicembre 2026)
 
@@ -432,7 +436,7 @@ Vale con lo schermo alto fino a 480 e largo almeno 600, da quando comincia lo sc
 ## Domande aperte
 
 - [x] Nome dello show: **Vis-à-Vis** (deciso dall'utente il 23 dicembre 2026); il gioco resta Hyperium: Arena Live. Sui maxischermi si alterna al logo del gioco, è nel menu e nel benvenuto della lezione.
-- [x] Regola dei Nodus Resonans: resta com'è, 1 Vis a chi ci finisce l'attivazione (deciso dall'utente il 23 dicembre 2026).
+- [x] Regola dei Nodus Resonans: cambiata il 23 dicembre 2026, sera, su richiesta dell'utente: 1 Vis e 1 dado in più al prossimo attacco a chi ci si ferma, uno per round (vedi «Vis»). Da provare dall'utente.
 - [x] Effetti visivi dei Nodus Resonans (viola): fatti (23 dicembre 2026), da valutare insieme.
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).

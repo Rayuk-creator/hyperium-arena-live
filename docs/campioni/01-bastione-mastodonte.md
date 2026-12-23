@@ -36,7 +36,7 @@ Come tutti i Bastioni, in una zona conta come 2 campioni finché è in Guardia, 
 - **Contro Guardia 1 (Lama):** 1,58 danni medi, 84% di probabilità di fare almeno 1 danno; circa 6 colpi per un K.O. È un difensore, non uno che elimina gli avversari.
 - **Contro Guardia 3 (altro Bastione):** 0,94 danni medi (60%).
 - **Per lui:** con 12 di Integrità e 4 dadi quando usa l'azione Guardia, è il campione più difficile da mettere K.O.
-- **Vis:** parte con 1 e ne guadagna 1 a ogni attivazione, quindi può usare la Carica circa un'attivazione sì e una no, più spesso se finisce le attivazioni su un Nodus Resonans.
+- **Vis:** parte con 1 e ne guadagna 1 a ogni attivazione, quindi può usare la Carica circa un'attivazione sì e una no, più spesso se si ferma su un Nodus Resonans acceso.
 
 ## Sprite PixelLab
 

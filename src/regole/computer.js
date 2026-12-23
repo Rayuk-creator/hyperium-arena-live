@@ -7,9 +7,9 @@ import { CAMPIONI } from './campioni.js';
 import { almeno, previsione } from './dadi.js';
 import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
-const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
-// quante partite su 100 vince ogni campione: 2400 partite tra computer del 23 dicembre 2026 (tools/regole/torneo.mjs). Da rifare se cambia l'equilibrio
-const FORZA = { 'lupo-rovente': 56, mastodonte: 54, 'lanterna-palude': 50, 'vedova-di-seta': 49, riavvolgitore: 48, 'campana-di-schiuma': 47, controcorrente: 47, 'serra-viva': 45 };
+const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5, risuona: 1.5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
+// quante partite su 100 vince ogni campione: 2400 partite tra computer del 23 dicembre 2026, con i Nodus nuovi (tools/regole/torneo.mjs). Da rifare se cambia l'equilibrio
+const FORZA = { 'lupo-rovente': 57, mastodonte: 55, 'lanterna-palude': 50, 'vedova-di-seta': 49, riavvolgitore: 48, controcorrente: 46, 'campana-di-schiuma': 44, 'serra-viva': 42 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni
@@ -22,7 +22,7 @@ let L = LIVELLI.difficile, seme = 0; // il livello di chi sta scegliendo; il sem
 const semi = new WeakMap();
 // un numero tra 0 e 1, sempre lo stesso nel round per lo stesso campione e la stessa cosa: così un errore resta un'idea sbagliata e non un andirivieni
 const sorte = (i, tipo, k = 0) => { let h = seme ^ Math.imul(i + 1, 0x9e3779b1) ^ Math.imul(tipo + 1, 0x85ebca6b) ^ Math.imul(k + 1, 0xc2b2ae35); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
-const POSTO = 0, BERSAGLIO = 1, BASE = 2, TECNO = 3, COLPO = 4, AZIONE = 5;
+const POSTO = 0, BERSAGLIO = 1, BASE = 2, TECNO = 3, COLPO = 4, AZIONE = 5, CRISTALLO = 6;
 const siRicorda = (i, tipo, quanto) => quanto >= 1 || sorte(i, tipo) < quanto;
 const passi = (g, k) => { const v = g.get(k); return v ? v.mosse * 10 + v.passi : 999; }, rc = (k) => ({ r: Math.floor(k / N), c: k % N });
 const zone = (p, sq) => Object.keys(p.zone).reduce((s, z) => { const x = p.controllo(z); return s + (x === sq ? 1 : x ? -1 : 0); }, 0);
@@ -101,21 +101,23 @@ function scena(p, sq) {
 const soglia = (p, sq, x) => x * (p.squadre[sq].hype >= HYPE_MASSIMO - 1 ? 0.5 : p.round === ROUND ? 0.6 : 1);
 
 // La migliore sequenza di mosse, attacchi e abilità con le azioni rimaste, e la sua prima azione
-function piano(p, i, az, att, mosso) {
-  const q = p.pedine[i], k0 = p.cella(i), M = { posti: new Map(), tiri: new Map() }, qui = tiri(p, i, k0, mosso, M);
+// da: se è una prova «dopo il Nodus», l'esagono da cui è partito
+function piano(p, i, az, att, mosso, da = -1) {
+  const q = p.pedine[i], k0 = p.cella(i); if (da < 0 && p.attiva !== i && p.acceso(k0)) { const { dopo } = conNodus(p, i, k0, () => piano(p, i, az, att, mosso, k0)); return dopo; } // comincia già su un Nodus acceso
+  const M = { posti: new Map(), tiri: new Map() }, qui = tiri(p, i, k0, mosso, M);
   const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
   for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: x.costo ? spesa(q, x.costo - 0.5) : 0.1, a: usa(quale, k) }]);
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
-  const sua = p.attiva === i, inizio = sua ? p.inizio : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
+  const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   // la Guardia di un Bastione in una zona può cambiarne il controllo
   const scudi = new Map(), scudoIn = (k) => { if (q.inGuardia) return 0; if (q.ruolo !== 'Bastione') return VALE.guardia; let v = scudi.get(k); if (v === undefined) scudi.set(k, v = VALE.guardia + guardiaInZona(p, i, k) * VALE.zona); return v; };
   const cerca = (az, att, senza = false) => {
     let m = null;
     for (const [k, v] of mete) {
       if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, true, M) : qui) : null;
-      for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = s + (n < att ? via : 0) + (n ? t.v[n] : 0) + (resto > n ? scudo : 0); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
+      for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
       if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = s + (x < att ? via : 0) + qui.v[x] + (resto > x ? scudo : 0); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
     }
     return m;
@@ -123,12 +125,21 @@ function piano(p, i, az, att, mosso) {
   const m = cerca(az, att);
   if (tecno && q.tecno.libera && az && inizio !== k0) { const n = Math.min(att - 1, az), t = n > 0 ? tiri(p, i, inizio, true, M) : null, v = torna + (t ? t.v[n] : 0); if (v > m.v + 0.05) { m.v = v; m.a = usa('tecno', inizio); } } // torna subito e continua da lì
   m.fermo = sta(p, i, k0, M); if (!az) return m;
+  // passare da un Nodus acceso: ci si ferma, si assorbe e si continua da lì con le azioni rimaste
+  if (da < 0 && (!q.risuona || p.visNodus(i)) && siRicorda(i, CRISTALLO, L.abilita)) for (const [k, v] of mete) {
+    if (!v.a || v.mosse > az || !p.acceso(k) || v.danno >= q.integrita) continue;
+    const { vis, dopo } = conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, true, inizio)), val = dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
+  }
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
   if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * VALE.effetto, 0, usa('base', x.k)); }
   if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
   return m;
+}
+// che cosa farebbe i dopo aver assorbito il Nodus in k
+function conNodus(p, i, k, f) {
+  const q = p.pedine[i], { r, c, energia, risuona } = q, vis = p.visNodus(i); Object.assign(q, rc(k), { energia: energia + vis, risuona: true }); p.spenti.add(k); const dopo = f(); p.spenti.delete(k); Object.assign(q, { r, c, energia, risuona }); return { vis, dopo };
 }
 // quanto cambia il controllo della zona in k se i ci sta in Guardia: 0, 1 o 2
 function guardiaInZona(p, i, k) {
@@ -167,13 +178,13 @@ const EFFETTI = {
   },
 };
 
-// quanto vale stare in un esagono: zone, Nodus, altezza per il Cecchino, pericolo dai nemici che lo raggiungono
+// quanto vale stare in un esagono: zone, altezza per il Cecchino, pericolo dai nemici che lo raggiungono
 function posto(p, i, k) {
   const q = p.pedine[i], { r: r0, c: c0 } = q, sq = q.sq, nomi = Object.keys(p.zone); q.r = q.c = -1; const senza = zone(p, sq); Object.assign(q, rc(k));
   const inZona = nomi.find((z) => p.zone[z].includes(k)); let s = (zone(p, sq) - senza) * VALE.zona + (inZona ? 2 : 0);
   if (inZona) s -= Math.max(0, p.pedine.filter((x) => x.sq === sq && x !== q && x.r >= 0 && p.zone[inZona].includes(x.r * N + x.c)).length - 1) * 2; // non tutti nella stessa zona
   else { const m = nomi.filter((z) => p.controllo(z) !== sq).flatMap((z) => p.zone[z]); if (m.length) s -= Math.min(12, ...m.map((x) => distanza(k, x))) * 0.5; }
-  if (p.pianta.tipi(q.r, q.c).includes('nodus') && q.energia < q.vis) s += 1.5; if (q.ruolo === 'Cecchino') s += p.pianta.lv[q.r][q.c] * 1.6;
+  if (q.ruolo === 'Cecchino') s += p.pianta.lv[q.r][q.c] * 1.6;
   if (q.base.id === 'gel' || q.base.id === 'muro') for (const d of DIREZIONI) { const [r, c] = vicino(q.r, q.c, d), j = dentro(r, c) ? p.chi(r, c) : -1; if (j >= 0 && p.pedine[j].sq === sq) s += q.base.id === 'muro' ? 0.25 : Math.min(2, p.pedine[j].massimo - p.pedine[j].integrita) * 0.4; } // vicino a chi può aiutare
   for (const a of p.aree) if (a.celle.includes(k)) s += a.tipo === 'fioritura' && p.pedine[a.i].sq !== sq ? -1.2 : a.tipo === 'lanterna' && p.pedine[a.i].sq === sq && q.integrita < q.massimo ? 1.1 : 0;
   // quanti danni può prendere prima di riattivarsi: chi lo colpisce da dove si trova, e chi ci arriva muovendosi. Chi ha già giocato pesa meno
@@ -188,11 +199,11 @@ function posto(p, i, k) {
 function attacchi(p, i, k, mosso) {
   const q = p.pedine[i], { r, c } = q, m = { v: [0, 0, 0], j: [-1, -1, -1] }; Object.assign(q, rc(k));
   p.pedine.forEach((e, j) => {
-    if (e.sq === q.sq || e.r < 0) return; const t = p.tiro(i, j, mosso); if (t.no) return; const sbaglio = L.mira ? 1 + (sorte(i, BERSAGLIO, j) * 2 - 1) * L.mira : 1, f = t.arma.effetto, inZona = Object.values(p.zone).some((z) => z.includes(p.cella(j)));
+    if (e.sq === q.sq || e.r < 0) return; const t = p.tiro(i, j, mosso); if (t.no) return; const poi = q.risuona ? p.tiro(i, j, mosso, { piano: true }) : t, sbaglio = L.mira ? 1 + (sorte(i, BERSAGLIO, j) * 2 - 1) * L.mira : 1, f = t.arma.effetto, inZona = Object.values(p.zone).some((z) => z.includes(p.cella(j)));
     if (t.scambio) { for (const n of [1, 2]) if (0.7 > m.v[n]) { m.v[n] = 0.7; m.j[n] = j; } return; }
     const extra = f === 'radicato' && !e.radicato ? t.prev.colpisce : f === 'spinta' && inZona ? t.prev.critico * 3 : f === 'trazione' && inZona ? t.prev.colpisce * 3 : 0;
     const alto = p.pianta.lv[q.r][q.c] - p.pianta.lv[e.r][e.c] >= ALTO ? VALE.hype : 0;
-    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, t.prev.danni); const v = (valore(danni, e.integrita) + extra * VALE.effetto + alto * n) * sbaglio; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
+    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, (n === 1 ? t : poi).prev.danni); const v = (valore(danni, e.integrita) + extra * VALE.effetto + alto * n) * sbaglio; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
   });
   q.r = r; q.c = c; return m.j[1] >= 0 ? m : null;
 }

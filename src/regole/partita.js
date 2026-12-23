@@ -11,16 +11,19 @@ export const ROUND = 5, TRAGUARDO = 15, AZIONI = 3, ATTACCHI = 2, HYPE_MASSIMO =
 // Hype: quanto si guadagna e quanto costa. ALTO: livelli di differenza che contano come «dall'alto»; RITIRA: quanti dadi al massimo
 export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { ritiro: 2, azione: 3, colpo: 4 }, ALTO = 2, RITIRA = 2;
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
+// Nodus Resonans: chi ci si ferma durante la sua attivazione assorbe la Vis e risuona (dadi in più al prossimo attacco); poi il cristallo è spento fino al round dopo
+export const NODUS = { vis: 1, dadi: 1 };
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
-// radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni
-const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, doppione: -1, reagito: false, ridotto: false };
+// radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni; risuona: ha un dado in più al prossimo attacco, preso da un Nodus
+const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, doppione: -1, reagito: false, ridotto: false, risuona: false };
 
 export class Partita {
   // squadre: { A: [4 id], B: [4 id] }, oppure null: si comincia scegliendo i campioni a turno; caso: funzione che dà numeri tra 0 e 1
   constructor(pianta, squadre, caso = Math.random) {
-    Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], buio: false, premi: { A: -1, B: -1 } });
+    Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], spenti: new Set(), buio: false, premi: { A: -1, B: -1 } });
     // buio: il blackout di Noctelia, fino a fine round; premi: per squadra, l'avversario che vale 2 punti (Tutelior)
+    // spenti: esagoni dei Nodus già assorbiti in questo round
     // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga', i, k: centro, celle }; reazione: movimento in sospeso mentre l'altra squadra decide
     // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
     this.squadre = { A: { punti: 0, hype: 0, sponsor: null, usato: false }, B: { punti: 0, hype: 0, sponsor: null, usato: false } };
@@ -100,7 +103,7 @@ export class Partita {
   reazioniSu(i, celle) { return [...new Set(celle.slice(1).flatMap((k) => this.reagenti(i, k)))]; }
 
   // Arma, distanza, vista e dadi d'attacco di i verso l'esagono b (un nemico, o una copertura se cosa è vero: allora conta il piano su cui poggia). Se non si può, { no: motivo }
-  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false } = {}) {
+  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false, piano = false } = {}) {
     const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = cosa ? P.base(Math.floor(b / N), b % N) : P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
     if (d > lunga) return { no: `Fuori gittata: è a ${d} esagoni, ${armi[0].nome} arriva a ${lunga}` };
     if (this.buio && d > BUIO) return { no: `Blackout: fino a fine round si colpisce entro ${BUIO} esagoni` };
@@ -114,11 +117,12 @@ export class Partita {
     if (reazione && !arma.reazione) piu.push(['Reazione', -1]);
     if (d > arma.gittata) piu.push(['Gittata lunga', -1]);
     if (arma.fermo && !mosso) piu.push(['Mira ferma', 1]);
+    if (p.risuona && !piano) piu.push(['Risonanza', NODUS.dadi]);
     return { arma, d, lb, v, piu };
   }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
-  // e ignoraGuardia (il dado in più dell'azione Guardia non vale)
+  // ignoraGuardia (il dado in più dell'azione Guardia non vale) e piano (senza la Risonanza, che vale per un attacco solo)
   tiro(i, j, mosso = this.attiva === i && this.mosso, opz) {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
@@ -236,8 +240,18 @@ export class Partita {
       case 'fine': if (this.attiva < 0) no('Nessun campione attivo'); this.azioni = 0; this.gratis = false; this._chiudi(ev); return ev;
       default: no('Azione sconosciuta: ' + a.tipo);
     }
+    this._assorbe(ev);
     if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAncora()) this._chiudi(ev); // finite le azioni si aspetta, se può comprarne un'altra con l'Hype o usare un'abilità che non ne costa
     return ev;
+  }
+  // un Nodus ancora acceso nell'esagono k
+  acceso(k) { return !this.spenti.has(k) && this.pianta.tipi(Math.floor(k / N), k % N).includes('nodus'); }
+  // quanta Vis prenderebbe i da un Nodus
+  visNodus(i) { const p = this.pedine[i]; return Math.max(0, Math.min(NODUS.vis, p.vis - p.energia)); }
+  // chi sta giocando è fermo su un Nodus acceso: lo assorbe subito, senza spendere azioni. A movimento interrotto si aspetta che finisca
+  _assorbe(ev) {
+    const i = this.attiva, p = this.pedine[i]; if (this.fase !== 'attivazioni' || !p || p.r < 0 || this.reazione || !this.acceso(this.cella(i))) return;
+    const vis = this.visNodus(i), k = this.cella(i); p.energia += vis; p.risuona = true; this.spenti.add(k); ev.push({ tipo: 'nodus', i, k, vis });
   }
   puoAncora() { return this.puoAzione() || this.puoLibera() || !this.colpo().no; }
   // il colpo di scena della squadra di i, durante la sua attivazione (o prima, come se fosse già attivo): { no: motivo } oppure { id }
@@ -291,7 +305,7 @@ export class Partita {
   }
   // Si tirano i dadi; se una squadra può spendere Hype per ritirarne e le serve a qualcosa, la partita si ferma: prima decide chi attacca, poi chi difende
   _tira(S, ev) {
-    const x = this.pedine[S.i], sq = x.sq; Object.assign(S, { A: lancia(S.t.attacco, this.caso), D: lancia(S.t.difesa, this.caso), chi: [sq, ...(S.k === undefined ? [altra(sq)] : [])], chiesto: false }); this.sospeso = S; this._decidi(ev);
+    const x = this.pedine[S.i], sq = x.sq; x.risuona = false; Object.assign(S, { A: lancia(S.t.attacco, this.caso), D: lancia(S.t.difesa, this.caso), chi: [sq, ...(S.k === undefined ? [altra(sq)] : [])], chiesto: false }); this.sospeso = S; this._decidi(ev);
   }
   // quanto può servire un ritiro alla squadra sq: { dadi: scelta migliore, v, adesso, massimo }, con vale(danno) in Integrità tolta o salvata
   ritiro(sq = this.turno, vale) {
@@ -360,7 +374,7 @@ export class Partita {
   }
   // Comincia un round, da solo: il primo lo apre chi ha schierato per secondo, poi le squadre si alternano
   _comincia(ev) {
-    this.round++; this.pedine.forEach((q) => { q.fatto = q.reagito = q.ridotto = false; }); this.fase = 'attivazioni'; this.attiva = -1;
+    this.round++; this.spenti.clear(); this.pedine.forEach((q) => { q.fatto = q.reagito = q.ridotto = false; }); this.fase = 'attivazioni'; this.attiva = -1;
     this.turno = this.round % 2 ? altra(this.primoSchiera) : this.primoSchiera; ev.push({ tipo: 'round', n: this.round, sq: this.turno });
   }
   _chiudi(ev) {
@@ -369,7 +383,6 @@ export class Partita {
       if (this._fiorito(this.attiva)) { if (!p.radicato) ev.push({ tipo: 'radicato', i: this.attiva }); p.radicato = 1; }
       if (this.aree.some((a) => a.tipo === 'lanterna' && this.pedine[a.i].sq === p.sq && a.celle.includes(this.cella(this.attiva)))) this._cura(this.attiva, 1, ev);
     }
-    if (this.pianta.tipi(p.r, p.c).includes('nodus') && p.energia < p.vis) { p.energia++; ev.push({ tipo: 'nodus', i: this.attiva }); }
     this.attiva = -1; const dopo = altra(p.sq);
     if (this.daFare(dopo).length) this.turno = dopo;
     if (this.pedine.some((q) => !q.fatto)) { ev.push({ tipo: 'turno', sq: this.turno }); return; }

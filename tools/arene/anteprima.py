@@ -68,7 +68,7 @@ const svg=document.getElementById('mappa');
 const LIV=['#2a3150','#3a4670','#4d5d92','#6878b4'];
 const LATO=['#161b30','#1f2742','#29345a','#35447a'];
 const TER={'pista-led':'pista LED','tetto':'tetto','palco':'palco','pedana':'pedana','passerella':'passerella a grata','tetto-insegna':'tetto dell\u2019insegna'};
-const NOMI={vetrata:'Vetrata olografica (copertura +1, resistenza 1)',cassa:'Cassa (copertura +1, resistenza 3)',distributore:'Distributore (copertura +1, resistenza 3)',muretto:'Muretto blindato (copertura +2, resistenza 5)',maxischermo:'Maxischermo (muro indistruttibile: blocca passaggio e vista)',nodus:'Nodus Resonans (+1 Vis a fine attivazione)',scala:'Scala',zona:'Zona',schieramento:'Schieramento'};
+const NOMI={vetrata:'Vetrata olografica (copertura +1, resistenza 1)',cassa:'Cassa (copertura +1, resistenza 3)',distributore:'Distributore (copertura +1, resistenza 3)',muretto:'Muretto blindato (copertura +2, resistenza 5)',maxischermo:'Maxischermo (muro indistruttibile: blocca passaggio e vista)',nodus:'Nodus Resonans (chi si ferma prende 1 Vis e 1 dado in più al prossimo attacco; uno per round)',scala:'Scala',zona:'Zona',schieramento:'Schieramento'};
 const VERSI={E:'est',O:'ovest',NE:'nord-est',NO:'nord-ovest',SE:'sud-est',SO:'sud-ovest'};
 let lv,og;
 function imposta(m){M=m;lv=M.livelli.map(r=>[...r].map(Number));og={};M.oggetti.forEach(o=>(og[o.r+','+o.c]??=[]).push(o));sel=null;

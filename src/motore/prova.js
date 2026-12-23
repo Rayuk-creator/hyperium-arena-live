@@ -76,7 +76,7 @@ function preparaMateriali() {
   mat.arena = M.materialeArena(texArena, uni);
   mat.vetrate = Object.fromEntries(Object.entries(tex.vetrate).map(([n, t]) => [n, M.materialeVetrata(t, { uTempo: uni.uTempo })]));
   mat.alone = M.materialeAlone();
-  mat.nodus = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodus.uniforms.luce.value.setScalar(1.15);
+  mat.nodus = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodus.uniforms.luce.value.setScalar(1.15); mat.nodusSpento = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodusSpento.uniforms.luce.value.setScalar(0.34);
   const zona = { VERDE, BLU, ROSSO };
   for (const k in zona) { mat[k] = M.materialeLuce(zona[k], 0.95); mat[k].color.multiplyScalar(1.15); mat[k + 'f'] = M.materialeLuce(zona[k], 0.09); }
   mat.anello = M.materialeLuce(VIOLA, 0.85);
@@ -167,7 +167,7 @@ function passoConsegne(dt) {
 }
 // blackout: si abbassano le luci di scena, restano i segni di zone e campioni
 let buio = 0, buioMeta = 0;
-function luciScena() { const f = 1 - 0.58 * buio; if (fasci) fasci.visible = buio < 0.5 && !vista.girando; ambiente.intensity = Math.PI * val.ombra * f; sole.intensity = Math.PI * (1.03 - val.ombra) / VERSO_SOLE.y * f; uni.uLed.value = val.led * (1 - 0.9 * buio); uni.uSchermo.value = 1.25 * (1 - 0.88 * buio); luciPunto.forEach((l) => { l.intensity = l.userData.i * (1 - (l.color.getHex() === VIOLA ? 0 : 0.95) * buio); }); }
+function luciScena() { const f = 1 - 0.58 * buio; if (fasci) fasci.visible = buio < 0.5 && !vista.girando; ambiente.intensity = Math.PI * val.ombra * f; sole.intensity = Math.PI * (1.03 - val.ombra) / VERSO_SOLE.y * f; uni.uLed.value = val.led * (1 - 0.9 * buio); uni.uSchermo.value = 1.25 * (1 - 0.88 * buio); luciPunto.forEach((l) => { l.intensity = l.userData.spenta ? 0 : l.userData.i * (1 - (l.color.getHex() === VIOLA ? 0 : 0.95) * buio); }); }
 const incrina = (k) => { const v = vetri.find((x) => x.k === k); if (v) v.m.material = mat.vetrate['vetrata-incrinata']; };
 function coloraZona(n, sq) { const k = sq === 'A' ? 'BLU' : sq === 'B' ? 'ROSSO' : 'VERDE', z = segniZona[n]; if (z) { z.a.material = mat[k]; z.b.material = mat[k + 'f']; } }
 function monta(mappa) {
@@ -187,9 +187,9 @@ function monta(mappa) {
 
   nodi = p.nodus.map((o, i) => {
     const an = new THREE.Mesh(new THREE.RingGeometry(15, 18, 6, 1, Math.PI / 6), mat.anello); an.rotation.x = -Math.PI / 2; an.position.set(o.x, o.y + 0.9, o.z); an.renderOrder = 2; gruppo.add(an);
-    aggiungiAlone(aloni, v3(o.x, o.y + 1.1, o.z), v3(40, 0, 0), v3(0, 0, 40), VIOLA, 0.3);
+    const b = { p: [], c: [], i: [] }; aggiungiAlone(b, v3(o.x, o.y + 1.1, o.z), v3(40, 0, 0), v3(0, 0, 40), VIOLA, 0.3); const alone = new THREE.Mesh(geoAloni(b), mat.alone); alone.renderOrder = 2; gruppo.add(alone);
     const s = creaSprite(mat.nodus, 48, 48, 46, null, true); s.gruppo.position.set(o.x, o.y, o.z);
-    return { ...o, s, an, alto: 0, i, onda: i * 0.8, vapore: 0 };
+    return { ...o, s, an, alone, spento: false, alto: 0, i, onda: i * 0.8, vapore: 0 };
   });
   const al = new THREE.Mesh(geoAloni(aloni), mat.alone); al.renderOrder = 2; gruppo.add(al);
 
@@ -201,7 +201,7 @@ function monta(mappa) {
 
   luciPunto.forEach((l) => scena.remove(l)); luciPunto = [];
   const punto = (c, x, y, z, i, d) => { const l = new THREE.PointLight(c, i, d, 1.6); l.position.set(x, y, z); l.userData.i = i; luciPunto.push(l); scena.add(l); };
-  p.nodus.forEach((o) => punto(VIOLA, o.x, o.y + 26, o.z, 420, 120));
+  p.nodus.forEach((o, i) => { punto(VIOLA, o.x, o.y + 26, o.z, 420, 120); nodi[i].luce = luciPunto.at(-1); });
   new Set(p.insegne.map((o) => Math.sign(o.x + o.z * 0.01))).forEach((s) => { const g = p.insegne.filter((o) => Math.sign(o.x + o.z * 0.01) === s), m = (k) => g.reduce((t, o) => t + o[k], 0) / g.length; punto(CIANO, m('x') - Math.sign(m('x')) * 45, 60, m('z') - Math.sign(m('z')) * 30, 900, 190); });
   luciPunto.forEach((l) => { l.visible = st.qualita === 'alta'; }); luciScena();
 
@@ -460,7 +460,7 @@ function disegna(t, dt = 0.016) {
   const fr = Math.floor(t / 0.15);
   for (const n of nodi) {
     const chi = pedine.find((p) => p.r === n.r && p.c === n.c && !p.via.length && p.s.gruppo.visible), meta = chi ? chi.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
-    n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, (fr + n.i * 2) % 7, 0, 7, 1); passoNodus(n, chi, dt, t);
+    n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, n.spento ? 0 : (fr + n.i * 2) % 7, 0, 7, 1); if (!n.spento) passoNodus(n, chi, dt, t);
   }
   const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
   uni.uInsegna.value = Math.sin(t * 1.7) > 0.992 || G.caso(Math.floor(t * 14)) > 0.985 ? 0.45 : 1; uni.uInsegna.value *= 1 - 0.85 * buio;
@@ -471,6 +471,10 @@ function disegna(t, dt = 0.016) {
   mettiCam(); comandiPC(dt);
   if (st.qualita === 'alta') post.fai(); else { render.setRenderTarget(null); render.render(scena, cam); }
   gioco?.segni();
+}
+// i Nodus già assorbiti in questo round restano spenti: cristallo scuro e fermo, niente anello, bagliore e luce
+function spegniNodi(celle) {
+  for (const n of nodi) { const via = celle.has(n.r * 16 + n.c); if (n.spento === via) continue; n.spento = via; n.s.m.material = via ? mat.nodusSpento : mat.nodus; n.an.visible = n.alone.visible = !via; n.luce.userData.spenta = via; n.onda = 0; } luciScena();
 }
 // Nodus Resonans: onde viola che si allargano a terra e scintille che salgono; con un campione sopra «risuona», più in fretta
 function passoNodus(n, chi, dt, t) {
@@ -618,7 +622,7 @@ function facciata(k, da) {
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 
