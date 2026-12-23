@@ -3,7 +3,7 @@ import { Incontro } from '../rete/incontro.js';
 import { T, D } from './lingua.js';
 import { Filo, LUNGO, nuovoCodice, nuovoSegno, valido } from '../rete/filo.js';
 
-const SITO = 'https://rayuk-creator.github.io/hyperium-arena-live/', DOVE = 'hyperium-online', SCADE = 24 * 3600e3; // una partita a metà si può riprendere entro un giorno
+const SITO = 'https://rayuk-creator.github.io/hyperium-arena-live/', DOVE = 'hyperium-online', SCADE = 24 * 3600e3, PAZIENZA = 5 * 60e3; // una partita a metà si può riprendere entro un giorno
 const leggi = () => { try { const s = JSON.parse(localStorage.getItem(DOVE)); return s && Date.now() - s.quando < SCADE && valido(s.codice) ? s : null; } catch { return null; } };
 const scrivi = (s) => { try { if (s) localStorage.setItem(DOVE, JSON.stringify({ ...s, quando: Date.now() })); else localStorage.removeItem(DOVE); } catch { /* niente memoria: non si potrà riprendere */ } };
 
@@ -18,6 +18,22 @@ export function salottoOnline(G) {
   const sveglio = async () => { try { if (inc && !luce && !document.hidden) { luce = await navigator.wakeLock.request('screen'); luce.addEventListener('release', () => { luce = null; }); } } catch { /* non disponibile */ } };
   document.addEventListener('visibilitychange', sveglio);
   function salva() { if (!inc || !filo) return; if (inc.partita?.fase === 'fine') return scrivi(null); if (inc.lato === 'B') { if (inc.inizio) scrivi({ lato: 'B', codice: filo.codice, segno: filo.segno }); } else if (inc.inizio) scrivi({ lato: 'A', codice: filo.codice, segno: filo.segno, altro: filo.altro, partita: inc.salvata() }); }
+  // ---------- l'avversario non c'è: avviso fisso, e dopo 5 minuti di attesa la partita si mette da parte ----------
+  let manca = '', dal = 0, atteso = 0, giro = 0, sicuro = 0; const tempo = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function guarda() {
+    const ora = Date.now(), p = inc?.partita, passo = Math.min(2000, ora - giro), casa = $('assente'); giro = ora; if (document.hidden) return; // mentre non ci sono io, l'attesa non conta
+    const caso = !p || inc.uscito || inc.fermo || p.fase === 'fine' ? '' : !inc.collegato ? 'perso' : filo.fuori ? 'fuori' : '';
+    if (caso !== manca) { if (!caso && !casa.hidden && inc?.collegato && p?.fase !== 'fine') G.avviso(T`L'avversario è tornato`); if (!manca || !caso) { dal = ora; atteso = 0; } manca = caso; }
+    if (!manca || ora - dal < 1200) { casa.hidden = true; sicuro = 0; return; } // un'assenza brevissima non si segnala
+    const fermo = manca === 'perso' || p.turno !== inc.lato, salvata = !!leggi(), scade = fermo && salvata && filo.visto; if (fermo) atteso += passo; if (scade && atteso > PAZIENZA) return daParte(T`L'avversario non è tornato: la partita è da parte. Si riprende con il pulsante qui sopra, entro 24 ore.`);
+    $('aTitolo').textContent = `${manca === 'fuori' ? T`L'avversario è fuori dal gioco` : navigator.onLine === false ? T`Sei senza internet` : filo.visto ? T`Avversario scollegato` : T`Aspetto l'avversario`} · ${tempo(ora - dal)}`;
+    $('aTesto').textContent = !fermo ? T`Tu puoi continuare: quando torna vede le tue mosse.` : `${T`La partita riprende da sola quando torna.`}${scade ? ` ${T`Tra ${tempo(PAZIENZA - atteso)} la partita si mette da parte.`}` : ''}`;
+    $('aParte').hidden = !fermo || !salvata; $('aChiudi').hidden = !fermo; if (ora > sicuro) $('aChiudi').textContent = T`Chiudi la partita`; casa.hidden = false;
+  }
+  setInterval(guarda, 500);
+  function daParte(t) { salva(); chiudi(); G.menu(); apri(); stato(t); } // resta salvata: tutti e due la riprendono con lo stesso codice
+  $('aParte').onclick = () => daParte(T`Partita messa da parte. Si riprende con il pulsante qui sopra, entro 24 ore.`);
+  $('aChiudi').onclick = () => { if (Date.now() < sicuro) { sicuro = 0; return G.menu(); } sicuro = Date.now() + 4000; $('aChiudi').textContent = T`Sicuro? Finisce per tutti e due`; };
   function chiudi(ultimo) { filo?.chiudi(ultimo); filo = inc = null; luce?.release().catch(() => {}); }
   function apri() {
     pannello(false); const qui = /claude/.test(location.hostname); $('rCrea').disabled = qui; $('rForma').lastElementChild.disabled = qui; // le pagine di Claude non permettono collegamenti verso l'esterno
@@ -28,7 +44,7 @@ export function salottoOnline(G) {
     chiudi(); pannello(true); stato(lato === 'A' ? T`Preparo la partita…` : T`Mi collego…`); const mio = {};
     const io = (f) => (...x) => { if (filo === mio.filo) f(...x); }; // quello che arriva da un collegamento già chiuso non conta
     const nuovo = inc = new Incontro({ lato, mappa: G.arena, invia: (m) => { mio.filo?.invia(m); }, su: {
-      comincia: () => { $('rete').hidden = true; salva(); sveglio(); G.entra(nuovo); }, mosse: () => G.mosse(), libera: (t) => G.libera(t), cambia: () => { if (nuovo.uscito) scrivi(null); G.cambia(); },
+      comincia: () => { $('rete').hidden = true; salva(); sveglio(); G.entra(nuovo); }, mosse: () => G.mosse(), libera: (t) => G.libera(t), cambia: () => { if (nuovo.uscito) scrivi(null); G.cambia(); guarda(); },
       ferma: (t) => { chiudi(); G.menu(); pannello(false); $('rRiprendi').hidden = !leggi(); $('rete').hidden = false; stato(t); } } });
     const gioca = nuovo.gioca.bind(nuovo), prossima = nuovo.prossima.bind(nuovo); nuovo.gioca = (l) => { const r = gioca(l); salva(); return r; }; nuovo.prossima = () => { const r = prossima(); if (r) salva(); return r; };
     nuovo.opzioni = { arena: $('gArena').value === 'caso' ? 'caso' : 0, aCaso: $('gSquadre').value === 'caso' };

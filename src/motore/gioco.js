@@ -129,7 +129,7 @@ export function avviaGioco(E) {
   const online = salottoOnline({
     $, arena, avviso: E.avviso, entra: (r) => { rete = r; return entra(r.lato === 'A' ? 'B' : 'A', r.partita); }, mosse: () => { pompa(); },
     libera: (t) => { if (t) E.avviso(D(t)); if (invio) { occupato = invio = false; if (p) prossimo(); } },
-    cambia: () => { if (p && p.fase !== 'fine') { if (rete?.uscito) E.avviso(T`L'avversario ha lasciato la partita`); else if (rete && !rete.collegato) E.avviso(T`Collegamento perso: si riprova da solo`); } if (p && !occupato && p.fase !== 'ritiro') disegna(); else if (p && !occupato) prossimo(); }, menu,
+    cambia: () => { if (p && p.fase !== 'fine') { if (rete?.uscito) E.avviso(T`L'avversario ha lasciato la partita`); } if (p && !occupato && p.fase !== 'ritiro') disegna(); else if (p && !occupato) prossimo(); }, menu,
   });
   // fine della Carica: il campione è arrivato, il colpo parte quando il giocatore preme «Attacca»
   function colpisciOra(e) {
