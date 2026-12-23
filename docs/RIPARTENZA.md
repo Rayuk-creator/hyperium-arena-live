@@ -45,12 +45,15 @@ Dove siamo (22 dicembre 2026):
 - Dopo ogni modifica a src/regole/, al generatore, alla pianta «Prima serata» o a incontro.js: node tools/rete/versione.mjs (altrimenti prova_online si ferma).
 - L'online non funziona dalla pagina su Claude (blocca i collegamenti esterni): serve un sito. GitHub Pages è attivo (22 dicembre 2026): https://rayuk-creator.github.io/hyperium-arena-live/ ; si aggiorna da solo a ogni push su main. Il link è in cima al README, come per Smokestack Symphony.
 - Prossimo passo: provare l'online su due dispositivi, dal sito.
-- Cosa rimane (controllato nel codice il 23 dicembre 2026):
-  1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, prova online su due dispositivi; scelte minori di «Reazione e abilità: precisazioni» in docs/design.md.
-  2. Tutorial: c'è solo la pianta fissa «Prima serata», mancano i passi guidati.
-  3. App installabile: mancano manifest, icone e service worker.
+- Fatti il 23 dicembre 2026, da provare dall'utente: lezione guidata «Impara a giocare», app installabile e gioco senza rete, inglese in tutto il gioco, effetti dei Nodus. Dettagli in docs/design.md, «Lezione guidata, app e lingua».
+- Dopo ogni testo aggiunto o cambiato: node tools/lingua/controlla.mjs (testi nuovi tra T`…`, traduzione in src/motore/inglese.js). Dopo ogni modifica alle regole o alla lezione: node tools/regole/prova_lezione.mjs.
+- Deciso dall'utente: più avanti il gioco va su itch.io (per questo serve l'inglese). Manca lo zip per itch.io con i soli file che servono al gioco.
+- Cosa rimane:
+  1. Risposte dell'utente: applausi e suoni, scossa, effetti delle abilità, fluidità sul Lenovo, scelta con un campione a testa, prova online su due dispositivi; scelte minori di «Reazione e abilità: precisazioni»; e ora lezione, app, inglese, Nodus.
+  2. PixelLab: siepe, schiuma e marchi degli sponsor, prompt in docs/arene/prompt-pixellab.md (Famiglie 9 e 10), uno alla volta, cominciando da 9a.
+  3. Nome dello show: proposte in docs/design.md, «Domande aperte».
   4. Gli altri 3 scenari (Furto in diretta, Segnale disturbato, Gran finale): mancano Nucleo, console, portali, campi di forza, piattaforme mobili e ascensori, sia regole sia grafica.
-  5. Facoltativi: siepe, schiuma e marchi degli sponsor in PixelLab, musica, nome dello show, effetti dei Nodus, campioni di riserva.
+  5. Facoltativi: musica, campioni di riserva.
 
 Metodo per le facce: «Create S-XL image (Pro)», una faccia alla volta, minimo 40 pixel per lato, No background spento, immagine di stile della stessa misura (lato-1-1.png ingrandito a pixel più vicino, in coperture/riferimenti-stile/) copiando solo contorno e ombreggiatura. PixelLab lascia spesso trasparenti le parti scure o bianche: si riempiono o si ricostruiscono. Le trame geometriche regolari le disegna uno script con i colori di PixelLab. Le texture si usano a grandezza vera quando si può. Ti mando l'immagine in chat: controllala cella per cella, mostrami l'anteprima, e dopo la mia approvazione salva i PNG, aggiorna STATO.md e fai commit e push.
 
@@ -60,5 +63,5 @@ Regole per gli sprite dei campioni in PixelLab: 80 × 80, 8 direzioni, low top-d
 
 Per la prova nel motore leggi anche la sezione Tecnica di docs/design.md e tutto STATO.md dello Studio Zenit (regole per il motore).
 
-Continuiamo dalla prova dell'online su due dispositivi.
+Continuiamo da «Cosa rimane».
 ```

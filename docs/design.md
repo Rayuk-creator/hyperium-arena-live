@@ -389,10 +389,17 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Le 8 abilità tecnomagiche:** Carica (copie che restano indietro e onda all'arrivo), Fendente (falce di fuoco), Riavvolgi (cerchi che si stringono dove parte e si allargano dove arriva), Doppione (filo e colonna ciano), Fioritura (sboccia dal centro verso fuori), Lanterna (luce e vapore verdi), Schiuma ignifuga (getto e onda bianca), Salto della cascata (colonna d'acqua e schizzo all'arrivo).
 - **Tecnica:** `fx.anello`, `fx.fascio`, `fx.falce`, `fx.pioggia` in `src/motore/effetti.js`; `lampo`, `scossa` e copie in `src/motore/prova.js`; quando partono, in `src/motore/gioco.js`. In qualità Bassa le copie sono la metà.
 
+### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)
+
+- **Lezione «Impara a giocare»:** 31 passi brevi su «Prima serata», due contro due (Okoro e Reel-9 contro Ren e Ilka), con mosse e dadi già decisi. Insegna punti, schieramento, movimento, zone e Guardia, abilità, Nodus e Vis, tiro e altezza, Hype e ritiro, Reazione, Carica, sponsor. I passi sono in `src/motore/lezione.js`, i comandi in `src/motore/gioco.js` (`maestro`). Finché non è stata finita una volta, è il pulsante in evidenza del menu.
+- **App installabile:** `manifest.webmanifest`, `icone/` (fatte da `tools/motore/fai_icone.py`), `sw.js` e `src/motore/app.js`. Si prova sempre prima la rete, quindi un push arriva subito; senza rete si gioca con la copia sul dispositivo (contro il computer, in due, lezione). Funziona solo dal sito, non dentro itch.io né dalla pagina su Claude. I caratteri ora sono nel repository (`lib/chakra-petch/`, licenza OFL).
+- **Inglese:** scelta nel menu; la prima volta vale la lingua del dispositivo. Nel codice i testi restano in italiano: ``T`testo ${x}` `` per quelli scritti nella grafica, `D(testo)` per quelli che arrivano da regole e rete, traduzioni in `src/motore/inglese.js`. Le regole non cambiano con la lingua, quindi online un italiano e un inglese possono giocare insieme.
+- **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; a fine attivazione il viola si stringe sul campione e diventa giallo (Vis).
+
 ## Domande aperte
 
-- [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live).
-- [ ] Effetti visivi dei Nodus Resonans (viola). Quelli della Vis (gialla) sono fatti: vedi «Effetti visivi».
+- [ ] Nome dello show (il gioco si chiama Hyperium: Arena Live). Proposte del 23 dicembre 2026: Vis-à-Vis, Resonance, Vertigo Live.
+- [x] Effetti visivi dei Nodus Resonans (viola): fatti (23 dicembre 2026), da valutare insieme.
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).
 - [x] Scelta della squadra: a turno, un campione a testa (22 dicembre 2026).

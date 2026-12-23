@@ -531,3 +531,85 @@ one wide section of a floating futuristic spectator grandstand seen from the fro
 **Controlli:** si legge subito come tribuna con pubblico, anche a grandezza vera; più larga che alta (circa 88–94 × 50–75), intera, estremità dritte; tre file riconoscibili; sagome semplici, senza volto, alte circa 10–18 pixel; ciano spento e solo negli spettatori, metallo grigio scuro neutro; niente schermi, scritte, base o ombra; zero gialli, viola, rossi e arancioni; sfondo trasparente senza alone; non si confonde con vetrate e maxischermi.
 
 **Risultato (22 dicembre 2026):** due generazioni; approvata la struttura di quella con i propulsori, pubblico ridisegnato con `tools/arene/ricostruisci_tribuna.py`: vedi STATO.md.
+
+## Famiglia 9 – Siepe e schiuma delle abilità (prompt del 23 dicembre 2026)
+
+Oggi le disegna il codice (`src/motore/scena.js`): questi pezzi le sostituiscono.
+
+### 9a. Siepe di neon intatta (64 × 64)
+
+Abilità di Nerine: copertura leggera, larga quasi un esagono, si vede da tutti i lati con lo stesso disegno.
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **oggetto a una direzione**, come il riflettore |
+| Misura | **64 × 64** |
+| Vista | **low top-down** |
+| Contorno, ombreggiatura, dettaglio | scuro, media, alto |
+| Sfondo | **trasparente** |
+
+```
+single dense low hedge bush of dark teal-green leaves, wide oval shape much wider than tall, covered with about ten small glowing cyan and white flowers with pale white centers, a few thin curling vines at the base, symmetrical, full object visible, no pot, no planter, no fence, no thorns, no ground, no grass, no shadow, no text, no red, no orange, no yellow, no purple, HD-2D pixel art
+```
+
+**Controlli:** largo 52–60 pixel e alto 36–46, intero, base dritta; fiori riconoscibili a grandezza vera; zero gialli (Vis), viola (Nodus), rossi e arancioni; niente vaso, terra o ombra; sfondo trasparente senza alone.
+
+### 9b. Siepe di neon rovinata (64 × 64), dopo l'approvazione della 9a
+
+Stesse impostazioni, con la siepe approvata come immagine di riferimento.
+
+```
+the same hedge bush as the reference image, now battered in a fight: about half of the leaves torn off, broken dark twigs showing, only three or four cyan and white flowers left, lower and thinner but with the same width, symmetrical, full object visible, no fire, no smoke, no ground, no loose leaves on the floor, no shadow, no text, no red, no orange, no yellow, no purple, HD-2D pixel art
+```
+
+### 9c. Schiuma indurita, faccia intatta (64 × 64)
+
+Abilità di Thessa: un blocco esagonale 3D su cui si sale. Serve solo la **trama**, che il motore ripete su tutte le facce.
+
+**Strumento:** Create S-XL image (Pro), 64 × 64, senza «No background».
+
+```
+Flat square texture of hardened white fire-fighting foam, viewed straight from the front, no perspective, filling the whole image. Tightly packed rounded bubbles of different sizes, soft white and pale icy blue, slightly darker blue-grey gaps between the bubbles, matte solid surface. Even pattern with no focal point, same density up to all four borders. Flat even lighting, no cast shadows, no background, no floor, no text, no yellow, no purple, no red, no orange, no pink.
+```
+
+**Controlli:** nessun pixel trasparente; nessuna bolla molto più grande delle altre (ripetendola si noterebbe); bordi che si possono ripetere (li sistema uno script).
+
+### 9d. Schiuma indurita, faccia rovinata (64 × 64), dopo l'approvazione della 9c
+
+Stesse impostazioni, con la 9c approvata come immagine di riferimento.
+
+```
+Flat square texture, the same hardened white foam as the reference image, now damaged: several dark blue-grey cracks and a few solid dark holes where bubbles have broken off. Damage spread evenly, same density up to all four borders. Flat even lighting, no cast shadows, no background, no see-through holes, no text, no yellow, no purple, no red, no orange, no pink.
+```
+
+## Famiglia 10 – Marchi degli sponsor (prompt del 23 dicembre 2026)
+
+Oggi sono disegni 16 × 16 nel codice (`MARCHI` in `src/motore/gioco.js`). Si vedono nella scelta dello sponsor e quando parte il colpo di scena, su fondo blu notte `#0b1120`.
+
+Impostazioni per tutti: **oggetto a una direzione**, **32 × 32**, contorno scuro, ombreggiatura semplice, dettaglio basso, sfondo **trasparente**. Un colore principale a testa, così si riconoscono al volo. Non devono somigliare a marchi veri.
+
+**10a. Zefirax**, consegne con i droni, azzurro `#7fb4ff`:
+
+```
+simple flat emblem icon seen from the front, a square parcel box carried by two small propellers above it, light sky blue with white highlights, bold clean shapes, centered, symmetrical, readable at tiny size, no text, no letters, no arrow, no smile, no background, no shadow, no red, no yellow, no purple, pixel art
+```
+
+**10b. Noctelia**, energia elettrica, verde acqua `#5ee0c8`:
+
+```
+simple flat emblem icon seen from the front, a round light bulb that is switched off with a thin crescent moon inside the glass, teal green with white highlights, bold clean shapes, centered, symmetrical bulb, readable at tiny size, no text, no letters, no lightning bolt, no background, no shadow, no red, no yellow, no purple, pixel art
+```
+
+**10c. Frizzalume**, bibite luminose, verde lime `#b8f55e`:
+
+```
+simple flat emblem icon seen from the front, a tapered drinking glass full of glowing lime green soda with three round bubbles rising above the rim, lime green with white highlights, bold clean shapes, centered, readable at tiny size, no text, no letters, no straw, no bottle, no can, no background, no shadow, no red, no yellow, no purple, pixel art
+```
+
+**10d. Tutelior**, polizze per campioni, rosa `#ff9ecb`:
+
+```
+simple flat emblem icon seen from the front, an open umbrella above a small five-pointed star, soft pink with white highlights, bold clean shapes, centered, symmetrical, readable at tiny size, no text, no letters, no shield, no background, no shadow, no red, no yellow, no purple, pixel art
+```
+
+**Controlli:** si capisce cos'è a 32 × 32; un solo colore principale più bianco e contorno scuro; centrato, con almeno 1 pixel libero sui bordi; niente lettere; i quattro si distinguono anche in grigio.

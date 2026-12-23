@@ -4,6 +4,8 @@
 
 Gioco tattico a turni a squadre in stile HD-2D pixel art: due squadre di 4 campioni si sfidano in arene a esagoni su più piani, in un torneo-spettacolo televisivo del futuro, con dadi, obiettivi e il favore del pubblico.
 
+Turn-based team tactics in HD-2D pixel art, playable in English and Italian: pick the language in the menu.
+
 ## Stato
 
 Design e grafica della prima arena completi. Prima prova nel motore: `index.html` (arena Studio Zenit in 3D), si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.

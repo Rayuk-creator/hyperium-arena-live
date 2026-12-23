@@ -5,6 +5,8 @@ import * as M from './materiali.js';
 import { avviaGioco } from './gioco.js';
 import { creaEffetti } from './effetti.js';
 import { creaScena } from './scena.js';
+import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
+import { preparaApp } from './app.js';
 import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
@@ -12,9 +14,9 @@ const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOL
 
 // ---------- valori da regolare insieme ----------
 const BASE = { l1: 1.15, l2: 1.32, l3: 1.52, coperchio: 1.25, ombra: 0.5, led: 0.6, bagliore: 0.7, sfocatura: 0.45, inclina: 40 };
-const VOCI = [['l1', 'Luminosità livello 1', 1, 2, 0.01], ['l2', 'Luminosità livello 2', 1, 2.2, 0.01], ['l3', 'Luminosità livello 3', 1, 2.4, 0.01],
-  ['coperchio', 'Coperchio delle casse', 1, 2, 0.01], ['ombra', 'Luce nelle ombre', 0.2, 0.9, 0.01], ['led', 'LED del pavimento', 0, 2, 0.05],
-  ['bagliore', 'Bagliore', 0, 2, 0.05], ['sfocatura', 'Sfocatura in alto e in basso', 0, 1, 0.05], ['inclina', 'Inclinazione telecamera (gradi)', 25, 65, 1]];
+const VOCI = [['l1', T`Luminosità livello 1`, 1, 2, 0.01], ['l2', T`Luminosità livello 2`, 1, 2.2, 0.01], ['l3', T`Luminosità livello 3`, 1, 2.4, 0.01],
+  ['coperchio', T`Coperchio delle casse`, 1, 2, 0.01], ['ombra', T`Luce nelle ombre`, 0.2, 0.9, 0.01], ['led', T`LED del pavimento`, 0, 2, 0.05],
+  ['bagliore', T`Bagliore`, 0, 2, 0.05], ['sfocatura', T`Sfocatura in alto e in basso`, 0, 1, 0.05], ['inclina', T`Inclinazione telecamera (gradi)`, 25, 65, 1]];
 let salvati = {}; try { salvati = JSON.parse(localStorage.getItem('zenit-prova-2') || '{}'); } catch { /* memoria non disponibile */ }
 const val = { ...BASE, ...salvati.val };
 // lento: il gioco è già passato da solo alla qualità bassa su questo dispositivo, quindi riparte da lì senza scatti all'inizio
@@ -65,8 +67,8 @@ async function avvia() {
   vista.zoom = vista.zoomA = zoomIniziale();
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
   gioco = avviaGioco(motore);
-  window.prova = { gioco, motore, tocca,  st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
-  requestAnimationFrame(ciclo);
+  window.prova = { gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
+  requestAnimationFrame(ciclo); preparaApp($, elencoCampioni.map((c) => `dati/campioni/${c.id}.png`));
 }
 
 const mat = {};
@@ -183,7 +185,7 @@ function monta(mappa) {
     const an = new THREE.Mesh(new THREE.RingGeometry(15, 18, 6, 1, Math.PI / 6), mat.anello); an.rotation.x = -Math.PI / 2; an.position.set(o.x, o.y + 0.9, o.z); an.renderOrder = 2; gruppo.add(an);
     aggiungiAlone(aloni, v3(o.x, o.y + 1.1, o.z), v3(40, 0, 0), v3(0, 0, 40), VIOLA, 0.3);
     const s = creaSprite(mat.nodus, 48, 48, 46, null, true); s.gruppo.position.set(o.x, o.y, o.z);
-    return { ...o, s, alto: 0, i };
+    return { ...o, s, an, alto: 0, i, onda: i * 0.8, vapore: 0 };
   });
   const al = new THREE.Mesh(geoAloni(aloni), mat.alone); al.renderOrder = 2; gruppo.add(al);
 
@@ -289,11 +291,11 @@ function mettiCampione() {
   posa(c, c.r, c.c); mostraPercorso(null);
 }
 function vai(r, c) {
-  const k = campione; if (k.via.length) return 'In movimento';
-  if (pianta.bloccato(r, c)) return 'Occupato da: ' + NOMI[pianta.copertura(r, c)];
-  const { costo, da } = pianta.percorsi(k.r, k.c), fine = r * 16 + c; if (!costo.has(fine)) return 'Non raggiungibile';
+  const k = campione; if (k.via.length) return T`In movimento`;
+  if (pianta.bloccato(r, c)) return T`Occupato da: ${NOMI[pianta.copertura(r, c)]}`;
+  const { costo, da } = pianta.percorsi(k.r, k.c), fine = r * 16 + c; if (!costo.has(fine)) return T`Non raggiungibile`;
   const celle = [fine]; while (da.has(celle[0])) celle.unshift(da.get(celle[0]));
-  percorri(k, celle); mostraPercorso(celle); return `${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
+  percorri(k, celle); mostraPercorso(celle); return T`${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
 }
 // come si muove ogni abilità: secondi a esagono, altezza dell'arco, animazione, colore della scia
 const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
@@ -431,7 +433,7 @@ let prima = 0, fermo = false, contaDiretta = 0, lento = { n: 0, t: 0 }, festa = 
 function ciclo(ms) { if (fermo) return; requestAnimationFrame(ciclo); const dt = Math.min(0.1, (ms - prima) / 1000 || 0.016); velocita(ms - prima); prima = ms; if (!document.hidden) disegna(ms / 1000, dt); }
 function velocita(ms) { // se il dispositivo non ce la fa, passa da solo alla qualità bassa (una volta)
   if (st.scelta || st.qualita === 'bassa' || document.hidden || ms > 1000) return; lento.n++; lento.t += ms;
-  if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; st.lento = true; applica(); misura(); avviso('Passato alla qualità bassa: più fluida su questo dispositivo. Si cambia da «Regola»'); } lento = { n: 0, t: 0 }; }
+  if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; st.lento = true; applica(); misura(); avviso(T`Passato alla qualità bassa: più fluida su questo dispositivo. Si cambia da «Regola»`); } lento = { n: 0, t: 0 }; }
 }
 function disegna(t, dt = 0.016) {
   uni.uTempo.value = t; const k = 1 - Math.exp(-dt * 9);
@@ -449,7 +451,7 @@ function disegna(t, dt = 0.016) {
   const fr = Math.floor(t / 0.15);
   for (const n of nodi) {
     const chi = pedine.find((p) => p.r === n.r && p.c === n.c && !p.via.length && p.s.gruppo.visible), meta = chi ? chi.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
-    n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, (fr + n.i * 2) % 7, 0, 7, 1);
+    n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, (fr + n.i * 2) % 7, 0, 7, 1); passoNodus(n, chi, dt, t);
   }
   const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
   uni.uInsegna.value = Math.sin(t * 1.7) > 0.992 || G.caso(Math.floor(t * 14)) > 0.985 ? 0.45 : 1; uni.uInsegna.value *= 1 - 0.85 * buio;
@@ -461,6 +463,12 @@ function disegna(t, dt = 0.016) {
   if (st.qualita === 'alta') post.fai(); else { render.setRenderTarget(null); render.render(scena, cam); }
   gioco?.segni();
 }
+// Nodus Resonans: onde viola che si allargano a terra e scintille che salgono; con un campione sopra «risuona», più in fretta
+function passoNodus(n, chi, dt, t) {
+  const g = 1 + 0.07 * Math.sin(t * (chi ? 6 : 2.6) + n.i); n.an.scale.set(g, g, 1); n.onda -= dt; n.vapore -= dt;
+  if (n.onda <= 0) { n.onda = chi ? 1.5 : 3.4; fx.anello(v3(n.x, n.y, n.z), VIOLA, { da: 18, a: chi ? 58 : 44, d: 1.3, forza: chi ? 0.8 : 0.5 }); }
+  if (n.vapore <= 0) { n.vapore = (chi ? 0.22 : 0.5) * (st.qualita === 'alta' ? 1 : 2); const a = Math.random() * Math.PI * 2, r = 10 + Math.random() * 14; fx.sbuffo(v3(n.x + Math.cos(a) * r, n.y + 4 + Math.random() * 10, n.z + Math.sin(a) * r), Math.random() < 0.6 ? VIOLA : 0xd9b8ff); }
+}
 function diretta(t) { // la telecamera del drone riprende il campione
   const c = campione?.pos || v3(0, 32, 0), a = vista.az + Math.sin(t * 0.25) * 0.5, d = 300, i = 0.45, nascondi = [];
   camDiretta.position.set(c.x + Math.sin(a) * d * Math.cos(i), c.y + 44 + Math.sin(i) * d, c.z + Math.cos(a) * d * Math.cos(i)); camDiretta.lookAt(c.x, c.y + 44, c.z);
@@ -469,8 +477,8 @@ function diretta(t) { // la telecamera del drone riprende il campione
 }
 
 // ---------- interfaccia ----------
-const NOMI = { cassa: 'cassa', muretto: 'muretto blindato', distributore: 'distributore', vetrata: 'vetrata olografica', maxischermo: 'maxischermo', scala: 'scala', nodus: 'Nodus Resonans', zona: 'zona', schieramento: 'schieramento' };
-const TERRENI = { 'pista-led': 'pista LED', tetto: 'tetto', palco: 'palco', pedana: 'pedana', passerella: 'passerella', 'tetto-insegna': "tetto dell'insegna" };
+const NOMI = { cassa: T`cassa`, muretto: T`muretto blindato`, distributore: T`distributore`, vetrata: T`vetrata olografica`, maxischermo: T`maxischermo`, scala: T`scala`, nodus: 'Nodus Resonans', zona: T`zona`, schieramento: T`schieramento` };
+const TERRENI = { 'pista-led': T`pista LED`, tetto: T`tetto`, palco: T`palco`, pedana: T`pedana`, passerella: T`passerella`, 'tetto-insegna': T`tetto dell'insegna` };
 let tAvviso; function avviso(s) { $('avviso').textContent = s; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => $('avviso').classList.remove('su'), 3200); }
 function applica() {
   uni.uFattori.value = [1, +val.l1, +val.l2, +val.l3, 1, +val.coperchio]; uni.uLed.value = val.led;
@@ -480,11 +488,11 @@ function applica() {
   luciPunto.forEach((l) => { l.visible = alta; }); if (mat.struttura) mat.struttura.uniforms.luce.value.setScalar(0.95);
   render.shadowMap.needsUpdate = true; orienta(); $('qualita').value = st.qualita; salva();
   // bagliore e sfocatura esistono solo in qualità alta: in bassa i cursori si spengono e lo dicono
-  for (const k of ['bagliore', 'sfocatura']) { const e = $('v-' + k); if (!e) continue; e.disabled = !alta; $('o-' + k).textContent = alta ? String(val[k]).replace('.', ',') : 'solo in qualità alta'; }
+  for (const k of ['bagliore', 'sfocatura']) { const e = $('v-' + k); if (!e) continue; e.disabled = !alta; $('o-' + k).textContent = alta ? virgola(val[k]) : T`solo in qualità alta`; }
 }
 function interfaccia() {
-  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${c.ruolo}" aria-label="${c.nome}, ${c.ruolo}"><i style="background-image:url(${M.dato(`dati/campioni/${c.id}.png`)})"></i></button>`).join('');
-  const segna = () => { document.querySelectorAll('#campioni button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.campione)); $('chi').textContent = `${campione.info.nome}, ${campione.info.ruolo}`; };
+  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${D(c.ruolo)}" aria-label="${c.nome}, ${D(c.ruolo)}"><i style="background-image:url(${M.dato(`dati/campioni/${c.id}.png`)})"></i></button>`).join('');
+  const segna = () => { document.querySelectorAll('#campioni button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.campione)); $('chi').textContent = `${campione.info.nome}, ${D(campione.info.ruolo)}`; };
   const scegli = async (id) => { await cambiaCampione(id); mettiCampione(); segna(); salva(); };
   $('campioni').onclick = (e) => { const b = e.target.closest('button'); if (b) scegli(b.dataset.id); }; segna();
   const altro = (k) => { const n = elencoCampioni.length, i = elencoCampioni.findIndex((c) => c.id === st.campione); scegli(elencoCampioni[(i + k + n) % n].id); };
@@ -495,18 +503,18 @@ function interfaccia() {
   $('apri').onclick = () => pannello();
   $('chiudi').onclick = () => pannello(false);
   $('voci').innerHTML = VOCI.map(([k, n, a, b, s]) => `<label for="v-${k}"><span>${n}</span><output id="o-${k}"></output><input id="v-${k}" type="range" min="${a}" max="${b}" step="${s}"></label>`).join('');
-  const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = String(val[k]).replace('.', ','); });
+  const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = virgola(val[k]); });
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
-  $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso('Valori di partenza rimessi'); };
-  $('copia').onclick = async () => { const s = 'Studio Zenit, valori scelti: ' + VOCI.map(([k, n]) => `${n} ${String(val[k]).replace('.', ',')}`).join('; '); try { await navigator.clipboard.writeText(s); avviso('Valori copiati: incollali nella chat'); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
+  $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso(T`Valori di partenza rimessi`); };
+  $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; '); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati: incollali nella chat`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
   // suoni: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M li spegne e li riaccende
   let prima = volume() === 'spenti' ? 'medi' : volume(); const manopole = document.querySelectorAll('.suoni select'), mostraVolume = () => manopole.forEach((s) => { s.value = volume(); }), suoni = (v) => { if (v !== 'spenti') prima = v; cambiaVolume(v); mostraVolume(); setTimeout(() => suona('dadiFermi', { fisso: true }), 60); };
-  manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
+  manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
   document.addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (b && !b.disabled) suona('tasto'); }, true);
   $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
-  $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = `Arena casuale, seme ${st.seme}`; };
-  $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = 'Prima serata (tutorial)'; };
+  $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = T`Arena casuale, seme ${st.seme}`; };
+  $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = T`Prima serata (tutorial)`; };
   const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; suona('boato', { ogni: 1 }); }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
 
   const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0, destro = null;
@@ -522,7 +530,7 @@ function interfaccia() {
   const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY, e.pointerType === 'mouse'); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
   tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
-    c: () => $('centra').click(), r: () => pannello(), m: () => { suoni(volume() === 'spenti' ? prima : 'spenti'); avviso(`Suoni: ${VOLUMI[volume()][0].toLowerCase()}`); }, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
+    c: () => $('centra').click(), r: () => pannello(), m: () => { suoni(volume() === 'spenti' ? prima : 'spenti'); avviso(T`Suoni: ${D(VOLUMI[volume()][0].toLowerCase())}`); }, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden) return; const k = e.key.toLowerCase();
     if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
@@ -530,12 +538,12 @@ function interfaccia() {
   });
   addEventListener('keyup', (e) => premuti.delete(e.key.toLowerCase())); addEventListener('blur', () => premuti.clear());
   if (document.fullscreenEnabled) $('intero').onclick = schermoIntero; else $('intero').hidden = true;
-  setInterval(() => { $('zoom').textContent = vista.zoom.toFixed(1).replace('.', ',') + '×'; }, 200);
+  setInterval(() => { $('zoom').textContent = virgola(vista.zoom.toFixed(1)) + '×'; }, 200);
 }
 // ---------- mouse e tastiera (PC) ----------
 const mouse = { su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
-function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso('Schermo intero non permesso qui')); }
-const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? 'vetrata rotta' : 'macerie, 1 di movimento in più') : NOMI[k] + (G.RESISTENZA[k] ? ` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(`${a.tipo === 'siepe' ? 'siepe di neon' : 'blocco di schiuma'} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return `Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
+function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso(T`Schermo intero non permesso qui`)); }
+const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? T`vetrata rotta` : T`macerie, 1 di movimento in più`) : NOMI[k] + (G.RESISTENZA[k] ? T` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(T`${a.tipo === 'siepe' ? T`siepe di neon` : T`blocco di schiuma`} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return T`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
 function comandiPC(dt) {
   const t = (...l) => l.some((k) => premuti.has(k)) ? 1 : 0, dx = t('a', 'arrowleft') - t('d', 'arrowright'), dy = t('w', 'arrowup') - t('s', 'arrowdown'); if (dx || dy) { sposta(dx * 620 * dt, dy * 620 * dt); mouse.nuovo = true; }
   if (mouse.su && !mouse.nuovo && !(campione?.via.length) && mouse.fermo) return; // niente da ricalcolare
@@ -547,7 +555,7 @@ function comandiPC(dt) {
   if (!p) { $('sotto').textContent = ''; return; }
   const costo = pianta.bloccato(...p) ? undefined : pianta.percorsi(campione.r, campione.c).costo.get(k);
   segnoMouse = new THREE.Mesh(G.contorno(pianta, [p], 2, 5), M.materialeLuce(costo === undefined ? 0x8494ad : 0xffffff, 0.75)); segnoMouse.renderOrder = 2; scena.add(segnoMouse);
-  $('sotto').textContent = descrivi(...p) + (costo === undefined ? '. Non raggiungibile' : costo ? `. Costo ${costo}` : '');
+  $('sotto').textContent = descrivi(...p) + (costo === undefined ? T`. Non raggiungibile` : costo ? T`. Costo ${costo}` : '');
 }
 // il campione disegnato sotto il dito: riquadro stretto intorno alla figura, il più vicino a chi guarda
 function pedinaIn(x, y) {
@@ -562,6 +570,7 @@ function tocca(x, y, mouse = false) {
   const p = cellaIn(x, y); if (st.gioco) return gioco.tocca(p, pedinaIn(x, y), mouse); if (!p) return; const [r, c] = p; avviso(`${descrivi(r, c)}. ${vai(r, c)}`);
 }
 
+traduciPagina(); $('gLingua').value = lingua; $('gLingua').onchange = (e) => cambiaLingua(e.target.value);
 $('riprova').onclick = () => location.reload();
 function inquadra(x, z) { vista.xA = THREE.MathUtils.clamp(x, -LIM, LIM); vista.zA = THREE.MathUtils.clamp(z, -LIM, LIM); }
 const luci = {}; // evidenziazioni: nome -> mesh
@@ -577,4 +586,4 @@ const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { retu
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 
-avvia().catch((e) => { if (e.message === 'senza3D') { $('carica').remove(); $('guida').hidden = false; return; } console.error(e); $('errore').textContent = 'La prova non si avvia su questo dispositivo. ' + e.message; });
+avvia().catch((e) => { if (e.message === 'senza3D') { $('carica').remove(); $('guida').hidden = false; return; } console.error(e); $('errore').textContent = T`La prova non si avvia su questo dispositivo. ` + e.message; });

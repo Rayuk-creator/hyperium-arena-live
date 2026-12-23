@@ -27,5 +27,8 @@ html = open("index.html", encoding="utf-8").read()
 html, n = re.subn(r'<script src="src/arene/generatore.js">.*?(?=</body>)', lambda _: "".join(
     f"<script>{chiudi(s)}</script>\n" for s in (open("lib/peerjs/peerjs.min.js", encoding="utf-8").read(), open("src/arene/generatore.js", encoding="utf-8").read(), "globalThis.DATI=" + json.dumps(dati, ensure_ascii=False), js)), html, flags=re.S)
 assert n == 1
+# in un file solo niente app da installare; i caratteri entrano nella pagina
+html = re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', "", html)
+html = re.sub(r"url\((lib/chakra-petch/[^)]+)\)", lambda m: "url(data:font/woff2;base64," + base64.b64encode(open(m[1], "rb").read()).decode() + ")", html)
 open(sys.argv[1], "w", encoding="utf-8").write(html)
 print(sys.argv[1], round(os.path.getsize(sys.argv[1]) / 1e6, 1), "MB")
