@@ -100,7 +100,7 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Lei:** 10,3 danni e 1,0 K.O. subiti a partita (Reel-9 11,0 e 1,7).
 - **Da tenere d'occhio:** Thessa scende dal 47% al 41%, un po' più dell'incertezza. Da rimisurare prima di pubblicare.
 - **Due Cecchini nella stessa squadra:** Ysolde e Reel-9 insieme vincono 156 partite su 400, il 39%. Non serve un limite di 1 per squadra come per Bastioni e Lame.
-- **Quanto si usano (dal computer):** Occhio vigile 1,5 volte a partita, Rifrazione 0,8.
+- **Quanto si usano (dal computer):** Occhio vigile 1,4 volte a partita e Rifrazione 0,8, in media su tutte le partite, anche quelle senza di lei.
 - **Provati e scartati** (300–600 partite l'uno): Passo 4, Guardia 1, Integrità 7 (48%, ma danni 74,2 e K.O. 7,2 a partita: power creep, e lei andava K.O. 2 volte); Integrità 9 (58%); Passo 4 e Guardia 2 (57–62%, troppo forte); A fuoco da 6 esagoni (cambia poco); Rifrazione con al massimo 4 esagoni prima e 4 dopo la piega (non girava intorno ai ripari lontani).
 - Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `NUOVI=si SCELTA=si node tools/regole/torneo.mjs 1 501`.
 
