@@ -46,7 +46,7 @@ Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un No
 | Passerella | 4 esagoni per squadra | Livello 2, sopra la zona laterale; si sale con una scala dal livello 0 o dal gradino di livello 1 |
 | Insegna gigante | 3 esagoni per squadra | Livello 3, nell'angolo dalla parte della propria squadra; si sale solo con la scala dalla pedana accanto |
 | Pedane | 2 coppie per squadra + i gradini | Livello 1 |
-| Nodus Resonans | 4 | Uno in cima a ogni insegna, due a livello 0 tra le zone laterali e il palco |
+| Nodus Resonans | 4 | Tutti a livello 0: due tra le zone laterali e il palco, due accanto alle zone laterali verso il bordo |
 | Coperture | 28 | 8 vetrate, 12 casse, 2 distributori, 6 muretti blindati |
 | Maxischermi | 8 | Due davanti a ogni schieramento (riparano dal tiro dal centro) e due tra il palco e ogni zona laterale |
 
@@ -57,7 +57,7 @@ Giallo e viola restano fuori dall'arena perché devono saltare all'occhio: un No
 | Zona centrale | 7 | 7 |
 | Zona laterale sinistra | 7 | 7 |
 | Zona laterale destra | 7 | 7 |
-| Nodus sull'insegna di A | 9 | 17 |
+| Nodus a destra (6, 14) | 7 | 9 |
 | Nodus a sinistra (7, 4) | 6 | 8 |
 
 Con Passo 4–5 ogni zona si raggiunge con 2 azioni Muovi: nel primo round si arriva sugli obiettivi e si combatte dal secondo. La Lama e il Corridore ci arrivano in 2 azioni con margine, il Bastione (Passo 3) ne usa 3.
@@ -80,8 +80,8 @@ Decisione del 21 dicembre 2026: fuori dal tutorial la disposizione di blocchi e 
 - **Codice:** [`src/arene/generatore.js`](../../src/arene/generatore.js), già nella forma che userà il gioco nel browser (`HyperiumArene.generaArena(seme)`), e funziona anche in Node.
 - **Seme:** ogni arena nasce da un numero. Stesso seme, stessa arena: online chi ospita invia solo il seme.
 - **Come funziona:** sceglie a caso una metà dell'arena e la copia ruotata di 180° per l'altra squadra; poi la controlla (`controllaArena`) e, se non passa, la rifà.
-- **Sempre presenti:** il palco centrale con la zona centrale (le 2 vetrate sul palco ci sono nel 60% dei casi, ognuna per conto suo) e un'insegna gigante per squadra (3 esagoni a livello 3, pedana con scala, Nodus in cima).
-- **Casuali:** la posizione degli schieramenti lungo il proprio bordo (sempre 12 esagoni nelle ultime 2 righe), dove stanno le insegne, le zone laterali, una passerella (nel 70% delle arene), da 2 a 4 gruppi di pedane, un Nodus a terra per squadra, e le coperture: 1–2 coppie di maxischermi, 1–2 muretti (singoli o doppi), 1–2 distributori, 2–4 vetrate e 4–7 casse per squadra.
+- **Sempre presenti:** il palco centrale con la zona centrale (le 2 vetrate sul palco ci sono nel 60% dei casi, ognuna per conto suo) e un'insegna gigante per squadra (3 esagoni a livello 3, pedana con scala).
+- **Casuali:** la posizione degli schieramenti lungo il proprio bordo (sempre 12 esagoni nelle ultime 2 righe), dove stanno le insegne, le zone laterali, una passerella (nel 70% delle arene), da 2 a 4 gruppi di pedane, due Nodus a terra per squadra, e le coperture: 1–2 coppie di maxischermi, 1–2 muretti (singoli o doppi), 1–2 distributori, 2–4 vetrate e 4–7 casse per squadra.
 - **Regole d'equilibrio controllate:**
   - nessun esagono irraggiungibile, scale giuste, nessuna copertura sopra obiettivi, scale o schieramenti;
   - ogni zona a una distanza di movimento tra 5 e 10 dallo schieramento di ciascuna squadra;
@@ -89,6 +89,7 @@ Decisione del 21 dicembre 2026: fuori dal tutorial la disposizione di blocchi e 
   - le zone laterali stanno ad almeno 3 esagoni dalla zona centrale e dagli schieramenti;
   - l'insegna sta ad almeno 4 esagoni dalla zona centrale (dall'insegna non si deve dominare il palco) e ad almeno 2 dallo schieramento;
   - nessuna passerella (livello 2) accanto a un'insegna (livello 3): sul tetto si sale solo con la scala.
+- **Nodus (25 dicembre 2026):** tutti a terra. L'utente, provando il gioco, ha trovato difficile arrivare a quello in cima all'insegna: costava in media 10 di movimento, fino a 17, contro 5 di quelli a terra. Ora ogni arena ne ha 4: a 4–8 di movimento dalla squadra più vicina e al massimo 11 dall'altra, ad almeno 4 esagoni l'uno dall'altro (prima due potevano nascere attaccati), e mai coperti da un'insegna, un maxischermo o una passerella guardando dal lato di una delle due squadre. Provato su 3000 semi: tutti validi, in media 6,8 tentativi (massimo 53).
 - **Prova:** `node tools/arene/prova_generatore.js 2000` genera 2000 arene e controlla che siano tutte valide e che lo stesso seme dia sempre la stessa arena. Risultato del 21 dicembre 2026: 2000 valide su 2000, in media 1,5 tentativi (massimo 8). Le prime 20 sono state ricontrollate anche con lo script Python, che è scritto a parte: nessun errore.
 - **In media un'arena ha:** 33 tra coperture e muri (8,4 vetrate, 10,9 casse, 3 distributori, 4,4 muretti, 5,9 maxischermi), 4 Nodus e 36 esagoni rialzati. Distanza media dallo schieramento: 7,1 per la zona centrale, 6,8 e 7,5 per le due zone laterali.
 

@@ -114,11 +114,11 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 
 - Ogni campione inizia la partita con 1 Vis.
 - Guadagna 1 Vis all'inizio di ogni sua attivazione, senza superare il massimo.
-- **Nodus Resonans** (regola nuova del 23 dicembre 2026, sera, chiesta dall'utente: «rendiamo più utile il Nodus, non l'ho mai usato»): i cristalli viola, 2 a terra e 2 in cima alle insegne. Chi durante la propria attivazione **si ferma** su un Nodus acceso lo assorbe subito, senza spendere azioni: **1 Vis** e la **Risonanza**, 1 dado in più al suo prossimo attacco. Poi il cristallo resta **spento fino al round dopo**.
+- **Nodus Resonans** (regola nuova del 23 dicembre 2026, sera, chiesta dall'utente: «rendiamo più utile il Nodus, non l'ho mai usato»): i cristalli viola, 4 per arena, tutti a terra (dal 25 dicembre 2026; prima 2 erano in cima alle insegne e non ci arrivava quasi nessuno). Chi durante la propria attivazione **si ferma** su un Nodus acceso lo assorbe subito, senza spendere azioni: **1 Vis** e la **Risonanza**, 1 dado in più al suo prossimo attacco. Poi il cristallo resta **spento fino al round dopo**.
   - Passarci sopra senza fermarsi non basta; ci si può fermare e ripartire con un'altra azione. Chi comincia l'attivazione su un Nodus acceso lo assorbe in quel momento.
   - La Risonanza resta finché non si usa, anche nei round dopo; vale anche in Reazione, con le abilità che attaccano e contro le coperture. Non si somma, e si perde con il K.O. Con la Vis al massimo resta solo il dado.
-  - Prima dava 1 Vis a chi ci finiva l'attivazione: il computer ci andava 0,1 volte a partita. Ora 5 volte a Difficile e 4 a Normale, quasi sempre su quelli a terra; quelli in cima restano rari, perché salire costa 3 azioni. Provati anche 2 Vis e 2 dadi: usati quasi uguale, quindi resta la versione più semplice.
-  - In 2400 partite tra computer: Varek 57%, Okoro 55%, Ilka 50%, Vesna 49%, Reel-9 48%, Ren 46%, Thessa 44%, Nerine 42% (prima 56, 54, 50, 49, 48, 47, 47, 45). Da tenere d'occhio Thessa e Nerine. Misure: `tools/regole/misura_risorse.mjs`; valori in `NODUS`, `src/regole/partita.js`.
+  - Prima dava 1 Vis a chi ci finiva l'attivazione: il computer ci andava 0,1 volte a partita. Provati anche 2 Vis e 2 dadi: usati quasi uguale, quindi resta la versione più semplice.
+  - In 2400 partite tra computer, con i Nodus tutti a terra (25 dicembre 2026): Okoro 58%, Varek 57%, Ilka 50%, Reel-9 48%, Vesna 47%, Ren 47%, Thessa 44%, Nerine 41% (prima dei Nodus nuovi: Okoro 54, Varek 56, Ilka 50, Reel-9 48, Vesna 49, Ren 47, Thessa 47, Nerine 45). Nodus assorbiti a partita: circa 6 a Normale e 7 a Difficile. Da decidere con l'utente: un ritocco per Okoro (sale) e per Thessa e Nerine (scendono). Misure: `tools/regole/misura_risorse.mjs`; valori in `NODUS`, `src/regole/partita.js`.
 
 ### Ruoli
 
@@ -436,7 +436,7 @@ Vale con lo schermo alto fino a 480 e largo almeno 600, da quando comincia lo sc
 ## Domande aperte
 
 - [x] Nome dello show: **Vis-à-Vis** (deciso dall'utente il 23 dicembre 2026); il gioco resta Hyperium: Arena Live. Sui maxischermi si alterna al logo del gioco, è nel menu e nel benvenuto della lezione.
-- [x] Regola dei Nodus Resonans: cambiata il 23 dicembre 2026, sera, su richiesta dell'utente: 1 Vis e 1 dado in più al prossimo attacco a chi ci si ferma, uno per round (vedi «Vis»). Da provare dall'utente.
+- [x] Regola dei Nodus Resonans: cambiata il 23 dicembre 2026, sera, su richiesta dell'utente: 1 Vis e 1 dado in più al prossimo attacco a chi ci si ferma, uno per round (vedi «Vis»). Provata dall'utente il 25 dicembre 2026: funziona; spostati a terra i due che stavano in cima alle insegne.
 - [x] Effetti visivi dei Nodus Resonans (viola): fatti (23 dicembre 2026), da valutare insieme.
 - [ ] Nomi, valori, abilità e disegni PixelLab degli 8 campioni del lancio (8 di 8 proposti: il Mastodonte, il Lupo Rovente, il Riavvolgitore, la Vedova di Seta, la Serra Viva, la Lanterna della Palude, la Campana di Schiuma e il Controcorrente); grandezza degli sprite (proposta 80 × 80).
 - [x] Schieramento dei campioni: manuale, a turno un campione per squadra (21 dicembre 2026).

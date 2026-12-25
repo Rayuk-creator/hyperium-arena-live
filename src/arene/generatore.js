@@ -7,7 +7,7 @@
  * Online chi ospita invia solo il seme.
  *
  * Sempre presenti: palco centrale con la zona centrale, un'insegna gigante
- * per squadra (livello 3, scala, Nodus in cima), schieramenti nelle ultime
+ * per squadra (livello 3, scala), quattro Nodus a terra, schieramenti nelle ultime
  * due righe di ogni squadra. Tutto il resto è casuale. Ogni mappa viene
  * controllata (controllaArena) e, se non passa, rifatta con lo stesso
  * generatore di numeri, quindi il risultato resta deterministico.
@@ -29,6 +29,9 @@
   const MURI = { maxischermo: true };
   const CENTRO = [[7, 6], [7, 7], [7, 8], [8, 7], [8, 8], [8, 9]]; // zona centrale sul palco
 
+  // Nodus: costo di movimento dallo schieramento più vicino (min, max) e da quello più lontano (lontano), esagoni tra due cristalli (tra)
+  const NODUS = { min: 4, max: 8, lontano: 11, tra: 4 };
+
   // ---------- utilità esagoni ----------
   const dentro = (r, c) => r >= 0 && r < N && c >= 0 && c < N;
   const vicino = (r, c, d) => { const v = VICINI[r & 1][d]; return [r + v[0], c + v[1]]; };
@@ -43,6 +46,14 @@
   function distanza(a, b) {
     const p = cubo(a[0], a[1]), q = cubo(b[0], b[1]);
     return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2]));
+  }
+
+  // un Nodus si deve vedere dal lato di tutte e due le squadre: niente di alto subito davanti o dietro (insegna e maxischermi coprono 2 righe, la passerella 1)
+  function coperto(lv, r, c, muro) {
+    return [-2, -1, 1, 2].some((d) => [-1, 0, 1].some((e) => {
+      const rr = r + d, cc = c + e, dx = Math.abs(cc + (rr & 1) / 2 - c - (r & 1) / 2);
+      return dentro(rr, cc) && ((dx <= 0.5 && (lv[rr][cc] === 3 || (lv[rr][cc] === 2 && Math.abs(d) === 1))) || (dx < 0.5 && muro(rr, cc)));
+    }));
   }
 
   // generatore di numeri casuali con seme (mulberry32)
@@ -110,7 +121,7 @@
     for (const r of [0, 1]) for (let c = s0; c < s0 + 6; c++) { oggetto(b, 'schieramento', r, c, { squadra: 'A' }); occupa(b, r, c, 'schieramento'); schieramento.push([r, c]); }
     const lontanoDaSchieramento = (r, c, d) => schieramento.every((p) => distanza(p, [r, c]) >= d);
 
-    // 3. Insegna gigante della squadra A (3 esagoni a livello 3) con pedana, scala e Nodus
+    // 3. Insegna gigante della squadra A (3 esagoni a livello 3) con pedana e scala
     let insegna = null;
     for (let t = 0; t < 60 && !insegna; t++) {
       const r = rng.intero(1, 5), c = rng.intero(0, N - 1);
@@ -134,8 +145,6 @@
     const [pr, pc, verso] = insegna.pedana;
     livello(b, pr, pc, 1, 'pedana'); occupa(b, pr, pc, 'scala');
     oggetto(b, 'scala', pr, pc, { verso });
-    const cima = rng.scegli(insegna.celle);
-    oggetto(b, 'nodus', cima[0], cima[1]);
 
     // 4. Zone laterali: 5 esagoni a livello 0, su un lato, righe 5-8
     let zona = null;
@@ -212,13 +221,15 @@
       g++;
     }
 
-    // 7. Nodus a terra: uno per metà, righe 4-7, fuori dalle zone
-    for (let t = 0; t < 60; t++) {
-      const r = rng.intero(4, 7), c = rng.intero(1, 14);
-      if (!libero(b, r, c) || b.lv[r][c] !== 0) continue;
-      oggetto(b, 'nodus', r, c); occupa(b, r, c, 'nodus');
-      break;
+    // 7. Nodus: due per metà, tutti a terra (mai in cima all'insegna: nessuno ci arrivava), righe 3-7, fuori dalle zone e lontani tra loro.
+    //    Che ci si arrivi in fretta lo guarda controllaArena, quando ci sono anche le coperture
+    const cristalli = [];
+    for (let t = 0; t < 120 && cristalli.length < 4; t++) {
+      const p = [rng.intero(3, 7), rng.intero(0, N - 1)], q = specchio(p[0], p[1]);
+      if (!libero(b, p[0], p[1]) || b.lv[p[0]][p[1]] !== 0 || coperto(b.lv, p[0], p[1], () => false) || distanza(p, q) < NODUS.tra || cristalli.some((x) => distanza(p, x) < NODUS.tra)) continue;
+      oggetto(b, 'nodus', p[0], p[1]); occupa(b, p[0], p[1], 'nodus'); cristalli.push(p, q);
     }
+    if (cristalli.length < 4) return null;
 
     // 8. Coperture e maxischermi
     const posa = (tipo, quanti, gruppo) => {
@@ -331,6 +342,15 @@
       const ripari = [...bloccati].filter((k) => zone[nome].some((p) => distanza(p, k.split(',').map(Number)) <= 2));
       if (!ripari.length) errori.push('zona ' + nome + ' senza ripari vicini');
     }
+    const nodi = m.oggetti.filter((o) => o.tipo === 'nodus');
+    if (nodi.length !== 4) errori.push(nodi.length + ' Nodus invece di 4');
+    nodi.forEach((o, i) => {
+      const k = chiave(o.r, o.c), [vicina, lontana] = [dist.A.get(k) ?? 99, dist.B.get(k) ?? 99].sort((a, b2) => a - b2);
+      if (lv[o.r][o.c] !== 0) errori.push('Nodus non a terra in ' + k);
+      if (vicina < NODUS.min || vicina > NODUS.max || lontana > NODUS.lontano) errori.push('Nodus ' + k + ' a distanza ' + vicina + '/' + lontana);
+      if (coperto(lv, o.r, o.c, (rr, cc) => (per.get(chiave(rr, cc)) || []).some((x) => MURI[x]))) errori.push('Nodus nascosto in ' + k);
+      if (nodi.some((x, j) => j > i && distanza([o.r, o.c], [x.r, x.c]) < NODUS.tra)) errori.push('Nodus troppo vicini in ' + k);
+    });
     return { ok: errori.length === 0, errori, distanze };
   }
 

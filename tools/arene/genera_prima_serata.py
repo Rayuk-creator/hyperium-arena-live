@@ -92,7 +92,7 @@ for r, c in [(4, 5), (4, 6), (6, 11), (6, 12)]:
     livello(r, c, 1, "pedana")
 
 # --- Nodus Resonans ---
-oggetto("nodus", 2, 14)                 # in cima all'insegna
+oggetto("nodus", 6, 14)                 # accanto alla zona laterale (in cima all'insegna non ci arrivava nessuno)
 oggetto("nodus", 7, 4)                  # tra la zona laterale e il palco
 
 # --- Coperture ---

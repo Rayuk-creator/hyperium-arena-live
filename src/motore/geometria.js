@@ -38,7 +38,6 @@ const VARIANTI = {
   pedana: gruppo('pedana', [1, 2, 3, 4]),
   passerella: gruppo('passerella', [1, 4]),
   'tetto-insegna': gruppo('tetto-insegna', [1, 2, 3, 4]),
-  'tetto-insegna-nodus': gruppo('tetto-insegna', [1, 4]), // sotto il Nodus niente botola
 };
 const MACERIE = { cassa: gruppo('macerie', [1, 2]), distributore: [['macerie-3-1', 2], ['macerie-3-4', 2], ['macerie-3-2', 1], ['macerie-3-3', 1]], muretto: gruppo('macerie', [4]) };
 
@@ -112,7 +111,7 @@ export function costruisci(pianta, facce) {
     const gioco = dentro(r, c), liv = pianta.base(r, c), [x, z] = centro(r, c), y = liv * ALTO, cella = gioco ? r * N + c : -1;
     let ter = gioco ? pianta.mappa.terreno[r][c] : 'tetto';
     const cop = gioco && pianta.coperturaFissa(r, c);
-    let lista = VARIANTI[ter === 'tetto-insegna' && pianta.tipi(r, c).includes('nodus') ? 'tetto-insegna-nodus' : ter];
+    let lista = VARIANTI[ter];
     if (cop && !pianta.restaFissa(r, c) && MACERIE[cop]) lista = MACERIE[cop];
     // faccia superiore: il tassello 64 x 64 stirato in altezza fino all'esagono regolare
     const [strato] = facce[pesca(lista, caso(S, r, c))], b = m.p.length / 3;
