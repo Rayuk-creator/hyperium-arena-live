@@ -106,7 +106,7 @@ export class Partita {
   reazioniSu(i, celle) { return [...new Set(celle.slice(1).flatMap((k) => this.reagenti(i, k)))]; }
 
   // Arma, distanza, vista e dadi d'attacco di i verso l'esagono b (un nemico, o una copertura se cosa è vero: allora conta il piano su cui poggia). Se non si può, { no: motivo }
-  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false, piano = false } = {}) {
+  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false, piano = false, piatto = false } = {}) {
     const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = cosa ? P.base(Math.floor(b / N), b % N) : P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
     if (d > lunga) return { no: `Fuori gittata: è a ${d} esagoni, ${armi[0].nome} arriva a ${lunga}` };
     if (this.buio && d > BUIO) return { no: `Blackout: fino a fine round si colpisce entro ${BUIO} esagoni` };
@@ -116,16 +116,17 @@ export class Partita {
     if (arma.gittata === 1 && Math.abs(la - lb) > 1) return { no: 'In mischia si arriva a 1 livello di differenza' };
     const v = P.vista(a, b); if (!v.libera) return { no: P.copertura(Math.floor(v.muro / N), v.muro % N) === 'maxischermo' ? 'Un maxischermo copre la vista' : 'Un piano più alto copre la vista', muro: v.muro };
     const piu = []; // modificatori: [motivo, dadi]
-    if (la > lb) piu.push(['Più in alto', 1]);
+    if (la > lb && !piatto) piu.push(['Più in alto', 1]);
     if (reazione && !arma.reazione) piu.push(['Reazione', -1]);
     if (d > arma.gittata) piu.push(['Gittata lunga', -1]);
     if (arma.fermo && !mosso) piu.push(['Mira ferma', 1]);
+    if (arma.fuoco && d >= arma.fuoco) piu.push(['A fuoco', 1]);
     if (p.risuona && !piano) piu.push(['Risonanza', NODUS.dadi]);
     return { arma, d, lb, v, piu };
   }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
-  // ignoraGuardia (il dado in più dell'azione Guardia non vale) e piano (senza la Risonanza, che vale per un attacco solo)
+  // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale) e piano (senza la Risonanza, che vale per un attacco solo)
   tiro(i, j, mosso = this.attiva === i && this.mosso, opz) {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
@@ -286,11 +287,14 @@ export class Partita {
       const giu = opz.cade ? this.caduta(celle[n - 1], k) : 0; [p.r, p.c] = [r, c]; fatte.push(k); danno += giu; p.integrita -= giu;
       if (p.integrita <= 0) { scrivi(); this._ko(i, ev); return; }
       if (this._fiorito(i)) { preso ||= !p.radicato; p.radicato = 2; }
-      const chi = opz.reazioni ? this.reagenti(i, k).filter((j) => !rinuncia.includes(j)) : [];
+      const chi = opz.reazioni ? this.reagenti(i, k).filter((j) => !rinuncia.includes(j)) : [], o = opz.reazioni && this._vigila(i, k);
+      if (o) { scrivi(); this.aree = this.aree.filter((a) => a !== o.a); this.reazione = { chi, qui: k, resto: celle.slice(n + 1), opz, rinuncia }; ev.push({ tipo: 'vigile', i: o.a.i, j: i, k: o.a.k }); this._attacca(o.a.i, i, o.t, ev, true); return; }
       if (chi.length) { scrivi(); this.reazione = { chi, resto: celle.slice(n + 1), opz, rinuncia }; this._chiedi(ev); return; }
     }
     scrivi(); if (opz.poi) this._poi(i, opz.poi, ev);
   }
+  // Occhio vigile: l'area nemica che i ha appena toccato in k, se chi la sorveglia da lì può colpirlo. Spara una volta sola, poi l'area sparisce e il movimento riprende
+  _vigila(i, k) { for (const a of this.aree) if (a.tipo === 'occhio' && this.pedine[a.i].sq !== this.pedine[i].sq && a.celle.includes(k)) { const t = this.tiro(a.i, i, true); if (!t.no) return { a, t }; } return null; }
   _chiedi(ev) { const i = this.reazione.chi[0]; this.fase = 'reazione'; this.turno = this.pedine[i].sq; ev.push({ tipo: 'chiede', i, j: this.attiva }); }
   // la parte di un'abilità che viene dopo il movimento
   _poi(i, poi, ev) { ABILITA[poi.id].dopo(this, i, poi, ev); }

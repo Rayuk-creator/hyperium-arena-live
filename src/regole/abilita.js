@@ -1,6 +1,7 @@
 // Le abilità dei 10 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
+import { BUIO } from './sponsor.js';
 
 const rc = (k) => [Math.floor(k / N), k % N], ch = (r, c) => r * N + c;
 const vicini = (k) => DIREZIONI.map((d) => vicino(...rc(k), d)).filter(([r, c]) => dentro(r, c)).map(([r, c]) => ch(r, c));
@@ -40,6 +41,7 @@ const crea = (tipo) => ({
     p.pianta.aggiungi(k, tipo, i); ev.push({ tipo: 'creata', i, k, cosa: tipo });
   },
 });
+const occhio = posaArea('occhio', 8), STRADA = 8; // STRADA: quanti esagoni fa al massimo il raggio della Rifrazione, prima e dopo la piega
 const fioritura = posaArea('fioritura', 5), lanterna = posaArea('lanterna', 4), ignifuga = posaArea('ignifuga', 4);
 
 export const ABILITA = {
@@ -66,7 +68,23 @@ export const ABILITA = {
   // attraversa tutti e ignora le macerie, ma non sale; le cadute valgono come al solito
   scivolata: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.passiAbilita(i, 4), { nemici: true, cade: true, passa: (su) => (su > 0 ? null : 1) }), fai: muovi('scivolata', true) },
 
+  // il raggio piega una volta, in un esagono libero in vista: vista e coperture si contano da lì. Sempre 3 dadi: niente A fuoco né altezza. Il gioco propone la piega con meno dadi di difesa, poi la strada più corta
+  rifrazione: {
+    attacco: true, vuoto: 'nessun nemico raggiungibile piegando il raggio', armi: [{ nome: 'Rifrazione', dadi: 3, gittata: STRADA }],
+    scelte(p, i) {
+      const q = p.pedine[i], a = p.cella(i), { r, c } = q, m = new Map(), max = p.buio ? BUIO : STRADA, bersagli = p.pedine.map((x, j) => j).filter((j) => p.pedine[j].sq !== q.sq && p.pedine[j].r >= 0 && distanza(a, p.cella(j)) <= max).map((j) => ({ j, b: p.cella(j) }));
+      if (bersagli.length) for (const k of tutte) {
+        const prima = distanza(a, k), l = prima && prima < max ? bersagli.filter((x) => x.b !== k && prima + distanza(k, x.b) <= max) : []; if (!l.length || p.chi(...rc(k)) >= 0 || p.pianta.bloccato(...rc(k)) || !p.pianta.vista(a, k).libera) continue; [q.r, q.c] = rc(k);
+        for (const { j, b } of l) { const via = prima + distanza(k, b), w = m.get(b), t = p.tiro(i, j, true, { armi: this.armi, piatto: true }); if (!t.no && (!w || t.difesa < w.t.difesa || (t.difesa === w.t.difesa && via < w.via))) m.set(b, { j, t, piega: k, via }); }
+        q.r = r; q.c = c;
+      } return m;
+    },
+    fai(p, i, k, v, ev) { p.attacchi++; ev.push({ tipo: 'piega', i, k: v.piega, j: v.j }); p._attacca(i, v.j, v.t, ev); },
+  },
+
   // ---------- tecnomagiche ----------
+  // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Scettro (_vigila in partita.js)
+  occhio: { vuoto: '', scelte: occhio.scelte, fai: occhio.metti },
   carica: {
     attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni', armi: (q) => [{ ...q.armi[0], dadi: q.armi[0].dadi + 1 }], // la rincorsa: 1 dado in più
     scelte(p, i) { // per ogni nemico, il punto d'arrivo con più dadi, poi il più vicino. Sfonda le coperture sulla linea, tranne muretti e maxischermi

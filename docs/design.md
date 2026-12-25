@@ -164,7 +164,7 @@ Primo campione aggiunto dopo il lancio: il **vecchio spadaccino in armatura da b
 
 Secondo: la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Argento»](campioni/10-lama-cicala.md).
 
-Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** (come Bastione) e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
+Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** (come Bastione) e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/nuovi/11-cecchino-occhio-cremisi.md), scheda rifatta e regole provate il 25 dicembre 2026, da confermare).
 
 ## Scelta della squadra
 
