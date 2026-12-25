@@ -131,7 +131,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 1. Vista sud: approvata.
 2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
-3. Animazioni, una alla volta, cominciando dall'attesa.
+3. Animazioni, una alla volta. Attesa: fatta. Prossima: corsa.
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 
@@ -155,7 +155,7 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente
 - **Attesa** (4 frame, 8 direzioni):
   `calm watchful breathing idle, chest rises and settles, braid and coat sway very slightly, rifle held low in both hands, no glow, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `steady heavy run, legs alternating wide strides, knees lifting, rifle held low across the body in both hands, braid and coat trail behind, no glow, keeps original colors`
+  `full run cycle, knees lifting high, legs alternating wide strides, each foot leaves the ground in turn, rifle held low across the body in both hands, braid and coat trail behind, no glow, keeps original colors`
 - **Attacco – Fucile ottico** (8 frame, 8 direzioni):
   `raises the rifle to her shoulder at chest height, aims through the scope, slight recoil, then lowers it back to calm stance, no muzzle flash, no beam, no glow, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):

@@ -121,6 +121,7 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         **{("cicala", "corsa", d): [1, 2, 3, 4] for d in ("south", "south-east", "north")}, **{("cicala", "corsa", d): [3, 4, 5, 6, 5, 4] for d in ("east", "west", "north-west")}, ("cicala", "corsa", "south-west"): [1, 2, 3, 2],
         ("cicala", "attacco", "south"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "south-east"): [0, 2, 4, 5, 4, 3, 3, 8, 0], ("cicala", "attacco", "east"): [0, 3, 4, 5, 6, 7, 7, 8, 0],
         ("cicala", "attacco", "north-east"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north"): [0, 1, 2, 2, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north-west"): [0, 1, 3, 4, 4, 2, 2, 7, 8, 0], ("cicala", "attacco", "west"): [0, 1, 2, 3, 3, 2, 2, 1, 0],
+        **{("occhio-cremisi", "attesa", d): [0, 1, 2, 1] for d in DIR},  # Ysolde: poi la treccia si raddrizza e gli occhi cambiano
         ("cicala", "colpo", "north"): [0, 1, 1, 1, 0], ("cicala", "vittoria"): [0, 1, 2, 3, 4], **{("cicala", "abilita", d): [0, 1, 2] for d in ("south-east", "east", "north", "north-west", "west", "south-west")},
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
