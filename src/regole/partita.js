@@ -16,7 +16,7 @@ export const NODUS = { vis: 1, dadi: 1 };
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
 // radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni; risuona: ha un dado in più al prossimo attacco, preso da un Nodus
-const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, zampe: false, doppione: -1, reagito: false, ridotto: false, risuona: false };
+const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, zampe: false, contrappunto: false, doppione: -1, reagito: false, ridotto: false, risuona: false };
 
 export class Partita {
   // squadre: { A: [4 id], B: [4 id] }, oppure null: si comincia scegliendo i campioni a turno; caso: funzione che dà numeri tra 0 e 1
@@ -37,7 +37,7 @@ export class Partita {
     if (!squadre) { this.fase = 'scelta'; this.turno = this.primoSchiera; } // il primo campione lo prende chi schiera per primo: così chi comincia si alterna a ogni fase
   }
   _pedine() { this.pedine = ['A', 'B'].flatMap((sq) => this.scelti[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false }))); }
-  // campioni ancora da prendere: al massimo 2 dello stesso ruolo in una squadra, e 1 solo Bastione
+  // campioni ancora da prendere: al massimo 2 dello stesso ruolo in una squadra, e 1 solo Bastione e 1 sola Lama
   liberi(sq = this.turno) { const { A, B } = this.scelti, ruoli = this.scelti[sq].map((id) => CAMPIONI[id].ruolo); return Object.keys(CAMPIONI).filter((id) => !A.includes(id) && !B.includes(id) && ruoli.filter((r) => r === CAMPIONI[id].ruolo).length < quantiRuolo(CAMPIONI[id].ruolo)); }
   chi(r, c) { return this.pedine.findIndex((p) => p.r === r && p.c === c && r >= 0); }
   daFare(sq) { return this.pedine.map((p, i) => i).filter((i) => this.pedine[i].sq === sq && (this.fase === 'schieramento' || this.fase === 'rientro' ? this.pedine[i].r < 0 : !this.pedine[i].fatto)); }
@@ -130,6 +130,7 @@ export class Partita {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
     if (arma.gittata === 1) { const n = this.pedine.filter((x) => x.sq === p.sq && x !== p && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1).length; if (n) piu.push(['Accerchiato', Math.min(2, n)]); }
+    if (arma.solista && !this.pedine.some((x) => x !== p && x !== q && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) piu.push(['Solista', 1]); // uno contro uno: nessun altro accanto al bersaglio, né amico né nemico
     // copertura: l'esagono subito prima del bersaglio, se il piano su cui poggia non è più in basso di lui (vale anche per la schiuma); vale solo la migliore. Un campione in mezzo conta come copertura leggera
     let copertura = null, riparo = 0, chi = -1;
     for (const k of v.lati) {
@@ -297,14 +298,25 @@ export class Partita {
   // Radicato dura fino alla fine della prossima attivazione: se lo diventa durante la sua, quella in corso non conta
   _radica(i, ev) { const p = this.pedine[i]; p.radicato = this.attiva === i ? 2 : 1; ev.push({ tipo: 'radicato', i }); }
   // finiscono gli effetti che durano fino alla prossima attivazione di i
-  _spegni(i) { const p = this.pedine[i]; p.muro = p.zampe = false; p.doppione = -1; this.aree = this.aree.filter((a) => a.i !== i); }
+  _spegni(i) { const p = this.pedine[i]; p.muro = p.zampe = p.contrappunto = false; p.doppione = -1; this.aree = this.aree.filter((a) => a.i !== i); }
   _cura(i, n, ev) { const p = this.pedine[i], x = Math.min(n, p.massimo - p.integrita); if (x > 0) { p.integrita += x; ev.push({ tipo: 'curato', i, n: x }); } return x; }
 
-  _attacca(i, j, t, ev, reazione = false) {
-    if (this.pedine[j].doppione >= 0) { // la Vedova di Seta si scambia con il doppione prima del tiro
-      const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); if (reazione) this._riprendi(ev); return;
+  // più bersagli con lo stesso attacco (Acuto): un tiro alla volta, ricalcolato perché il colpo di prima può aver cambiato la situazione
+  _serie(i, coda, ev) {
+    while (coda.lista.length && this.fase === 'attivazioni' && this.pedine[i].r >= 0) {
+      const j = coda.lista.shift(); if (this.pedine[j].r < 0) continue; const t = this.tiro(i, j, true, { armi: coda.armi }); if (!t.no) { this._attacca(i, j, t, ev, false, coda); return; }
     }
-    this._tira({ i, j, t, reazione }, ev);
+  }
+  // Contrappunto: chi è stato attaccato in mischia risponde subito, una volta, se è ancora in piedi e ci arriva. Alla risposta non si risponde
+  _risponde({ i, j, k, t, reazione, risposta }, ev) {
+    const q = this.pedine[j]; if (k !== undefined || risposta || this.fase !== 'attivazioni' || !q.contrappunto || t.arma.gittata > 1 || q.r < 0 || this.pedine[i].r < 0) return false;
+    const x = this.tiro(j, i, true); if (x.no) return false; q.contrappunto = false; ev.push({ tipo: 'risposta', i: j, j: i }); this._tira({ i: j, j: i, t: x, reazione, risposta: true }, ev); return true;
+  }
+  _attacca(i, j, t, ev, reazione = false, coda = null) {
+    if (this.pedine[j].doppione >= 0) { // la Vedova di Seta si scambia con il doppione prima del tiro
+      const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); if (coda) this._serie(i, coda, ev); if (reazione) this._riprendi(ev); return;
+    }
+    this._tira({ i, j, t, reazione, coda }, ev);
   }
   // Si tirano i dadi; se una squadra può spendere Hype per ritirarne e le serve a qualcosa, la partita si ferma: prima decide chi attacca, poi chi difende
   _tira(S, ev) {
@@ -321,7 +333,7 @@ export class Partita {
       if (!S.chiesto) { S.chiesto = true; ev.push({ tipo: 'tirato', i: S.i, j: S.j, k: S.k, arma: S.t.arma, A: [...S.A], D: [...S.D], piu: S.t.piu, meno: S.t.meno, ...confronta(S.A, S.D, S.t.arma.critico) }); }
       this.fase = 'ritiro'; this.turno = sq; return;
     }
-    this.sospeso = null; this.fase = 'attivazioni'; this.turno = this.pedine[this.attiva].sq; this._colpisce(S, ev); if (S.reazione) this._riprendi(ev);
+    this.sospeso = null; this.fase = 'attivazioni'; this.turno = this.pedine[this.attiva].sq; this._colpisce(S, ev); if (this._risponde(S, ev)) return; if (S.coda) this._serie(S.i, S.coda, ev); if (S.reazione) this._riprendi(ev);
   }
   // dopo una Reazione, fatta o no: il movimento finisce o riprende
   _riprendi(ev) {
@@ -398,7 +410,7 @@ export class Partita {
   }
 }
 
-// Due squadre a caso senza doppioni; le regole ammettono al massimo 2 campioni dello stesso ruolo e 1 solo Bastione
+// Due squadre a caso senza doppioni; le regole ammettono al massimo 2 campioni dello stesso ruolo, 1 solo Bastione e 1 sola Lama
 export function squadreACaso(caso = Math.random) {
   const l = Object.keys(CAMPIONI); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   const prendi = () => { const s = []; for (const id of [...l]) if (s.length < 4 && s.filter((x) => CAMPIONI[x].ruolo === CAMPIONI[id].ruolo).length < quantiRuolo(CAMPIONI[id].ruolo)) { s.push(id); l.splice(l.indexOf(id), 1); } return s; }; return { A: prendi(), B: prendi() };
