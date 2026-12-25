@@ -1,4 +1,4 @@
-// Le abilità dei 9 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
+// Le abilità dei 10 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 
@@ -117,6 +117,21 @@ export const ABILITA = {
       for (const [x, a] of [...P.aggiunte]) if (a.i === i && a.tipo === 'guscio') { P.togli(x); ev.push({ tipo: 'sciolta', k: x, cosa: 'guscio' }); }
       P.aggiungi(da, 'guscio', i); ev.push({ tipo: 'creata', i, k: da, cosa: 'guscio' });
     },
+  },
+  // va in Guardia, e il primo nemico che lo attacca in mischia riceve subito la risposta (_risponde in partita.js); dura fino alla sua prossima attivazione
+  contrappunto: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { Object.assign(p.pedine[i], { contrappunto: true, inGuardia: true }); ev.push({ tipo: 'contrappunto', i }); } },
+  // un taglio in linea retta: attacca tutti i nemici sulla linea, dal più vicino, con un tiro a testa. Conta come un attacco solo
+  acuto: {
+    attacco: true, vuoto: 'nessun nemico in linea retta entro 3 esagoni', armi: [{ nome: 'Acuto', dadi: 3, gittata: 3 }],
+    scelte(p, i) {
+      const m = new Map(), sq = p.pedine[i].sq;
+      for (const d of DIREZIONI) {
+        const linea = [], colpi = []; let [r, c] = [p.pedine[i].r, p.pedine[i].c];
+        for (let n = 0; n < this.armi[0].gittata; n++) { [r, c] = vicino(r, c, d); if (!dentro(r, c) || p.pianta.copertura(r, c) === 'maxischermo') break; linea.push(ch(r, c)); const j = p.chi(r, c); if (j < 0 || p.pedine[j].sq === sq) continue; const t = p.tiro(i, j, true, { armi: this.armi, piano: colpi.length > 0 }); if (!t.no) colpi.push({ j, t }); }
+        for (const x of colpi) m.set(p.cella(x.j), { ...x, colpi, linea }); // si indica un nemico qualsiasi della linea
+      } return m;
+    },
+    fai(p, i, k, v, ev) { p.attacchi++; p._serie(i, { armi: this.armi, lista: v.colpi.map((x) => x.j) }, ev); },
   },
   salto: { // sopra coperture e campioni, non attraverso i maxischermi
     vuoto: 'nessun esagono libero abbastanza vicino',

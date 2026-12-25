@@ -5,11 +5,12 @@ import { N, distanza, vicino, dentro, DIREZIONI } from './pianta.js';
 import { altra, ALTO, ATTACCHI, HYPE_MASSIMO, ROUND } from './partita.js';
 import { CAMPIONI } from './campioni.js';
 import { almeno, previsione } from './dadi.js';
+import { ABILITA } from './abilita.js';
 import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5, risuona: 1.5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
-// quante partite su 100 vince ogni campione: 2200 partite tra computer del 25 dicembre 2026, dopo il ritocco di Okoro, Nerine e Thessa (tools/regole/torneo.mjs). Da rifare se cambia l'equilibrio
-const FORZA = { 'lupo-rovente': 55, mastodonte: 53, 'lanterna-palude': 50, 'campana-di-schiuma': 48, riavvolgitore: 47, 'vedova-di-seta': 47, controcorrente: 47, 'serra-viva': 44, crisalide: 46 };
+// quante partite su 100 vince ogni campione quando le squadre si scelgono a turno: 1000 partite tra computer del 25 dicembre 2026, con 10 campioni e al massimo 1 Bastione e 1 Lama per squadra. Da rifare se cambia l'equilibrio
+const FORZA = { mastodonte: 54, riavvolgitore: 53, 'lanterna-palude': 52, 'lupo-rovente': 51, cicala: 49, 'campana-di-schiuma': 48, 'vedova-di-seta': 48, crisalide: 47, 'serra-viva': 47, controcorrente: 46 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni
@@ -131,6 +132,11 @@ function piano(p, i, az, att, mosso, da = -1) {
     if (!v.a || v.mosse > az || !p.acceso(k) || v.danno >= q.integrita) continue;
     const { vis, dopo } = conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, true, inizio)), val = dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
   }
+  // Acuto: spostarsi prima, dove la linea prende più nemici
+  if (q.tecno.id === 'acuto' && usaTecno && att && az > 1 && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo) for (const [k, v] of mete) {
+    if (!v.a || v.mosse >= az || v.danno >= q.integrita) continue; const { r, c } = q; Object.assign(q, rc(k)); const x = daAcuto(p, i); Object.assign(q, { r, c }); if (!x) continue;
+    const poi = az - v.mosse > 1 && att > 1 ? tiri(p, i, k, true, M)?.v[1] || 0 : 0, val = sta(p, i, k, M) + x + poi - spesa(q, q.tecno.costo - 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? VALE.reazione : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
+  }
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
@@ -138,6 +144,8 @@ function piano(p, i, az, att, mosso, da = -1) {
   if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
   return m;
 }
+// il valore dell'Acuto migliore da dove si trova
+const daAcuto = (p, i) => EFFETTI.acuto(p, i, ABILITA.acuto.scelte(p, i))?.v || 0;
 // che cosa farebbe i dopo aver assorbito il Nodus in k
 function conNodus(p, i, k, f) {
   const q = p.pedine[i], { r, c, energia, risuona } = q, vis = p.visNodus(i); Object.assign(q, rc(k), { energia: energia + vis, risuona: true }); p.spenti.add(k); const dopo = f(); p.spenti.delete(k); Object.assign(q, { r, c, energia, risuona }); return { vis, dopo };
@@ -171,6 +179,12 @@ const EFFETTI = {
     for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)), f = x.armi[0].effetto; if (d === 1) v += (x.fatto ? 0.3 : 0.6) + (z.some((y) => y.includes(p.cella(e))) ? 0 : 0.3); if (inZona && !x.fatto && (f === 'spinta' || f === 'trazione') && d <= x.armi[0].gittata + p.passo(e)) v += 0.4; }
     return { v, k };
   },
+  // vale una Guardia più la risposta, se qualcuno in mischia può ancora arrivargli addosso
+  contrappunto: (p, i) => {
+    const q = p.pedine[i], k = p.cella(i); let v = 0;
+    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)); if (!x.armi.some((w) => w.gittata === 1) || x.armi[0].lontano || d > p.passo(e) + 1) continue; v = Math.max(v, valore(previsione(q.armi[0].dadi + (q.armi[0].solista ? 1 : 0), x.guardia, q.armi[0].critico || 1).danni, x.integrita) * (x.fatto ? 0.15 : d === 1 ? 0.45 : 0.3) / VALE.effetto); } return { v: v + (q.inGuardia ? 0 : VALE.guardia / VALE.effetto), k };
+  },
+  acuto: (p, i, l) => { const x = meglioDi(l, (k, v) => v.colpi.reduce((s, c) => s + valore(c.t.prev.danni, p.pedine[c.j].integrita), 0)); return x && { ...x, attacchi: 1 }; },
   registrazione: (p, i, l, spara) => meglioDi(l, (k, { j }) => { const t = p.tiro(i, j, p.mosso && p.attiva === i); return !t.no && spara && t.meno.some(([m]) => /^(Copertura|Dietro)/.test(m)) ? 1.1 : 0; }),
   siepe: riparo, schiuma: riparo,
   gel: (p, i, l) => meglioDi(l, (k, v) => (v.j === undefined ? 0.2 : v.cura * 1.15 + (p.pedine[v.j].integrita <= 3 ? 1 : 0) + (p.pedine[v.j].radicato && !p.pedine[v.j].fatto ? 1 : 0))),
@@ -210,7 +224,8 @@ function attacchi(p, i, k, mosso) {
     if (t.scambio) { for (const n of [1, 2]) if (0.7 > m.v[n]) { m.v[n] = 0.7; m.j[n] = j; } return; }
     const extra = f === 'radicato' && !e.radicato ? t.prev.colpisce : f === 'spinta' && inZona ? t.prev.critico * 3 : f === 'trazione' && inZona ? t.prev.colpisce * 3 : 0;
     const alto = p.pianta.lv[q.r][q.c] - p.pianta.lv[e.r][e.c] >= ALTO ? VALE.hype : 0;
-    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, (n === 1 ? t : poi).prev.danni); const v = (valore(danni, e.integrita) + extra * VALE.effetto + alto * n) * sbaglio; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
+    let danno = 0; if (e.contrappunto && t.arma.gittata === 1) { const x = p.tiro(j, i, true); if (!x.no) danno = valore(x.prev.danni, q.integrita) * (1 - almeno(t.prev.danni, e.integrita)); } // la risposta del Contrappunto
+    let danni = [1]; for (const n of [1, 2]) { danni = somma(danni, (n === 1 ? t : poi).prev.danni); const v = (valore(danni, e.integrita) + extra * VALE.effetto + alto * n) * sbaglio - danno; if (v > m.v[n]) { m.v[n] = v; m.j[n] = j; } }
   });
   q.r = r; q.c = c; return m.j[1] >= 0 ? m : null;
 }
