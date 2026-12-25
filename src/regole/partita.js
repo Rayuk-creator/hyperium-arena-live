@@ -16,7 +16,7 @@ export const NODUS = { vis: 1, dadi: 1 };
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
 // radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni; risuona: ha un dado in più al prossimo attacco, preso da un Nodus
-const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, doppione: -1, reagito: false, ridotto: false, risuona: false };
+const LIBERO = { inGuardia: false, radicato: 0, registrato: false, muro: false, zampe: false, doppione: -1, reagito: false, ridotto: false, risuona: false };
 
 export class Partita {
   // squadre: { A: [4 id], B: [4 id] }, oppure null: si comincia scegliendo i campioni a turno; caso: funzione che dà numeri tra 0 e 1
@@ -63,6 +63,9 @@ export class Partita {
   cella(i) { return chiave(this.pedine[i].r, this.pedine[i].c); }
   passo(i) { const p = this.pedine[i]; return p.radicato ? Math.max(1, p.passo - 2) : p.passo; }
 
+  // Zampe a terra di un nemico accanto all'esagono k, a 1 livello di differenza al massimo: uscirne con Muovi o con la Carica costa 1 in più
+  trattenuto(k, sq) { const lv = this.pianta.lv, l = lv[Math.floor(k / N)][k % N]; return this.pedine.some((q) => q.zampe && q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && Math.abs(lv[q.r][q.c] - l) < 2) ? 1 : 0; }
+
   // Dove può arrivare la pedina i con `mosse` azioni Muovi. Per ogni esagono: mosse usate, passi, danno da caduta, percorso.
   // Un passo costa 1, più 1 per ogni livello salito e 1 se si entra nelle macerie; 2 o più livelli in su solo con la scala. Saltare giù da 2 o più livelli
   // fa 1 danno per ogni livello oltre il primo, scendere dalla scala no. Si passa attraverso gli alleati, non attraverso i nemici.
@@ -75,12 +78,12 @@ export class Partita {
       const e = coda.pop(), qui = trovati.get(e.k) || [];
       if (qui.some((x) => x.d <= e.d && x.x <= e.x && (x.m < e.m || (x.m === e.m && x.u <= e.u)))) continue;
       qui.push(e); trovati.set(e.k, qui);
-      const r = Math.floor(e.k / N), c = e.k % N;
+      const r = Math.floor(e.k / N), c = e.k % N, preso = this.trattenuto(e.k, p.sq);
       for (const dir of DIREZIONI) {
         const [rr, cc] = vicino(r, c, dir); if (!dentro(rr, cc) || P.bloccato(rr, cc)) continue;
         const kk = chiave(rr, cc), su = P.lv[rr][cc] - P.lv[r][c]; if (this.sbarrato(kk, p.sq)) continue;
         if (su >= 2 && P.scale.get(e.k) !== dir) continue;
-        const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, costo = 1 + Math.max(0, su) + (P.macerie(rr, cc) ? 1 : 0);
+        const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, solo = 1 + Math.max(0, su) + (P.macerie(rr, cc) ? 1 : 0), costo = solo > passo ? solo : Math.min(passo, solo + preso); // con un Muovi intero un esagono si fa sempre
         if (danno >= p.integrita || costo > passo) continue;
         if (e.u + costo <= passo) metti({ k: kk, m: e.m, u: e.u + costo, d: danno, x, da: e });
         else if (e.m < mosse && (e.k === inizio.k || this.libero(e.k))) metti({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });
@@ -294,7 +297,7 @@ export class Partita {
   // Radicato dura fino alla fine della prossima attivazione: se lo diventa durante la sua, quella in corso non conta
   _radica(i, ev) { const p = this.pedine[i]; p.radicato = this.attiva === i ? 2 : 1; ev.push({ tipo: 'radicato', i }); }
   // finiscono gli effetti che durano fino alla prossima attivazione di i
-  _spegni(i) { const p = this.pedine[i]; p.muro = false; p.doppione = -1; this.aree = this.aree.filter((a) => a.i !== i); }
+  _spegni(i) { const p = this.pedine[i]; p.muro = p.zampe = false; p.doppione = -1; this.aree = this.aree.filter((a) => a.i !== i); }
   _cura(i, n, ev) { const p = this.pedine[i], x = Math.min(n, p.massimo - p.integrita); if (x > 0) { p.integrita += x; ev.push({ tipo: 'curato', i, n: x }); } return x; }
 
   _attacca(i, j, t, ev, reazione = false) {
@@ -350,6 +353,7 @@ export class Partita {
   _rovina(k, n, ev, i) { const cosa = this.pianta.copertura(Math.floor(k / N), k % N), resta = this.pianta.colpisci(k, n), sq = this.pedine[i].sq; ev.push({ tipo: 'copertura', k, cosa, resta }); if (!resta && this._dietro(this.cella(i), k, sq)) this._hype(sq, 'copertura', 1, ev); }
   // Spinta (verso = 1) o trazione (-1) rispetto all'esagono a: mai in salita, si ferma se l'esagono è occupato o bloccato; giù da un bordo valgono le cadute
   _sposta(j, a, verso, passi, ev) {
+    if (this.pedine[j].zampe) { ev.push({ tipo: 'piantato', i: j }); return; } // Zampe a terra: non lo sposta nessuno
     const q = this.pedine[j], P = this.pianta, celle = [this.cella(j)], piano = (r, c) => [(c + (r & 1) / 2), r * Math.sqrt(3) / 2], [ax, ay] = piano(Math.floor(a / N), a % N); let danno = 0;
     for (let n = 0; n < passi; n++) {
       const lontano = ([r, c]) => { const [x, y] = piano(r, c); return Math.hypot(x - ax, y - ay) * verso; };
@@ -397,5 +401,6 @@ export class Partita {
 // Due squadre a caso senza doppioni; le regole ammettono al massimo 2 campioni dello stesso ruolo
 export function squadreACaso(caso = Math.random) {
   const l = Object.keys(CAMPIONI); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
-  return { A: l.slice(0, 4), B: l.slice(4) };
+  if (l.length === 8) return { A: l.slice(0, 4), B: l.slice(4) };
+  const prendi = () => { const s = []; for (const id of [...l]) if (s.length < 4 && s.filter((x) => CAMPIONI[x].ruolo === CAMPIONI[id].ruolo).length < 2) { s.push(id); l.splice(l.indexOf(id), 1); } return s; }; return { A: prendi(), B: prendi() };
 }

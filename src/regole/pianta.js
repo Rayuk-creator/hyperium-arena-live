@@ -9,9 +9,9 @@ const VICINI = [
 export const vicino = (r, c, d) => { const v = VICINI[r & 1][d]; return [r + v[0], c + v[1]]; };
 export const dentro = (r, c) => r >= 0 && r < N && c >= 0 && c < N;
 // coperture: quanti colpi reggono e quanti dadi di difesa danno. Il maxischermo è un muro: niente dadi e non si rompe
-// siepe e schiuma non fanno parte della pianta: le creano Nerine e Thessa durante la partita
-export const RESISTENZA = { vetrata: 1, cassa: 3, distributore: 3, muretto: 5, siepe: 2, schiuma: 3 };
-export const RIPARO = { vetrata: 1, cassa: 1, distributore: 1, muretto: 2, siepe: 1, schiuma: 1 };
+// siepe, schiuma e guscio non fanno parte della pianta: li creano Nerine, Thessa e Tibor durante la partita
+export const RESISTENZA = { vetrata: 1, cassa: 3, distributore: 3, muretto: 5, siepe: 2, schiuma: 3, guscio: 3 };
+export const RIPARO = { vetrata: 1, cassa: 1, distributore: 1, muretto: 2, siepe: 1, schiuma: 1, guscio: 1 };
 export const PETTO = 1.5; // altezza, in livelli, a cui passa il colpo: dal petto di chi attacca al petto del bersaglio
 export function cubo(k) { const r = Math.floor(k / N), x = (k % N) - (r - (r & 1)) / 2; return [x, r, -x - r]; }
 const DISTANZE = new Uint8Array(N ** 4); for (let a = 0; a < N * N; a++) for (let b = 0; b < N * N; b++) { const p = cubo(a), q = cubo(b); DISTANZE[a * N * N + b] = Math.max(...p.map((v, i) => Math.abs(v - q[i]))); }
@@ -23,7 +23,7 @@ export class Pianta {
     this.mappa = mappa; this.seme = mappa.seme || 7; this.stato = stato;
     this.lv = mappa.livelli.map((r) => Array.from(r, Number));
     this.oggetti = [...mappa.oggetti]; this.per = new Map(); this.scale = new Map(); this.colpi = new Map(); // colpi: punti di resistenza persi, per esagono
-    this.aggiunte = new Map(); this.memoria = new Map(); // aggiunte: esagono -> { tipo: 'siepe' | 'schiuma', i: chi l'ha creata, colpi }; memoria: viste già calcolate
+    this.aggiunte = new Map(); this.memoria = new Map(); // aggiunte: esagono -> { tipo: 'siepe' | 'schiuma' | 'guscio', i: chi l'ha creata, colpi }; memoria: viste già calcolate
     for (const o of mappa.oggetti) {
       const k = o.r * N + o.c; if (!this.per.has(k)) this.per.set(k, []);
       this.per.get(k).push(o); if (o.tipo === 'scala') this.scale.set(k, o.verso);

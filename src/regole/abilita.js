@@ -47,6 +47,7 @@ export const ABILITA = {
   muro: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].muro = true; ev.push({ tipo: 'muro', i }); } },
   // al massimo 1 livello di differenza a ogni passo e tra partenza e arrivo
   balzo: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (Math.abs(su) > 1 ? null : 1 + macerie(p, k)), arriva: (k) => Math.abs(livello(p, k) - l) < 2 }); }, fai: muovi('balzo') },
+  zampe: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].zampe = true; ev.push({ tipo: 'zampe', i }); } },
   registrazione: {
     vuoto: 'nessun nemico in vista entro 8 esagoni', scelte: (p, i) => { const a = p.cella(i), m = new Map(); p.pedine.forEach((q, j) => { if (q.sq !== p.pedine[i].sq && q.r >= 0 && !q.registrato && distanza(a, p.cella(j)) <= 8 && p.pianta.vista(a, p.cella(j)).libera) m.set(p.cella(j), { j }); }); return m; },
     fai(p, i, k, v, ev) { p.pedine[v.j].registrato = true; ev.push({ tipo: 'registrato', i: v.j }); },
@@ -74,7 +75,7 @@ export const ABILITA = {
         const celle = [k0], sfonda = []; let u = 0, danno = 0;
         while (true) {
           const k = celle.at(-1), [r, c] = vicino(...rc(k), d); if (!dentro(r, c)) break; const kk = ch(r, c), su = alto(kk) - alto(k), rompe = P.resta(r, c) > 0;
-          if ((rompe && ['muretto', 'maxischermo'].includes(P.copertura(r, c))) || p.sbarrato(kk, q.sq) || su > 1) break; u += 1 + Math.max(0, su) + macerie(p, kk); danno += p.caduta(k, kk, -su); if (u > max || danno >= q.integrita) break; celle.push(kk); if (rompe) sfonda.push(P.copertura(r, c));
+          if ((rompe && ['muretto', 'maxischermo'].includes(P.copertura(r, c))) || p.sbarrato(kk, q.sq) || su > 1) break; u += 1 + Math.max(0, su) + macerie(p, kk) + p.trattenuto(k, q.sq); danno += p.caduta(k, kk, -su); if (u > max || danno >= q.integrita) break; celle.push(kk); if (rompe) sfonda.push(P.copertura(r, c));
           if (p.chi(r, c) >= 0 || p.pedine.some((x, j) => x.doppione === kk && j !== i)) continue; const gradino = livello(p, kk) - P.base(r, c); P.lv[r][c] -= gradino; // il tiro si conta con il blocco di schiuma già rotto
           const { r: r0, c: c0 } = q; [q.r, q.c] = [r, c];
           p.pedine.forEach((x, j) => { if (x.sq === q.sq || x.r < 0) return; const t = p.tiro(i, j, true, { armi: this.armi(q) }); if (t.no) return; const w = m.get(p.cella(j)); if (!w || t.attacco > w.t.attacco || (t.attacco === w.t.attacco && celle.length < w.celle.length)) m.set(p.cella(j), { j, t, celle: [...celle], danno, sfonda: [...sfonda] }); });
@@ -105,6 +106,16 @@ export const ABILITA = {
       for (const j of dentroArea(p, v.area, (q) => q.sq !== sq && q.muro)) { p.pedine[j].muro = false; ev.push({ tipo: 'spento', i: j, cosa: 'muro' }); }
       p.pedine.forEach((q, j) => { if (q.sq !== sq && v.area.includes(q.doppione)) { ev.push({ tipo: 'spento', i: j, cosa: 'doppione', k: q.doppione }); q.doppione = -1; } });
       p.aree = p.aree.filter((a) => { const via = a.tipo !== 'ignifuga' && p.pedine[a.i].sq !== sq && v.area.includes(a.k); if (via) ev.push({ tipo: 'spento', i: a.i, cosa: a.tipo, k: a.k }); return !via; });
+    },
+  },
+  // si libera, si sposta senza salire e lascia il guscio dov'era: uno alla volta, non su Nodus e scale né dove c'è già un blocco di schiuma
+  muta: {
+    vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, 2, { cade: true, passa: (su, k) => (su > 0 ? null : 1 + macerie(p, k)) }),
+    fai(p, i, k, v, ev) {
+      const q = p.pedine[i], da = p.cella(i), P = p.pianta; if (q.radicato || q.registrato) { Object.assign(q, { radicato: 0, registrato: false }); ev.push({ tipo: 'liberato', i }); }
+      p._cammina(i, v.celle, { reazioni: false, cade: true, modo: 'muta' }, ev); if (oggetto(p, da) || P.aggiunte.has(da)) return;
+      for (const [x, a] of [...P.aggiunte]) if (a.i === i && a.tipo === 'guscio') { P.togli(x); ev.push({ tipo: 'sciolta', k: x, cosa: 'guscio' }); }
+      P.aggiungi(da, 'guscio', i); ev.push({ tipo: 'creata', i, k: da, cosa: 'guscio' });
     },
   },
   salto: { // sopra coperture e campioni, non attraverso i maxischermi

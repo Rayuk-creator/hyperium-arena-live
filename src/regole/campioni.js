@@ -20,3 +20,8 @@ export const CAMPIONI = {
   controcorrente: { nome: 'Ren Kasuda', ruolo: 'Corridore', passo: 6, guardia: 1, integrita: 8, vis: 3, armi: [{ nome: 'Lame a pinna', dadi: 4, gittata: 1, effetto: 'passo' }],
     base: { id: 'scivolata', nome: 'Scivolata' }, tecno: { id: 'salto', nome: 'Salto della cascata', costo: 2 } },
 };
+// Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
+export const NUOVI = {
+  crisalide: { nome: 'Tibor Hask', ruolo: 'Bastione', passo: 3, guardia: 2, integrita: 12, vis: 3, armi: [{ nome: 'Spadone', dadi: 3, gittata: 1, reazione: true }],
+    base: { id: 'zampe', nome: 'Zampe a terra' }, tecno: { id: 'muta', nome: 'Muta', costo: 2 } },
+};

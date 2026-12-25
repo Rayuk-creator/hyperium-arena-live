@@ -18,7 +18,7 @@ export function pulita(a) {
 // un numero che riassume lo stato: se le due pagine ne hanno uno diverso, le partite si sono separate
 export function impronta(p) {
   const s = JSON.stringify([p.fase, p.round, p.turno, p.attiva, p.azioni, p.attacchi, p.mosso, p.gratis, p.usate, p.squadre, p.scelti, p.premi, p.buio, p.vince, p.sospeso && [p.sospeso.A, p.sospeso.D, p.sospeso.chi], p.reazione && p.reazione.chi,
-    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.doppione, q.reagito, q.ridotto, q.ko]), p.aree.map((a) => [a.tipo, a.i, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length]);
+    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.zampe, q.doppione, q.reagito, q.ridotto, q.ko]), p.aree.map((a) => [a.tipo, a.i, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length]);
   let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0;
 }
 

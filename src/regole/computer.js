@@ -105,10 +105,11 @@ const soglia = (p, sq, x) => x * (p.squadre[sq].hype >= HYPE_MASSIMO - 1 ? 0.5 :
 function piano(p, i, az, att, mosso, da = -1) {
   const q = p.pedine[i], k0 = p.cella(i); if (da < 0 && p.attiva !== i && p.acceso(k0)) { const { dopo } = conNodus(p, i, k0, () => piano(p, i, az, att, mosso, k0)); return dopo; } // comincia già su un Nodus acceso
   const M = { posti: new Map(), tiri: new Map() }, qui = tiri(p, i, k0, mosso, M);
-  const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
+  const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi', 'muta'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
+  const premioGuscio = () => (q.radicato && !q.fatto ? 0.5 : 0) + (riparo(p, i, new Map([[k0, {}]]))?.v || 0) * VALE.effetto; // la Muta libera e lascia una copertura
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
-  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: x.costo ? spesa(q, x.costo - 0.5) : 0.1, a: usa(quale, k) }]);
+  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : 0), a: usa(quale, k) }]);
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
   const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   // la Guardia di un Bastione in una zona può cambiarne il controllo
@@ -164,6 +165,12 @@ function riparo(p, i, scelte) {
 const dentroA = (p, celle, j) => celle.includes(p.cella(j));
 const EFFETTI = {
   muro: (p, i, l) => { const v = amici(p, p.pedine[i].sq).filter((j) => j !== i && distanza(p.cella(i), p.cella(j)) === 1).reduce((s, j) => s + Math.min(1.2, mirano(p, j).length * 0.5), 0); return { v, k: p.cella(i) }; },
+  // trattiene chi deve ancora muoversi, di più se è fuori dalle zone; in una zona serve contro chi spinge o tira
+  zampe: (p, i) => {
+    const q = p.pedine[i], k = p.cella(i), z = Object.values(p.zone), inZona = z.some((x) => x.includes(k)); let v = 0;
+    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)), f = x.armi[0].effetto; if (d === 1) v += (x.fatto ? 0.3 : 0.6) + (z.some((y) => y.includes(p.cella(e))) ? 0 : 0.3); if (inZona && !x.fatto && (f === 'spinta' || f === 'trazione') && d <= x.armi[0].gittata + p.passo(e)) v += 0.4; }
+    return { v, k };
+  },
   registrazione: (p, i, l, spara) => meglioDi(l, (k, { j }) => { const t = p.tiro(i, j, p.mosso && p.attiva === i); return !t.no && spara && t.meno.some(([m]) => /^(Copertura|Dietro)/.test(m)) ? 1.1 : 0; }),
   siepe: riparo, schiuma: riparo,
   gel: (p, i, l) => meglioDi(l, (k, v) => (v.j === undefined ? 0.2 : v.cura * 1.15 + (p.pedine[v.j].integrita <= 3 ? 1 : 0) + (p.pedine[v.j].radicato && !p.pedine[v.j].fatto ? 1 : 0))),
