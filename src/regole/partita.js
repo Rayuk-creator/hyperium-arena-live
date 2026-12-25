@@ -3,7 +3,7 @@
 // I metodi con _ servono solo alle regole (questo file e abilita.js). Mancano ancora: portali, console, Nucleo.
 import { DIREZIONI, N, RIPARO, dentro, distanza, vicino } from './pianta.js';
 import { almeno, confronta, lancia, previsione, ritiroMigliore } from './dadi.js';
-import { CAMPIONI } from './campioni.js';
+import { CAMPIONI, quantiRuolo } from './campioni.js';
 import { ABILITA } from './abilita.js';
 import { BUIO, COLPI, SPONSOR } from './sponsor.js';
 
@@ -37,8 +37,8 @@ export class Partita {
     if (!squadre) { this.fase = 'scelta'; this.turno = this.primoSchiera; } // il primo campione lo prende chi schiera per primo: così chi comincia si alterna a ogni fase
   }
   _pedine() { this.pedine = ['A', 'B'].flatMap((sq) => this.scelti[sq].map((id) => ({ ...CAMPIONI[id], id, sq, r: -1, c: -1, massimo: CAMPIONI[id].integrita, energia: 1, fatto: false, ...LIBERO, ko: false }))); }
-  // campioni ancora da prendere: al massimo 2 dello stesso ruolo in una squadra
-  liberi(sq = this.turno) { const { A, B } = this.scelti, ruoli = this.scelti[sq].map((id) => CAMPIONI[id].ruolo); return Object.keys(CAMPIONI).filter((id) => !A.includes(id) && !B.includes(id) && ruoli.filter((r) => r === CAMPIONI[id].ruolo).length < 2); }
+  // campioni ancora da prendere: al massimo 2 dello stesso ruolo in una squadra, e 1 solo Bastione
+  liberi(sq = this.turno) { const { A, B } = this.scelti, ruoli = this.scelti[sq].map((id) => CAMPIONI[id].ruolo); return Object.keys(CAMPIONI).filter((id) => !A.includes(id) && !B.includes(id) && ruoli.filter((r) => r === CAMPIONI[id].ruolo).length < quantiRuolo(CAMPIONI[id].ruolo)); }
   chi(r, c) { return this.pedine.findIndex((p) => p.r === r && p.c === c && r >= 0); }
   daFare(sq) { return this.pedine.map((p, i) => i).filter((i) => this.pedine[i].sq === sq && (this.fase === 'schieramento' || this.fase === 'rientro' ? this.pedine[i].r < 0 : !this.pedine[i].fatto)); }
   libero(k) { return this.chi(Math.floor(k / N), k % N) < 0 && !this.pianta.bloccato(Math.floor(k / N), k % N) && !this.pedine.some((p) => p.doppione === k); }
@@ -398,9 +398,8 @@ export class Partita {
   }
 }
 
-// Due squadre a caso senza doppioni; le regole ammettono al massimo 2 campioni dello stesso ruolo
+// Due squadre a caso senza doppioni; le regole ammettono al massimo 2 campioni dello stesso ruolo e 1 solo Bastione
 export function squadreACaso(caso = Math.random) {
   const l = Object.keys(CAMPIONI); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
-  if (l.length === 8) return { A: l.slice(0, 4), B: l.slice(4) };
-  const prendi = () => { const s = []; for (const id of [...l]) if (s.length < 4 && s.filter((x) => CAMPIONI[x].ruolo === CAMPIONI[id].ruolo).length < 2) { s.push(id); l.splice(l.indexOf(id), 1); } return s; }; return { A: prendi(), B: prendi() };
+  const prendi = () => { const s = []; for (const id of [...l]) if (s.length < 4 && s.filter((x) => CAMPIONI[x].ruolo === CAMPIONI[id].ruolo).length < quantiRuolo(CAMPIONI[id].ruolo)) { s.push(id); l.splice(l.indexOf(id), 1); } return s; }; return { A: prendi(), B: prendi() };
 }

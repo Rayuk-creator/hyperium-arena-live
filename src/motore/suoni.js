@@ -87,6 +87,7 @@ export const SUONI = {
   'arma-lanterna-palude': [0.73, (k) => { k.rumore(900, { a: 1900, d: 0.36, v: 0.5, q: 1.1, att: 0.03 }); for (let i = 0; i < 6; i++) { const f = caso(260, 620); k.tono(f, { a: f * 1.9, d: 0.06, t: i * 0.05, v: 0.28 }); } }],
   'arma-campana-di-schiuma': [0.47, (k) => { k.rumore(3400, { a: 1700, d: 0.42, v: 0.6, q: 0.6, att: 0.02 }); k.tono(180, { a: 110, d: 0.16, v: 0.4 }); }],
   'arma-controcorrente': [0.61, (k) => { for (const t of [0, 0.07, 0.15]) k.rumore(4200, { a: 1400, d: 0.1, t, v: 0.55, q: 2 }); k.metallo(1050, { d: 0.3, t: 0.05, v: 0.2 }); }],
+  'arma-crisalide': [0.5, (k) => { k.rumore(900, { a: 2600, d: 0.2, v: 0.6, q: 1.3, att: 0.05 }); k.rumore(2400, { a: 700, d: 0.16, t: 0.14, v: 0.5, q: 1.2 }); k.metallo(415, { d: 0.5, t: 0.1, v: 0.26 }); k.tono(120, { a: 60, d: 0.2, t: 0.1, v: 0.5 }); }], // lama grande: fende l'aria e risuona
   'arma-calcio': [0.55, (k) => { k.rumore(700, { a: 300, d: 0.12, v: 0.7 }); k.tono(170, { a: 75, d: 0.14, tipo: 'triangle', v: 0.8 }); }],
   // ---------- esito ----------
   colpito: [0.39, (k) => { k.tono(190, { a: 55, d: 0.2, v: 0.9 }); k.rumore(1300, { a: 380, d: 0.14, v: 0.7, q: 0.8 }); }],
@@ -106,12 +107,17 @@ export const SUONI = {
   rompeFoglie: [0.83, (k) => { for (let i = 0; i < 11; i++) k.rumore(caso(1500, 5000), { d: 0.07, t: i * 0.04, v: 0.55, q: 1.4 }); k.tono(210, { a: 90, d: 0.2, v: 0.4 }); }],
   crepaSchiuma: [0.99, (k) => { k.rumore(700, { a: 300, d: 0.16, v: 0.7, q: 0.9, att: 0.02 }); }],
   rompeSchiuma: [0.92, (k) => { k.rumore(1200, { a: 260, d: 0.4, v: 0.8, q: 0.7, att: 0.02 }); for (let i = 0; i < 6; i++) { const f = caso(200, 460); k.tono(f, { a: f * 1.7, d: 0.05, t: 0.06 + i * 0.05, v: 0.3 }); } }],
+  crepaGuscio: [0.6, (k) => { for (const t of [0, 0.05, 0.12]) k.rumore(caso(900, 1800), { a: 500, d: 0.05, t, v: 0.8, q: 2.2 }); k.tono(240, { a: 150, d: 0.08, tipo: 'triangle', v: 0.5 }); }],
+  rompeGuscio: [0.6, (k) => { for (let i = 0; i < 9; i++) { k.rumore(caso(700, 2600), { a: 420, d: 0.07, t: i * caso(0.025, 0.05), v: 0.75, q: 1.8 }); k.tono(caso(180, 360), { a: 110, d: 0.06, t: i * 0.04, tipo: 'triangle', v: 0.35 }); } k.tono(110, { a: 60, d: 0.2, v: 0.6 }); }],
   // ---------- energia, stati, abilità ----------
   vis: [0.55, (k) => { k.tono(196, { a: 784, d: 0.42, tipo: 'sawtooth', v: 0.16, taglio: 1800, att: 0.08 }); k.scala([784, 988, 1175, 1568], 0.065, { d: 0.3, v: 0.2 }); }],
   abilita: [0.34, (k) => { k.scala([523, 784], 0.07, { d: 0.2, tipo: 'triangle', v: 0.4 }); k.rumore(1800, { a: 3600, d: 0.18, v: 0.2, q: 2, att: 0.04 }); }],
   nodus: [0.23, (k) => { k.metallo(660, { d: 0.9, v: 0.3, parti: [1, 1.5, 2.67, 4] }); k.tono(165, { a: 330, d: 0.7, v: 0.3, att: 0.15 }); }],
   guardia: [0.22, (k) => { k.metallo(330, { d: 0.3, v: 0.35 }); k.tono(150, { d: 0.12, v: 0.5 }); }],
   muro: [0.31, (k) => { k.tono(98, { a: 65, d: 0.5, v: 0.9 }); k.metallo(220, { d: 0.6, v: 0.35 }); k.rumore(420, { d: 0.16, v: 0.5 }); }],
+  zampe: [0.4, (k) => { for (let i = 0; i < 4; i++) { k.tono(130 - i * 8, { a: 55, d: 0.12, t: i * 0.075, v: 0.85 }); k.rumore(1500, { a: 500, d: 0.05, t: i * 0.075, v: 0.55, q: 1.8 }); } k.metallo(260, { d: 0.35, t: 0.28, v: 0.22 }); }],
+  muta: [0.6, (k) => { for (let i = 0; i < 7; i++) k.rumore(caso(1100, 2600), { d: 0.045, t: i * 0.035, v: 0.6, q: 2.4 }); k.rumore(600, { a: 2200, d: 0.38, t: 0.2, v: 0.45, q: 0.9, att: 0.08 }); k.tono(150, { a: 260, d: 0.28, t: 0.18, tipo: 'triangle', v: 0.3 }); }],
+  guscio: [0.5, (k) => { k.tono(170, { a: 80, d: 0.16, tipo: 'triangle', v: 0.8 }); k.rumore(800, { a: 300, d: 0.12, v: 0.55, q: 1 }); k.tono(255, { a: 190, d: 0.1, t: 0.09, tipo: 'triangle', v: 0.35 }); }],
   radicato: [0.6, (k) => { for (let i = 0; i < 6; i++) k.rumore(caso(500, 1500), { d: 0.06, t: i * 0.04, v: 0.55, q: 2.4 }); k.tono(180, { a: 105, d: 0.32, tipo: 'triangle', v: 0.45, trema: 0.05, fr: 14 }); }],
   registrato: [0.38, (k) => { k.rumore(1300, { d: 0.035, v: 0.9 }); k.tono(1000, { d: 0.16, t: 0.08, v: 0.35 }); k.rumore(1300, { d: 0.035, t: 0.27, v: 0.7 }); }],
   cura: [0.47, (k) => { k.scala([523, 659, 784, 1047], 0.075, { d: 0.4, v: 0.26 }); }],

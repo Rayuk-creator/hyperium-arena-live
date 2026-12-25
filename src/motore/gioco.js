@@ -15,7 +15,7 @@ import { tema } from './musica.js';
 import { T, D, lingua } from './lingua.js';
 
 const NOME = { A: T`blu`, B: T`rossa` }, FERMA = Symbol('partita chiusa'), MIRA = 0x3ee0d0, GIALLO = 0xffe27a;
-const COPERTURE = { cassa: T`la cassa`, muretto: T`il muretto`, distributore: T`il distributore`, vetrata: T`la vetrata`, siepe: T`la siepe di neon`, schiuma: T`il blocco di schiuma` };
+const COPERTURE = { cassa: T`la cassa`, muretto: T`il muretto`, distributore: T`il distributore`, vetrata: T`la vetrata`, siepe: T`la siepe di neon`, schiuma: T`il blocco di schiuma`, guscio: T`il guscio vuoto` };
 // cosa fa ogni abilità, in breve
 const TESTI = {
   muro: T`gli alleati accanto hanno 1 dado di difesa in più contro i colpi da lontano, fino alla sua prossima attivazione`, balzo: T`salta fino a 3 esagoni, anche 1 livello in su o in giù, senza Reazioni`,
@@ -23,6 +23,7 @@ const TESTI = {
   gel: T`ridà 2 Integrità e toglie Radicato, oppure ripara una copertura di 2`, schiuma: T`crea entro 3 esagoni un gradino che fa anche da copertura`, scivolata: T`fino a 4 esagoni, attraverso nemici e macerie, senza Reazioni`,
   carica: T`corre in linea retta fino a 3 esagoni, sfonda le coperture (non muretti e maxischermi) e colpisce con 1 dado in più`, fendente: T`colpisce con 2 dadi in più e ignora l'azione Guardia`, riavvolgi: T`torna dove ha iniziato l'attivazione, senza spendere azioni ma al posto di uno dei 2 attacchi`, doppione: T`mette un ologramma: il prossimo attacco contro di lei va a vuoto e si scambiano di posto`,
   fioritura: T`7 esagoni fioriti: i nemici dentro o che entrano sono Radicati`, lanterna: T`7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l'attivazione`, ignifuga: T`7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche`, salto: T`salta entro 2 esagoni, a qualsiasi livello`,
+  zampe: T`fino alla sua prossima attivazione nessuno lo spinge o lo tira, e ai nemici accanto allontanarsi costa 1 di movimento in più`, muta: T`si libera da Radicato e Registrazione, si sposta fino a 2 esagoni senza Reazioni e lascia un guscio vuoto che fa da copertura`,
 };
 const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };
@@ -31,8 +32,8 @@ export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png', noctelia: 'as
 const marchio = (id) => Object.assign(new Image(32, 32), { src: dato(MARCHI_PNG[id]), alt: '', draggable: false });
 const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x15403a], frizzalume: [0xb8f55e, 0xffffff], tutelior: [0xff9ecb, 0xffffff] };
 // suoni: di che cosa è fatta ogni copertura, cosa si sente quando un'abilità lascia qualcosa in arena, e gli eventi che ne hanno sempre lo stesso
-const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma' }, OPERA = { siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma' };
-const SUONO = { preso: 'preso', sponsor: 'preso', schierato: 'atterra', rientrato: 'rientro', radicato: 'radicato', guardia: 'guardia', nodus: 'nodus', azione: 'azione', hype: 'hype', round: 'sigla', fineRound: 'fineRound', colpo: 'sponsor', buio: 'buio', consegna: 'droni', bibita: 'bibita', premio: 'premio', muro: 'muro', registrato: 'registrato', doppione: 'ologramma', riparata: 'cura', curato: 'cura', liberato: 'libero', spento: 'spento', sciolta: 'spento', reazione: 'reazione', ko: 'ko' };
+const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma', guscio: 'Guscio' }, OPERA = { guscio: 'guscio', siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma' };
+const SUONO = { preso: 'preso', sponsor: 'preso', schierato: 'atterra', rientrato: 'rientro', radicato: 'radicato', guardia: 'guardia', nodus: 'nodus', azione: 'azione', hype: 'hype', round: 'sigla', fineRound: 'fineRound', colpo: 'sponsor', buio: 'buio', consegna: 'droni', bibita: 'bibita', premio: 'premio', muro: 'muro', registrato: 'registrato', doppione: 'ologramma', riparata: 'cura', curato: 'cura', liberato: 'libero', spento: 'spento', zampe: 'zampe', piantato: 'parato', sciolta: 'spento', reazione: 'reazione', ko: 'ko' };
 const danni = (n) => (n === 1 ? T`1 danno` : T`${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
@@ -145,7 +146,8 @@ export function avviaGioco(E) {
     if (e.tipo === 'schierato' || e.tipo === 'rientrato') { vita[e.i] = x.massimo; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.posa(k, x.r, x.c); if (e.tipo === 'rientrato') { E.avviso(T`${x.nome} torna in arena`); await sfarfalla(k, true); } await attesa(150); }
     else if (e.tipo === 'attivato') { carica = false; E.primoPiano(k); if (x.sq === computer) { guarda(k.pos.x, k.pos.z); await attesa(350); } }
     else if (e.tipo === 'mosso') {
-      const [r, c] = rc(e.celle.at(-1)); if (x.sq === computer) centraCella(r, c); if (e.modo === 'carica') { E.fx.anello(k.pos, 0xfff3b8, { a: 70, d: 0.35 }); E.fx.onda(petto(k, -40), [0xb9c2d0, 0xffffff], 14, 80); } if (e.modo && e.modo !== 'passo' && e.modo !== 'muovi') suona(e.modo);
+      const [r, c] = rc(e.celle.at(-1)); if (x.sq === computer) centraCella(r, c); if (e.modo === 'muta') { E.lampo(k, 0xc6d8b8, 0.8, 0.4); E.fx.scintille(petto(k, -8), SCHEGGE.guscio, 30, 95, 4); E.sincronizza(p); await attesa(160); } // la corazza si apre: il guscio resta lì mentre lui ne esce
+      if (e.modo === 'carica') { E.fx.anello(k.pos, 0xfff3b8, { a: 70, d: 0.35 }); E.fx.onda(petto(k, -40), [0xb9c2d0, 0xffffff], 14, 80); } if (e.modo && e.modo !== 'passo' && e.modo !== 'muovi') suona(e.modo);
       await new Promise((f) => { k.arrivo = f; E.percorri(k, e.celle, e.modo); if (!k.via.length) f(); }); Object.assign(k, { r, c });
       if (e.danno) { suona('caduta'); E.scossa(3); E.lampo(k); vita[e.i] -= e.danno; scritta(k, `−${e.danno}`, 'danno'); E.avviso(T`${x.nome} salta giù e perde ${e.danno} Integrità`); } if (e.modo === 'balzo' || e.modo === 'filo') E.fx.onda(petto(k, -40), IMPATTO[x.id], 16, 70); if (e.modo === 'carica') { E.scossa(3.5); E.fx.anello(k.pos, 0xfff3b8, { a: 95, d: 0.4 }); } coloraZone();
     } else if (e.tipo === 'salta') {
@@ -177,7 +179,7 @@ export function avviaGioco(E) {
   }
   // il campione annuncia l'abilità e fa il suo gesto
   async function abilita(e) {
-    if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
+    if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', zampe: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
     $('cosa').textContent = `${x.nome}: ${D(e.nome)}`; $('cosa').className = x.sq; if (x.sq === computer) { guarda((k.pos.x + a.x) / 2, (k.pos.z + a.z) / 2); E.avviso(T`${x.nome} usa ${D(e.nome)}: ${TESTI[e.id]}`); }
     if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, D(e.nome), e.quale === 'tecno' ? 'vis' : ''); suona(e.quale === 'tecno' ? 'vis' : 'abilita'); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); E.fx.anello(k.pos, 0xffd84a, { da: 74, a: 14, d: 0.4 }); E.lampo(k, 0xffe27a, 0.6, 0.5); await attesa(320); }
     if (gesto) await E.anima(k, gesto, { fps: e.id === 'filo' ? 16 : 11 }); else await attesa(220);
@@ -201,6 +203,9 @@ export function avviaGioco(E) {
     premio: async (e, k) => { guarda(k.pos.x, k.pos.z); scritta(k, T`Vale 2 punti`, 'ko'); E.fx.onda(petto(k, -36), LUCE_SPONSOR.tutelior, 30, 130); await attesa(1100); torna(); },
     muro: async (e, k) => { E.fx.onda(petto(k, -36), [0xfff3b8, 0xffffff], 30, 150); await attesa(350); },
     registrato: async (e, k) => { scritta(k, T`Registrato`); E.fx.scintille(petto(k), IMPATTO.riavvolgitore, 12, 50); await attesa(400); },
+    // le zampe della corazza si piantano nel pavimento
+    zampe: async (e, k) => { E.scossa(2); E.fx.anello(k.pos, 0xc6d8b8, { da: 60, a: 26, d: 0.35 }); E.fx.onda(petto(k, -42), [0x9aa3b5, 0x7f9c74, 0xc6d8b8], 24, 95); scritta(k, T`Piantato`, 'verde'); await attesa(380); },
+    piantato: async (e, k) => { E.fx.onda(petto(k, -42), SCHEGGE.guscio, 14, 60); scritta(k, T`Non si sposta`, 'verde'); await attesa(420); },
     creata: mostraOpere, sciolta: mostraOpere,
     // Vesna tende un filo fino al punto, e lì si accende l'ologramma
     doppione: async (e, k) => { const c = E.centro(e.k); await tira('vedova-di-seta', petto(k, 6), c.clone().setY(c.y + 40)); E.fx.fascio(c, 0x3ee0d0, { largo: 54, alto: 150, d: 0.9 }); for (const t of [0, 0.14, 0.28]) E.fx.anello(c, 0x3ee0d0, { a: 46, d: 0.5, t }); await mostraOpere(); },
@@ -248,6 +253,7 @@ export function avviaGioco(E) {
     await new Promise((fatto, no) => {
       const mio = giro, vai = setTimeout(() => { if (mio !== giro) no(FERMA); }, 6000), colpo = async () => {
         if (e.arma.nome === 'Fendente rovente') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xff8a2a, { specchia: lato, gira: lato ? 0.35 : -0.35 }); E.fx.pioggia(segno.clone().setY(segno.y - 20), [0xffa24a, 0xffd9a0, 0xffffff], 20, { su: 90, peso: 120, lato: 3 }); E.scossa(2.5); }
+        if (e.arma.nome === 'Spadone') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xdfeaf5, { lato: 116, d: 0.28, specchia: lato, gira: lato ? 0.5 : -0.5 }); } // la falciata dello spadone, uguale da ogni lato
         sparo(e, x); await tira(e.arma.nome === 'Calcio del fucile' ? '' : x.id, bocca(a, segno), segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === T`Parato` ? 'parato' : 'mancato'); tiro.esito(testo, e.danno); // sulle coperture suona la copertura
         const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, fermo ? SCHEGGE[E.pianta.copertura(...rc(e.riparo))] : colori, fermo ? 12 : 6, 55, 2.5); }
         clearTimeout(vai); fatto();
@@ -257,8 +263,8 @@ export function avviaGioco(E) {
     await attesa(450);
   }
   async function copertura(e) {
-    const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = e.cosa === 'siepe' || e.cosa === 'schiuma', mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
-    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${COPERTURE[e.cosa]}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `Danneggiata ${COPERTURE[e.cosa].replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco)/, 'Danneggiato $1')); }
+    const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = ['siepe', 'schiuma', 'guscio'].includes(e.cosa), mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
+    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${COPERTURE[e.cosa]}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `Danneggiata ${COPERTURE[e.cosa].replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco|guscio)/, 'Danneggiato $1')); }
     else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); E.scossa(2.5); mostra(); const n = COPERTURE[e.cosa]; E.avviso(T`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : T`: restano macerie`}`); }
     await attesa(e.sfondata ? 90 : 650);
   }
@@ -272,8 +278,8 @@ export function avviaGioco(E) {
     if (!p) return; for (const d of $('segni').children) if (d.dove) metti(d);
     const z = E.vista.zoom, visti = []; $('segni').style.setProperty('--barra', `${Math.round(Math.max(30, Math.min(40, z * 62)))}px`); // da lontano le barre si stringono, così due campioni vicini non se le coprono
     ped.forEach((k, i) => {
-      const d = etichette[i], x = q(i), via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * z).toFixed(1)}px)`; visti.push({ d, x: a, y: b + 15 * z, su: (k.info.altezza + 15) * z + 31 });
-      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.ridotto}|${x.risuona}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`, x.risuona && T`Risonanza`].filter(Boolean).join(' · '); d.mezzo = d.lastChild.offsetWidth / 2;
+      const d = etichette[i], x = q(i); k.piantato = x.zampe; const via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * z).toFixed(1)}px)`; visti.push({ d, x: a, y: b + 15 * z, su: (k.info.altezza + 15) * z + 31 });
+      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.zampe}|${x.ridotto}|${x.risuona}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.zampe && T`Piantato`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`, x.risuona && T`Risonanza`].filter(Boolean).join(' · '); d.mezzo = d.lastChild.offsetWidth / 2;
     });
     // lo stato («Radicato», «Guardia»…) sta sotto la barra; se lì coprirebbe la barra o lo stato di un altro campione, va sopra la testa
     for (const v of visti) { if (!v.d.mezzo) continue; const copre = visti.some((o) => o !== v && Math.abs(o.x - v.x) < v.d.mezzo + Math.max(20, o.d.mezzo || 0) && o.y < v.y + 29 && o.y + (o.d.mezzo ? 29 : 15) > v.y + 15); v.d.lastChild.style.translate = copre ? `0 ${-v.su.toFixed(1)}px` : ''; }
@@ -428,10 +434,10 @@ export function avviaGioco(E) {
       if (p.puoAzione()) bottone(T`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite).classList.add('hype');
       if (!finite && (!x.inGuardia || p.attiva < 0)) bottone(T`Guardia`, () => agisci(scelto, { tipo: 'guardia' })).dataset.fa = 'guardia'; bottone(T`Fine attivazione`, () => agisci(scelto, { tipo: 'fine' })).dataset.fa = 'fine'; }
   }
-  // gli 8 campioni: chi è già preso ha il colore della squadra; quello toccato mostra la sua scheda
+  // i campioni: chi è già preso ha il colore della squadra; quello toccato mostra la sua scheda
   function carteCampioni(mia) {
-    const l = p.liberi(), di = (id) => (p.scelti.A.includes(id) ? 'A' : p.scelti.B.includes(id) ? 'B' : ''), el = (tag, t, c) => Object.assign(document.createElement(tag), { textContent: t, className: c || '' });
-    const griglia = el('div', '', 'griglia'); griglia.append(...Object.entries(CAMPIONI).map(([id, x]) => { const b = el('button', '', di(id)), f = el('i', ''); f.style.backgroundImage = `url(${E.foto(id)})`; b.disabled = !mia || !l.includes(id); b.setAttribute('aria-pressed', guardato === id); b.append(f, el('strong', x.nome.split(' ')[0]), el('small', di(id) ? NOME[di(id)] : D(x.ruolo))); b.onclick = () => { guardato = id; disegna(); }; return b; }));
+    const l = p.liberi(), mio = computer ? altra(computer) : p.turno, pieno = (id) => !p.liberi(mio).includes(id), di = (id) => (p.scelti.A.includes(id) ? 'A' : p.scelti.B.includes(id) ? 'B' : ''), el = (tag, t, c) => Object.assign(document.createElement(tag), { textContent: t, className: c || '' });
+    const griglia = el('div', '', 'griglia'); griglia.append(...Object.entries(CAMPIONI).map(([id, x]) => { const b = el('button', '', di(id)), f = el('i', ''); f.style.backgroundImage = `url(${E.foto(id)})`; b.disabled = !mia || !l.includes(id); b.setAttribute('aria-pressed', guardato === id); b.append(f, el('strong', x.nome.split(' ')[0]), el('small', di(id) ? NOME[di(id)] : pieno(id) ? T`1 per squadra` : D(x.ruolo))); b.onclick = () => { guardato = id; disegna(); }; return b; }));
     const s = el('div', '', 'dati'), x = CAMPIONI[guardato], riga = (n, t) => { const r = el('p', ''); r.append(el('b', n), ` ${t}`); return r; }, frase = (t) => t[0].toUpperCase() + t.slice(1);
     if (x) s.append(el('h3', `${x.nome}, ${D(x.ruolo)}`), el('p', T`Passo ${x.passo} · Guardia ${x.guardia} · Integrità ${x.integrita} · Vis ${x.vis}`), ...x.armi.map((w) => riga(D(w.nome), T`${w.dadi} dadi, ${w.gittata > 1 ? T`gittata ${w.gittata}` : T`mischia`}`)), riga(D(x.base.nome), frase(TESTI[x.base.id])), riga(`${D(x.tecno.nome)} · ${x.tecno.costo} Vis`, frase(TESTI[x.tecno.id])));
     $('scelta').replaceChildren(griglia, ...(x ? [s] : []));

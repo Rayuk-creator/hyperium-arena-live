@@ -15,22 +15,385 @@
         "view": "low top-down",
         "created_at": "2026-12-25T15:22:45.380246+00:00"
       },
-      "folder": "Idle",
+      "folder": "massive_old_champion",
       "frames": {
         "rotations": {
-          "south": "Idle/rotations/south.png",
-          "south-east": "Idle/rotations/south-east.png",
-          "east": "Idle/rotations/east.png",
-          "north-east": "Idle/rotations/north-east.png",
-          "north": "Idle/rotations/north.png",
-          "north-west": "Idle/rotations/north-west.png",
-          "west": "Idle/rotations/west.png",
-          "south-west": "Idle/rotations/south-west.png"
+          "south": "massive_old_champion/rotations/south.png",
+          "south-east": "massive_old_champion/rotations/south-east.png",
+          "east": "massive_old_champion/rotations/east.png",
+          "north-east": "massive_old_champion/rotations/north-east.png",
+          "north": "massive_old_champion/rotations/north.png",
+          "north-west": "massive_old_champion/rotations/north-west.png",
+          "west": "massive_old_champion/rotations/west.png",
+          "south-west": "massive_old_champion/rotations/south-west.png"
         },
-        "animations": {}
+        "animations": {
+          "takes_a_hit_flinches_back_one_step_recovers_to_rea": {
+            "north-east": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-east/frame_004.png"
+            ],
+            "north": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north/frame_004.png"
+            ],
+            "west": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/west/frame_004.png"
+            ],
+            "east": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/east/frame_004.png"
+            ],
+            "north-west": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/north-west/frame_004.png"
+            ],
+            "south-east": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-east/frame_004.png"
+            ],
+            "south": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south/frame_004.png"
+            ],
+            "south-west": [
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_000.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_001.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_002.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_003.png",
+              "massive_old_champion/animations/takes_a_hit_flinches_back_one_step_recovers_to_rea/south-west/frame_004.png"
+            ]
+          },
+          "slow_heavy_breathing_idle_chest_and_shoulders_rise": {
+            "north-west": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-west/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-west/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-west/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-west/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-west/frame_004.png"
+            ],
+            "south-west": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-west/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-west/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-west/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-west/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-west/frame_004.png"
+            ],
+            "north-east": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-east/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-east/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-east/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-east/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north-east/frame_004.png"
+            ],
+            "south-east": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-east/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-east/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-east/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-east/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south-east/frame_004.png"
+            ],
+            "north": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/north/frame_004.png"
+            ],
+            "east": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/east/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/east/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/east/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/east/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/east/frame_004.png"
+            ],
+            "south": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/south/frame_004.png"
+            ],
+            "west": [
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/west/frame_000.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/west/frame_001.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/west/frame_002.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/west/frame_003.png",
+              "massive_old_champion/animations/slow_heavy_breathing_idle_chest_and_shoulders_rise/west/frame_004.png"
+            ]
+          },
+          "keeps_the_greatsword_low_in_his_right_hand_pounds": {
+            "south": [
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_000.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_001.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_002.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_003.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_004.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_005.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_006.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_007.png",
+              "massive_old_champion/animations/keeps_the_greatsword_low_in_his_right_hand_pounds/south/frame_008.png"
+            ]
+          },
+          "heavy_armored_run_steady_powerful_strides_greatswo": {
+            "west": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/west/frame_006.png"
+            ],
+            "east": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/east/frame_006.png"
+            ],
+            "south-west": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-west/frame_006.png"
+            ],
+            "north": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north/frame_006.png"
+            ],
+            "north-east": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-east/frame_006.png"
+            ],
+            "south": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south/frame_006.png"
+            ],
+            "south-east": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/south-east/frame_006.png"
+            ],
+            "north-west": [
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_000.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_001.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_002.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_003.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_004.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_005.png",
+              "massive_old_champion/animations/heavy_armored_run_steady_powerful_strides_greatswo/north-west/frame_006.png"
+            ]
+          },
+          "stomps_one_foot_then_sinks_into_a_low_wide_crouch": {
+            "north-west": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-west/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-west/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-west/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-west/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-west/frame_004.png"
+            ],
+            "north-east": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-east/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-east/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-east/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-east/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north-east/frame_004.png"
+            ],
+            "west": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/west/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/west/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/west/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/west/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/west/frame_004.png"
+            ],
+            "south-east": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-east/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-east/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-east/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-east/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-east/frame_004.png"
+            ],
+            "east": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/east/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/east/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/east/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/east/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/east/frame_004.png"
+            ],
+            "south": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south/frame_004.png"
+            ],
+            "south-west": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-west/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-west/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-west/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-west/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/south-west/frame_004.png"
+            ],
+            "north": [
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north/frame_000.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north/frame_001.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north/frame_002.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north/frame_003.png",
+              "massive_old_champion/animations/stomps_one_foot_then_sinks_into_a_low_wide_crouch/north/frame_004.png"
+            ]
+          },
+          "wide_horizontal_greatsword_slash_at_chest_height_s": {
+            "east": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/east/frame_008.png"
+            ],
+            "south-west": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-west/frame_008.png"
+            ],
+            "south-east": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south-east/frame_008.png"
+            ],
+            "north-east": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-east/frame_008.png"
+            ],
+            "north-west": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north-west/frame_008.png"
+            ],
+            "north": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/north/frame_008.png"
+            ],
+            "south": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/south/frame_008.png"
+            ],
+            "west": [
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_000.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_001.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_002.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_003.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_004.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_005.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_006.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_007.png",
+              "massive_old_champion/animations/wide_horizontal_greatsword_slash_at_chest_height_s/west/frame_008.png"
+            ]
+          },
+          "collapses_drops_to_both_knees_then_falls_forward_f": {
+            "south": [
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_000.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_001.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_002.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_003.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_004.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_005.png",
+              "massive_old_champion/animations/collapses_drops_to_both_knees_then_falls_forward_f/south/frame_006.png"
+            ]
+          }
+        }
       }
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-25T15:23:39.755957"
+  "export_date": "2026-12-25T15:59:16.015169"
 }

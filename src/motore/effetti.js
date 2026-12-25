@@ -7,9 +7,9 @@ const COLPI = {
   riavvolgitore: { tipo: 'raggio', colore: 0xfff1cf, spesso: 2, va: 0.05, resta: 0.12 }, 'vedova-di-seta': { tipo: 'raggio', colore: 0xf2f4ff, spesso: 1.2, va: 0.16, resta: 0.34 },
   'serra-viva': { tipo: 'seme', colore: 0x9fe6ff, va: 0.34 }, 'lanterna-palude': { tipo: 'getto', colore: 0x7dffc4, va: 0.26 }, 'campana-di-schiuma': { tipo: 'getto', colore: 0xd3f1ff, va: 0.24 },
 };
-export const IMPATTO = { mastodonte: [0xfff3b8, 0xffffff], 'lupo-rovente': [0xffa24a, 0xffd9a0], riavvolgitore: [0xfff1cf, 0xffffff], 'vedova-di-seta': [0xffffff, 0xcfd6ff], 'serra-viva': [0x9fe6ff, 0xffffff], 'lanterna-palude': [0x7dffc4, 0xd8ffee], 'campana-di-schiuma': [0xd3f1ff, 0xffffff], controcorrente: [0xffffff, 0xffc9c4] };
+export const IMPATTO = { mastodonte: [0xfff3b8, 0xffffff], 'lupo-rovente': [0xffa24a, 0xffd9a0], riavvolgitore: [0xfff1cf, 0xffffff], 'vedova-di-seta': [0xffffff, 0xcfd6ff], 'serra-viva': [0x9fe6ff, 0xffffff], 'lanterna-palude': [0x7dffc4, 0xd8ffee], 'campana-di-schiuma': [0xd3f1ff, 0xffffff], controcorrente: [0xffffff, 0xffc9c4], crisalide: [0xe8f1fa, 0xa9bccb] };
 export const VIS = [0xffe27a, 0xfff6cf];
-export const SCHEGGE = { vetrata: [0x3ee0d0, 0xbdfdf6, 0xffffff], cassa: [0xb9c2d0, 0x3a4152, 0x7d879a], distributore: [0xf0f4fa, 0x46506a, 0xb9c2d0], muretto: [0x6b7488, 0x434b5e, 0x9aa3b5], siepe: [0x2f7d5e, 0x1f5c4c, 0x9fe6ff], schiuma: [0xffffff, 0xd3e8f3, 0xa9c9dc] };
+export const SCHEGGE = { vetrata: [0x3ee0d0, 0xbdfdf6, 0xffffff], cassa: [0xb9c2d0, 0x3a4152, 0x7d879a], distributore: [0xf0f4fa, 0x46506a, 0xb9c2d0], muretto: [0x6b7488, 0x434b5e, 0x9aa3b5], siepe: [0x2f7d5e, 0x1f5c4c, 0x9fe6ff], schiuma: [0xffffff, 0xd3e8f3, 0xa9c9dc], guscio: [0x7f9c74, 0xc6d8b8, 0x3f5a4a] };
 
 // forma dei colpi che scavalcano un ostacolo: salgono subito, restano alti, scendono sul bersaglio. f da 0 a 1
 export const curva = (f) => 1 - (2 * f - 1) ** 4;

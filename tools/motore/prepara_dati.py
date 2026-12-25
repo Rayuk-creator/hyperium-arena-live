@@ -87,13 +87,15 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("mastodonte", "Okoro Varr", "Bastione"), ("lupo-rovente", "Varek Sund", "Lama"),
     ("riavvolgitore", "Reel-9", "Cecchino"), ("vedova-di-seta", "Vesna Thale", "Arcanista"),
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
-    ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore")]
+    ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
+    ("crisalide", "Tibor Hask", "Bastione")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
-ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
-SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick", 7, 7)}
+ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
+SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword", 7, 7)}
+FRAME = {("crisalide", "vittoria"): 9}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
-        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7)}
+        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5)}
 COLONNE_C, RIGHE_C = 33, 9
 SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
@@ -108,6 +110,12 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         ("serra-viva", "attacco", "north"): [0, 1, 2, 4, 5, 6, 7, 8], ("lanterna-palude", "attacco", "north"): [0, 1, 2, 3, 4, 8],
         ("mastodonte", "colpo", "south-west"): [0, 1, 2, 3], ("riavvolgitore", "colpo", "east"): [0, 1, 2, 3], ("vedova-di-seta", "colpo", "north"): [0, 1, 2, 3],
         ("mastodonte", "abilita", "north"): [0, 1, 2], ("campana-di-schiuma", "abilita", "north-east"): [0, 1, 4, 5, 6],
+        # Tibor: niente frame con il lampo; qualcuno si ripete, cosi' lo Spadone si carica prima e l'impatto (il sesto) cade sulla lama tesa
+        ("crisalide", "attacco", "south"): [0, 1, 1, 2, 2, 5, 6, 7, 8], ("crisalide", "attacco", "south-east"): [0, 8, 7, 6, 5, 4, 5, 6, 7, 8],
+        ("crisalide", "attacco", "east"): [0, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8], ("crisalide", "attacco", "north-east"): [0, 8, 1, 1, 7, 4, 5, 6, 7, 8],
+        ("crisalide", "attacco", "north"): [0, 1, 1, 6, 6, 5, 6, 7, 8], ("crisalide", "attacco", "north-west"): [0, 1, 1, 6, 6, 4, 5, 6, 1, 0],
+        ("crisalide", "attacco", "west"): [0, 1, 1, 2, 2, 3, 3, 6, 7, 8], ("crisalide", "attacco", "south-west"): [0, 1, 1, 2, 2, 4, 5, 6, 7, 8],
+        ("crisalide", "corsa", "north-east"): [2, 3, 4, 5, 6], ("crisalide", "abilita", "north"): [0, 1, 2],
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 
@@ -142,6 +150,7 @@ def campioni():
                 # corsa: il frame 0 e' la posa ferma, il ciclo parte dal frame 1
                 usa[k].append([x0 + i for i in SOLO.get((cart, k, d), range(1 if k == "corsa" else 0, n))])
         for k, (regola, n, x0) in SUD.items():
+            n = FRAME.get((cart, k), n)
             for i, im in enumerate(frame(base, trova(regola), "south", n)):
                 m = (L - im.width) // 2
                 foglio.paste(im, ((x0 + i) * L + m, 8 * L + m))

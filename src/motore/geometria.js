@@ -11,7 +11,7 @@ const CX = (N - 0.5) * LARGO / 2, CZ = (N - 1) * PASSO / 2;
 
 export const centro = (r, c) => [(c + (r & 1) * 0.5) * LARGO - CX, r * PASSO - CZ];
 // ingombro delle coperture in pixel: larghezza, altezza sopra il pavimento, profondità (il blocco di schiuma alza già il pavimento)
-export const INGOMBRO = { cassa: [36, 32, 36], muretto: [64, 40, 20], distributore: [40, 60, 24], vetrata: [60, 48, 9], siepe: [36, 50, 36], schiuma: [64, 0, 64] };
+export const INGOMBRO = { cassa: [36, 32, 36], muretto: [64, 40, 20], distributore: [40, 60, 24], vetrata: [60, 48, 9], siepe: [36, 50, 36], schiuma: [64, 0, 64], guscio: [40, 60, 30] };
 // vettore unitario della direzione, sul piano (x, z)
 export const VETTORE = Object.fromEntries(DIREZIONI.map((d, i) => [d, [Math.cos(i * Math.PI / 3), -Math.sin(i * Math.PI / 3)]]));
 
