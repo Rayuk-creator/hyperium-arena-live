@@ -86,24 +86,28 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 **Primo tentativo scartato dall'utente (25 dicembre 2026):** mezza maschera, capelli corti e ali rigide. PixelLab ha aperto le ali come quelle di una fatina e il personaggio sembrava un ragazzo in costume da supereroe. L'utente vuole la caratteristica elfica del riferimento. Nel prompt non si scrivono più «insect», «wings», «mask» e «fencer».
 
-**Secondo aspetto, da provare:** un elfo adulto e severo, orecchie a punta, lunga treccia bianco cenere su una spalla, cappotto argento perla. La cicala resta nelle falde del cappotto: lamelle rigide e venate, sovrapposte come ali chiuse.
+**Secondo tentativo (25 dicembre 2026):** elfo con treccia e cappotto argento. Meglio, ma la treccia è diventata una corda che gira intorno al braccio, di fronte i capelli sembravano corti, le orecchie quasi non si vedevano e l'insieme era un cavaliere medievale. Niente animazioni da qui.
 
-**Diverso dal riferimento:** treccia invece dei capelli sciolti, cappotto chiuso fino al collo invece del petto nudo, falde ai polpacci invece dello strascico, uno spallaccio solo, niente fascia e nappe, spada d'argento tenuta bassa e senza luce azzurra. Il cappotto è chiaro e i capelli sono in treccia anche per non ricordare spadaccini famosi di altri giochi.
+**Terzo aspetto, da approvare:** Claude ha ritoccato a mano la vista sud del secondo tentativo: [`assets/sprites/cicala/riferimento-sud.png`](../../../assets/sprites/cicala/riferimento-sud.png), 80 × 80, sfondo trasparente. Capelli lunghi sciolti sul petto, orecchie lunghe, viso pallido, giacca e stivali in grigio caldo come il corpo di una cicala, argento su spalle, bracciali e falde venate; via la corda, la cinghia e il marrone.
 
-**Diverso dagli altri campioni:** l'unico elfo e l'unico tutto argento perla. Niente azzurro (Nerine), menta (Ilka), rosso (Ren, Varek, Vesna), giallo (Vis) o viola (Nodus).
+**Come farne 8 direzioni in PixelLab:** Character creator → Create from Reference → v3, con l'immagine nella casella South. Se chiede una descrizione:
 
 ```
-tall mature male elf swordsman, elegant champion of a cyberpunk arena show, long pointed elf ears, pale skin, sharp stern noble face with cold narrow eyes, long ash-white hair pulled back into one thick long braid falling over his left shoulder, broad shoulders and slim waist, fitted pearl silver long coat with a high collar, closed to the neck, over dark charcoal trousers, the coat skirt is made of long overlapping hard silver plates with thin dark veins, hanging straight down behind him to the calves, one smooth dark pewter shoulder guard on his right shoulder, dark leather gloves and tall dark boots, one long straight silver sword in his right hand, wide at the curved dark guard and narrowing to a needle point, sword held low pointing down, calm proud stance
+tall mature male elf swordsman, long pointed elf ears, long straight silver-white hair falling loose over the chest and down the back, warm grey closed jacket and trousers, silver shoulder plates and bracers, long silver coat skirt with thin dark veins, one long straight silver sword in his right hand
 ```
+
+**Diverso dal riferimento:** giacca chiusa fino al collo invece del petto nudo, falde ai polpacci invece dello strascico, niente fascia larga, mantella e nappe, spada d'acciaio tenuta bassa e senza luce azzurra. Grigio caldo e non nero anche per non ricordare spadaccini famosi di altri giochi.
+
+**Diverso dagli altri campioni:** l'unico elfo, argento e grigio caldo. Niente azzurro (Nerine), menta (Ilka), rosso (Ren, Varek, Vesna), giallo (Vis) o viola (Nodus).
 
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
 
 - **Attesa** (4 frame, 8 direzioni):
-  `calm poised breathing idle, chest rises and settles, braid and coat plates sway very slightly, sword held low, keeps original colors`
+  `calm poised breathing idle, chest rises and settles, long hair and coat skirt sway very slightly, sword held low, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `light fast run, upright and graceful, sword held low at his side, braid and coat skirt trail behind, keeps original colors`
+  `light fast run, upright and graceful, sword held low at his side, long hair and coat skirt trail behind, keeps original colors`
 - **Attacco – Lama cantante** (8 frame, 8 direzioni):
   `quick lunge with a straight sword thrust at chest height, small white spark only at the sword tip, then steps back to calm stance, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
