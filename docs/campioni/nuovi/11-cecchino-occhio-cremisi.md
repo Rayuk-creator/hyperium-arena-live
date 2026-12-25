@@ -116,6 +116,8 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
+**Vista sud (26 dicembre 2026, DA APPROVARE dall'utente):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), 80 × 80, sfondo trasparente, 40 colori, nessun pixel semitrasparente. Disegnata da zero da Claude con `tools/arene/disegna_ysolde.py` (si cambia una parte alla volta e si rilancia). Scelte di Claude: spallina a ventaglio di 5 stecche con una lente piccola di vetro azzurro freddo in punta a ciascuna; occhi verdi; guanti, cintura e stivali in cuoio scuro; pomolo tondo in fondo allo scettro, così non sembra una lancia.
+
 **Ordine del lavoro:**
 
 1. Claude prepara la vista sud 80 × 80 con sfondo trasparente e l'utente la approva. Se disegnata a mano non convince, si genera con la descrizione qui sotto e Claude la ritocca, come per Leander.
