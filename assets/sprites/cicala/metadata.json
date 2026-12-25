@@ -1,0 +1,36 @@
+{
+  "group_id": "1ceb8bb8-5ec1-4f87-9513-f7cdf0a50fce",
+  "states": [
+    {
+      "character": {
+        "id": "024f766a-b2a0-4aa7-a8bc-bd5ba56c7b5d",
+        "name": "Idle",
+        "prompt": "tall mature male elf swordsman, long pointed elf ears, long straight silver-white hair falling loose over the chest and down the back, warm grey closed jacket and trousers, silver shoulder plates and bracers, long silver coat skirt with thin dark veins, one long straight silver sword in his right hand",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-25T18:42:40.066187+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-25T18:43:26.885853"
+}

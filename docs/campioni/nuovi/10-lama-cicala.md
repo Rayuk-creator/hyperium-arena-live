@@ -1,6 +1,6 @@
 # Leander Sisk, «la Cicala d'Argento»
 
-> **In preparazione** (25 dicembre 2026, ramo `decimo-campione`). Nome, frase, sponsor, abilità e limite di 1 Lama per squadra sono proposte di Claude, da confermare dall'utente. Le regole lo conoscono (`NUOVI` in `src/regole/campioni.js`), nel gioco non si vede finché mancano gli sprite.
+> **In preparazione** (25 dicembre 2026, ramo `decimo-campione`). Nome, frase, abilità, aspetto e limite di 1 Lama per squadra confermati dall'utente il 25 dicembre 2026. Le regole lo conoscono (`NUOVI` in `src/regole/campioni.js`), nel gioco non si vede finché mancano gli sprite.
 
 - **Ruolo:** Lama (la seconda, con Varek Sund)
 - **Concept di riferimento:** spadaccino elegante ispirato a una cicala d'argento, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Restano solo le idee generali: la cicala, l'argento, uno schermidore elegante con una lama particolare. Il disegno del gioco è originale.
@@ -69,7 +69,7 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 - **1000 partite, al massimo 1 Lama per squadra:** Leander vince il 49%, con 9,3 danni e 0,8 K.O. subiti a partita (Varek 51%, 13,7 e 1,3). Tutti tra il 46% (Ren) e il 54% (Okoro). Chi prende il primo campione vince il 54%.
 - **Niente power creep:** a partita danni 70,6, K.O. 6,4, punti 17,4; con 9 campioni, misurati allo stesso modo su 500 partite, 71,1, 6,4 e 17,5.
-- **Varek e Leander nella stessa squadra:** vincono 368 partite su 600, il 61% (incertezza ±4). È lo stesso caso di Okoro e Tibor (60%), quindi la proposta è la stessa: al massimo 1 Lama per squadra (`quantiRuolo` in `src/regole/campioni.js`).
+- **Varek e Leander nella stessa squadra:** vincono 368 partite su 600, il 61% (incertezza ±4). È lo stesso caso di Okoro e Tibor (60%), quindi la regola è la stessa, confermata dall'utente: al massimo 1 Lama per squadra (`quantiRuolo` in `src/regole/campioni.js`).
 - **Provati e scartati** (360–600 partite l'uno): Guardia 1 e Integrità 8 (39–42%, 1,6 K.O. subiti), Integrità 9 (46%), Integrità 10 (49%, ma più danni a partita: 72,7), Contrappunto senza Guardia (il computer lo usava 0,4 volte a partita).
 - **Quanto si usano:** Solista in metà dei colpi; Contrappunto 1 volta a partita, con risposta in circa 1 caso su 6, perché il computer evita di attaccarlo; Acuto 1,1 volte a partita, con almeno 2 bersagli in circa 1 caso su 4.
 - Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `SCELTA=si NUOVI=si node tools/regole/torneo.mjs 1 501`.
@@ -88,9 +88,9 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 **Secondo tentativo (25 dicembre 2026):** elfo con treccia e cappotto argento. Meglio, ma la treccia è diventata una corda che gira intorno al braccio, di fronte i capelli sembravano corti, le orecchie quasi non si vedevano e l'insieme era un cavaliere medievale. Niente animazioni da qui.
 
-**Terzo aspetto, da approvare:** Claude ha ritoccato a mano la vista sud del secondo tentativo: [`assets/sprites/cicala/riferimento-sud.png`](../../../assets/sprites/cicala/riferimento-sud.png), 80 × 80, sfondo trasparente. Capelli lunghi sciolti sul petto, orecchie lunghe, viso pallido, giacca e stivali in grigio caldo come il corpo di una cicala, argento su spalle, bracciali e falde venate; via la corda, la cinghia e il marrone.
+**Terzo aspetto, approvato dall'utente:** Claude ha ritoccato a mano la vista sud del secondo tentativo: [`assets/sprites/cicala/riferimento-sud.png`](../../../assets/sprites/cicala/riferimento-sud.png), 80 × 80, sfondo trasparente. Capelli lunghi sciolti sul petto, orecchie lunghe, viso pallido, giacca e stivali in grigio caldo come il corpo di una cicala, argento su spalle, bracciali e falde venate; via la corda, la cinghia e il marrone.
 
-**Come farne 8 direzioni in PixelLab:** Character creator → Create from Reference → v3, con l'immagine nella casella South. Se chiede una descrizione:
+**Come farne 8 direzioni in PixelLab:** Character creator → Create from Reference → v3, con l'immagine nella casella South. Fatto il 25 dicembre 2026, 8 direzioni giuste al primo colpo ([`STATO.md`](../../../assets/sprites/cicala/STATO.md)). Descrizione usata:
 
 ```
 tall mature male elf swordsman, long pointed elf ears, long straight silver-white hair falling loose over the chest and down the back, warm grey closed jacket and trousers, silver shoulder plates and bracers, long silver coat skirt with thin dark veins, one long straight silver sword in his right hand
@@ -102,14 +102,14 @@ tall mature male elf swordsman, long pointed elf ears, long straight silver-whit
 
 ### Animazioni
 
-PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
+PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Nell'attacco niente scintilla: con Tibor PixelLab ne aveva fatto lampi su tutto il corpo, l'effetto lo disegna il motore.
 
 - **Attesa** (4 frame, 8 direzioni):
   `calm poised breathing idle, chest rises and settles, long hair and coat skirt sway very slightly, sword held low, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
   `light fast run, upright and graceful, sword held low at his side, long hair and coat skirt trail behind, keeps original colors`
 - **Attacco – Lama cantante** (8 frame, 8 direzioni):
-  `quick lunge with a straight sword thrust at chest height, small white spark only at the sword tip, then steps back to calm stance, keeps original colors`
+  `quick lunge with a straight sword thrust at chest height, then steps back to calm stance, long hair and coat skirt follow the movement, no flash, no glow, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to calm stance, keeps original colors`
 - **K.O.** (6 frame, solo sud):

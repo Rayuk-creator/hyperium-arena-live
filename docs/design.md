@@ -160,7 +160,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 
 Primo campione aggiunto dopo il lancio: il **vecchio spadaccino in armatura da bruco**, secondo Bastione, [Tibor Hask, «la Crisalide»](campioni/09-bastione-crisalide.md).
 
-In preparazione (25 dicembre 2026, da confermare dall'utente): la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Argento»](campioni/nuovi/10-lama-cicala.md). Con lui la proposta è al massimo 1 Lama per squadra, come per i Bastioni: insieme a Varek vince il 61% delle partite tra computer.
+In preparazione (confermata dall'utente il 25 dicembre 2026, mancano le animazioni): la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Argento»](campioni/nuovi/10-lama-cicala.md). Con lui vale al massimo 1 Lama per squadra, come per i Bastioni: insieme a Varek vince il 61% delle partite tra computer.
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** (come Bastione) e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
