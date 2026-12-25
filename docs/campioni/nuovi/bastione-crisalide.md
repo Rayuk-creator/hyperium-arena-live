@@ -80,9 +80,9 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
 - **Colpo subito** (4 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to ready stance, mask stays on, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `collapses: drops to both knees, then falls forward flat onto the ground and lies face down with the shell on his back facing up, greatsword on the ground beside him, mask stays on, keeps original colors`
+  `drops the greatsword, falls to his knees, then collapses forward and lies still face down under his shell, mask stays on, keeps original colors`
 - **Vittoria** (6 frame, solo sud):
-  `plants the greatsword tip on the ground in front of him, rests both hands on the hilt and gives a slow proud nod, mask stays on, no flash, keeps original colors`
+  `keeps the greatsword low in his right hand, pounds his chest twice with his left fist, then stands tall and proud, mask stays on, no flash, keeps original colors`
 - **Zampe a terra** (4 frame, 8 direzioni, facoltativa):
   `stomps and braces in a wide low stance, knees bent, greatsword held low, rigid shell on his back keeps its shape, keeps original colors`
 
