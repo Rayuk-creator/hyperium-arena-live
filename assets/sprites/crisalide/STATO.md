@@ -22,5 +22,5 @@ Terzo tentativo del personaggio: il primo sembrava un cavaliere medievale, il se
 
 ## Guscio vuoto della Muta
 
-- `guscio/guscio.png`, 64 × 64: ricavato dalla schiena di Tibor (vista nord) con `tools/arene/ricava_guscio.py`, senza PixelLab. Schiarito, così non si scambia per Tibor di spalle, e con la spaccatura in alto. Largo 42 e alto 63 pixel. **Da approvare.**
-- `guscio/guscio-rovinato.png`: stesso strumento, si vede dal primo danno: la crepa arriva in fondo, manca un pezzo in alto a destra e ci sono due buchi. **Da approvare.**
+- `guscio/guscio.png`, 64 × 64: ricavato dalla schiena di Tibor (vista nord) con `tools/arene/ricava_guscio.py`, senza PixelLab. Schiarito, così non si scambia per Tibor di spalle, e con la spaccatura in alto. Largo 42 e alto 63 pixel.
+- `guscio/guscio-rovinato.png`: stesso strumento, si vede dal primo danno: la crepa arriva in fondo, manca un pezzo in alto a destra e ci sono due buchi.

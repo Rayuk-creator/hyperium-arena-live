@@ -131,7 +131,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
 | Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
 
-I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, e 1 solo Bastione (proposta del 25 dicembre 2026, da confermare: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
+I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, e 1 solo Bastione (25 dicembre 2026: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
 
 **Ritocco del 25 dicembre 2026.** Principio dell'utente: è giusto che tra i campioni ci siano differenze, ma niente power creep. Quindi un ritocco compensa: quello che si dà a chi è indietro si toglie a chi è troppo forte, e il totale di danni, K.O. e punti a partita non deve salire.
 

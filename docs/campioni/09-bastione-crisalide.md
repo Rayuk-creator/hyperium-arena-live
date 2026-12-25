@@ -1,6 +1,6 @@
 # Tibor Hask, «la Crisalide»
 
-> Nome, frase, abilità e spada sola confermati dall'utente il 25 dicembre 2026. Nel gioco dal ramo `campioni-nuovi`: regole in `src/regole/`, sprite in `assets/sprites/crisalide/`.
+> Nome, frase, abilità e spada sola confermati dall'utente il 25 dicembre 2026. Nel gioco dal 25 dicembre 2026: regole in `src/regole/`, sprite in `assets/sprites/crisalide/`.
 
 - **Ruolo:** Bastione (il secondo, con Okoro Varr)
 - **Concept di riferimento:** vecchio spadaccino in un'armatura da bruco, da un'immagine di un altro artista (non salvata nel repository). Restano solo le idee generali: un guerriero anziano, un'armatura viva a segmenti, una spada enorme. Il disegno del gioco è originale.
