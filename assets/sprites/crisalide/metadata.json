@@ -1,0 +1,36 @@
+{
+  "group_id": "0677caf9-16b0-4e71-845e-84456114b194",
+  "states": [
+    {
+      "character": {
+        "id": "c3a65478-8e6b-442d-b345-1c4c57993dd6",
+        "name": "massive old champion",
+        "prompt": "massive old champion of a cyberpunk arena show, face fully hidden by a smooth dark slate-blue insect mask helmet shaped like a caterpillar head, a curved row of small glowing yellow eyes on each side of the mask, two short copper mandibles at the chin, long thick grey braided beard coming out from under the mask down to his belt, wearing a living insect-larva carapace: a huge rounded rigid shell of thick horizontal ring segments rising behind his neck like a high collar and covering his back down to the knees, hard glossy dark bottle green chitin like a larva's back, not fabric, segmented green shoulder and arm plates, a few short blunt copper spines, closed heavy dark boots, one huge plain steel greatsword in his right hand",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-25T15:22:45.380246+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-25T15:23:39.755957"
+}
