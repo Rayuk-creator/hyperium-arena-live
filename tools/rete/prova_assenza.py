@@ -52,10 +52,10 @@ def apri(p, telefono, corto):
     b = p.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns"])
     c = b.new_context(viewport={"width": 861, "height": 407} if telefono else {"width": 900, "height": 600}, locale="it-IT", service_workers="block")
     c.add_init_script(PRIMA)
-    if corto:  # 6 secondi di pazienza invece di 5 minuti
+    if corto:  # 14 secondi di pazienza invece di 5 minuti: più degli 8 tra un tentativo e l'altro di chi si ricollega, altrimenti chi riprende rimette da parte prima che l'altro ritenti
         testo = open(R + "/src/motore/online.js", encoding="utf-8").read()
         assert "PAZIENZA = 5 * 60e3" in testo
-        c.route("**/src/motore/online.js", lambda r: r.fulfill(body=testo.replace("PAZIENZA = 5 * 60e3", "PAZIENZA = 6e3"), content_type="text/javascript"))
+        c.route("**/src/motore/online.js", lambda r: r.fulfill(body=testo.replace("PAZIENZA = 5 * 60e3", "PAZIENZA = 14e3"), content_type="text/javascript"))
     pg = c.new_page()
     pg.set_default_timeout(60000)
     pg.on("pageerror", lambda e: problemi.append(f"errore {e}"))
@@ -81,7 +81,7 @@ def aspetta(f, cosa, secondi):
 def prova(p, modo, ospita_telefono):
     nome = modo + (":itch" if ospita_telefono else "")
     male = lambda t: problemi.append(f"{nome}: {t}")
-    T, S = apri(p, True, modo == "scade"), apri(p, False, modo == "scade")
+    T, S = apri(p, True, False), apri(p, False, modo == "scade")  # attesa corta solo sul tablet
     chi, altro = (T, S) if ospita_telefono else (S, T)
     chi[2].evaluate("()=>{document.getElementById('gOnline').click();document.getElementById('rCrea').click()}")
     chi[2].wait_for_function("()=>!document.getElementById('rAttesa').hidden")
@@ -112,7 +112,7 @@ def prova(p, modo, ospita_telefono):
     else:
         print(f"{nome}: il tablet avvisa dopo {dopo:.1f} secondi. {v['avviso']}", flush=True)
     if modo == "scade":
-        fuori, _ = aspetta(S[2], lambda v: not v["avviso"], 15)
+        fuori, _ = aspetta(S[2], lambda v: not v["avviso"], 24)
         if fuori is None or not S[2].evaluate("()=>document.body.classList.contains('menu')&&!document.getElementById('rRiprendi').hidden"):
             male("la partita non è stata messa da parte")
         T[2].evaluate("()=>__nascondi(false)")
@@ -127,7 +127,7 @@ def prova(p, modo, ospita_telefono):
         for chi_, f in (("tablet", S[2]), ("telefono", T[2])):
             t, v = aspetta(f, lambda v: v["collegato"] and not v["avviso"], 20)
             if t is None:
-                male(f"dopo il ritorno il {chi_} non riprende: {v}")
+                male(f"dopo il ritorno il {chi_} non riprende: {v} {f.evaluate('()=>document.getElementById(\"rStato\").textContent')}")
             elif chi_ == "tablet":
                 print(f"    ripresa dopo {t:.1f} secondi", flush=True)
     for x in (T, S):
