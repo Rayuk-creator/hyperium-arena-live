@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata, da approvare)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -24,7 +24,7 @@ Lo script riporta ogni pixel ai colori del personaggio fermo e toglie i pixel st
 | Animazione | Frame | Direzioni | Stato |
 |---|---|---|---|
 | Attesa (`calm_watchful_…`) | 5 | 8 | OK, si usano 0, 1, 2, 1 (SOLO in `prepara_dati.py`). Dal frame 3 la treccia vola, a sud-ovest si accendono due occhi rossi, a ovest l'occhio sparisce, a sud-est esce una scia dal mirino. Ritocchi: occhio azzurro a ovest nei frame 1 e 2; stivali fermi a nord-est |
-| Corsa (`full_run_cycle_…`) | 7 | 8 | **Ritoccata** (sotto), da approvare; si usano i frame 1–6 (il 0 è la posa ferma) |
+| Corsa (`full_run_cycle_…`) | 7 | 8 | **Ritoccata** (sotto), approvata dall'utente; si usano i frame 1–6 (il 0 è la posa ferma) |
 | Attacco, Colpo subito, K.O., Vittoria | – | – | da fare, prompt nella scheda |
 
 ### Ritocchi della corsa (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia`)
