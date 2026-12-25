@@ -84,33 +84,35 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Diverso dal riferimento:** niente orecchie da elfo, capelli lunghi, petto nudo, strascico, nappe e spada azzurra luminosa. Al loro posto: mezza maschera da cicala, capelli corti, giacca da scherma chiusa, due ali corte e rigide sulla schiena, spada-diapason a due rebbi.
+**Primo tentativo scartato dall'utente (25 dicembre 2026):** mezza maschera, capelli corti e ali rigide. PixelLab ha aperto le ali come quelle di una fatina e il personaggio sembrava un ragazzo in costume da supereroe. L'utente vuole la caratteristica elfica del riferimento. Nel prompt non si scrivono più «insect», «wings», «mask» e «fencer».
 
-**Diverso dagli altri campioni:** l'unico tutto argento e grigio antracite. Niente azzurro (Nerine), menta (Ilka), rosso (Ren, Varek, Vesna), giallo (Vis) o viola (Nodus); niente casco intero (Ren) né maschera chiusa (Tibor): bocca e mento si vedono.
+**Secondo aspetto, da provare:** un elfo adulto e severo, orecchie a punta, lunga treccia bianco cenere su una spalla, cappotto argento perla. La cicala resta nelle falde del cappotto: lamelle rigide e venate, sovrapposte come ali chiuse.
+
+**Diverso dal riferimento:** treccia invece dei capelli sciolti, cappotto chiuso fino al collo invece del petto nudo, falde ai polpacci invece dello strascico, uno spallaccio solo, niente fascia e nappe, spada d'argento tenuta bassa e senza luce azzurra. Il cappotto è chiaro e i capelli sono in treccia anche per non ricordare spadaccini famosi di altri giochi.
+
+**Diverso dagli altri campioni:** l'unico elfo e l'unico tutto argento perla. Niente azzurro (Nerine), menta (Ilka), rosso (Ren, Varek, Vesna), giallo (Vis) o viola (Nodus).
 
 ```
-slim elegant male fencer, champion of a cyberpunk arena show inspired by a silver cicada, smooth polished silver half mask covering forehead and eyes, two big round glossy black insect eyes set wide apart on the sides of the mask, bare mouth and chin, short swept-back ash grey hair, fitted charcoal grey high-collared fencing jacket fully closed, ribbed silver plates around the waist, two long stiff smoky translucent insect wings with dark veins folded flat on his back like a short coat, wing tips at knee height, narrow charcoal trousers, tall silver boots, one long thin silver sword in his right hand with the blade split into two parallel prongs like a tuning fork, sword held low pointing down, upright poised stance
+tall mature male elf swordsman, elegant champion of a cyberpunk arena show, long pointed elf ears, pale skin, sharp stern noble face with cold narrow eyes, long ash-white hair pulled back into one thick long braid falling over his left shoulder, broad shoulders and slim waist, fitted pearl silver long coat with a high collar, closed to the neck, over dark charcoal trousers, the coat skirt is made of long overlapping hard silver plates with thin dark veins, hanging straight down behind him to the calves, one smooth dark pewter shoulder guard on his right shoulder, dark leather gloves and tall dark boots, one long straight silver sword in his right hand, wide at the curved dark guard and narrowing to a needle point, sword held low pointing down, calm proud stance, nothing on his back, no mask
 ```
-
-Se la spada esce normale, riscrivere la fine: «one long silver two-pronged tuning fork sword». Se le ali sembrano un mantello di stoffa: «rigid glassy cicada wings, not fabric».
 
 ### Animazioni
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
 
 - **Attesa** (4 frame, 8 direzioni):
-  `calm poised breathing idle, chest rises and settles, folded wings quiver very slightly, sword held low, keeps original colors`
+  `calm poised breathing idle, chest rises and settles, braid and coat plates sway very slightly, sword held low, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `light fast fencer run, upright and graceful, sword held low at his side, folded wings stay flat on his back, keeps original colors`
+  `light fast run, upright and graceful, sword held low at his side, braid and coat skirt trail behind, keeps original colors`
 - **Attacco – Lama cantante** (8 frame, 8 direzioni):
-  `quick fencing lunge with a straight thrust at chest height, small white spark only at the sword tip, then steps back to poised stance, folded wings stay flat, keeps original colors`
+  `quick lunge with a straight sword thrust at chest height, small white spark only at the sword tip, then steps back to calm stance, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
-  `takes a hit, flinches back one step, recovers to poised stance, mask stays on, keeps original colors`
+  `takes a hit, flinches back one step, recovers to calm stance, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `drops the sword, falls to both knees, then collapses forward and lies still face down under his folded wings, mask stays on, keeps original colors`
+  `drops the sword, falls to both knees, then collapses forward and lies still face down, keeps original colors`
 - **Vittoria** (6 frame, solo sud):
-  `slow elegant stage bow with left hand on his chest and sword held low to the side, then stands upright, mask stays on, no flash, keeps original colors`
+  `slow elegant stage bow with left hand on his chest and sword held low to the side, then stands upright, no flash, keeps original colors`
 - **Contrappunto** (4 frame, 8 direzioni, facoltativa):
-  `turns sideways into a fencing guard, raises the sword diagonally in front of his chest below the head, holds still, no glow, keeps original colors`
+  `turns sideways into a sword guard stance, raises the sword diagonally in front of his chest below the head, holds still, no glow, keeps original colors`
 
 L'Acuto usa l'Attacco: l'onda la disegna il motore.
