@@ -49,7 +49,7 @@ VEDE = "()=>{const e=document.getElementById('assente'),r=prova.gioco.rete;retur
 
 
 def apri(p, telefono, corto):
-    b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns"])
+    b = p.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns"])
     c = b.new_context(viewport={"width": 861, "height": 407} if telefono else {"width": 900, "height": 600}, locale="it-IT", service_workers="block")
     c.add_init_script(PRIMA)
     if corto:  # 6 secondi di pazienza invece di 5 minuti

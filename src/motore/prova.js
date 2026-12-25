@@ -367,7 +367,7 @@ function lato(k) {
   const az = vista.az, destra = k.dir[0] * Math.cos(az) - k.dir[1] * Math.sin(az), verso = k.dir[0] * Math.sin(az) + k.dir[1] * Math.cos(az);
   return (Math.round(Math.atan2(destra, verso) / (Math.PI / 4) + 1e-4) + 8) % 8;
 }
-function mostraFrame(k, i, j) { const chiave = j * 100 + i; if (chiave !== k.ultimo) { fotogramma(k.s, i, j, foglioInfo.colonne, foglioInfo.righe); k.ultimo = chiave; if (st.qualita === 'alta' || k.via.length) render.shadowMap.needsUpdate = true; } }
+function mostraFrame(k, i, j) { const chiave = j * 100 + i; if (chiave !== k.ultimo) { fotogramma(k.s, i, j, foglioInfo.colonne, foglioInfo.righe); k.ultimo = chiave; const muove = k.via.length > 0 || (st.qualita === 'alta' && !!k.azione); if (muove || k.muoveva) render.shadowMap.needsUpdate = true; k.muoveva = muove; } } // le ombre si rifanno (tutta l'arena, costa) solo per chi si muove, più una volta quando si ferma: non per il respiro di chi sta fermo
 // animazioni che si fanno una volta: attacco, colpo, ko (resta sull'ultimo frame), vittoria (si ripete)
 function azioneSprite(k, dt) {
   const a = k.azione, sud = a.nome === 'ko' || a.nome === 'vittoria', j = sud ? 8 : lato(k), lista = sud ? k.info[a.nome] : k.info[a.nome][j]; a.t += dt * a.fps / Math.max(0.35, motore.velocita);
@@ -440,7 +440,10 @@ function proietta(x, y, z) { const p = v3(x, y, z).project(cam); return [(p.x + 
 
 // ---------- ciclo ----------
 let prima = 0, fermo = false, contaDiretta = 0, lento = { n: 0, t: 0 }, festa = 0;
-function ciclo(ms) { if (fermo) return; requestAnimationFrame(ciclo); const dt = Math.min(0.1, (ms - prima) / 1000 || 0.016); velocita(ms - prima); prima = ms; if (!document.hidden) disegna(ms / 1000, dt); }
+function ciclo(ms) { if (fermo) return; requestAnimationFrame(ciclo); if (ms - prima < 9.5) return; /* schermi a 120 Hz: un fotogramma sì e uno no, 60 regolari invece di 120 a scatti, e il dispositivo scalda meno */ const dt = Math.min(0.1, (ms - prima) / 1000 || 0.016); velocita(ms - prima); if (ms - prima < 1000 && !document.hidden) tempi[nTempi++ % tempi.length] = ms - prima; prima = ms; if (!document.hidden) disegna(ms / 1000, dt); }
+// quanto va fluido il gioco negli ultimi 1200 fotogrammi (circa 20 secondi): si legge in «Regola», «Luci e telecamera», e finisce in «Copia i valori»
+const tempi = new Float32Array(1200); let nTempi = 0;
+function fluidita() { const l = tempi.slice(0, Math.min(nTempi, tempi.length)).sort(); if (!l.length) return ''; const somma = l.reduce((a, b) => a + b, 0); return T`Fluidità: ${Math.round(1000 * l.length / somma)} fotogrammi al secondo, i più lenti ${Math.round(l[Math.floor(l.length * 0.99)])} ms, qualità ${st.qualita === 'alta' ? T`Alta` : T`Bassa`}`; }
 function velocita(ms) { // se il dispositivo non ce la fa, passa da solo alla qualità bassa (una volta)
   if (st.scelta || st.qualita === 'bassa' || document.hidden || ms > 1000) return; lento.n++; lento.t += ms;
   if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; st.lento = true; applica(); misura(); avviso(T`Passato alla qualità bassa: più fluida su questo dispositivo. Si cambia da «Regola»`); } lento = { n: 0, t: 0 }; }
@@ -520,7 +523,7 @@ function interfaccia() {
   const mostra = () => VOCI.forEach(([k]) => { $('v-' + k).value = val[k]; $('o-' + k).textContent = virgola(val[k]); });
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
   $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso(T`Valori di partenza rimessi`); };
-  $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; '); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
+  $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; ') + '. ' + fluidita(); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
   // suoni e musica: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M spegne tutti e due e li riaccende come prima
   let prima = volume() === 'spenti' ? 'medi' : volume(); const manopole = document.querySelectorAll('.suoni select'), mostraVolume = () => manopole.forEach((s) => { s.value = volume(); }), suoni = (v) => { if (v !== 'spenti') prima = v; cambiaVolume(v); mostraVolume(); setTimeout(() => suona('dadiFermi', { fisso: true }), 60); };
   manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
@@ -556,6 +559,7 @@ function interfaccia() {
   });
   addEventListener('keyup', (e) => premuti.delete(e.key.toLowerCase())); addEventListener('blur', () => premuti.clear());
   if (document.fullscreenEnabled) $('intero').onclick = schermoIntero; else $('intero').hidden = true;
+  setInterval(() => { if ($('luciTelecamera').open && $('pannello').classList.contains('aperto')) $('fluido').textContent = fluidita(); }, 1000);
   setInterval(() => { $('zoom').textContent = virgola(vista.zoom.toFixed(1)) + '×'; }, 200);
 }
 // ---------- mouse e tastiera (PC) ----------

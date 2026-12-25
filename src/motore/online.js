@@ -19,14 +19,14 @@ export function salottoOnline(G) {
   document.addEventListener('visibilitychange', sveglio);
   function salva() { if (!inc || !filo) return; if (inc.partita?.fase === 'fine') return scrivi(null); if (inc.lato === 'B') { if (inc.inizio) scrivi({ lato: 'B', codice: filo.codice, segno: filo.segno }); } else if (inc.inizio) scrivi({ lato: 'A', codice: filo.codice, segno: filo.segno, altro: filo.altro, partita: inc.salvata() }); }
   // ---------- l'avversario non c'è: avviso fisso, e dopo 5 minuti di attesa la partita si mette da parte ----------
-  let manca = '', dal = 0, atteso = 0, giro = 0, sicuro = 0; const tempo = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  let manca = '', dal = 0, atteso = 0, giro = 0, sicuro = 0; const tempo = (ms, su = Math.ceil) => { const s = Math.max(0, su(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   function guarda() {
     const ora = Date.now(), p = inc?.partita, passo = Math.min(2000, ora - giro), casa = $('assente'); giro = ora; if (document.hidden) return; // mentre non ci sono io, l'attesa non conta
     const caso = !p || inc.uscito || inc.fermo || p.fase === 'fine' ? '' : !inc.collegato ? 'perso' : filo.fuori ? 'fuori' : '';
     if (caso !== manca) { if (!caso && !casa.hidden && inc?.collegato && p?.fase !== 'fine') G.avviso(T`L'avversario è tornato`); if (!manca || !caso) { dal = ora; atteso = 0; } manca = caso; }
     if (!manca || ora - dal < 1200) { casa.hidden = true; sicuro = 0; return; } // un'assenza brevissima non si segnala
     const fermo = manca === 'perso' || p.turno !== inc.lato, salvata = !!leggi(), scade = fermo && salvata && filo.visto; if (fermo) atteso += passo; if (scade && atteso > PAZIENZA) return daParte(T`L'avversario non è tornato: la partita è da parte. Si riprende con il pulsante qui sopra, entro 24 ore.`);
-    $('aTitolo').textContent = `${manca === 'fuori' ? T`L'avversario è fuori dal gioco` : navigator.onLine === false ? T`Sei senza internet` : filo.visto ? T`Avversario scollegato` : T`Aspetto l'avversario`} · ${tempo(ora - dal)}`;
+    $('aTitolo').textContent = `${manca === 'fuori' ? T`L'avversario è fuori dal gioco` : navigator.onLine === false ? T`Sei senza internet` : filo.visto ? T`Avversario scollegato` : T`Aspetto l'avversario`} · ${tempo(ora - dal, Math.floor)}`;
     $('aTesto').textContent = !fermo ? T`Tu puoi continuare: quando torna vede le tue mosse.` : `${T`La partita riprende da sola quando torna.`}${scade ? ` ${T`Tra ${tempo(PAZIENZA - atteso)} la partita si mette da parte.`}` : ''}`;
     $('aParte').hidden = !fermo || !salvata; $('aChiudi').hidden = !fermo; if (ora > sicuro) $('aChiudi').textContent = T`Chiudi la partita`; casa.hidden = false;
   }
