@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni composte, DA APPROVARE; animazioni da fare)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; animazioni da fare)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -17,5 +17,7 @@
 
 ## Come fare le animazioni
 
-1. Se Create from Reference → v3 ha una casella per ogni direzione: si caricano tutte e 8 quelle di `Idle/rotations/`.
-2. Altrimenti si animano i due personaggi che l'utente ha già in PixelLab, solo nelle direzioni buone: prova 2 per sud, sud-est, ovest e sud-ovest; prova 1 per nord-est, nord e nord-ovest. L'est si ricava sempre specchiando l'ovest. I ritocchi (occhi, lente, treccia) li fa Claude sui frame.
+1. Create from Reference → v3 ha una casella per ogni direzione (confermato dall'utente): si crea un personaggio nuovo riempiendole tutte e 8 con `Idle/rotations/`. Secondo la documentazione di PixelLab per le IA (MCP), con tutte le direzioni fornite il personaggio viene solo importato: niente di generato, 0,25 generazioni. Sul sito il costo va letto prima di confermare.
+2. Controllare che le 8 rotazioni del nuovo zip siano identiche a `Idle/rotations/`.
+3. Un'animazione alla volta, cominciando dall'attesa; prompt nella scheda.
+4. Riserva, se l'importazione ridisegna le direzioni: animare i due personaggi già creati (prova 2 per sud, sud-est, ovest e sud-ovest; prova 1 per nord-est, nord e nord-ovest; est dall'ovest specchiato).

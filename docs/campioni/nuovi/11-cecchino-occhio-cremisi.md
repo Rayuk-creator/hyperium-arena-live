@@ -130,7 +130,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 **Ordine del lavoro:**
 
 1. Vista sud: approvata.
-2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), da approvare. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
+2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
 3. Animazioni, una alla volta, cominciando dall'attesa.
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
