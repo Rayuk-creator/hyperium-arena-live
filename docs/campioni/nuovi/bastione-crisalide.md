@@ -52,10 +52,12 @@ Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Come tut
 - **Per lui:** un attacco da 4 dadi gli fa 1,22 danni medi (72%), contro 0,94 (60%) di Okoro; in Guardia anche lui scende a 0,94.
 - **Vis:** ne ha 2 già alla prima attivazione, quindi può usare la Muta alla prima, alla terza e alla quinta.
 
-## Da decidere e provare
+## Prove del 25 dicembre 2026 (partite tra computer Difficile, squadre a caso)
 
-- Niente power creep: danni, K.O. e punti a partita non devono salire (docs/design.md, «Ruoli»).
-- Da guardare: la zona tenuta insieme da Okoro e Tibor nella stessa squadra, e il guscio che chiude un passaggio stretto.
+- **900 partite con Tibor, 900 senza:** Tibor vince il 52%, fa 4 danni a partita (il più basso di tutti) e va K.O. 0,1 volte. Niente power creep: a partita danni da 73,2 a 67,3, K.O. da 6,6 a 5,9, punti da 17,6 a 17,0.
+- **Con Okoro (1000 partite):** la squadra che li ha tutti e due vince il 60% (324 casi, incertezza ±5); uno contro l'altro vince Okoro 57 a 41 (454 casi). Tenere insieme due Bastioni è troppo forte: proposta di Claude, da confermare, al massimo 1 Bastione per squadra.
+- Il computer usa Zampe a terra 0,4 volte e Muta 0,35 volte a partita.
+- Prove: `node tools/regole/prova_nuovi.mjs 40`; `NUOVI=si node tools/regole/torneo.mjs 1 226`.
 
 ## Sprite PixelLab (dal 14 gennaio 2027)
 
@@ -68,6 +70,12 @@ broad-shouldered old swordsman, cyberpunk arena champion, weathered tanned face,
 ```
 
 La spada resta sotto l'altezza della testa. Prompt mandati all'utente il 25 dicembre 2026: prima solo il personaggio, da controllare, poi le animazioni.
+
+**Primo tentativo (25 dicembre 2026):** direzioni giuste e colori puliti, ma sembra un cavaliere medievale, senza l'idea del bruco; artigli come dita di piedi nudi, barba corta. Claude consiglia di rifarlo; aspetta la risposta dell'utente, non salvato nel repository. Prompt nuovo proposto:
+
+```
+massive old bald champion of a cyberpunk arena show, weathered tanned face, long thick grey braided beard hanging down to his belt, wearing a living insect-larva carapace: a huge rounded shell of thick overlapping ring segments rising behind his neck like a high collar and hanging down his back to the knees like a heavy segmented cloak, smooth dark bottle green and slate grey chitin plates, soft round segmented sleeves, a row of small round glowing yellow spots along each side, a few short blunt copper spines on the shell, closed heavy dark boots, no medieval armor, no metal plates, one huge plain dark steel greatsword held low in his right hand, wide steady stance, HD-2D pixel art
+```
 
 ### Animazioni
 
