@@ -9,7 +9,7 @@ import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5, risuona: 1.5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
 // quante partite su 100 vince ogni campione: 2200 partite tra computer del 25 dicembre 2026, dopo il ritocco di Okoro, Nerine e Thessa (tools/regole/torneo.mjs). Da rifare se cambia l'equilibrio
-const FORZA = { 'lupo-rovente': 55, mastodonte: 53, 'lanterna-palude': 50, 'campana-di-schiuma': 48, riavvolgitore: 47, 'vedova-di-seta': 47, controcorrente: 47, 'serra-viva': 44, crisalide: 52 };
+const FORZA = { 'lupo-rovente': 55, mastodonte: 53, 'lanterna-palude': 50, 'campana-di-schiuma': 48, riavvolgitore: 47, 'vedova-di-seta': 47, controcorrente: 47, 'serra-viva': 44, crisalide: 46 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni

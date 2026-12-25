@@ -26,7 +26,8 @@ CONTA = r"""async (arene) => {
   const { INGOMBRO } = await import(new URL('src/motore/geometria.js', location.href)), { curva } = await import(new URL('src/motore/effetti.js', location.href));
   prova.ferma(); const E = prova.motore, serata = E.serata, n = { tiri: 0, alzati: 0, alMassimo: 0, coperture: 0, pavimento: 0, peggioC: 0, peggioP: 0, esempi: [] };
   for (let s = 0; s <= arene; s++) {
-    E.monta(s ? HyperiumArene.generaArena(s) : serata); const P = E.pianta, C = Array.from({ length: 256 }, (_, k) => E.centro(k)), ost = [];
+    E.monta(s ? HyperiumArene.generaArena(s) : serata); const P = E.pianta; for (let k = 0; k < 256; k++) if ((k * 7 + s) % 31 === 0 && !P.copertura(k >> 4, k & 15) && !P.scale.has(k)) P.aggiungi(k, 'guscio', 0); // qualche guscio vuoto di Tibor, sparso
+    const C = Array.from({ length: 256 }, (_, k) => E.centro(k)), ost = [];
     C.forEach((v, k) => { const r = k >> 4, c = k & 15, t = P.copertura(r, c), m = P.resta(r, c) > 0 && INGOMBRO[t]; if (m && m[1]) ost.push({ t, x: v.x, z: v.z, y0: v.y, y1: v.y + m[1], w: m[0] / 2, p: m[2] / 2, a: t === 'muretto' || t === 'vetrata' ? P.angolo({ r, c, tipo: t }) : 0 }); });
     for (let a = 0; a < 256; a++) for (let b = 0; b < 256; b++) {
       if (a === b || P.bloccato(a >> 4, a & 15) || P.bloccato(b >> 4, b & 15)) continue;

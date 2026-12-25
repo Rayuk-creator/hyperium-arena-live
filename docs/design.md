@@ -131,7 +131,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
 | Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
 
-I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo.
+I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, e 1 solo Bastione (proposta del 25 dicembre 2026, da confermare: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
 
 **Ritocco del 25 dicembre 2026.** Principio dell'utente: è giusto che tra i campioni ci siano differenze, ma niente power creep. Quindi un ritocco compensa: quello che si dà a chi è indietro si toglie a chi è troppo forte, e il totale di danni, K.O. e punti a partita non deve salire.
 
@@ -140,6 +140,8 @@ I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi
 - Vittorie in 2200 partite tra computer: Varek 55%, Okoro 53%, Ilka 50%, Thessa 48%, Reel-9 47%, Vesna 47%, Ren 47%, Nerine 44% (prima da 41 a 58%).
 - Controllo del power creep, 240 partite prima e dopo: danni 72,4 e 71,5, K.O. 6,8 e 6,4, punti 17,4 e 17,3 a partita.
 - Provati e scartati: meno Integrità a Okoro (non cambia niente, va K.O. una volta ogni 100 partite), Guardia 2 a Okoro (resta al 57%), Integrità 7 a Varek (scende al 50%: superfluo).
+
+**Con Tibor Hask (25 dicembre 2026).** 900 partite tra computer, al massimo 1 Bastione per squadra: Varek 56%, Okoro 54%, Ilka 52%, Vesna 49%, Reel-9 47%, Thessa 46%, Ren 46%, Tibor 46%, Nerine 45%. A partita danni 68,7, K.O. 6,0, punti 17,0: meno di prima, niente power creep. Chi prende il primo campione vince il 52%.
 
 ### Campioni del lancio
 
@@ -156,14 +158,16 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | [Thessa Mord, «la Campana di Schiuma»](campioni/07-tecnico-campana-di-schiuma.md) |
 | Tuta koi | Corridore | Tuta fluida bianca e rossa, casco a testa di carpa, scivola tra gli avversari, salta sui tetti, porta il Nucleo nei portali | [Ren Kasuda, «il Controcorrente»](campioni/08-corridore-controcorrente.md) |
 
-Campioni per gli aggiornamenti: il **vecchio spadaccino in armatura da bruco** (secondo Bastione, [Tibor Hask, «la Crisalide»](campioni/nuovi/bastione-crisalide.md), scheda proposta il 25 dicembre 2026), il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
+Primo campione aggiunto dopo il lancio: il **vecchio spadaccino in armatura da bruco**, secondo Bastione, [Tibor Hask, «la Crisalide»](campioni/09-bastione-crisalide.md).
+
+Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** (come Bastione) e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
 ## Scelta della squadra
 
-Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo.
+Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione.
 
 - **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
-- **Ultimo campione:** con 8 campioni l'ultimo rimasto va da solo a chi manca.
+- **Ultimo campione:** con 9 campioni si scelgono tutti e 8 e uno resta fuori (con 8 l'ultimo andava da solo a chi mancava).
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
 - **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.

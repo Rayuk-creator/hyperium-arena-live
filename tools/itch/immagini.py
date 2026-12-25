@@ -46,7 +46,7 @@ REGIA=r"""()=>{
  window.fa=async(a)=>{G_().fai(a);await F.passi(.1);await pronta()};
  window.scelta=async(ids)=>{ document.querySelector('#gSquadre').value='turno'; Math.random=()=>0.3; G_().nuova(false); await F.passi(1); for(const id of ids) await fa({tipo:'prendi',id}); };
  window.allestisci=async({ordine,sponsor,posti,stato})=>{
-   await scelta(ordine); for(const id of sponsor) await fa({tipo:'sponsor',id});
+   await scelta(ordine); for(const id of Object.keys(posti)) if(P_().fase==='scelta'&&P_().liberi().includes(id)) await fa({tipo:'prendi',id}); for(const id of sponsor) await fa({tipo:'sponsor',id});
    const p=P_(); while(p.fase==='schieramento'){ const i=p.daFare(p.turno)[0],k=p.posti[p.turno].find(x=>p.libero(x)); await fa({tipo:'schiera',i,r:k>>4,c:k&15}); }
    await F.finche(()=>!G_().occupato); Math.random=caso0;
    E_.pedine.slice().sort((a,b)=>a.i-b.i).forEach(k=>{ const x=p.pedine[k.i],s=posti[k.info.id]; if(!s) throw Error('manca '+k.info.id); const [r,c,int,vis]=s; if(p.pianta.bloccato(r,c)) throw Error('occupato '+k.info.id+' '+r+','+c); Object.assign(x,{r,c}); if(int!==undefined)x.integrita=int; if(vis!==undefined)x.energia=vis; E_.posa(k,r,c); });

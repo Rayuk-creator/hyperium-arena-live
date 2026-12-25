@@ -1,6 +1,6 @@
 # Tibor Hask, «la Crisalide»
 
-> Nome, frase, abilità e spada sola confermati dall'utente il 25 dicembre 2026. Le regole sono pronte nel ramo `campioni-nuovi` (`NUOVI` in `src/regole/campioni.js`); nel gioco si vedrà quando avrà gli sprite.
+> Nome, frase, abilità e spada sola confermati dall'utente il 25 dicembre 2026. Nel gioco dal ramo `campioni-nuovi`: regole in `src/regole/`, sprite in `assets/sprites/crisalide/`.
 
 - **Ruolo:** Bastione (il secondo, con Okoro Varr)
 - **Concept di riferimento:** vecchio spadaccino in un'armatura da bruco, da un'immagine di un altro artista (non salvata nel repository). Restano solo le idee generali: un guerriero anziano, un'armatura viva a segmenti, una spada enorme. Il disegno del gioco è originale.
@@ -55,17 +55,24 @@ Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Come tut
 ## Prove del 25 dicembre 2026 (partite tra computer Difficile, squadre a caso)
 
 - **900 partite con Tibor, 900 senza:** Tibor vince il 52%, fa 4 danni a partita (il più basso di tutti) e va K.O. 0,1 volte. Niente power creep: a partita danni da 73,2 a 67,3, K.O. da 6,6 a 5,9, punti da 17,6 a 17,0.
-- **Con Okoro (1000 partite):** la squadra che li ha tutti e due vince il 60% (324 casi, incertezza ±5); uno contro l'altro vince Okoro 57 a 41 (454 casi). Tenere insieme due Bastioni è troppo forte: proposta di Claude, da confermare, al massimo 1 Bastione per squadra.
+- **Con al massimo 1 Bastione per squadra (900 partite):** Tibor vince il 46%, con 4 danni a partita e 0,1 K.O. subiti; tutti tra il 45% e il 56%.
+- **Con Okoro nella stessa squadra (1000 partite, prima del limite):** la squadra che li ha tutti e due vince il 60% (324 casi, incertezza ±5); uno contro l'altro vince Okoro 57 a 41 (454 casi). Tenere insieme due Bastioni è troppo forte: proposta di Claude, da confermare, al massimo 1 Bastione per squadra.
 - Il computer usa Zampe a terra 0,4 volte e Muta 0,35 volte a partita.
-- Prove: `node tools/regole/prova_nuovi.mjs 40`; `NUOVI=si node tools/regole/torneo.mjs 1 226`.
+- Prove: `node tools/regole/prova_nuovi.mjs 40`; `node tools/regole/torneo.mjs 1 451`.
 
-## Sprite PixelLab (dal 14 gennaio 2027)
+## Nel gioco
+
+- **Spadone:** la falciata color acciaio la disegna il motore, uguale da ogni lato; gli sprite fanno solo il gesto.
+- **Zampe a terra:** le zampe si piantano (onda, scossa, suono) e Tibor resta accovacciato, con «Piantato» sotto la barra, finché dura. Se qualcuno prova a spostarlo compare «Non si sposta».
+- **Muta:** la corazza si apre e il guscio resta mentre lui ne esce di corsa. Il guscio ha la versione rovinata (dal primo danno), schegge e suoni suoi.
+
+## Sprite PixelLab
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
 Diverso dal riferimento: una spada sola d'acciaio (non due verdi e luminose), maschera da bruco scura con due file di occhietti gialli e barba grigia (niente cupola luminosa, codino, occhiali e volto scoperto), guscio ad anelli sulla schiena con spuntoni di rame corti, nessun bruco dietro. Diverso dagli altri campioni: niente avorio e zanne (Okoro), niente zampe sui fianchi (Vesna), niente casco a bolla (Thessa), niente verde menta (Ilka), niente viola (Nodus).
 
-Personaggio approvato dall'utente il 25 dicembre 2026, al terzo tentativo: [`assets/sprites/crisalide/`](../../../assets/sprites/crisalide/), stato in [`STATO.md`](../../../assets/sprites/crisalide/STATO.md). Il prompt usato è in `metadata.json`.
+Personaggio approvato dall'utente il 25 dicembre 2026, al terzo tentativo: [`assets/sprites/crisalide/`](../../assets/sprites/crisalide/), stato in [`STATO.md`](../../assets/sprites/crisalide/STATO.md). Il prompt usato è in `metadata.json`.
 
 ### Animazioni
 
