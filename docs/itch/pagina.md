@@ -26,7 +26,7 @@ Sono scene del gioco vero, 1920 × 1080; posizioni, punteggi e dadi sono prepara
 - **Embed:** Embed in page, 1100 × 640; Mobile friendly acceso, orientamento libero; Fullscreen button, Automatically start on page load, Enable scrollbars e SharedArrayBuffer spenti (il perché è in `docs/design.md`, «itch.io»).
 - **Genre:** Strategy
 - **Tags:** turn-based, tactical, pixel-art, dice, cyberpunk, hex-based, arena, sci-fi (se itch.io ne suggerisce uno quasi uguale, si usa il suo)
-- **AI disclosure:** sì, per Graphics, Text & Dialog e Code
+- **AI disclosure:** sì, per Graphics, Sound, Text & Dialog e Code (Sound proposto il 25 dicembre 2026 con la musica: da spuntare dall'utente)
 - **Colori (Edit theme):** sfondo `#060a14`, riquadro `#131a2e`, testo `#e6edf7`, link e pulsanti `#3ee0d0`
 - **Visibility:** Public dal 23 dicembre 2026 (https://rayukdev.itch.io/hyperium-arena-live)
 
@@ -71,4 +71,4 @@ The game is still growing: there is one arena theme, with a fixed layout or rand
 
 ## Made with AI tools
 
-The pixel art was generated with PixelLab, then checked and cleaned up. Code and text were written with Claude. The game's concept, direction and final choices are mine.
+The pixel art was generated with PixelLab, then checked and cleaned up. Code, text, sounds and music were made with Claude. The game's concept, direction and final choices are mine.
