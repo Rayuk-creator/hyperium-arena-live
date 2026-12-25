@@ -398,7 +398,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
 
-### Musica (25 dicembre 2026, da ascoltare insieme)
+### Musica (25 dicembre 2026, approvata dall'utente: stile da cabinato degli anni 80)
 
 - **Composta e suonata dal codice** (`src/motore/musica.js`): nessun file, nessuna licenza. Do maggiore e la minore, la tonalità della sigla di round. La melodia nasce dalle tre note della sigla («sol sol do»); in partita diventa «la la mi» e la risposta la rovescia, due che si guardano in faccia: vis-à-vis.
 - **Temi:** menu (104 battute al minuto), partita (114), vittoria (120), calma per sconfitta e pareggio (80). In due sullo stesso schermo a fine partita suona sempre la vittoria, tranne in parità.
@@ -406,7 +406,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Con il resto:** durante il blackout di Noctelia si sente come da dietro una porta; scende da sola sotto sigla, K.O., boati, sponsor e fine partita.
 - **Volume** separato dai suoni: Alta, Media (di partenza), Bassa, Spenta, nel menu e in «Regola»; ogni dispositivo lo ricorda. Con pagina nascosta si ferma e poi riprende.
 - **Leggera:** ogni strumento si prepara una volta sola (0,5 secondi sul computer di prova), poi al massimo 30 note al secondo; 2 secondi sono sempre scritti in anticipo, così un blocco breve della pagina non la interrompe.
-- **Misure** (volume Media, LUFS): menu −26, partita da −32 a −24,5, vittoria −25, calma −31. Prove: `node tools/motore/misura_musica.mjs CARTELLA` (volumi, picchi, buchi, WAV da ascoltare) e `python3 tools/motore/prova_musica.py` (tema giusto in ogni fase, volumi, tasto M). Il gusto lo giudica l'utente.
+- **Misure** (volume Media, LUFS): menu −26, partita da −32 a −24,5, vittoria −25, calma −31. Prove: `node tools/motore/misura_musica.mjs CARTELLA` (volumi, picchi, buchi, WAV da ascoltare) e `python3 tools/motore/prova_musica.py` (tema giusto in ogni fase, volumi, tasto M).
 
 ### Effetti visivi (23 dicembre 2026, da valutare insieme)
 
