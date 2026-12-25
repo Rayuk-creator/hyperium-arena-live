@@ -126,44 +126,46 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Vista sud nuova (26 dicembre 2026, DA APPROVARE):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), 80 × 80, sfondo trasparente, 42 colori, nessun pixel semitrasparente. Disegnata da Claude con `tools/arene/disegna_ysolde.py`: per le correzioni si cambia lo script e si rilancia.
 
-**Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. La descrizione e le animazioni qui sotto parlano ancora dello scettro: NON usarle, vanno riscritte dopo l'approvazione della vista sud.
+**Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. Descrizione e animazioni qui sotto sono state riscritte con il fucile.
 
 **Ordine del lavoro:**
 
 1. Claude prepara la vista sud 80 × 80 con sfondo trasparente e l'utente la approva. Se disegnata a mano non convince, si genera con la descrizione qui sotto e Claude la ritocca, come per Leander.
-2. Dal 14 gennaio 2027: Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
+2. L'utente la ricrea adesso (26 dicembre 2026): Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
 3. Controllo delle 8 direzioni. Solo se sono giuste, le animazioni, una alla volta.
 
-### Descrizione (VECCHIA, con lo scettro: non usarla)
+### Descrizione (26 dicembre 2026, con il fucile)
 
 ```
-tall adult woman marksman, one thick dark red braid falling over the front of her left shoulder to the waist, long graphite grey coat with thin crimson trim, closed to the waist and split open at the front below, dark trousers and boots, one silver shoulder guard on her right shoulder, one long silver scepter held low and diagonal in both hands, large round dark crimson glass lens in a silver ring at the tip of the scepter, lens kept below her head, calm watchful stance
+futuristic sniper woman, tall adult, dark red hair in one thick braid with silver rings falling over the front of her left shoulder, crimson targeting lens in a silver frame over her right eye, headset with short antenna, long heavy sci-fi sniper rifle held low and diagonal in both hands, muzzle pointing down, large scope, folded bipod, round silver camera-shutter shoulder guard on her right shoulder, light graphite chest armor, graphite tactical coat with thin crimson trim, short at the front and long at the back, silver knee pads, armored boots, empty back, calm watchful stance
 ```
+
+Parole da non usare più: scepter, staff, orb, robe, «lens at the tip». Portano alla maga.
 
 **Da controllare nelle 8 direzioni:**
 
-- la treccia: con Leander era diventata una corda intorno al braccio. Se succede, Claude la corregge nella vista sud prima di rigenerare;
-- la lente resta una sola, cremisi e spenta: niente giallo, niente viola, niente bagliore;
-- la spallina sta sempre sulla stessa spalla;
-- niente fucile, niente seconda arma, niente spada sulla schiena.
+- il fucile è uno solo, sempre a due mani, e la schiena è vuota;
+- il mirino cremisi sta sempre sull'occhio destro, la spallina rotonda sulla spalla destra, la treccia davanti alla spalla sinistra;
+- la treccia non diventa una corda intorno al braccio (era successo con Leander);
+- niente giallo, niente viola, niente bagliori.
 
-### Animazioni (VECCHIE, con lo scettro: da riscrivere)
+### Animazioni (con il fucile)
 
-PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente lampi: raggio, piega e area sorvegliata li disegna il motore.
+PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente lampi: raggio, piega e area sorvegliata li disegna il motore. Si fanno solo dopo il controllo delle 8 direzioni.
 
 - **Attesa** (4 frame, 8 direzioni):
-  `calm watchful breathing idle, chest rises and settles, braid and coat sway very slightly, scepter held low in both hands, no glow, keeps original colors`
+  `calm watchful breathing idle, chest rises and settles, braid and coat sway very slightly, rifle held low in both hands, no glow, keeps original colors`
 - **Corsa** (6 frame, 8 direzioni):
-  `steady heavy run, legs alternating wide strides, knees lifting, scepter held low across the body in both hands, braid and coat trail behind, no glow, keeps original colors`
-- **Attacco – Scettro ottico** (8 frame, 8 direzioni):
-  `levels the scepter forward at chest height with both hands, aims the lens at the target, slight recoil, then lowers it back to calm stance, no flash, no beam, no glow, keeps original colors`
+  `steady heavy run, legs alternating wide strides, knees lifting, rifle held low across the body in both hands, braid and coat trail behind, no glow, keeps original colors`
+- **Attacco – Fucile ottico** (8 frame, 8 direzioni):
+  `raises the rifle to her shoulder at chest height, aims through the scope, slight recoil, then lowers it back to calm stance, no muzzle flash, no beam, no glow, keeps original colors`
 - **Colpo subito** (4 frame, 8 direzioni):
-  `takes a hit, flinches back one step, recovers to calm stance, scepter stays in both hands, no flash, keeps original colors`
+  `takes a hit, flinches back one step, recovers to calm stance, rifle stays in both hands, no flash, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `drops the scepter, falls to both knees, then collapses forward and lies still face down, no flash, keeps original colors`
+  `drops the rifle, falls to both knees, then collapses forward and lies still face down, no flash, keeps original colors`
 - **Vittoria** (6 frame, solo sud):
-  `plants the scepter upright beside her, lens at shoulder height, and raises her free hand to greet the crowd, no flash, no glow, keeps original colors`
+  `rests the rifle butt on the ground beside her, barrel upright below her head, and raises her free hand to greet the crowd, no flash, no glow, keeps original colors`
 - **Occhio vigile** (4 frame, 8 direzioni, facoltativa):
-  `goes down on one knee, holds the scepter level at chest height with both hands, aims and stays still, no flash, no glow, keeps original colors`
+  `goes down on one knee, holds the rifle level at chest height with both hands, aims and stays still, no flash, no glow, keeps original colors`
 
 La Rifrazione usa l'Attacco. Se restano pochi crediti si salta Occhio vigile: si ferma l'Attacco sul frame in cui mira.
