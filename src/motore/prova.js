@@ -8,6 +8,7 @@ import { creaScena } from './scena.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
 import { preparaApp } from './app.js';
 import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
+import { volumeMusica, cambiaMusica, VOLUMI_MUSICA, statoMusica, velo } from './musica.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
 const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
@@ -67,7 +68,7 @@ async function avvia() {
   vista.zoom = vista.zoomA = zoomIniziale();
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
   gioco = avviaGioco(motore);
-  window.prova = { gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
+  window.prova = { musica: statoMusica, gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
   requestAnimationFrame(ciclo); preparaApp($, elencoCampioni.map((c) => `dati/campioni/${c.id}.png`));
 }
 
@@ -520,9 +521,12 @@ function interfaccia() {
   $('voci').oninput = (e) => { const k = e.target.id.slice(2); val[k] = +e.target.value; mostra(); applica(); }; mostra();
   $('riparti').onclick = () => { Object.assign(val, BASE); mostra(); applica(); avviso(T`Valori di partenza rimessi`); };
   $('copia').onclick = async () => { const s = T`Studio Zenit, valori scelti: ` + VOCI.map(([k, n]) => `${n} ${virgola(val[k])}`).join('; '); try { await navigator.clipboard.writeText(s); avviso(T`Valori copiati`); } catch { $('testo').hidden = false; $('testo').value = s; $('testo').select(); } };
-  // suoni: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M li spegne e li riaccende
+  // suoni e musica: la stessa scelta nel menu e in «Regola», ricordata sul dispositivo; M spegne tutti e due e li riaccende come prima
   let prima = volume() === 'spenti' ? 'medi' : volume(); const manopole = document.querySelectorAll('.suoni select'), mostraVolume = () => manopole.forEach((s) => { s.value = volume(); }), suoni = (v) => { if (v !== 'spenti') prima = v; cambiaVolume(v); mostraVolume(); setTimeout(() => suona('dadiFermi', { fisso: true }), 60); };
   manopole.forEach((s) => { s.innerHTML = Object.entries(VOLUMI).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => suoni(s.value); }); mostraVolume();
+  const dischi = document.querySelectorAll('.musica select'), mostraMusica = () => dischi.forEach((s) => { s.value = volumeMusica(); }), musica = (v) => { cambiaMusica(v); mostraMusica(); }; let primaMusica = 'media';
+  dischi.forEach((s) => { s.innerHTML = Object.entries(VOLUMI_MUSICA).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => musica(s.value); }); mostraMusica();
+  const muto = () => { const zitto = volume() === 'spenti' && volumeMusica() === 'spenta'; if (zitto) { suoni(prima); musica(primaMusica); } else { primaMusica = volumeMusica(); const era = volume(); suoni('spenti'); prima = era; musica('spenta'); } avviso(zitto ? T`Suoni e musica come prima` : T`Suoni e musica spenti`); };
   document.addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (b && !b.disabled) suona('tasto'); }, true);
   $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
@@ -544,7 +548,7 @@ function interfaccia() {
   const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY, e.pointerType === 'mouse'); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
   tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
-    c: () => $('centra').click(), r: () => pannello(), m: () => { suoni(volume() === 'spenti' ? prima : 'spenti'); avviso(T`Suoni: ${D(VOLUMI[volume()][0].toLowerCase())}`); }, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
+    c: () => $('centra').click(), r: () => pannello(), m: muto, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden) return; const k = e.key.toLowerCase();
     if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
@@ -622,7 +626,7 @@ function facciata(k, da) {
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

@@ -1,7 +1,7 @@
 // La partita sullo schermo: collega le regole (src/regole/) al motore 3D. Qui solo comandi e presentazione.
 import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
 import { CAMPIONI } from '../regole/campioni.js';
-import { Partita, squadreACaso, altra, ROUND, ATTACCHI, COSTO, NODUS, RITIRA } from '../regole/partita.js';
+import { Partita, squadreACaso, altra, ROUND, TRAGUARDO, ATTACCHI, COSTO, NODUS, RITIRA } from '../regole/partita.js';
 import { LIVELLI, scegli } from '../regole/computer.js';
 import { almeno, previsione } from '../regole/dadi.js';
 import { CASSE, SPONSOR, postiCasse } from '../regole/sponsor.js';
@@ -11,6 +11,7 @@ import { pannelloTiro } from './tiro.js';
 import { creaLezione } from './lezione.js';
 import { salottoOnline } from './online.js';
 import { suona } from './suoni.js';
+import { tema } from './musica.js';
 import { T, D, lingua } from './lingua.js';
 
 const NOME = { A: T`blu`, B: T`rossa` }, FERMA = Symbol('partita chiusa'), MIRA = 0x3ee0d0, GIALLO = 0xffe27a;
@@ -43,6 +44,8 @@ export function avviaGioco(E) {
   const piazza = () => p.fase === 'schieramento' || p.fase === 'rientro', posti = () => (p.fase === 'rientro' ? p.postiRientro(p.turno) : p.posti[p.turno].filter((k) => p.libero(k))), gratis = () => p.gratis && p.attiva === scelto && !saltato;
 
   const festa = (sq) => { E.esulta(sq); suona('boato', { ogni: 1 }); }; // il pubblico della squadra
+  // musica: quieta fino allo schieramento, poi cresce coi round; al massimo nell'ultimo o quando a una squadra mancano 3 punti. La lezione resta tranquilla
+  const colonna = () => { const f = p.fase; if (f === 'fine') return tema(p.vince && p.vince !== computer ? 'vittoria' : 'calma'); tema('partita', ['scelta', 'sponsor', 'schieramento'].includes(f) ? 0 : lez ? 1 : round === ROUND || Math.max(punti.A, punti.B) >= TRAGUARDO - 3 ? 3 : round >= 3 ? 2 : 1); };
   const arena = (seme) => (seme ? globalThis.HyperiumArene.generaArena(seme) : E.serata);
   function nuova(contro) {
     const mappa = arena($('gArena').value === 'caso' ? 1 + Math.floor(Math.random() * 99999) : 0); rete = lez = null; livello = $('gLivello').value;
@@ -81,11 +84,11 @@ export function avviaGioco(E) {
   }
   function togliFreccia() { E.evidenzia('lezione', null); for (const d of $('segni').querySelectorAll('.freccia')) d.remove(); }
   function pulisci() { for (const n of ['arrivi', 'danno', 'meta', 'strada', 'posti', 'nemici', 'mira', 'riparo', 'abil', 'area']) E.evidenzia(n, null); E.fx?.linea(null); }
-  function menu() { giro++; p = null; lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaLezione(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
+  function menu() { tema('menu'); giro++; p = null; lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaLezione(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; });
+    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); colonna();
     if (computer !== null && p.fase !== 'fine') { if (p.turno !== computer && diChi === computer) suona('tocca'); diChi = p.turno; } // tocca di nuovo a te
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; else if (lez && lez.passo().fa?.tipo !== 'seleziona' && p.turno === 'A') scelto = lez.passo().fa?.i ?? -1; if (!p.gratis) saltato = false;
@@ -165,12 +168,12 @@ export function avviaGioco(E) {
     } else if (e.tipo === 'guardia') { if (x.sq === computer) E.avviso(T`${x.nome} si mette in guardia`); }
     else if (e.tipo === 'nodus') { // il viola del cristallo si stringe sul campione e diventa Vis, gialla
       const viola = [0xa45cff, 0xd9b8ff, 0xffffff]; guarda(k.pos.x, k.pos.z); E.fx.fascio(k.pos, 0xa45cff, { largo: 74, alto: 190, d: 0.95 }); for (const t of [0, 0.13, 0.26]) E.fx.anello(k.pos, 0xa45cff, { da: 96, a: 14, d: 0.5, t }); E.fx.pioggia(k.pos, viola, 18, { largo: 30, su: 95, peso: -10, vita: 0.8 }); await attesa(560); E.lampo(k, 0xffe27a, 0.7, 0.45); E.fx.scintille(petto(k, -10), VIS, 18, 70, 3, -40); E.spegniNodi(spenti.add(e.k)); scritta(k, e.vis ? T`+${e.vis} Vis · Risonanza` : T`Risonanza`, 'vis'); E.avviso(T`${x.nome} assorbe il Nodus: ${premioNodus(e.vis)}. Si riaccende al prossimo round`); await attesa(650); }
-    else if (e.tipo === 'round') { round = e.n; E.spegniNodi(spenti = new Set()); tabellone(); ped.forEach((y) => { y.spento = false; }); E.avviso(T`Round ${e.n} di ${ROUND}. Comincia ${e.sq === computer ? lui() : T`la squadra ${NOME[e.sq]}`}`); await attesa(1100); }
+    else if (e.tipo === 'round') { round = e.n; colonna(); E.spegniNodi(spenti = new Set()); tabellone(); ped.forEach((y) => { y.spento = false; }); E.avviso(T`Round ${e.n} di ${ROUND}. Comincia ${e.sq === computer ? lui() : T`la squadra ${NOME[e.sq]}`}`); await attesa(1100); }
     else if (e.tipo === 'fineRound') {
       inTiro = false; E.buio(false); const v = Object.values(e.zone), a = v.filter((s) => s === 'A').length, b = v.filter((s) => s === 'B').length; scelto = -1; punti = { A: punti.A + a, B: punti.B + b }; disegna(); $('cosa').textContent = T`Fine del round ${e.n}`; $('cosa').className = ''; coloraZone(e.zone);
       E.avviso(T`Fine del round ${e.n}. Zone prese: ${a} dai blu, ${b} dai rossi`); if (a !== b) festa(a > b ? 'A' : 'B'); await attesa(2200);
     } else if (e.tipo === 'rientro') { E.avviso(T`Rientro: la squadra ${NOME[e.sq]} rimette in arena i suoi K.O.`); await attesa(500); }
-    else if (e.tipo === 'finita') { esito = e.vince; suona(!e.vince ? 'fineRound' : e.vince === computer ? 'sconfitta' : 'vittoria'); if (e.vince) { festa(e.vince); ped.forEach((y, i) => { y.spento = false; if (q(i).sq === e.vince && q(i).r >= 0) E.anima(y, 'vittoria', { fps: 7 }); }); } }
+    else if (e.tipo === 'finita') { esito = e.vince; tema(e.vince && e.vince !== computer ? 'vittoria' : 'calma', 0, e.vince === computer ? 1.7 : e.vince ? 2.5 : 1.3); suona(!e.vince ? 'fineRound' : e.vince === computer ? 'sconfitta' : 'vittoria'); if (e.vince) { festa(e.vince); ped.forEach((y, i) => { y.spento = false; if (q(i).sq === e.vince && q(i).r >= 0) E.anima(y, 'vittoria', { fps: 7 }); }); } }
   }
   // il campione annuncia l'abilità e fa il suo gesto
   async function abilita(e) {
@@ -448,8 +451,9 @@ export function avviaGioco(E) {
   $('gLivello').onchange = () => { spiega(); try { localStorage.setItem('hyperium-livello', $('gLivello').value); } catch { /* come sopra */ } };
   const fatta = () => { try { return localStorage.getItem('hyperium-lezione') === 'si'; } catch { return false; } }, segnaLezione = () => { $('gLezione').classList.toggle('si', !fatta()); $('gComputer').classList.toggle('si', fatta()); }; segnaLezione(); $('gLezione').onclick = lezione;  $('mEsci').onclick = () => { const b = $('mEsci'), t = b.textContent; if (b.sicuro) { b.sicuro(); return menu(); } b.textContent = T`Tocca ancora per uscire`; const fine = () => { clearTimeout(o); b.sicuro = null; b.textContent = t; }, o = setTimeout(fine, 3000); b.sicuro = fine; }; $('mAvanti').onclick = () => { if (!lez?.passo().leggi) return; lez.avanza(); prossimo(); };
   $('gComputer').onclick = () => nuova(true); $('gDue').onclick = () => nuova(false); $('esci').onclick = () => { const b = $('esci'); if (!rete || rete.uscito || p?.fase === 'fine' || b.sicuro) { b.sicuro = false; return menu(); } b.sicuro = true; b.textContent = T`Sicuro? La partita finisce per tutti e due`; setTimeout(() => { b.sicuro = false; if (rete) b.textContent = T`Lascia la partita`; }, 4000); }; $('almenu').onclick = menu;
-  $('gLibera').onclick = async () => { giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
+  $('gLibera').onclick = async () => { tema('partita'); giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };
   addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && !/^(BUTTON|SUMMARY)$/.test(document.activeElement?.tagName)) conferma(); });
+  tema('menu');
   return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
 }

@@ -144,16 +144,19 @@ const ASCIUTTI = new Set(['tasto', 'dado', 'dadiFermi', 'passo', 'passoPesante',
 // uscita: volume, poi un limitatore che evita distorsioni quando si sommano tanti suoni
 export function uscita(c, volume) {
   const g = c.createGain(), l = c.createDynamicsCompressor(), eco = c.createConvolver(), e = c.createGain(); g.gain.value = volume; l.threshold.value = -10; l.knee.value = 8; l.ratio.value = 12; l.attack.value = 0.002; l.release.value = 0.16;
-  eco.buffer = pronti(c).eco; e.gain.value = 0.22; eco.connect(e).connect(g); g.connect(l).connect(c.destination); return { g, eco };
+  eco.buffer = pronti(c).eco; e.gain.value = 0.22; eco.connect(e).connect(g); g.connect(l).connect(c.destination); return { g, eco, limite: l };
 }
 export function disegna(c, u, nome, t, s = 1, forza = 1) { const [v, f] = SUONI[nome], g = c.createGain(); g.gain.value = v * forza; g.connect(u.g); if (!ASCIUTTI.has(nome)) g.connect(u.eco); f(kit(c, g, t, s)); }
 
 let c = null, u = null, livello = 'medi', ultimo = new Map(); try { const v = localStorage.getItem('hyperium-suoni'); if (v && Object.hasOwn(VOLUMI, v)) livello = v; } catch { /* niente memoria: restano Medi */ }
 export const volume = () => livello;
 export function cambiaVolume(v) { livello = v; try { localStorage.setItem('hyperium-suoni', v); } catch { /* come sopra */ } if (v !== 'spenti') sveglia(); if (u) u.g.gain.setTargetAtTime(VOLUMI[v][1], c.currentTime, 0.02); }
+// la musica (musica.js) usa lo stesso contesto e lo stesso limitatore, ma ha il suo volume: si sente anche con i suoni spenti
+const servono = [() => livello !== 'spenti'], avvisa = []; let ascolta = null;
+export const servePer = (f) => servono.push(f), quandoParte = (f) => avvisa.push(f), quandoSuona = (f) => { ascolta = f; }, audio = () => (c && u ? { c, limite: u.limite } : null);
 // il browser permette i suoni solo dopo un tocco o un tasto: si parte dal primo
-function sveglia() {
-  if (livello === 'spenti' || document.hidden) return; try { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); u = uscita(c, VOLUMI[livello][1]); } if (c.state !== 'running') c.resume().catch(() => {}); } catch { c = null; }
+export function sveglia() {
+  if (!servono.some((f) => f()) || document.hidden) return; try { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); u = uscita(c, VOLUMI[livello][1]); c.onstatechange = () => { if (c?.state === 'running') avvisa.forEach((f) => f()); }; } if (c.state !== 'running') c.resume().catch(() => {}); } catch { c = null; }
 }
 if (typeof document !== 'undefined') {
   for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, sveglia, { capture: true, passive: true });
@@ -162,6 +165,6 @@ if (typeof document !== 'undefined') {
 export const suonati = []; // gli ultimi suoni chiesti, per le prove
 export function suona(nome, { forza = 1, fisso = false, ogni = 0.04 } = {}) {
   if (!Object.hasOwn(SUONI, nome)) return console.warn('Suono sconosciuto:', nome); suonati.push(nome); if (suonati.length > 400) suonati.shift();
-  if (!c || c.state !== 'running' || livello === 'spenti') return; const t = c.currentTime; if (t - (ultimo.get(nome) ?? -9) < ogni) return; ultimo.set(nome, t);
+  if (!c || c.state !== 'running' || livello === 'spenti') return; ascolta?.(nome); const t = c.currentTime; if (t - (ultimo.get(nome) ?? -9) < ogni) return; ultimo.set(nome, t);
   try { disegna(c, u, nome, t + 0.003, fisso ? 1 : caso(0.95, 1.05), forza); } catch (e) { console.warn('Suono non riuscito:', nome, e); }
 }

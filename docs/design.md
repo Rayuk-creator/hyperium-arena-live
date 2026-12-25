@@ -392,11 +392,21 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ### Suoni (22 dicembre 2026, da ascoltare insieme)
 
-- **Tutti creati dal codice** (`src/motore/suoni.js`, 73 suoni, Web Audio): nessun file, nessuna licenza. Niente musica per ora.
+- **Tutti creati dal codice** (`src/motore/suoni.js`, 73 suoni, Web Audio): nessun file, nessuna licenza. La musica è a parte (vedi «Musica»).
 - **Dove:** passi (pesanti per Okoro, metallici per Reel-9), dadi e critici, un colpo diverso per ogni arma, colpito, parato, mancato, coperture per materiale (metallo, pietra, vetro, foglie, schiuma), abilità, stati, K.O., Vis e Nodus, Hype, sponsor, sigla di round, pubblico, vittoria e sconfitta. Contro il computer e online un segnale avvisa quando tocca a te.
-- **Volume:** Alti, Medi (di partenza), Bassi, Spenti, nel menu e in cima a «Regola»; ogni dispositivo lo ricorda. Da PC il tasto M li spegne e riaccende. Partono dal primo tocco (regola dei browser) e si fermano con la pagina nascosta.
+- **Volume:** Alti, Medi (di partenza), Bassi, Spenti, nel menu e in cima a «Regola»; ogni dispositivo lo ricorda. Da PC il tasto M spegne e riaccende suoni e musica insieme. Partono dal primo tocco (regola dei browser) e si fermano con la pagina nascosta.
 - **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
+
+### Musica (25 dicembre 2026, da ascoltare insieme)
+
+- **Composta e suonata dal codice** (`src/motore/musica.js`): nessun file, nessuna licenza. Do maggiore e la minore, la tonalità della sigla di round. La melodia nasce dalle tre note della sigla («sol sol do»); in partita diventa «la la mi» e la risposta la rovescia, due che si guardano in faccia: vis-à-vis.
+- **Temi:** menu (104 battute al minuto), partita (114), vittoria (120), calma per sconfitta e pareggio (80). In due sullo stesso schermo a fine partita suona sempre la vittoria, tranne in parità.
+- **La partita cresce,** da 0 a 3, sempre a inizio battuta: 0 scelta, sponsor e schieramento (tappeto e poche note); 1 round 1 e 2, e tutta la lezione; 2 round 3 e 4 (rullante, arpeggi fitti); 3 round 5, o quando a una squadra mancano 3 punti al traguardo di 15 (melodia, basso di corsa, fino a 126 battute). Un giro sì e uno no una parte si svuota, per non stancare.
+- **Con il resto:** durante il blackout di Noctelia si sente come da dietro una porta; scende da sola sotto sigla, K.O., boati, sponsor e fine partita.
+- **Volume** separato dai suoni: Alta, Media (di partenza), Bassa, Spenta, nel menu e in «Regola»; ogni dispositivo lo ricorda. Con pagina nascosta si ferma e poi riprende.
+- **Leggera:** ogni strumento si prepara una volta sola (0,5 secondi sul computer di prova), poi al massimo 30 note al secondo; 2 secondi sono sempre scritti in anticipo, così un blocco breve della pagina non la interrompe.
+- **Misure** (volume Media, LUFS): menu −26, partita da −32 a −24,5, vittoria −25, calma −31. Prove: `node tools/motore/misura_musica.mjs CARTELLA` (volumi, picchi, buchi, WAV da ascoltare) e `python3 tools/motore/prova_musica.py` (tema giusto in ogni fase, volumi, tasto M). Il gusto lo giudica l'utente.
 
 ### Effetti visivi (23 dicembre 2026, da valutare insieme)
 

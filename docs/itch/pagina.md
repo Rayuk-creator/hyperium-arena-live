@@ -67,7 +67,7 @@ Playable in English and Italian, on desktop, tablet and phone.
 
 ## Good to know
 
-The game is still growing: there is one arena theme, with a fixed layout or random symmetrical ones. There is sound but no music yet. Some school or office networks may block online matches.
+The game is still growing: there is one arena theme, with a fixed layout or random symmetrical ones. Some school or office networks may block online matches.
 
 ## Made with AI tools
 
