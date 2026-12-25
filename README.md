@@ -10,7 +10,7 @@ Turn-based team tactics in HD-2D pixel art, playable in English and Italian: pic
 
 ## Stato
 
-Prima arena completa (Studio Zenit, in 3D) e 9 campioni. Da `index.html` si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
+Prima arena completa (Studio Zenit, in 3D) e 10 campioni. Da `index.html` si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
 
 - [Documento di design](docs/design.md)
 - Schede dei campioni: [docs/campioni/](docs/campioni/)
@@ -23,6 +23,7 @@ Prima arena completa (Studio Zenit, in 3D) e 9 campioni. Da `index.html` si gioc
   - [Thessa Mord, «la Campana di Schiuma»](docs/campioni/07-tecnico-campana-di-schiuma.md) (Tecnico)
   - [Ren Kasuda, «il Controcorrente»](docs/campioni/08-corridore-controcorrente.md) (Corridore)
   - [Tibor Hask, «la Crisalide»](docs/campioni/09-bastione-crisalide.md) (Bastione)
+  - [Leander Sisk, «la Cicala d'Argento»](docs/campioni/10-lama-cicala.md) (Lama)
 
 ## Struttura
 

@@ -1,6 +1,6 @@
 # Leander Sisk, «la Cicala d'Argento»
 
-> **In preparazione** (25 dicembre 2026, ramo `decimo-campione`). Nome, frase, abilità, aspetto e limite di 1 Lama per squadra confermati dall'utente il 25 dicembre 2026. Le regole lo conoscono (`NUOVI` in `src/regole/campioni.js`), nel gioco non si vede finché mancano gli sprite.
+> Nome, frase, abilità, aspetto e limite di 1 Lama per squadra confermati dall'utente il 25 dicembre 2026. Montato nel gioco nel ramo `decimo-campione` (non ancora pubblicato): regole in `src/regole/`, sprite in `assets/sprites/cicala/`.
 
 - **Ruolo:** Lama (la seconda, con Varek Sund)
 - **Concept di riferimento:** spadaccino elegante ispirato a una cicala d'argento, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Restano solo le idee generali: la cicala, l'argento, uno schermidore elegante con una lama particolare. Il disegno del gioco è originale.
@@ -71,14 +71,15 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 - **Niente power creep:** a partita danni 70,6, K.O. 6,4, punti 17,4; con 9 campioni, misurati allo stesso modo su 500 partite, 71,1, 6,4 e 17,5.
 - **Varek e Leander nella stessa squadra:** vincono 368 partite su 600, il 61% (incertezza ±4). È lo stesso caso di Okoro e Tibor (60%), quindi la regola è la stessa, confermata dall'utente: al massimo 1 Lama per squadra (`quantiRuolo` in `src/regole/campioni.js`).
 - **Provati e scartati** (360–600 partite l'uno): Guardia 1 e Integrità 8 (39–42%, 1,6 K.O. subiti), Integrità 9 (46%), Integrità 10 (49%, ma più danni a partita: 72,7), Contrappunto senza Guardia (il computer lo usava 0,4 volte a partita).
+- **Squadre a caso** (1200 partite, dal menu «A caso»): differenze più larghe, perché quasi sempre Okoro sta contro Tibor e Varek contro Leander: Okoro 59%, Varek 57%, Ilka 54%, Thessa 52%, Nerine, Vesna e Ren 48%, Leander 46%, Reel-9 45%, Tibor 42% (±3). A partita danni 67,6, K.O. 6,0, punti 16,9.
 - **Quanto si usano:** Solista in metà dei colpi; Contrappunto 1 volta a partita, con risposta in circa 1 caso su 6, perché il computer evita di attaccarlo; Acuto 1,1 volte a partita, con almeno 2 bersagli in circa 1 caso su 4.
-- Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `SCELTA=si NUOVI=si node tools/regole/torneo.mjs 1 501`.
+- Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `SCELTA=si node tools/regole/torneo.mjs 1 501`.
 
-## Nel gioco (da fare quando ci sono gli sprite)
+## Nel gioco
 
-- **Lama cantante:** falciata bianco-argento e un suono di diapason. **Contrappunto:** «In posa» sotto la barra finché dura; alla risposta compare «Contrappunto!». **Acuto:** un'onda argentata che corre lungo la linea; prima di confermare si accendono i 3 esagoni e tutti i bersagli, ognuno con la sua probabilità.
-- Eventi nuovi delle regole da mostrare: `contrappunto`, `risposta`, e più `attacco` di fila per l'Acuto.
-- Testi in inglese già pronti: Singing Blade, Counterpoint, High Note.
+- **Lama cantante:** un taglio d'argento e una nota di diapason. **Contrappunto:** alza la spada e resta «In posa» sotto la barra finché dura; quando risponde compare «Contrappunto!». **Acuto:** prima di confermare si accendono la linea e tutti i bersagli, con la probabilità di ognuno; poi un raggio d'argento per bersaglio, dal più vicino, con un tiro ciascuno (si può ritirare con l'Hype).
+- Suoni nuovi: `arma-cicala`, `acuto`, `contrappunto`. In inglese: Singing Blade, Counterpoint, High Note, «En garde».
+- Il computer lo sceglie nel 72% delle partite a Facile e Normale e nell'85% a Difficile.
 
 ## Sprite PixelLab
 
@@ -88,9 +89,9 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 **Secondo tentativo (25 dicembre 2026):** elfo con treccia e cappotto argento. Meglio, ma la treccia è diventata una corda che gira intorno al braccio, di fronte i capelli sembravano corti, le orecchie quasi non si vedevano e l'insieme era un cavaliere medievale. Niente animazioni da qui.
 
-**Terzo aspetto, approvato dall'utente:** Claude ha ritoccato a mano la vista sud del secondo tentativo: [`assets/sprites/cicala/riferimento-sud.png`](../../../assets/sprites/cicala/riferimento-sud.png), 80 × 80, sfondo trasparente. Capelli lunghi sciolti sul petto, orecchie lunghe, viso pallido, giacca e stivali in grigio caldo come il corpo di una cicala, argento su spalle, bracciali e falde venate; via la corda, la cinghia e il marrone.
+**Terzo aspetto, approvato dall'utente:** Claude ha ritoccato a mano la vista sud del secondo tentativo: [`assets/sprites/cicala/riferimento-sud.png`](../../assets/sprites/cicala/riferimento-sud.png), 80 × 80, sfondo trasparente. Capelli lunghi sciolti sul petto, orecchie lunghe, viso pallido, giacca e stivali in grigio caldo come il corpo di una cicala, argento su spalle, bracciali e falde venate; via la corda, la cinghia e il marrone.
 
-**Come farne 8 direzioni in PixelLab:** Character creator → Create from Reference → v3, con l'immagine nella casella South. Fatto il 25 dicembre 2026, 8 direzioni giuste al primo colpo ([`STATO.md`](../../../assets/sprites/cicala/STATO.md)). Descrizione usata:
+**Come farne 8 direzioni in PixelLab:** Character creator → Create from Reference → v3, con l'immagine nella casella South. Fatto il 25 dicembre 2026, 8 direzioni giuste al primo colpo ([`STATO.md`](../../assets/sprites/cicala/STATO.md)). Descrizione usata:
 
 ```
 tall mature male elf swordsman, long pointed elf ears, long straight silver-white hair falling loose over the chest and down the back, warm grey closed jacket and trousers, silver shoulder plates and bracers, long silver coat skirt with thin dark veins, one long straight silver sword in his right hand

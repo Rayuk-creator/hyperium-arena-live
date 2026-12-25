@@ -1,4 +1,4 @@
-// Le abilità dei 9 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
+// Le abilità dei 10 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 
@@ -126,9 +126,9 @@ export const ABILITA = {
     scelte(p, i) {
       const m = new Map(), sq = p.pedine[i].sq;
       for (const d of DIREZIONI) {
-        const celle = [], colpi = []; let [r, c] = [p.pedine[i].r, p.pedine[i].c];
-        for (let n = 0; n < this.armi[0].gittata; n++) { [r, c] = vicino(r, c, d); if (!dentro(r, c) || p.pianta.copertura(r, c) === 'maxischermo') break; celle.push(ch(r, c)); const j = p.chi(r, c); if (j < 0 || p.pedine[j].sq === sq) continue; const t = p.tiro(i, j, true, { armi: this.armi, piano: colpi.length > 0 }); if (!t.no) colpi.push({ j, t }); }
-        for (const x of colpi) m.set(p.cella(x.j), { ...x, colpi, celle }); // si indica un nemico qualsiasi della linea
+        const linea = [], colpi = []; let [r, c] = [p.pedine[i].r, p.pedine[i].c];
+        for (let n = 0; n < this.armi[0].gittata; n++) { [r, c] = vicino(r, c, d); if (!dentro(r, c) || p.pianta.copertura(r, c) === 'maxischermo') break; linea.push(ch(r, c)); const j = p.chi(r, c); if (j < 0 || p.pedine[j].sq === sq) continue; const t = p.tiro(i, j, true, { armi: this.armi, piano: colpi.length > 0 }); if (!t.no) colpi.push({ j, t }); }
+        for (const x of colpi) m.set(p.cella(x.j), { ...x, colpi, linea }); // si indica un nemico qualsiasi della linea
       } return m;
     },
     fai(p, i, k, v, ev) { p.attacchi++; p._serie(i, { armi: this.armi, lista: v.colpi.map((x) => x.j) }, ev); },

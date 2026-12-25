@@ -88,20 +88,20 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("riavvolgitore", "Reel-9", "Cecchino"), ("vedova-di-seta", "Vesna Thale", "Arcanista"),
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
-    ("crisalide", "Tibor Hask", "Bastione")]
+    ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
-ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
-SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword", 7, 7)}
+ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
+SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant", 7, 7)}
 FRAME = {("crisalide", "vittoria"): 9}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
-        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5)}
+        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5)}
 COLONNE_C, RIGHE_C = 33, 9
 SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
             ("riavvolgitore", "attacco", "west"): "east", ("vedova-di-seta", "attacco", "west"): "east",
             ("lanterna-palude", "attacco", "east"): "west", ("campana-di-schiuma", "attacco", "north-west"): "north-east",
-            ("mastodonte", "abilita", "west"): "east", ("lanterna-palude", "abilita", "east"): "west", ("lanterna-palude", "abilita", "north-east"): "north-west"}
+            ("mastodonte", "abilita", "west"): "east", ("lanterna-palude", "abilita", "east"): "west", ("lanterna-palude", "abilita", "north-east"): "north-west", ("cicala", "corsa", "west"): "east"}
 ALTRA = {("mastodonte", "attacco", "north-west"): "mace_from_the_sh", ("mastodonte", "attacco", "south-west"): "mace_from_the_sh"}  # attacco vecchio
 SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", "attesa", "north-west"): [0, 1, 2],
         ("vedova-di-seta", "corsa", "north-west"): [1, 2, 3, 4, 5],
@@ -116,6 +116,12 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         ("crisalide", "attacco", "north"): [0, 1, 1, 6, 6, 5, 6, 7, 8], ("crisalide", "attacco", "north-west"): [0, 1, 1, 6, 6, 4, 5, 6, 1, 0],
         ("crisalide", "attacco", "west"): [0, 1, 1, 2, 2, 3, 3, 6, 7, 8], ("crisalide", "attacco", "south-west"): [0, 1, 1, 2, 2, 4, 5, 6, 7, 8],
         ("crisalide", "corsa", "north-east"): [2, 3, 4, 5, 6], ("crisalide", "abilita", "north"): [0, 1, 2],
+        # Leander: attesa avanti e indietro, prima che capelli e falde volino; corsa con i passi ricavati in rifinisci_leander.py; attacco con l'affondo sul sesto frame
+        **{("cicala", "attesa", d): [0, 1, 2, 3, 4, 3, 2, 1] for d in ("south", "north-east", "north", "south-west")}, **{("cicala", "attesa", d): [0, 1, 2, 1] for d in ("south-east", "east", "west")}, ("cicala", "attesa", "north-west"): [0, 1, 2, 3, 2, 1],
+        **{("cicala", "corsa", d): [1, 2, 3, 4] for d in ("south", "south-east", "north")}, **{("cicala", "corsa", d): [3, 4, 5, 6, 5, 4] for d in ("east", "west", "north-west")}, ("cicala", "corsa", "south-west"): [1, 2, 3, 2],
+        ("cicala", "attacco", "south"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "south-east"): [0, 2, 4, 5, 4, 3, 3, 8, 0], ("cicala", "attacco", "east"): [0, 3, 4, 5, 6, 7, 7, 8, 0],
+        ("cicala", "attacco", "north-east"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north"): [0, 1, 2, 2, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north-west"): [0, 1, 3, 4, 4, 2, 2, 7, 8, 0], ("cicala", "attacco", "west"): [0, 1, 2, 3, 3, 2, 2, 1, 0],
+        ("cicala", "colpo", "north"): [0, 1, 1, 1, 0], ("cicala", "vittoria"): [0, 1, 2, 3, 4], **{("cicala", "abilita", d): [0, 1, 2] for d in ("south-east", "east", "north", "north-west", "west", "south-west")},
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 
@@ -154,7 +160,7 @@ def campioni():
             for i, im in enumerate(frame(base, trova(regola), "south", n)):
                 m = (L - im.width) // 2
                 foglio.paste(im, ((x0 + i) * L + m, 8 * L + m))
-            usa[k] = [x0 + i for i in range(n)]
+            usa[k] = [x0 + i for i in SOLO.get((cart, k), range(n))]
         # appoggio: riga piu' bassa del disegno, mediana delle 8 rotazioni, in coordinate della cella
         piedi = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA").getbbox() for d in DIR]
         basso = sorted(b[3] for b in piedi)[4] + (L - 80) // 2

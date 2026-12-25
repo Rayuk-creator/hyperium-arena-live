@@ -148,7 +148,7 @@ for (const f of fs.readdirSync('docs/campioni').filter((x) => /^\d/.test(x))) {
   p = crea(vuota({}), { 0: [5, 2], 4: [5, 7] }, [], 'A', 0, 7); for (let n = 0; n < 2; n++) { p.fai({ tipo: 'attacca', j: 4 }); if (p.fase === 'ritiro') p.fai({ tipo: 'ritira', dadi: [] }); } p.fai({ tipo: 'guardia' }); assert.deepEqual([p.attiva, p.azioni, p.puoAzione()], [0, 0, true]); p.fai({ tipo: 'azione' }); assert.deepEqual([p.azioni, p.squadre.A.hype], [1, 4]); assert.throws(() => p.fai({ tipo: 'attacca', j: 4 }), /massimo/); assert.throws(() => p.fai({ tipo: 'azione' }), /Hype/); p.pedine[0].energia = 0; p.fai({ tipo: 'muovi', r: 5, c: 1 }); assert.equal(p.attiva, -1);
   p = crea(vuota({}), { 0: [5, 2] }, [], 'A', 0, 3); p.fai({ tipo: 'fine' }); assert.equal(p.attiva, -1);
 }
-// scelta della squadra: a turno, nessun doppione, uno dei 9 campioni resta fuori, poi gli sponsor
+// scelta della squadra: a turno, nessun doppione, 2 dei 10 campioni restano fuori, poi gli sponsor
 { const p = new Partita(new Pianta(serata), null, () => 0.3), ids = Object.keys(CAMPIONI); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['scelta', 'A', 0]); assert.throws(() => p.fai({ tipo: 'sponsor', id: 'zefirax' })); let ev; ids.slice(0, 8).forEach((id, i) => { assert.equal(p.turno, 'ABABABAB'[i]); ev = p.fai({ tipo: 'prendi', id }); if (i < 7) assert.throws(() => p.fai({ tipo: 'prendi', id }), /disponibile/); });
   assert.deepEqual(ev.map((e) => e.tipo), ['preso', 'squadre']); assert.deepEqual([p.fase, p.turno, p.pedine.length], ['sponsor', 'B', 8]); assert.deepEqual(p.pedine.map((q) => q.id), [0, 2, 4, 6, 1, 3, 5, 7].map((i) => ids[i])); assert.throws(() => p.fai({ tipo: 'prendi', id: ids[0] })); }
 // sponsor: scelta e colpi di scena
