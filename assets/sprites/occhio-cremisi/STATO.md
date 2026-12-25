@@ -1,18 +1,21 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: vista sud approvata, in attesa delle 8 direzioni)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni composte, DA APPROVARE; animazioni da fare)
 
-- `prova-pixellab/`: le 8 direzioni create dall'utente in PixelLab con la descrizione del fucile (80 × 80, nessun pixel semitrasparente, niente giallo né viola). Tenute come base.
-- `riferimento-sud.png`: la vista sud di quella prova, ritoccata da `tools/arene/ritocca_ysolde_sud.py` (cosce coperte dai pantaloni in grafite, lente cremisi in fondo al mirino del fucile, lente sull'occhio più accesa). Serve per Create from Reference → v3.
+- `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
+- `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
+- `prova-pixellab-2/`: Create from Reference → v3 con la vista sud approvata. Sud identico pixel per pixel.
+- `Idle/rotations/`: le 8 direzioni definitive, composte da `tools/arene/componi_ysolde.py PROVA1 PROVA2 USCITA`. 80 × 80, nessun pixel semitrasparente, un pezzo solo, niente giallo né viola.
 
-## Controllo delle 8 direzioni della prova
+## Controllo della prova 2 e scelte
 
-| Direzione | Giudizio |
-|---|---|
-| Sud, sud-est, nord, nord-ovest | OK |
-| Nord-est | OK, qualche pixel marrone staccato a destra della cuffia |
-| Ovest | OK, manca l'antenna (piccolezza) |
-| Est | **Da rifare:** la testa è girata di spalle, il viso non si vede, e il fucile punta a terra |
-| Sud-ovest | **Da rifare:** la treccia sparisce, la lente sull'occhio è quasi spenta |
+| Direzione | Prova 2 | Definitiva |
+|---|---|---|
+| Sud, sud-est | OK | prova 2 |
+| Est | viso nascosto, due trecce, fucile quasi invisibile | ovest della prova 2 specchiato, con la lente cremisi |
+| Nord-est, nord, nord-ovest | **due trecce** | prova 1 (una treccia), con la lente cremisi sul mirino |
+| Ovest | lente anche sull'occhio sinistro | prova 2 con l'occhio sinistro azzurro |
+| Sud-ovest | due occhi rossi, senza treccia | corpo della prova 2, testa della prova 1, treccia dell'ovest dietro al corpo |
 
-Strisce di pelle sulle cosce a sud, sud-est, sud-ovest e ovest. Nessuna lente cremisi sul fucile in nessuna direzione.
+## Come fare le animazioni
 
-Se anche nella prossima generazione l'est è sbagliato, si ricava specchiando l'ovest, cambiando l'occhio azzurro con la lente cremisi e togliendo l'antenna: in quel caso le animazioni a est non si generano.
+1. Se Create from Reference → v3 ha una casella per ogni direzione: si caricano tutte e 8 quelle di `Idle/rotations/`.
+2. Altrimenti si animano i due personaggi che l'utente ha già in PixelLab, solo nelle direzioni buone: prova 2 per sud, sud-est, ovest e sud-ovest; prova 1 per nord-est, nord e nord-ovest. L'est si ricava sempre specchiando l'ovest. I ritocchi (occhi, lente, treccia) li fa Claude sui frame.

@@ -1,0 +1,36 @@
+{
+  "group_id": "3a296378-c484-4a09-bf63-aad20423ef55",
+  "states": [
+    {
+      "character": {
+        "id": "0ad4fd9e-c1b9-43bf-88fd-833505727981",
+        "name": "Idle",
+        "prompt": "futuristic sniper woman, tall adult, dark red hair in one long thick braid with silver rings hanging behind her right shoulder, silver headset with short antenna on the left side, crimson lens in a silver frame over her right eye, long sci-fi sniper rifle held low and diagonal in both hands, large scope with crimson front lens, open bipod under the barrel, round silver shoulder guards with a small blue lens, light grey chest armor, long open graphite coat with crimson trim, full-length dark graphite trousers, silver knee pads, armored boots, empty back, calm watchful stance",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-25T23:22:30.313521+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-25T23:24:14.996442"
+}

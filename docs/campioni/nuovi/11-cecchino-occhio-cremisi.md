@@ -129,9 +129,9 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Ordine del lavoro:**
 
-1. Claude prepara la vista sud 80 × 80 con sfondo trasparente e l'utente la approva. Se disegnata a mano non convince, si genera con la descrizione qui sotto e Claude la ritocca, come per Leander.
-2. L'utente la ricrea adesso (26 dicembre 2026): Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
-3. Controllo delle 8 direzioni. Solo se sono giuste, le animazioni, una alla volta.
+1. Vista sud: approvata.
+2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), da approvare. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
+3. Animazioni, una alla volta, cominciando dall'attesa.
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 

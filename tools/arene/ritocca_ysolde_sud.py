@@ -1,6 +1,6 @@
 """Vista sud di Ysolde Kray: ritocco del disegno di PixelLab del 26 dicembre 2026.
 
-Uso: python3 tools/arene/ritocca_ysolde_sud.py ENTRATA.png USCITA.png
+Uso: python3 tools/arene/ritocca_ysolde_sud.py ENTRATA.png USCITA.png  (entrata: prova-pixellab-1/south.png)
 - cosce scoperte -> pantaloni in grafite;
 - lente cremisi in fondo al mirino del fucile;
 - lente sull'occhio destro un po' piu' accesa.
