@@ -43,7 +43,7 @@ Danno medio per attacco, tra parentesi la probabilità di fare almeno 1 danno.
 - **Contro il Corridore (Guardia 1, Integrità 8):** con 2 colpi d'ascia fa in media 3,1 danni, con ascia e Fendente 4,3: servono circa 2 attivazioni.
 - **Contro il Cecchino (Guardia 1, Integrità 7):** circa 2 attivazioni; in una sola, con ascia e Fendente, nel 16% dei casi.
 - **Contro il Mastodonte (Guardia 3, Integrità 12):** servono 5–6 attivazioni. Il Lama non è fatto per sfondare i Bastioni.
-- **Per lui:** con Guardia 1 e Integrità 8, un Mastodonte gli fa in media 1,58 danni a colpo, quindi deve colpire e allontanarsi.
+- **Per lui:** con Guardia 1 e Integrità 8, un Mastodonte gli fa in media 1,12 danni a colpo (1,58 con la Carica), quindi deve colpire e allontanarsi.
 
 ## Sprite PixelLab
 

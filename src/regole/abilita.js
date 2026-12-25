@@ -67,7 +67,7 @@ export const ABILITA = {
 
   // ---------- tecnomagiche ----------
   carica: {
-    attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni',
+    attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni', armi: (q) => [{ ...q.armi[0], dadi: q.armi[0].dadi + 1 }], // la rincorsa: 1 dado in più
     scelte(p, i) { // per ogni nemico, il punto d'arrivo con più dadi, poi il più vicino. Sfonda le coperture sulla linea, tranne muretti e maxischermi
       const P = p.pianta, q = p.pedine[i], k0 = p.cella(i), m = new Map(), max = p.passiAbilita(i, 3), alto = (k) => (k === k0 ? livello(p, k) : P.base(...rc(k)));
       for (const d of DIREZIONI) {
@@ -77,13 +77,13 @@ export const ABILITA = {
           if ((rompe && ['muretto', 'maxischermo'].includes(P.copertura(r, c))) || p.sbarrato(kk, q.sq) || su > 1) break; u += 1 + Math.max(0, su) + macerie(p, kk); danno += p.caduta(k, kk, -su); if (u > max || danno >= q.integrita) break; celle.push(kk); if (rompe) sfonda.push(P.copertura(r, c));
           if (p.chi(r, c) >= 0 || p.pedine.some((x, j) => x.doppione === kk && j !== i)) continue; const gradino = livello(p, kk) - P.base(r, c); P.lv[r][c] -= gradino; // il tiro si conta con il blocco di schiuma già rotto
           const { r: r0, c: c0 } = q; [q.r, q.c] = [r, c];
-          p.pedine.forEach((x, j) => { if (x.sq === q.sq || x.r < 0) return; const t = p.tiro(i, j); if (t.no) return; const w = m.get(p.cella(j)); if (!w || t.attacco > w.t.attacco || (t.attacco === w.t.attacco && celle.length < w.celle.length)) m.set(p.cella(j), { j, t, celle: [...celle], danno, sfonda: [...sfonda] }); });
+          p.pedine.forEach((x, j) => { if (x.sq === q.sq || x.r < 0) return; const t = p.tiro(i, j, true, { armi: this.armi(q) }); if (t.no) return; const w = m.get(p.cella(j)); if (!w || t.attacco > w.t.attacco || (t.attacco === w.t.attacco && celle.length < w.celle.length)) m.set(p.cella(j), { j, t, celle: [...celle], danno, sfonda: [...sfonda] }); });
           q.r = r0; q.c = c0; P.lv[r][c] += gradino;
         }
       } return m;
     },
     fai(p, i, k, v, ev) { p.attacchi++; p._cammina(i, v.celle, { reazioni: true, cade: true, sfonda: true, modo: 'carica', poi: { id: 'carica', j: v.j } }, ev); },
-    dopo(p, i, { j }, ev) { if (p.pedine[i].r < 0 || p.pedine[j].r < 0) return; const t = p.tiro(i, j); if (!t.no) p._attacca(i, j, t, ev); }, // se una Reazione lo ha spinto via può non arrivarci
+    dopo(p, i, { j }, ev) { if (p.pedine[i].r < 0 || p.pedine[j].r < 0) return; const t = p.tiro(i, j, true, { armi: this.armi(p.pedine[i]) }); if (!t.no) p._attacca(i, j, t, ev); }, // se una Reazione lo ha spinto via può non arrivarci
   },
   fendente: {
     attacco: true, vuoto: 'nessun nemico accanto', armi: (q) => [{ ...q.armi[0], nome: 'Fendente rovente', dadi: q.armi[0].dadi + 2 }],

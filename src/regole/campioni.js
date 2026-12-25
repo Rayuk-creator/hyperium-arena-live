@@ -3,7 +3,7 @@
 // reazione = in Reazione non perde il dado; abilità: base (1 azione) e tecno (1 azione + costo in Vis; libera: solo Vis, nessuna azione), gli effetti sono in abilita.js
 // effetto: spinta (se passa un critico), trazione, radicato, passo (se fa almeno 1 danno)
 export const CAMPIONI = {
-  mastodonte: { nome: 'Okoro Varr', ruolo: 'Bastione', passo: 3, guardia: 3, integrita: 12, vis: 3, armi: [{ nome: "Mazza d'urto", dadi: 4, gittata: 1, effetto: 'spinta' }],
+  mastodonte: { nome: 'Okoro Varr', ruolo: 'Bastione', passo: 3, guardia: 3, integrita: 12, vis: 3, armi: [{ nome: "Mazza d'urto", dadi: 3, gittata: 1, effetto: 'spinta' }],
     base: { id: 'muro', nome: 'Muro di zanne' }, tecno: { id: 'carica', nome: 'Carica del Mastodonte', costo: 2 } },
   'lupo-rovente': { nome: 'Varek Sund', ruolo: 'Lama', passo: 5, guardia: 1, integrita: 8, vis: 3, armi: [{ nome: 'Asce termiche', dadi: 3, gittata: 1, critico: 2 }],
     base: { id: 'balzo', nome: 'Balzo del lupo' }, tecno: { id: 'fendente', nome: 'Fendente rovente', costo: 2 } },
@@ -11,11 +11,11 @@ export const CAMPIONI = {
     base: { id: 'registrazione', nome: 'Registrazione' }, tecno: { id: 'riavvolgi', nome: 'Riavvolgi', costo: 2, libera: true } },
   'vedova-di-seta': { nome: 'Vesna Thale', ruolo: 'Arcanista', passo: 4, guardia: 1, integrita: 9, vis: 3, armi: [{ nome: 'Filo uncinato', dadi: 3, gittata: 6, effetto: 'trazione' }],
     base: { id: 'filo', nome: "Filo d'ascesa" }, tecno: { id: 'doppione', nome: 'Doppione in scena', costo: 2 } },
-  'serra-viva': { nome: 'Nerine Valk', ruolo: 'Arcanista', passo: 4, guardia: 1, integrita: 9, vis: 4, armi: [{ nome: 'Seme spinato', dadi: 3, gittata: 5, effetto: 'radicato' }],
+  'serra-viva': { nome: 'Nerine Valk', ruolo: 'Arcanista', passo: 4, guardia: 1, integrita: 10, vis: 4, armi: [{ nome: 'Seme spinato', dadi: 3, gittata: 5, effetto: 'radicato' }],
     base: { id: 'siepe', nome: 'Siepe di neon' }, tecno: { id: 'fioritura', nome: 'Fioritura in diretta', costo: 2 } },
   'lanterna-palude': { nome: 'Ilka Moor', ruolo: 'Tecnico', passo: 4, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Lancia a gel', dadi: 3, gittata: 4 }],
     base: { id: 'gel', nome: 'Gel curativo' }, tecno: { id: 'lanterna', nome: 'Lanterna di vapore', costo: 2 } },
-  'campana-di-schiuma': { nome: 'Thessa Mord', ruolo: 'Tecnico', passo: 4, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Getto a pressione', dadi: 3, gittata: 3, effetto: 'spinta' }],
+  'campana-di-schiuma': { nome: 'Thessa Mord', ruolo: 'Tecnico', passo: 4, guardia: 2, integrita: 9, vis: 3, armi: [{ nome: 'Getto a pressione', dadi: 3, gittata: 3, effetto: 'spinta' }],
     base: { id: 'schiuma', nome: 'Schiuma indurente' }, tecno: { id: 'ignifuga', nome: 'Schiuma ignifuga', costo: 2 } },
   controcorrente: { nome: 'Ren Kasuda', ruolo: 'Corridore', passo: 6, guardia: 1, integrita: 8, vis: 3, armi: [{ nome: 'Lame a pinna', dadi: 4, gittata: 1, effetto: 'passo' }],
     base: { id: 'scivolata', nome: 'Scivolata' }, tecno: { id: 'salto', nome: 'Salto della cascata', costo: 2 } },

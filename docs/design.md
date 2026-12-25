@@ -118,7 +118,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
   - Passarci sopra senza fermarsi non basta; ci si può fermare e ripartire con un'altra azione. Chi comincia l'attivazione su un Nodus acceso lo assorbe in quel momento.
   - La Risonanza resta finché non si usa, anche nei round dopo; vale anche in Reazione, con le abilità che attaccano e contro le coperture. Non si somma, e si perde con il K.O. Con la Vis al massimo resta solo il dado.
   - Prima dava 1 Vis a chi ci finiva l'attivazione: il computer ci andava 0,1 volte a partita. Provati anche 2 Vis e 2 dadi: usati quasi uguale, quindi resta la versione più semplice.
-  - In 2400 partite tra computer, con i Nodus tutti a terra (25 dicembre 2026): Okoro 58%, Varek 57%, Ilka 50%, Reel-9 48%, Vesna 47%, Ren 47%, Thessa 44%, Nerine 41% (prima dei Nodus nuovi: Okoro 54, Varek 56, Ilka 50, Reel-9 48, Vesna 49, Ren 47, Thessa 47, Nerine 45). Nodus assorbiti a partita: circa 6 a Normale e 7 a Difficile. Da decidere con l'utente: un ritocco per Okoro (sale) e per Thessa e Nerine (scendono). Misure: `tools/regole/misura_risorse.mjs`; valori in `NODUS`, `src/regole/partita.js`.
+  - In 2400 partite tra computer, con i Nodus tutti a terra (25 dicembre 2026): Okoro 58%, Varek 57%, Ilka 50%, Reel-9 48%, Vesna 47%, Ren 47%, Thessa 44%, Nerine 41% (prima dei Nodus nuovi: Okoro 54, Varek 56, Ilka 50, Reel-9 48, Vesna 49, Ren 47, Thessa 47, Nerine 45). Nodus assorbiti a partita: circa 6 a Normale e 7 a Difficile. Poi corretto con il ritocco del 25 dicembre 2026 (sotto «Ruoli»). Misure: `tools/regole/misura_risorse.mjs`; valori in `NODUS`, `src/regole/partita.js`.
 
 ### Ruoli
 
@@ -132,6 +132,14 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
 
 I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo.
+
+**Ritocco del 25 dicembre 2026.** Principio dell'utente: è giusto che tra i campioni ci siano differenze, ma niente power creep. Quindi un ritocco compensa: quello che si dà a chi è indietro si toglie a chi è troppo forte, e il totale di danni, K.O. e punti a partita non deve salire.
+
+- Okoro: Mazza d'urto da 4 a 3 dadi; la Carica del Mastodonte ne tira 1 in più, quindi resta a 4.
+- Nerine: Integrità da 9 a 10. Thessa: Integrità da 8 a 9. Valgono solo per loro, non per il ruolo.
+- Vittorie in 2200 partite tra computer: Varek 55%, Okoro 53%, Ilka 50%, Thessa 48%, Reel-9 47%, Vesna 47%, Ren 47%, Nerine 44% (prima da 41 a 58%).
+- Controllo del power creep, 240 partite prima e dopo: danni 72,4 e 71,5, K.O. 6,8 e 6,4, punti 17,4 e 17,3 a partita.
+- Provati e scartati: meno Integrità a Okoro (non cambia niente, va K.O. una volta ogni 100 partite), Guardia 2 a Okoro (resta al 57%), Integrità 7 a Varek (scende al 50%: superfluo).
 
 ### Campioni del lancio
 
@@ -407,7 +415,7 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)
 
-- **Lezione «Impara a giocare»:** 31 passi brevi su «Prima serata», due contro due (Okoro e Reel-9 contro Ren e Ilka), con mosse e dadi già decisi. Insegna punti, schieramento, movimento, zone e Guardia, abilità, Nodus e Vis, tiro e altezza, Hype e ritiro, Reazione, Carica, sponsor. I passi sono in `src/motore/lezione.js`, i comandi in `src/motore/gioco.js` (`maestro`). Finché non è stata finita una volta, è il pulsante in evidenza del menu.
+- **Lezione «Impara a giocare»:** 30 passi brevi su «Prima serata», due contro due (Okoro e Reel-9 contro Ren e Ilka), con mosse e dadi già decisi. Insegna punti, schieramento, movimento, zone e Guardia, abilità, Nodus e Vis, tiro e altezza, Hype e ritiro, Reazione, Carica, sponsor. I passi sono in `src/motore/lezione.js`, i comandi in `src/motore/gioco.js` (`maestro`). Finché non è stata finita una volta, è il pulsante in evidenza del menu.
 - **App installabile:** `manifest.webmanifest`, `icone/` (fatte da `tools/motore/fai_icone.py`), `sw.js` e `src/motore/app.js`. Si prova sempre prima la rete, quindi un push arriva subito; senza rete si gioca con la copia sul dispositivo (contro il computer, in due, lezione). Funziona solo dal sito, non dentro itch.io né dalla pagina su Claude. I caratteri ora sono nel repository (`lib/chakra-petch/`, licenza OFL).
 - **Inglese:** scelta nel menu; la prima volta vale la lingua del dispositivo. Nel codice i testi restano in italiano: ``T`testo ${x}` `` per quelli scritti nella grafica, `D(testo)` per quelli che arrivano da regole e rete, traduzioni in `src/motore/inglese.js`. Le regole non cambiano con la lingua, quindi online un italiano e un inglese possono giocare insieme.
 - **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; quando lo si assorbe il viola si stringe sul campione e diventa giallo (Vis). Fino al round dopo il cristallo è scuro e fermo, senza anello né luce. Sotto il campione c'è scritto «Risonanza» finché ha il dado, e il gioco avvisa prima di muoversi su un Nodus acceso.

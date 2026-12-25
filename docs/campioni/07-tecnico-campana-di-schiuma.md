@@ -11,9 +11,11 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 4 | 2 | 8 | 3 |
+| 4 | 2 | 9 | 3 |
 
-Il profilo è quello del Tecnico nel documento di design. Come ogni Tecnico, quando hackera una console tira 4 dadi invece di 3 (69% invece di 50%).
+Equilibrio (25 dicembre 2026): Integrità da 8 a 9. Vinceva il 44% delle partite tra computer.
+
+Il profilo è quello del Tecnico nel documento di design, con 1 Integrità in più. Come ogni Tecnico, quando hackera una console tira 4 dadi invece di 3 (69% invece di 50%).
 
 ## Attacco: Getto a pressione
 
@@ -53,11 +55,11 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno e 
 | Getto a pressione dall'alto | 4 | 2,00 (94%, spinta 52%) | 1,58 (84%, spinta 45%) | 1,22 (72%, spinta 40%) | 0,94 (60%, spinta 35%) |
 
 - **Il suo lavoro non è il danno:** cambia l'arena. Ogni attivazione può aggiungere un gradino-copertura; salendo sul proprio blocco passa da 3 a 4 dadi d'attacco contro chi sta sotto, e così anche il Cecchino o il Lama alleati che ci salgono.
-- **Spinta:** con 3 dadi spinge circa un colpo su tre; serve a togliere un nemico da una zona, da una console o da un bordo. È più debole della spinta del Mastodonte (4 dadi in mischia), ma arriva da 3 esagoni.
+- **Spinta:** con 3 dadi spinge circa un colpo su tre; serve a togliere un nemico da una zona, da una console o da un bordo. Vale quanto la Mazza d'urto del Mastodonte (3 dadi, 4 solo con la Carica), ma arriva da 3 esagoni.
 - **Coperture:** come una cassa, il blocco perde 1 punto solo quando un attacco manca il bersaglio dietro di lui con almeno un 6, quindi di solito regge diversi round. Con la Lanterna della Palude in squadra si ripara (Riparazione +2, fino a 3). La Carica del Mastodonte lo sfonda; la Registrazione ne annulla il dado di difesa ma non il gradino.
 - **Contro chi la usa:** la Schiuma ignifuga è la risposta alla Serra Viva (libera dai Radicato e cancella la Fioritura), alla Vedova di Seta (toglie il doppione), al Riavvolgitore (cancella la Registrazione) e alla Lanterna avversaria. Contro squadre senza effetti attivi serve comunque a bloccare le abilità tecnomagiche nemiche in una zona o vicino a una console.
 - **Console:** con 2 azioni Interagisci nella stessa attivazione prende una console almeno una volta nel 90% dei casi (contro il 75% degli altri campioni).
-- **Per lei:** con Guardia 2 e Integrità 8 resiste come la Lanterna della Palude. Il Lupo Rovente le fa in media 1,20 danni a colpo (2,30 con il Fendente rovente), il Mastodonte 1,22; dietro un suo blocco ha un dado di difesa in più.
+- **Per lei:** con Guardia 2 e Integrità 9 resiste un po' più della Lanterna della Palude. Il Lupo Rovente le fa in media 1,20 danni a colpo (2,30 con il Fendente rovente), il Mastodonte 0,83 (1,22 con la Carica); dietro un suo blocco ha un dado di difesa in più.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione, quindi alla prima attivazione ha già 2 Vis e può usare subito la Schiuma ignifuga. Dopo torna a 0, quindi la riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
 
 ## Sprite PixelLab

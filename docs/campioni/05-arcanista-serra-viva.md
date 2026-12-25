@@ -11,9 +11,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 4 | 1 | 9 | 4 |
+| 4 | 1 | 10 | 4 |
 
-Equilibrio (22 dicembre 2026): Integrità da 8 a 9, Fioritura in diretta da 3 a 2 Vis. Vinceva il 40–46% delle partite tra computer.
+Equilibrio (22 dicembre 2026): Integrità da 8 a 9, Fioritura in diretta da 3 a 2 Vis. Vinceva il 40–46% delle partite tra computer. Il 25 dicembre 2026 Integrità da 9 a 10: era scesa al 41%.
 
 Vis massima 4, una in più degli altri campioni: carica può fare due Fioriture in due attivazioni di fila.
 
@@ -68,7 +68,7 @@ Danno medio per attacco; tra parentesi la probabilità di fare almeno 1 danno, c
 - **Con la Vedova di Seta:** la Vedova tira il nemico fuori da una zona e Nerine lo rallenta, così non ci rientra nello stesso round.
 - **Siepi:** una siepe ha resistenza 2, contro i 3 di una cassa, ma Nerine la fa crescere dove serve, anche su una passerella o davanti a una console.
 - **Vis:** parte con 1 e ne guadagna 1 all'inizio di ogni attivazione: alla prima attivazione ha già 2 Vis e può usare subito la Fioritura. Dopo torna a 0, quindi la riusa un'attivazione sì e una no (prima, terza e quinta), più spesso se finisce le attivazioni su un Nodus Resonans.
-- **Per lei:** con Guardia 1 e Integrità 9 è fragile come la Vedova; dietro una propria siepe difende con 2 dadi.
+- **Per lei:** con Guardia 1 e Integrità 10 è poco più resistente della Vedova; dietro una propria siepe difende con 2 dadi.
 
 ## Sprite PixelLab
 
