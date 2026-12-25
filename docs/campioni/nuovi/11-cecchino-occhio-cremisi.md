@@ -106,7 +106,7 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 
 ## Aspetto nuovo: tiratrice scelta (DA APPROVARE, 26 dicembre 2026)
 
-Donna adulta, alta, treccia rosso scuro con anelli d'argento sulla sua spalla sinistra. Sull'occhio destro un mirino: lente cremisi in una montatura d'argento, con cuffia e antenna (è lei «l'Occhio Cremisi»). Fucile ottico lungo, a due mani, bocca in basso: mirino con lente cremisi, caricatore a lenti azzurre, canna con tre lenti in fila, bipiede chiuso, volata con una lente cremisi. Sulla spalla destra una spallina fatta come il diaframma di una macchina fotografica. Tracolla con lenti di ricambio al posto dei colpi, corazza leggera, ginocchiere tonde (spara in ginocchio), cappotto corto davanti e lungo dietro con bordi cremisi, stemma dello sponsor sulla falda.
+Donna adulta, alta, treccia rosso scuro con anelli d'argento che scende dietro la spalla destra. Sull'occhio destro un mirino: lente cremisi in una montatura d'argento, con cuffia e antenna (è lei «l'Occhio Cremisi»). Fucile ottico lungo, a due mani, bocca in basso: mirino con lente cremisi in fondo e bipiede aperto. Spalline rotonde d'argento con una piccola lente azzurra, corazza leggera grigio chiaro, pantaloni in grafite, ginocchiere (spara in ginocchio), stivali corazzati, cappotto lungo aperto con bordi cremisi.
 
 - Niente scettro, niente bastone, niente lente in cima a un'asta.
 - Azzurro freddo solo sulle lenti piccole; niente giallo, niente viola.
@@ -124,7 +124,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Vista sud nuova (26 dicembre 2026, DA APPROVARE):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), 80 × 80, sfondo trasparente, 42 colori, nessun pixel semitrasparente. Disegnata da Claude con `tools/arene/disegna_ysolde.py`: per le correzioni si cambia lo script e si rilancia.
+**Vista sud (26 dicembre 2026, DA APPROVARE):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), dalla seconda prova dell'utente in PixelLab, ritoccata da Claude. Controllo delle 8 direzioni in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md). Il disegno fatto da Claude dal codice non si usa più.
 
 **Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. Descrizione e animazioni qui sotto sono state riscritte con il fucile.
 
@@ -134,10 +134,10 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 2. L'utente la ricrea adesso (26 dicembre 2026): Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
 3. Controllo delle 8 direzioni. Solo se sono giuste, le animazioni, una alla volta.
 
-### Descrizione (26 dicembre 2026, con il fucile)
+### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 
 ```
-futuristic sniper woman, tall adult, dark red hair in one thick braid with silver rings falling over the front of her left shoulder, crimson targeting lens in a silver frame over her right eye, headset with short antenna, long heavy sci-fi sniper rifle held low and diagonal in both hands, muzzle pointing down, large scope, folded bipod, round silver camera-shutter shoulder guard on her right shoulder, light graphite chest armor, graphite tactical coat with thin crimson trim, short at the front and long at the back, silver knee pads, armored boots, empty back, calm watchful stance
+futuristic sniper woman, tall adult, dark red hair in one long thick braid with silver rings hanging behind her right shoulder, silver headset with short antenna on the left side, crimson lens in a silver frame over her right eye, long sci-fi sniper rifle held low and diagonal in both hands, large scope with crimson front lens, open bipod under the barrel, round silver shoulder guards with a small blue lens, light grey chest armor, long open graphite coat with crimson trim, full-length dark graphite trousers, silver knee pads, armored boots, empty back, calm watchful stance
 ```
 
 Parole da non usare più: scepter, staff, orb, robe, «lens at the tip». Portano alla maga.
@@ -145,7 +145,7 @@ Parole da non usare più: scepter, staff, orb, robe, «lens at the tip». Portan
 **Da controllare nelle 8 direzioni:**
 
 - il fucile è uno solo, sempre a due mani, e la schiena è vuota;
-- il mirino cremisi sta sempre sull'occhio destro, la spallina rotonda sulla spalla destra, la treccia davanti alla spalla sinistra;
+- il mirino cremisi sta sempre sull'occhio destro, la treccia si vede in tutte le direzioni e scende dietro la spalla destra;
 - la treccia non diventa una corda intorno al braccio (era successo con Leander);
 - niente giallo, niente viola, niente bagliori.
 
