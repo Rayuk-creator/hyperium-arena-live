@@ -84,6 +84,6 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
 - **Vittoria** (6 frame, solo sud):
   `keeps the greatsword low in his right hand, pounds his chest twice with his left fist, then stands tall and proud, mask stays on, no flash, keeps original colors`
 - **Zampe a terra** (4 frame, 8 direzioni, facoltativa):
-  `stomps and braces in a wide low stance, knees bent, greatsword held low, rigid shell on his back keeps its shape, keeps original colors`
+  `stomps one foot, then sinks into a low wide crouch with both feet planted and head tucked down, holds still like a rock, greatsword stays low in his right hand, no jump, no dust, keeps original colors`
 
 La Muta usa la Corsa. Il guscio vuoto è ricavato dalla schiena di Tibor (vedi STATO.md): non serve generarlo.
