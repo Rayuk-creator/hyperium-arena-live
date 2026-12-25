@@ -1,6 +1,6 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
-> **Proposta del 25 dicembre 2026, da confermare dall'utente:** nome, frase, abilità, numeri e aspetto. Rifatta da capo rispetto alla scheda del 20 dicembre, rimasta in riserva (è nella storia del repository). Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è. Nessuno sprite: PixelLab dal 14 gennaio 2027.
+> **Confermata dall'utente il 26 dicembre 2026:** nome, frase, abilità e aspetto. Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite. PixelLab dal 14 gennaio 2027.
 
 - **Ruolo:** Cecchino (il secondo, con Reel-9)
 - **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con lo scettro con l'occhio. Lo spadone è stato tolto.
@@ -104,10 +104,54 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Provati e scartati** (300–600 partite l'uno): Passo 4, Guardia 1, Integrità 7 (48%, ma danni 74,2 e K.O. 7,2 a partita: power creep, e lei andava K.O. 2 volte); Integrità 9 (58%); Passo 4 e Guardia 2 (57–62%, troppo forte); A fuoco da 6 esagoni (cambia poco); Rifrazione con al massimo 4 esagoni prima e 4 dopo la piega (non girava intorno ai ripari lontani).
 - Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `NUOVI=si SCELTA=si node tools/regole/torneo.mjs 1 501`.
 
-## Aspetto (idea, da confermare)
+## Aspetto (confermato dall'utente il 26 dicembre 2026)
 
-Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo color grafite, chiuso, con il bordo cremisi. Una spallina d'argento con piccole lenti a ventaglio. In mano, con due mani, uno scettro lungo d'argento con in cima una lente rotonda cremisi in un anello d'argento, tenuta sotto la testa. Il raggio è bianco e lo disegna il motore.
+Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo color grafite con il bordo cremisi. Una spallina d'argento con piccole lenti a ventaglio. In mano, con due mani, uno scettro lungo d'argento con in cima una lente rotonda cremisi in un anello d'argento, tenuta sotto la testa. Il raggio è bianco e lo disegna il motore. Niente spadone.
 
 - **Colori:** niente giallo (Vis) e niente viola (Nodus). Il rosso è solo nei capelli, nella lente e nel bordo: Ren, Varek e Vesna ne hanno di più.
 - **Una sola arma in mano**, così PixelLab non la mescola tra le direzioni.
-- **Come farla (metodo di Leander):** Claude prepara la vista sud 80 × 80, l'utente la approva, poi Character creator → Create from Reference → v3. Prompt e animazioni si scrivono quando l'aspetto è confermato, dal 14 gennaio 2027.
+- **Cappotto (precisazione di Claude):** chiuso fino alla vita e aperto davanti sotto, così nella corsa si vedono le gambe.
+
+## Sprite PixelLab
+
+**Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
+
+**Ordine del lavoro:**
+
+1. Claude prepara la vista sud 80 × 80 con sfondo trasparente e l'utente la approva. Se disegnata a mano non convince, si genera con la descrizione qui sotto e Claude la ritocca, come per Leander.
+2. Dal 14 gennaio 2027: Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
+3. Controllo delle 8 direzioni. Solo se sono giuste, le animazioni, una alla volta.
+
+### Descrizione
+
+```
+tall adult woman marksman, one thick dark red braid falling over the front of her left shoulder to the waist, long graphite grey coat with thin crimson trim, closed to the waist and split open at the front below, dark trousers and boots, one silver shoulder guard on her right shoulder, one long silver scepter held low and diagonal in both hands, large round dark crimson glass lens in a silver ring at the tip of the scepter, lens kept below her head, calm watchful stance
+```
+
+**Da controllare nelle 8 direzioni:**
+
+- la treccia: con Leander era diventata una corda intorno al braccio. Se succede, Claude la corregge nella vista sud prima di rigenerare;
+- la lente resta una sola, cremisi e spenta: niente giallo, niente viola, niente bagliore;
+- la spallina sta sempre sulla stessa spalla;
+- niente fucile, niente seconda arma, niente spada sulla schiena.
+
+### Animazioni
+
+PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente lampi: raggio, piega e area sorvegliata li disegna il motore.
+
+- **Attesa** (4 frame, 8 direzioni):
+  `calm watchful breathing idle, chest rises and settles, braid and coat sway very slightly, scepter held low in both hands, no glow, keeps original colors`
+- **Corsa** (6 frame, 8 direzioni):
+  `steady heavy run, legs alternating wide strides, knees lifting, scepter held low across the body in both hands, braid and coat trail behind, no glow, keeps original colors`
+- **Attacco – Scettro ottico** (8 frame, 8 direzioni):
+  `levels the scepter forward at chest height with both hands, aims the lens at the target, slight recoil, then lowers it back to calm stance, no flash, no beam, no glow, keeps original colors`
+- **Colpo subito** (4 frame, 8 direzioni):
+  `takes a hit, flinches back one step, recovers to calm stance, scepter stays in both hands, no flash, keeps original colors`
+- **K.O.** (6 frame, solo sud):
+  `drops the scepter, falls to both knees, then collapses forward and lies still face down, no flash, keeps original colors`
+- **Vittoria** (6 frame, solo sud):
+  `plants the scepter upright beside her, lens at shoulder height, and raises her free hand to greet the crowd, no flash, no glow, keeps original colors`
+- **Occhio vigile** (4 frame, 8 direzioni, facoltativa):
+  `goes down on one knee, holds the scepter level at chest height with both hands, aims and stays still, no flash, no glow, keeps original colors`
+
+La Rifrazione usa l'Attacco. Se restano pochi crediti si salta Occhio vigile: si ferma l'Attacco sul frame in cui mira.
