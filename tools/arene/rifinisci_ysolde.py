@@ -1,8 +1,9 @@
 """Ritocca gli sprite di Ysolde Kray usciti da PixelLab.
 
 Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia]
-CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), USCITA e' assets/sprites/occhio-cremisi/Idle.
-Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite).
+CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), oppure lo zip di una sola animazione con le
+direzioni in cima (la corsa); USCITA e' assets/sprites/occhio-cremisi/Idle.
+Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite, e anche nello zip della corsa).
 Le animazioni gia' presenti in USCITA e assenti nello zip restano dove sono. I frame da usare li sceglie SOLO in
 tools/motore/prepara_dati.py. Descrizione in assets/sprites/occhio-cremisi/STATO.md.
 """
@@ -41,8 +42,73 @@ def piedi_fermi(a, primo, x0, x1, y0):
         for y in range(q.max() + 2, a.shape[0]):
             a[y, x] = primo[y, x] if y > y0 else primo[y0 + 1, x]   # sopra: la gamba continua, tra le gambe resta vuoto
 OCCHIO = {1: {(48, 32): "28356f", (49, 32): "81d5db"}, 2: {(48, 33): "28356f", (49, 33): "81d5db"}}
-for cart in sorted(glob.glob(os.path.join(DA, "animations", "*"))):
-    nome = os.path.basename(cart)
+# --- Corsa -----------------------------------------------------------------------------------------------------------
+# La testa e' rigida: PixelLab la ridisegna a ogni frame (occhio spento, lente e antenna che cambiano), quindi si riprende
+# quella del personaggio fermo, spostata dove l'ha messa il frame. Per direzione: riquadro per misurare lo spostamento;
+# fin dove si copia anche il vuoto (toglie i pixel sparsi); fasce x0, x1, y0, y1 da copiare. Coordinate 80 x 80.
+TESTA = {
+    "south": ((30, 3, 51, 20), 13, [(27, 52, 0, 14), (31, 51, 14, 17), (31, 48, 17, 20), (36, 46, 20, 23)]),
+    "south-west": ((27, 2, 45, 18), 11, [(24, 51, 0, 13), (28, 46, 13, 18), (31, 42, 18, 21)]),
+    "south-east": ((32, 2, 47, 18), 12, [(26, 51, 0, 13), (33, 50, 13, 18), (41, 47, 18, 22)]),
+    "west": ((30, 2, 46, 18), 12, [(27, 49, 0, 14), (30, 46, 14, 18), (33, 41, 18, 21)]),
+    "north": ((30, 2, 47, 18), 13, [(26, 50, 0, 15), (29, 44, 15, 18)]),
+    "north-east": ((27, 1, 50, 16), 15, [(25, 54, 0, 16)]),
+    "north-west": ((33, 2, 48, 18), 12, [(27, 49, 0, 14), (30, 46, 14, 18)])}
+def allarga(a, lato=144):
+    """Tutto su una tela grande, con il quadrato 80 x 80 che comincia in 32, 32."""
+    o = np.zeros((lato, lato, 4), np.uint8); q = (lato - a.shape[0]) // 2
+    o[q:q + a.shape[0], q:q + a.shape[1]] = a; o[o[..., 3] == 0] = 0
+    return o
+def stringi(o, n):
+    q = (o.shape[0] - n) // 2
+    return o[q:q + n, q:q + n].copy()
+def testa_ferma(a, ferma, d):
+    (x0, y0, x1, y1), vuoto, fasce = TESTA[d]; n = a.shape[0]; a, r = allarga(a), allarga(ferma)
+    pezzo = r[32 + y0:32 + y1, 32 + x0:32 + x1, :3].astype(int)
+    _, dx, dy = min((int(np.abs(a[32 + y0 + j:32 + y1 + j, 32 + x0 + i:32 + x1 + i, :3].astype(int) - pezzo).sum()), i, j)
+                    for i in range(-5, 6) for j in range(-4, 5))
+    for fx0, fx1, fy0, fy1 in fasce:
+        if fy0 == 0: a[:32 + dy, 32 + fx0 + dx:32 + fx1 + dx] = 0
+        for y in range(fy0, fy1):
+            for x in range(fx0, fx1):
+                if r[32 + y, 32 + x, 3] or y <= vuoto: a[32 + y + dy, 32 + x + dx] = r[32 + y, 32 + x]
+    return stringi(a, n), dx, dy
+# sud-est: PixelLab perde la lente cremisi in fondo al mirino del fucile. Colonna di destra e prima riga della lente
+LENTE = {1: (63, 38), 2: (63, 37), 3: (60, 36), 4: (58, 36), 5: (58, 38), 6: (60, 40)}
+def corsa(frames, ferme):
+    """frames[direzione][i], ferme[direzione]: ritocca e restituisce frames."""
+    sposta = {}
+    for d in TESTA:
+        for i in range(1, 7): frames[d][i], *sposta[d, i] = testa_ferma(frames[d][i], ferme[d], d)
+    for i, (x, y) in LENTE.items():
+        a = frames["south-east"][i]; m = (a.shape[0] - 80) // 2
+        for q, w in ((y, x), (y + 1, x)): a[m + q, m + w] = ferme["south-east"][39, 62]
+        for w in (x - 1, x): a[m + y + 2, m + w] = ferme["south-east"][41, 62]
+    # nord-est, frame 2: la canna del fucile sparisce; torna quella del frame 1, dietro al cappotto
+    a, b = frames["north-east"][2], frames["north-east"][1]; ma, mb = (a.shape[0] - 80) // 2, (b.shape[0] - 80) // 2
+    for y in range(48, 54):
+        for x in range(12, 23):
+            if b[mb + y, mb + x, 3] and not a[ma + y - 2, ma + x - 1, 3]: a[ma + y - 2, ma + x - 1] = b[mb + y, mb + x]
+    # nord-est, frame 4 e 5: un pixel rosa vicino alla canna diventa contorno
+    for i in (4, 5):
+        a = frames["north-east"][i]; r = a[..., :3].astype(int); m = (a.shape[0] - 80) // 2
+        q = (r[..., 0] > 80) & (r[..., 0] > 1.4 * r[..., 1]); q[:, m + 27:] = False; q[m + 57:] = False
+        a[q] = (0, 0, 0, 255)
+    # est: PixelLab stacca una mano e gira il fucile all'indietro; si usa l'ovest specchiato, con la lente cremisi sull'occhio
+    spec, est = ferme["west"][:, ::-1], ferme["east"]
+    diversi = np.argwhere((spec != est).any(-1) & (est[..., 3] > 0))
+    frames["east"] = [ferme["east"].copy()]
+    for i in range(1, 7):
+        a = frames["west"][i][:, ::-1].copy(); dx, dy = sposta["west", i]; m = (a.shape[0] - 80) // 2
+        for y, x in diversi: a[m + y + dy, m + x - dx] = est[y, x]
+        frames["east"].append(a)
+    print({k: v for k, v in sposta.items()})
+    return frames
+CORSA = "full_run_cycle_knees_lifting"
+# lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con la corsa
+cartelle = [(DA, CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
+for cart, nome in cartelle:
+    tutti, ferme = {}, {}
     for d in D:
         if not os.path.isdir(os.path.join(cart, S[d])): continue
         tavola = np.unique(leggi(os.path.join(A, "rotations", d + ".png")).reshape(-1, 4), axis=0)
@@ -55,5 +121,9 @@ for cart in sorted(glob.glob(os.path.join(DA, "animations", "*"))):
             if nome.startswith("calm_watchful"):
                 if d == "west" and i in OCCHIO: metti(a, OCCHIO[i])
                 if d == "north-east" and i in (1, 2): piedi_fermi(a, primo, 36, 70, 79)
-            Image.fromarray(a).save(os.path.join(fuori, os.path.basename(f)))
+            tutti.setdefault(d, []).append(a)
+        ferme[d] = leggi(os.path.join(A, "rotations", d + ".png"))
         print(nome[:14], d, "pixel riportati ai colori:", tot)
+    if nome == CORSA: tutti = corsa(tutti, ferme)
+    for d, ff in tutti.items():
+        for i, a in enumerate(ff): Image.fromarray(a).save(os.path.join(A, "animations", nome, d, f"frame_{i:03d}.png"))
