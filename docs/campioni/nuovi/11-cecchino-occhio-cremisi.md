@@ -1,10 +1,10 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
-> **Confermati dall'utente il 26 dicembre 2026:** nome, frase e abilità. **Aspetto da rifare** (stesso giorno, ore 00:11): visto lo scettro disegnato da PixelLab, l'utente dice «troppo semplice», «non c'entra nulla col gioco», «sembra una classica maga», «lei è un cecchino». Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite. PixelLab dal 14 gennaio 2027.
+> **Confermati dall'utente il 26 dicembre 2026:** nome, frase, abilità, aspetto da tiratrice scelta (vista sud ritoccata, pantaloni compresi) e nome dell'arma, «Fucile ottico». Il primo aspetto, con lo scettro, è scartato: «troppo semplice», «sembra una classica maga», «lei è un cecchino». Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite.
 
 - **Ruolo:** Cecchino (il secondo, con Reel-9)
-- **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con lo scettro con l'occhio. Lo spadone è stato tolto.
-- **Sponsor di provenienza:** Iridal Optics (inventato), fabbrica di lenti. Lo scettro è un loro prototipo: l'«occhio» in cima è una lente che piega la luce.
+- **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con uno scettro con l'occhio. Spadone e scettro sono stati tolti.
+- **Sponsor di provenienza:** Iridal Optics (inventato), fabbrica di lenti. Il fucile è un loro prototipo: spara un raggio di luce, e le sue lenti lo sanno piegare. Anche la lente cremisi che porta sull'occhio destro è loro.
 - **Storia:** era l'operatrice delle luci dello show: per anni ha deciso lei che cosa il pubblico doveva vedere. Adesso decide anche chi colpire.
 - **Frase di presentazione dello show:** «Non serve nascondersi: vi ha già visti!»
 
@@ -12,7 +12,7 @@
 
 | Prima | Problema | Adesso |
 |---|---|---|
-| Scettro uguale al fucile di Reel-9, con Mira ferma | Doppione | Colpisce meglio da lontano (A fuoco), ferma o no |
+| Arma uguale al fucile di Reel-9, con Mira ferma | Doppione | Colpisce meglio da lontano (A fuoco), ferma o no |
 | Marchio di luce | Uguale alla Registrazione di Reel-9 | Rifrazione: il raggio gira intorno al riparo |
 | Spadone in Reazione | Uguale a quello di Tibor | Tolto: da vicino è debole |
 | Colpo dell'Occhio, 6 dadi | Un colpo enorme: power creep | Occhio vigile: sorveglia un punto dell'arena |
@@ -26,7 +26,7 @@
 
 Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torna indietro.
 
-## Attacco: Scettro ottico
+## Attacco: Fucile ottico
 
 - **Dadi:** 3
 - **Gittata:** 8
@@ -47,7 +47,7 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 ## Abilità tecnomagica: Occhio vigile
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione; non conta come attacco
-- **Effetto:** sorveglia un esagono in vista entro 8 e i 6 intorno, sullo stesso livello. Il primo nemico che ci entra, o che ci si muove dentro, riceve subito un colpo di Scettro ottico. Dura fino alla prossima attivazione di Ysolde.
+- **Effetto:** sorveglia un esagono in vista entro 8 e i 6 intorno, sullo stesso livello. Il primo nemico che ci entra, o che ci si muove dentro, riceve subito un colpo di Fucile ottico. Dura fino alla prossima attivazione di Ysolde.
 - **Precisazioni (Claude, da rivedere giocando):**
   - un colpo solo, poi l'area sparisce; il nemico, se è ancora in piedi, continua il suo movimento;
   - scatta con Muovi e con la Carica; non con le abilità di movimento (Balzo, Filo d'ascesa, Scivolata, Salto, Riavvolgi, Muta), né con spinte e trazioni: è la stessa regola delle Reazioni;
@@ -71,11 +71,11 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 
 | Attacco | Dadi | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|---|
-| Scettro da vicino, Rifrazione | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
-| Scettro A fuoco, anche con Occhio vigile | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Fucile ottico da vicino, Rifrazione | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
+| Fucile ottico A fuoco, anche con Occhio vigile | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
 | Fucile di Reel-9 con Mira ferma, per confronto | 5 | 2,50 (97%) | 2,05 (91%) | 1,65 (82%) | 1,31 (72%) |
 
-- **Rifrazione o Scettro?** Contro Guardia 1 dietro un muretto (3 dadi di difesa in tutto) lo Scettro A fuoco fa 0,94 danni, la Rifrazione 1,12. Dietro una cassa sono 1,22 contro 1,12: lì la Rifrazione serve da vicino, o se in mezzo c'è un muro.
+- **Rifrazione o Fucile ottico?** Contro Guardia 1 dietro un muretto (3 dadi di difesa in tutto) il Fucile ottico A fuoco fa 0,94 danni, la Rifrazione 1,12. Dietro una cassa sono 1,22 contro 1,12: lì la Rifrazione serve da vicino, o se in mezzo c'è un muro.
 - **Vis:** ne ha 2 già alla prima attivazione, quindi Occhio vigile alla prima, alla terza e alla quinta, più spesso con i Nodus.
 
 ## Prove del 25 dicembre 2026 (partite tra computer Difficile, squadre scelte a turno)
@@ -104,13 +104,12 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Provati e scartati** (300–600 partite l'uno): Passo 4, Guardia 1, Integrità 7 (48%, ma danni 74,2 e K.O. 7,2 a partita: power creep, e lei andava K.O. 2 volte); Integrità 9 (58%); Passo 4 e Guardia 2 (57–62%, troppo forte); A fuoco da 6 esagoni (cambia poco); Rifrazione con al massimo 4 esagoni prima e 4 dopo la piega (non girava intorno ai ripari lontani).
 - Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `NUOVI=si SCELTA=si node tools/regole/torneo.mjs 1 501`.
 
-## Aspetto nuovo: tiratrice scelta (DA APPROVARE, 26 dicembre 2026)
+## Aspetto: tiratrice scelta (confermato dall'utente il 26 dicembre 2026)
 
 Donna adulta, alta, treccia rosso scuro con anelli d'argento che scende dietro la spalla destra. Sull'occhio destro un mirino: lente cremisi in una montatura d'argento, con cuffia e antenna (è lei «l'Occhio Cremisi»). Fucile ottico lungo, a due mani, bocca in basso: mirino con lente cremisi in fondo e bipiede aperto. Spalline rotonde d'argento con una piccola lente azzurra, corazza leggera grigio chiaro, pantaloni in grafite, ginocchiere (spara in ginocchio), stivali corazzati, cappotto lungo aperto con bordi cremisi.
 
 - Niente scettro, niente bastone, niente lente in cima a un'asta.
 - Azzurro freddo solo sulle lenti piccole; niente giallo, niente viola.
-- **Da confermare con l'aspetto:** l'arma cambia nome, da «Scettro ottico» a «Fucile ottico». Dadi, gittata ed effetti restano uguali. Il testo in src/regole/campioni.js si cambia dopo la conferma.
 
 ## Aspetto di prima, SCARTATO (lo scettro la faceva sembrare una maga)
 
@@ -124,7 +123,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Vista sud (26 dicembre 2026, DA APPROVARE):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), dalla seconda prova dell'utente in PixelLab, ritoccata da Claude. Controllo delle 8 direzioni in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md). Il disegno fatto da Claude dal codice non si usa più.
+**Vista sud (approvata dall'utente il 26 dicembre 2026):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), dalla seconda prova dell'utente in PixelLab, ritoccata da Claude. Controllo delle 8 direzioni in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md). Il disegno fatto da Claude dal codice non si usa più.
 
 **Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. Descrizione e animazioni qui sotto sono state riscritte con il fucile.
 

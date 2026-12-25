@@ -28,6 +28,6 @@ export const CAMPIONI = {
 export const quantiRuolo = (ruolo) => (ruolo === 'Bastione' || ruolo === 'Lama' ? 1 : 2);
 // Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
 export const NUOVI = {
-  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 7, vis: 3, armi: [{ nome: 'Scettro ottico', dadi: 3, gittata: 8, fuoco: 5 }],
+  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 7, vis: 3, armi: [{ nome: 'Fucile ottico', dadi: 3, gittata: 8, fuoco: 5 }],
     base: { id: 'rifrazione', nome: 'Rifrazione' }, tecno: { id: 'occhio', nome: 'Occhio vigile', costo: 2 } },
 };

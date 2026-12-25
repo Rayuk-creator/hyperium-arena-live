@@ -83,7 +83,7 @@ export const ABILITA = {
   },
 
   // ---------- tecnomagiche ----------
-  // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Scettro (_vigila in partita.js)
+  // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Fucile ottico (_vigila in partita.js)
   occhio: { vuoto: '', scelte: occhio.scelte, fai: occhio.metti },
   carica: {
     attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni', armi: (q) => [{ ...q.armi[0], dadi: q.armi[0].dadi + 1 }], // la rincorsa: 1 dado in più

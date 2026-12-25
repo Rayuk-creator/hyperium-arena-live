@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: vista sud DA APPROVARE)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: vista sud approvata, in attesa delle 8 direzioni)
 
 - `prova-pixellab/`: le 8 direzioni create dall'utente in PixelLab con la descrizione del fucile (80 × 80, nessun pixel semitrasparente, niente giallo né viola). Tenute come base.
 - `riferimento-sud.png`: la vista sud di quella prova, ritoccata da `tools/arene/ritocca_ysolde_sud.py` (cosce coperte dai pantaloni in grafite, lente cremisi in fondo al mirino del fucile, lente sull'occhio più accesa). Serve per Create from Reference → v3.
