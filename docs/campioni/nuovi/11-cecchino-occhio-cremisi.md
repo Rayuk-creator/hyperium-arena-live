@@ -1,6 +1,6 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
-> **Confermata dall'utente il 26 dicembre 2026:** nome, frase, abilità e aspetto. Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite. PixelLab dal 14 gennaio 2027.
+> **Confermati dall'utente il 26 dicembre 2026:** nome, frase e abilità. **Aspetto da rifare** (stesso giorno, ore 00:11): visto lo scettro disegnato da PixelLab, l'utente dice «troppo semplice», «non c'entra nulla col gioco», «sembra una classica maga», «lei è un cecchino». Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite. PixelLab dal 14 gennaio 2027.
 
 - **Ruolo:** Cecchino (il secondo, con Reel-9)
 - **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con lo scettro con l'occhio. Lo spadone è stato tolto.
@@ -104,7 +104,15 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Provati e scartati** (300–600 partite l'uno): Passo 4, Guardia 1, Integrità 7 (48%, ma danni 74,2 e K.O. 7,2 a partita: power creep, e lei andava K.O. 2 volte); Integrità 9 (58%); Passo 4 e Guardia 2 (57–62%, troppo forte); A fuoco da 6 esagoni (cambia poco); Rifrazione con al massimo 4 esagoni prima e 4 dopo la piega (non girava intorno ai ripari lontani).
 - Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `NUOVI=si SCELTA=si node tools/regole/torneo.mjs 1 501`.
 
-## Aspetto (confermato dall'utente il 26 dicembre 2026)
+## Aspetto nuovo: tiratrice scelta (DA APPROVARE, 26 dicembre 2026)
+
+Donna adulta, alta, treccia rosso scuro con anelli d'argento sulla sua spalla sinistra. Sull'occhio destro un mirino: lente cremisi in una montatura d'argento, con cuffia e antenna (è lei «l'Occhio Cremisi»). Fucile ottico lungo, a due mani, bocca in basso: mirino con lente cremisi, caricatore a lenti azzurre, canna con tre lenti in fila, bipiede chiuso, volata con una lente cremisi. Sulla spalla destra una spallina fatta come il diaframma di una macchina fotografica. Tracolla con lenti di ricambio al posto dei colpi, corazza leggera, ginocchiere tonde (spara in ginocchio), cappotto corto davanti e lungo dietro con bordi cremisi, stemma dello sponsor sulla falda.
+
+- Niente scettro, niente bastone, niente lente in cima a un'asta.
+- Azzurro freddo solo sulle lenti piccole; niente giallo, niente viola.
+- **Da confermare con l'aspetto:** l'arma cambia nome, da «Scettro ottico» a «Fucile ottico». Dadi, gittata ed effetti restano uguali. Il testo in src/regole/campioni.js si cambia dopo la conferma.
+
+## Aspetto di prima, SCARTATO (lo scettro la faceva sembrare una maga)
 
 Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo color grafite con il bordo cremisi. Una spallina d'argento con piccole lenti a ventaglio. In mano, con due mani, uno scettro lungo d'argento con in cima una lente rotonda cremisi in un anello d'argento, tenuta sotto la testa. Il raggio è bianco e lo disegna il motore. Niente spadone.
 
@@ -116,7 +124,9 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Vista sud (26 dicembre 2026, DA APPROVARE dall'utente):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), 80 × 80, sfondo trasparente, 40 colori, nessun pixel semitrasparente. Disegnata da zero da Claude con `tools/arene/disegna_ysolde.py` (si cambia una parte alla volta e si rilancia). Scelte di Claude: spallina a ventaglio di 5 stecche con una lente piccola di vetro azzurro freddo in punta a ciascuna; occhi verdi; guanti, cintura e stivali in cuoio scuro; pomolo tondo in fondo allo scettro, così non sembra una lancia.
+**Vista sud nuova (26 dicembre 2026, DA APPROVARE):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), 80 × 80, sfondo trasparente, 42 colori, nessun pixel semitrasparente. Disegnata da Claude con `tools/arene/disegna_ysolde.py`: per le correzioni si cambia lo script e si rilancia.
+
+**Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. La descrizione e le animazioni qui sotto parlano ancora dello scettro: NON usarle, vanno riscritte dopo l'approvazione della vista sud.
 
 **Ordine del lavoro:**
 
@@ -124,7 +134,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 2. Dal 14 gennaio 2027: Character creator → Create from Reference → v3, con l'immagine nella casella South e la stessa descrizione.
 3. Controllo delle 8 direzioni. Solo se sono giuste, le animazioni, una alla volta.
 
-### Descrizione
+### Descrizione (VECCHIA, con lo scettro: non usarla)
 
 ```
 tall adult woman marksman, one thick dark red braid falling over the front of her left shoulder to the waist, long graphite grey coat with thin crimson trim, closed to the waist and split open at the front below, dark trousers and boots, one silver shoulder guard on her right shoulder, one long silver scepter held low and diagonal in both hands, large round dark crimson glass lens in a silver ring at the tip of the scepter, lens kept below her head, calm watchful stance
@@ -137,7 +147,7 @@ tall adult woman marksman, one thick dark red braid falling over the front of he
 - la spallina sta sempre sulla stessa spalla;
 - niente fucile, niente seconda arma, niente spada sulla schiena.
 
-### Animazioni
+### Animazioni (VECCHIE, con lo scettro: da riscrivere)
 
 PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente lampi: raggio, piega e area sorvegliata li disegna il motore.
 
