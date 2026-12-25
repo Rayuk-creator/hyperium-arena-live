@@ -1,8 +1,8 @@
 """Ritocca gli sprite di Ysolde Kray usciti da PixelLab.
 
-Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia]
+Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia] [CARTELLA_ANIMAZIONE]
 CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), oppure lo zip di una sola animazione con le
-direzioni in cima (la corsa); USCITA e' assets/sprites/occhio-cremisi/Idle.
+direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA o ATTACCO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
 Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite, e anche nello zip della corsa).
 Le animazioni gia' presenti in USCITA e assenti nello zip restano dove sono. I frame da usare li sceglie SOLO in
 tools/motore/prepara_dati.py. Descrizione in assets/sprites/occhio-cremisi/STATO.md.
@@ -51,9 +51,10 @@ TESTA = {
     "south-west": ((27, 2, 45, 18), 11, [(24, 51, 0, 13), (28, 46, 13, 18), (31, 42, 18, 21)]),
     "south-east": ((32, 2, 47, 18), 12, [(26, 51, 0, 13), (33, 50, 13, 18), (41, 47, 18, 22)]),
     "west": ((30, 2, 46, 18), 12, [(27, 49, 0, 14), (30, 46, 14, 18), (33, 41, 18, 21)]),
+    "east": ((34, 2, 50, 18), 12, [(31, 53, 0, 14), (34, 50, 14, 18), (39, 47, 18, 21)]),
     "north": ((30, 2, 47, 18), 13, [(26, 50, 0, 15), (29, 44, 15, 18)]),
     "north-east": ((27, 1, 50, 16), 15, [(25, 54, 0, 16)]),
-    "north-west": ((33, 2, 48, 18), 12, [(27, 49, 0, 14), (30, 46, 14, 18)])}
+    "north-west": ((33, 2, 48, 18), 12, [(27, 53, 0, 11), (27, 49, 11, 14), (30, 46, 14, 18)])}
 def allarga(a, lato=144):
     """Tutto su una tela grande, con il quadrato 80 x 80 che comincia in 32, 32."""
     o = np.zeros((lato, lato, 4), np.uint8); q = (lato - a.shape[0]) // 2
@@ -62,8 +63,9 @@ def allarga(a, lato=144):
 def stringi(o, n):
     q = (o.shape[0] - n) // 2
     return o[q:q + n, q:q + n].copy()
-def testa_ferma(a, ferma, d):
-    (x0, y0, x1, y1), vuoto, fasce = TESTA[d]; n = a.shape[0]; a, r = allarga(a), allarga(ferma)
+def testa_ferma(a, ferma, d, solo=None):
+    """solo = (vuoto, fasce) al posto di quelli di TESTA, quando il fucile copre un pezzo del viso."""
+    (x0, y0, x1, y1), vuoto, fasce = TESTA[d]; vuoto, fasce = solo or (vuoto, fasce); n = a.shape[0]; a, r = allarga(a), allarga(ferma)
     pezzo = r[32 + y0:32 + y1, 32 + x0:32 + x1, :3].astype(int)
     _, dx, dy = min((int(np.abs(a[32 + y0 + j:32 + y1 + j, 32 + x0 + i:32 + x1 + i, :3].astype(int) - pezzo).sum()), i, j)
                     for i in range(-5, 6) for j in range(-4, 5))
@@ -78,7 +80,7 @@ LENTE = {1: (63, 38), 2: (63, 37), 3: (60, 36), 4: (58, 36), 5: (58, 38), 6: (60
 def corsa(frames, ferme):
     """frames[direzione][i], ferme[direzione]: ritocca e restituisce frames."""
     sposta = {}
-    for d in TESTA:
+    for d in set(TESTA) - {"east"}:
         for i in range(1, 7): frames[d][i], *sposta[d, i] = testa_ferma(frames[d][i], ferme[d], d)
     for i, (x, y) in LENTE.items():
         a = frames["south-east"][i]; m = (a.shape[0] - 80) // 2
@@ -104,9 +106,62 @@ def corsa(frames, ferme):
         frames["east"].append(a)
     print({k: v for k, v in sposta.items()})
     return frames
+# --- Attacco ---------------------------------------------------------------------------------------------------------
+BIANCHI = {1: (80, 50), 2: (82, 39), 3: (83, 30)}   # sud-est: scia bianca davanti alla canna; da x, y in poi si toglie
+VISO = {(41, 14): "490727", (42, 14): "3a1829", (43, 14): "3a1829", (44, 14): "3a1829", (41, 15): "490727", (42, 15): "f3997f", (43, 15): "81d5db",
+        (44, 15): "28356f", (45, 15): "fac5a5", (41, 16): "490727", (42, 16): "e26f5c", (43, 16): "fac5a5", (44, 16): "fac5a5", (45, 16): "fac5a5",
+        (41, 17): "490727", (42, 17): "f3997f", (43, 17): "fac5a5", (44, 17): "fac5a5", (45, 17): "fac5a5"}   # sud-est senza lente, per lo specchio
+MENTO = {(41, 18): "f3997f", (42, 18): "fac5a5", (43, 18): "fac5a5", (44, 18): "fac5a5"}
+COPERTO = {   # fasce della testa nei frame in cui mira
+    "north": (11, [(28, 50, 0, 12)]), "north-east": (12, [(26, 51, 0, 13)]), "north-west": (10, [(27, 49, 0, 11)])}
+def senza_scia(a, i):
+    """Prima di riportare i colori: toglie la scia bianca davanti alla canna, a sud-est."""
+    if i not in BIANCHI: return
+    x0, y0 = BIANCHI[i]; m = (a.shape[0] - 80) // 2; z = a[m + y0:m + y0 + 5, m + x0:]
+    z[z[..., :3].max(-1) > 90] = 0; y = {1: 52, 2: 40, 3: 31}[i]; a[m + y, m + x0] = (0, 0, 0, 255)
+def rinculo(a, verso, forza):
+    """Il busto arretra di forza pixel, la vita di uno; gambe ferme."""
+    m = (a.shape[0] - 80) // 2; b = a.copy()
+    for y in range(a.shape[0]):
+        k = forza if y < m + 34 else forza - 1 if y < m + 48 else 0
+        if k: b[y] = np.roll(a[y], verso * k, axis=0)
+    return b
+def attacco(frames, ferme):
+    m_di = lambda a: (a.shape[0] - 80) // 2; sposta = {}
+    for d in ("south", "south-east", "east", "north", "north-east", "north-west"):
+        for i in range(1, 9):
+            solo = COPERTO.get(d) if 3 <= i <= 7 else None
+            if d in ("south", "south-east", "east") and 3 <= i <= 7:
+                solo = (0, [])   # mira: il viso e' dietro al fucile, si misura soltanto
+            if d in ("south-east", "east") and i in (3, 7): solo = None
+            if d == "south" and i == 7: solo = (12, [(27, 47, 0, 13), (31, 44, 13, 22)])
+            frames[d][i], *sposta[d, i] = testa_ferma(frames[d][i], ferme[d], d, solo)
+    # nord-est: il calcio e il mirino escono marroni; diventano grigi con la stessa luce
+    for i in range(3, 8):
+        a = frames["north-east"][i]; m = m_di(a); z = a[m + 16:m + 30, m + 49:]; r = z[..., :3].astype(int)
+        q = (r[..., 0] > 1.15 * r[..., 1]) & (r[..., 0] < 150) & (r[..., 0] > 20) & (r[..., 0] - r[..., 1] < 60) & (z[..., 3] > 0)
+        z[q] = [h("3b4354") if l < 60 else h("576674") for l in r[q].max(-1)]
+    # sud-est, frame 5: tre pixel marroni sopra la testa
+    a = frames["south-east"][5]; m = m_di(a); z = a[m + 6, m + 37:m + 44]; z[z[:, :3].max(-1) > 30] = 0
+    # ovest e sud-ovest: est e sud-est specchiati, con l'occhio sinistro azzurro al posto della lente
+    spec, ov = ferme["east"][:, ::-1], ferme["west"]; diversi = np.argwhere((spec != ov).any(-1) & (ov[..., 3] > 0))
+    for d, da in (("west", "east"), ("south-west", "south-east")):
+        frames[d] = [ferme[d].copy()]
+        for i in range(1, 9):
+            a = frames[da][i][:, ::-1].copy(); dx, dy = sposta[da, i]; m = m_di(a)
+            if d == "west":
+                for y, x in diversi: a[m + y + dy, m + x - dx] = ov[y, x]
+            else: metti(a, {(m + 79 - x - dx, m + y + dy): c for (x, y), c in ({**VISO, **MENTO} if i in (1, 2, 3, 7, 8) else VISO).items()})
+            frames[d].append(a)
+    for d in D:
+        v = 1 if d in ("west", "south-west", "north-west", "north") else -1
+        frames[d][5] = rinculo(frames[d][5], v, 2); frames[d][6] = rinculo(frames[d][6], v, 1)
+    print("attacco", sposta)
+    return frames
+ATTACCO = "raises_the_rifle_to_her_shoulder"
 CORSA = "full_run_cycle_knees_lifting"
-# lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con la corsa
-cartelle = [(DA, CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
+# lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con corsa e attacco
+cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
 for cart, nome in cartelle:
     tutti, ferme = {}, {}
     for d in D:
@@ -116,6 +171,7 @@ for cart, nome in cartelle:
         fuori = os.path.join(A, "animations", nome, d); os.makedirs(fuori, exist_ok=True); tot = 0
         for i, f in enumerate(sorted(glob.glob(os.path.join(cart, S[d], "*.png")))):
             a = leggi(f)
+            if nome == ATTACCO and d == "south-east": senza_scia(a, i)
             if i == 0: primo = a.copy()
             else: a, n = ai_colori(a, tavola); pulisci(a); tot += n
             if nome.startswith("calm_watchful"):
@@ -125,5 +181,6 @@ for cart, nome in cartelle:
         ferme[d] = leggi(os.path.join(A, "rotations", d + ".png"))
         print(nome[:14], d, "pixel riportati ai colori:", tot)
     if nome == CORSA: tutti = corsa(tutti, ferme)
+    if nome == ATTACCO: tutti = attacco(tutti, ferme)
     for d, ff in tutti.items():
         for i, a in enumerate(ff): Image.fromarray(a).save(os.path.join(A, "animations", nome, d, f"frame_{i:03d}.png"))

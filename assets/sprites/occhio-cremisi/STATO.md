@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato, da approvare)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -25,7 +25,8 @@ Lo script riporta ogni pixel ai colori del personaggio fermo e toglie i pixel st
 |---|---|---|---|
 | Attesa (`calm_watchful_…`) | 5 | 8 | OK, si usano 0, 1, 2, 1 (SOLO in `prepara_dati.py`). Dal frame 3 la treccia vola, a sud-ovest si accendono due occhi rossi, a ovest l'occhio sparisce, a sud-est esce una scia dal mirino. Ritocchi: occhio azzurro a ovest nei frame 1 e 2; stivali fermi a nord-est |
 | Corsa (`full_run_cycle_…`) | 7 | 8 | **Ritoccata** (sotto), approvata dall'utente; si usano i frame 1–6 (il 0 è la posa ferma) |
-| Attacco, Colpo subito, K.O., Vittoria | – | – | da fare, prompt nella scheda |
+| Attacco (`raises_the_rifle_to_her_shoulder`) | 9 | 8 | **Ritoccato** (sotto), da approvare; ordine dei frame in SOLO, `prepara_dati.py` |
+| Colpo subito, K.O., Vittoria | – | – | da fare, prompt nella scheda |
 
 ### Ritocchi della corsa (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia`)
 
@@ -36,3 +37,17 @@ Lo zip della corsa ha le direzioni in cima, senza `rotations/`, con tele da 104,
 - **Sud-est:** la lente cremisi in fondo al mirino del fucile spariva: rimessa.
 - **Nord-est:** nel frame 2 spariva la canna del fucile: rimessa dietro al cappotto. Tolti due pixel rosa (frame 4 e 5).
 - **Passi:** in tutte le direzioni le gambe si alternano. Nessun pixel staccato o semitrasparente, niente giallo né viola.
+
+### Ritocchi dell'attacco (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia raises_the_rifle_to_her_shoulder`)
+
+Anche in questo zip est e ovest sono scambiati («scambia») e il frame 0 è uguale alla posa approvata in tutte le direzioni.
+
+- **Sud-ovest:** PixelLab le faceva puntare il fucile a destra, cioè dalla parte sbagliata, con macchie bianche sulla treccia. Si usa il sud-est specchiato, senza lente e con l'occhio sinistro azzurro. Da ferma è di fronte, mentre mira si gira di profilo.
+- **Ovest:** il fucile diventava una pinza e nel frame 4 c'era un raggio bianco. Si usa l'est specchiato, con l'occhio azzurro.
+- **Sud-est:** tolta la scia bianca davanti alla canna (frame 1–3) e tre pixel marroni (frame 5).
+- **Nord-est:** calcio e mirino da marroni a grigi. Il fucile passava da sinistra a destra in un frame solo: ora si comincia dai frame 8 e 7, dove è già a destra.
+- **Nord-ovest:** nel frame 8 il fucile è ancora alto: si finisce con 2, 1, 0.
+- **Testa:** ripresa dalla posa ferma come nella corsa; mentre mira solo la parte non coperta dal fucile.
+- **Rinculo:** PixelLab non lo faceva. Nel frame 5 il busto arretra di 2 pixel, nel 6 di 1; le gambe restano ferme. Lo sparo parte sul sesto frame dell'elenco, che è il 5.
+- **Limite:** a sud il fucile punta a destra e a nord in alto a sinistra, non verso chi guarda o di spalle. Il raggio lo disegna il motore.
+- **Per il raggio, da fare con gli effetti:** quando mira la canna è a circa 55 pixel da terra e a circa 38 dal centro, mentre `petto` e `bocca` in `gioco.js` usano 44 e 24.
