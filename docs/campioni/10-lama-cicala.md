@@ -1,6 +1,6 @@
 # Leander Sisk, «la Cicala d'Argento»
 
-> Nome, frase, abilità, aspetto e limite di 1 Lama per squadra confermati dall'utente il 25 dicembre 2026. Montato nel gioco nel ramo `decimo-campione` (non ancora pubblicato): regole in `src/regole/`, sprite in `assets/sprites/cicala/`.
+> Nome, frase, abilità, aspetto e limite di 1 Lama per squadra confermati dall'utente il 25 dicembre 2026. Nel gioco dal 25 dicembre 2026: regole in `src/regole/`, sprite in `assets/sprites/cicala/`.
 
 - **Ruolo:** Lama (la seconda, con Varek Sund)
 - **Concept di riferimento:** spadaccino elegante ispirato a una cicala d'argento, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Restano solo le idee generali: la cicala, l'argento, uno schermidore elegante con una lama particolare. Il disegno del gioco è originale.
