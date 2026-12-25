@@ -156,7 +156,7 @@ Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferim
 | Medusa pompiere | Tecnico | Lancia di schiuma che crea coperture e spegne effetti nemici | [Thessa Mord, «la Campana di Schiuma»](campioni/07-tecnico-campana-di-schiuma.md) |
 | Tuta koi | Corridore | Tuta fluida bianca e rossa, casco a testa di carpa, scivola tra gli avversari, salta sui tetti, porta il Nucleo nei portali | [Ren Kasuda, «il Controcorrente»](campioni/08-corridore-controcorrente.md) |
 
-Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
+Campioni per gli aggiornamenti: il **vecchio spadaccino in armatura da bruco** (secondo Bastione, [Tibor Hask, «la Crisalide»](campioni/09-bastione-crisalide.md), scheda proposta il 25 dicembre 2026), il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/riserva/cecchino-occhio-cremisi.md), scheda pronta).
 
 ## Scelta della squadra
 
