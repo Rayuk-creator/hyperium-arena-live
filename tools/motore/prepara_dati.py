@@ -97,10 +97,11 @@ FRAME = {("crisalide", "vittoria"): 9, ("occhio-cremisi", "vittoria"): 8}  # chi
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
         "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5),
-        "occhio-cremisi": (r"^goes_down_on_one_knee", 5)}
-# finche' l'animazione dell'abilita' non c'e': quanti frame dell'attacco fanno le sue veci (Ysolde alza il fucile e resta a mirare)
-ABIL_DA_ATTACCO = {"occhio-cremisi": 5}
-CANNA = {"occhio-cremisi"}  # chi spara dalla punta della canna: il punto si misura sul frame dello sparo, il sesto dell'attacco
+        "occhio-cremisi": (r"^goes_down_on_one_knee", 7)}
+CANNA = {"occhio-cremisi"}  # chi spara dalla punta della canna: il punto si misura sul frame dello sparo, il sesto dell'elenco
+# chi resta in posa e spara da li' (Ysolde, Occhio vigile, in ginocchio): si inginocchia, rincula nei frame 5 e 6, si rialza. Lo sparo e' il sesto dell'elenco
+SPARO = {"occhio-cremisi": [0, 1, 2, 3, 4, 5, 6, 4, 3, 2, 1, 0]}
+ALZATI = {"occhio-cremisi": [3, 2, 1, 0]}  # quando smette di sorvegliare senza aver sparato
 COLONNE_C, RIGHE_C = 33, 9
 SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
@@ -131,6 +132,7 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         # attacco: lo sparo parte sul sesto frame dell'elenco, dove il busto arretra
         **{("occhio-cremisi", "attacco", d): [0, 1, 2, 3, 4, 5, 6, 7, 8, 0] for d in DIR},
         ("occhio-cremisi", "attacco", "north-east"): [0, 8, 7, 3, 4, 5, 6, 7, 8, 0], ("occhio-cremisi", "attacco", "north-west"): [0, 1, 2, 3, 4, 5, 6, 8, 2, 1, 0],
+        **{("occhio-cremisi", "abilita", d): [0, 1, 2, 3, 4] for d in DIR},  # resta ferma sul 4; il 5 e il 6 sono il rinculo (SPARO)
         ("occhio-cremisi", "vittoria"): [0, 1, 2, 3, 4, 5, 6, 7, 6, 7],  # saluta tre volte
         ("cicala", "colpo", "north"): [0, 1, 1, 1, 0], ("cicala", "vittoria"): [0, 1, 2, 3, 4], **{("cicala", "abilita", d): [0, 1, 2] for d in ("south-east", "east", "north", "north-west", "west", "south-west")},
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
@@ -156,9 +158,7 @@ def campioni():
             assert len(t) == 1, (cart, regola, t)
             return t[0]
         foglio = Image.new("RGBA", (COLONNE_C * L, RIGHE_C * L))
-        propria = cart in ABIL and any(re.search(ABIL[cart][0], a) for a in anim)
-        assert propria or cart not in ABIL or cart in ABIL_DA_ATTACCO, cart
-        tutte = {**ANIM, **({"abilita": (*ABIL[cart], 26)} if propria else {})}
+        tutte = {**ANIM, **({"abilita": (*ABIL[cart], 26)} if cart in ABIL else {})}
         usa = {k: [] for k in tutte}
         for k, (regola, n, x0) in tutte.items():
             for j, d in enumerate(DIR):
@@ -174,21 +174,23 @@ def campioni():
                 m = (L - im.width) // 2
                 foglio.paste(im, ((x0 + i) * L + m, 8 * L + m))
             usa[k] = [x0 + i for i in SOLO.get((cart, k), range(n))]
-        if cart in ABIL_DA_ATTACCO and not propria:
-            usa["abilita"] = [l[:ABIL_DA_ATTACCO[cart]] for l in usa["attacco"]]
+        for nome_, elenco_ in (("sparo", SPARO), ("alzati", ALZATI)):
+            if cart in elenco_: usa[nome_] = [[26 + i for i in elenco_[cart]]] * 8
         # appoggio: riga piu' bassa del disegno, mediana delle 8 rotazioni, in coordinate della cella
         piedi = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA").getbbox() for d in DIR]
         basso = sorted(b[3] for b in piedi)[4] + (L - 80) // 2
         alto = basso - (sorted(b[1] for b in piedi)[4] + (L - 80) // 2)
         foglio.save(os.path.join(FUORI, "campioni", cart + ".png"), optimize=True)
         if cart in CANNA:  # da sud a nord-est la canna guarda a destra, nelle altre direzioni a sinistra: e' il pixel piu' esterno. [quanto a destra del centro, quanto sopra i piedi]
-            usa["bocca"] = []
-            for j in range(8):
-                x0, a = usa["attacco"][j][5] * L, np.array(foglio.getchannel("A"))
-                cella = a[j * L:(j + 1) * L, x0:x0 + L] > 127
-                xs = np.where(cella.any(0))[0]
-                x = xs[-1] if j < 4 else xs[0]
-                usa["bocca"].append([int(x) - L // 2 + (j < 4), basso - int(round(np.where(cella[:, x])[0].mean()))])
+            for dove, da in (("bocca", "attacco"), ("boccaSparo", "sparo")):
+                usa[dove] = []
+                for j in range(8):
+                    x0, a = usa[da][j][5] * L, np.array(foglio.getchannel("A"))
+                    cella = a[j * L:(j + 1) * L, x0:x0 + L] > 127
+                    if da == "sparo": cella[80:] = False  # in ginocchio lo stivale di dietro puo' sporgere quanto la canna
+                    xs = np.where(cella.any(0))[0]
+                    x = xs[-1] if j < 4 else xs[0]
+                    usa[dove].append([int(x) - L // 2 + (j < 4), basso - int(round(np.where(cella[:, x])[0].mean()))])
         elenco.append({"id": cart, "nome": nome, "ruolo": ruolo, "piede": basso, "altezza": alto, **usa})
         print(cart, "piede", basso, "alto", alto)
     with open(os.path.join(FUORI, "campioni.json"), "w") as h:

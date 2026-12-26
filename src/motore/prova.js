@@ -354,6 +354,7 @@ const raggio = new THREE.Raycaster();
 function luceIn(p) { raggio.set(v3(p.x, p.y + 26, p.z), VERSO_SOLE); raggio.far = 600; return raggio.intersectObject(arena).length ? 0 : 1; }
 function muoviPedina(k, dt, t) {
   if (!k.s.gruppo.visible) return; let anim = 'attesa';
+  if (k.azione?.nome === 'alzati' && k.via.length) k.azione = null; // si stava rialzando e parte: corre subito
   if (k.azione && !k.via.length) { azioneSprite(k, dt); return luceSprite(k, dt); }
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
@@ -377,8 +378,14 @@ function azioneSprite(k, dt) {
   mostraFrame(k, lista[Math.min(i, lista.length - 1)], j);
 }
 function anima(k, nome, { fps = 12, colpo = null, da = 0 } = {}) { return new Promise((fine) => { k.azione = { nome, t: da, fps, colpo, fine }; }); } // da: il frame da cui si comincia
-// la punta della canna del campione com'è disegnata adesso, per chi ce l'ha misurata (bocca in campioni.json): il raggio parte proprio da lì, da ogni lato
-function canna(k) { const b = k.info.bocca?.[lato(k)]; return b ? k.pos.clone().add(v3(Math.cos(vista.az) * b[0], b[1] / cosI(), -Math.sin(vista.az) * b[0])) : null; }
+// la punta della canna del campione com'è disegnata adesso, per chi ce l'ha misurata (bocca in campioni.json; boccaSparo se spara in ginocchio): il raggio parte proprio da lì, da ogni lato.
+// Lo sprite è disegnato dritto sullo schermo (VERT_SPRITE): si prende quel punto e lo si riporta, lungo lo sguardo della telecamera, sul piano verticale del campione
+function canna(k) {
+  const b = (k.azione?.nome === 'sparo' ? k.info.boccaSparo : k.info.bocca)?.[lato(k)]; if (!b) return null; cam.updateMatrixWorld();
+  const occhio = v3(0, 0, 0).setFromMatrixPosition(cam.matrixWorld), su = v3(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 1).normalize(), n = v3(Math.sin(vista.az), 0, Math.cos(vista.az));
+  const base = k.pos.clone().addScaledVector(n, k.s.avanti).setY(k.pos.y + k.s.alza / cosI()), d = base.clone().add(v3(Math.cos(vista.az) * b[0], 0, -Math.sin(vista.az) * b[0])).addScaledVector(su, b[1]).sub(occhio);
+  return occhio.addScaledVector(d, base.sub(occhio).dot(n) / d.dot(n));
+}
 function luceSprite(k, dt) {
   if (k.lampo) { const l = k.lampo; l.t += dt; const f = Math.min(1, l.t / l.d); k.m.uniforms.lampo.value.w = l.forza * (1 - f); if (f === 1) k.lampo = null; }
   k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1.2; k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);

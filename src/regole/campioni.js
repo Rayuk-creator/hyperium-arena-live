@@ -23,7 +23,7 @@ export const CAMPIONI = {
     base: { id: 'zampe', nome: 'Zampe a terra' }, tecno: { id: 'muta', nome: 'Muta', costo: 2 } },
   cicala: { nome: 'Leander Sisk', ruolo: 'Lama', passo: 5, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Lama cantante', dadi: 3, gittata: 1, solista: true }],
     base: { id: 'contrappunto', nome: 'Contrappunto' }, tecno: { id: 'acuto', nome: 'Acuto', costo: 2 } },
-  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 7, vis: 3, armi: [{ nome: 'Fucile ottico', dadi: 3, gittata: 8, fuoco: 5 }],
+  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Fucile ottico', dadi: 3, gittata: 8, fuoco: 5 }],
     base: { id: 'rifrazione', nome: 'Rifrazione' }, tecno: { id: 'occhio', nome: 'Occhio vigile', costo: 2 } },
 };
 // quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione e 1 sola Lama (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)

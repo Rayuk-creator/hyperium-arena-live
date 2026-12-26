@@ -22,7 +22,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 3 | 2 | 7 | 3 |
+| 3 | 2 | 8 | 3 |
+
+Integrità 8 invece di 7: deciso dall'utente il 26 dicembre 2026.
 
 Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torna indietro.
 
@@ -125,7 +127,8 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Fucile ottico:** un raggio bianco con l'alone cremisi. Parte dalla punta della canna, misurata direzione per direzione sul frame dello sparo (`bocca` in `campioni.json`, `CANNA` in `prepara_dati.py`).
 - **Rifrazione:** prima di confermare si vedono la strada del raggio e l'esagono in cui piega. Poi una lente si accende in quel punto e il raggio la attraversa.
 - **Occhio vigile:** un occhio-lente sospeso sull'area, segni di mira a terra e una linea che la spazza. Ysolde resta in mira con la scritta «Vigila»; quando un nemico si muove lì il mirino si stringe su di lui e lei spara subito.
-- **Posa di Occhio vigile:** per ora i primi 5 frame dell'Attacco (`ABIL_DA_ATTACCO` in `prepara_dati.py`). Appena c'è la cartella `goes_down_on_one_knee…` in `Idle/animations` la usa da sola, poi va misurata di nuovo la canna se spara in ginocchio.
+- **Posa di Occhio vigile:** si inginocchia, resta in mira con il ginocchio a terra, spara da lì e si rialza; se smette di sorvegliare senza aver sparato si rialza e basta. Montata dallo zip dell'utente e dai disegni approvati (`STATO.md`, «Occhio vigile»).
+- **Punta della canna:** dal 26 dicembre 2026 il raggio parte dal pixel giusto. Prima partiva circa 9 pixel più in alto, perché il motore disegna gli sprite dritti sullo schermo e il punto era calcolato in verticale nel mondo (`canna` in `prova.js`).
 - **Disegni fatti dal codice** (lente, occhio, lampo): `src/motore/lente.js`. Suoni nuovi: `arma-occhio-cremisi`, `rifrazione`, `lente`, `occhio`, `vigile`.
 - **In inglese:** Scoped Rifle, Refraction, Watchful Eye, «On watch», «in focus».
 
@@ -156,7 +159,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 1. Vista sud: approvata.
 2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../assets/sprites/occhio-cremisi/STATO.md).
-3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: fatto, approvato. Colpo subito: ritoccato, approvato. K.O.: ritoccato, approvato. Vittoria: ritoccata, approvata. Occhio vigile: la fa l'utente in PixelLab.
+3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: fatto, approvato. Colpo subito: ritoccato, approvato. K.O.: ritoccato, approvato. Vittoria: ritoccata, approvata. Occhio vigile: fatta dall'utente, rimontata da Claude (si inginocchiava solo in 2 direzioni su 8).
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 

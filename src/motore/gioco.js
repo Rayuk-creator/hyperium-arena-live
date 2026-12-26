@@ -94,7 +94,7 @@ export function avviaGioco(E) {
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); ped.forEach((k) => { k.vigile = false; }); for (const a of p.aree) if (a.tipo === 'occhio') { const k = ped[a.i], c = E.centro(a.k); k.vigile = true; if (Math.hypot(c.x - k.pos.x, c.z - k.pos.z) > 4) E.volta(k, c.x, c.z); } colonna(); // Ysolde torna a guardare l'area che sorveglia
+    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); const mirava = ped.filter((k) => k.vigile); ped.forEach((k) => { k.vigile = false; }); for (const a of p.aree) if (a.tipo === 'occhio') { const k = ped[a.i], c = E.centro(a.k); k.vigile = true; if (Math.hypot(c.x - k.pos.x, c.z - k.pos.z) > 4) E.volta(k, c.x, c.z); } for (const k of mirava) if (!k.vigile && !k.azione && k.s.gruppo.visible && k.info.alzati) E.anima(k, 'alzati', { fps: 11 }); colonna(); // Ysolde torna a guardare l'area che sorveglia; se non sorveglia più, si rialza
     if (computer !== null && p.fase !== 'fine') { if (p.turno !== computer && diChi === computer) suona('tocca'); diChi = p.turno; } // tocca di nuovo a te
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; else if (lez && lez.passo().fa?.tipo !== 'seleziona' && p.turno === 'A') scelto = lez.passo().fa?.i ?? -1; if (!p.gratis) saltato = false;
@@ -187,7 +187,7 @@ export function avviaGioco(E) {
     if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', zampe: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', contrappunto: 'abilita', occhio: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
     $('cosa').textContent = `${x.nome}: ${D(e.nome)}`; $('cosa').className = x.sq; if (x.sq === computer) { guarda((k.pos.x + a.x) / 2, (k.pos.z + a.z) / 2); E.avviso(T`${x.nome} usa ${D(e.nome)}: ${TESTI[e.id]}`); }
     if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, D(e.nome), e.quale === 'tecno' ? 'vis' : ''); suona(e.quale === 'tecno' ? 'vis' : 'abilita'); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); E.fx.anello(k.pos, 0xffd84a, { da: 74, a: 14, d: 0.4 }); E.lampo(k, 0xffe27a, 0.6, 0.5); await attesa(320); }
-    if (e.id === 'occhio') k.vigile = true; // alza il fucile e resta a mirare
+    if (e.id === 'occhio') k.vigile = true; // si inginocchia e resta a mirare
     if (gesto) await E.anima(k, gesto, { fps: e.id === 'filo' ? 16 : 11 }); else await attesa(220);
   }
   const premioNodus = (vis) => (vis ? T`${vis} Vis e 1 dado in più al prossimo attacco` : T`1 dado in più al prossimo attacco`);
@@ -283,7 +283,7 @@ export function avviaGioco(E) {
         const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, fermo ? SCHEGGE[E.pianta.copertura(...rc(e.riparo))] : colori, fermo ? 12 : 6, 55, 2.5); }
         clearTimeout(vai); fatto();
       };
-      E.anima(a, 'attacco', { fps: 12, colpo, da: a.vigile ? 4 : 0 }); a.vigile = false; // chi sta già mirando spara subito
+      E.anima(a, a.vigile && a.info.sparo ? 'sparo' : 'attacco', { fps: 12, colpo, da: a.vigile ? 4 : 0 }); a.vigile = false; // chi sta già mirando spara subito, in ginocchio, e poi si rialza
     });
     await attesa(450); if (guardia && p.attiva >= 0) torna();
   }
