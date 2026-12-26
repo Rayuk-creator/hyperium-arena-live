@@ -25,22 +25,24 @@ const TESTI = {
   fioritura: T`7 esagoni fioriti: i nemici dentro o che entrano sono Radicati`, lanterna: T`7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l'attivazione`, ignifuga: T`7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche`, salto: T`salta entro 2 esagoni, a qualsiasi livello`,
   zampe: T`fino alla sua prossima attivazione nessuno lo spinge o lo tira, e ai nemici accanto allontanarsi costa 1 di movimento in più`, muta: T`si libera da Radicato e Registrazione, si sposta fino a 2 esagoni senza Reazioni e lascia un guscio vuoto che fa da copertura`,
   contrappunto: T`va in Guardia, e il primo nemico che lo attacca in mischia riceve subito un colpo di risposta`, acuto: T`un taglio in linea retta lungo 3 esagoni: attacca tutti i nemici sulla linea, con 3 dadi ciascuno`,
+  rifrazione: T`il raggio piega una volta e colpisce con 3 dadi anche chi sta dietro un riparo, a 8 esagoni di strada al massimo`, occhio: T`sorveglia 7 esagoni fino alla sua prossima attivazione: il primo nemico che ci si muove riceve subito un colpo di fucile`,
 };
-const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta` };
+const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };
 // marchi degli sponsor, di PixelLab: 32 × 32, sempre a grandezza vera (regole in assets/sponsor/STATO.md)
 export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png', noctelia: 'assets/sponsor/noctelia.png', frizzalume: 'assets/sponsor/frizzalume.png', tutelior: 'assets/sponsor/tutelior.png' };
 const marchio = (id) => Object.assign(new Image(32, 32), { src: dato(MARCHI_PNG[id]), alt: '', draggable: false });
 const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x15403a], frizzalume: [0xb8f55e, 0xffffff], tutelior: [0xff9ecb, 0xffffff] };
 // suoni: di che cosa è fatta ogni copertura, cosa si sente quando un'abilità lascia qualcosa in arena, e gli eventi che ne hanno sempre lo stesso
-const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma', guscio: 'Guscio' }, OPERA = { guscio: 'guscio', siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma' };
-const SUONO = { preso: 'preso', sponsor: 'preso', schierato: 'atterra', rientrato: 'rientro', radicato: 'radicato', guardia: 'guardia', nodus: 'nodus', azione: 'azione', hype: 'hype', round: 'sigla', fineRound: 'fineRound', colpo: 'sponsor', buio: 'buio', consegna: 'droni', bibita: 'bibita', premio: 'premio', muro: 'muro', registrato: 'registrato', doppione: 'ologramma', riparata: 'cura', curato: 'cura', liberato: 'libero', spento: 'spento', zampe: 'zampe', piantato: 'parato', contrappunto: 'contrappunto', risposta: 'reazione', sciolta: 'spento', reazione: 'reazione', ko: 'ko' };
+const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma', guscio: 'Guscio' }, OPERA = { guscio: 'guscio', siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma', occhio: 'occhio' };
+const SUONO = { preso: 'preso', sponsor: 'preso', schierato: 'atterra', rientrato: 'rientro', radicato: 'radicato', guardia: 'guardia', nodus: 'nodus', azione: 'azione', hype: 'hype', round: 'sigla', fineRound: 'fineRound', colpo: 'sponsor', buio: 'buio', consegna: 'droni', bibita: 'bibita', premio: 'premio', muro: 'muro', registrato: 'registrato', doppione: 'ologramma', riparata: 'cura', curato: 'cura', liberato: 'libero', spento: 'spento', zampe: 'zampe', piantato: 'parato', contrappunto: 'contrappunto', risposta: 'reazione', piega: 'lente', vigile: 'vigile', sciolta: 'spento', reazione: 'reazione', ko: 'ko' };
 const ARGENTO = [0xffffff, 0xc9d6e4, 0x8fa3b8]; // i colori di Leander
+const CREMISI = [0xffffff, 0xffb3b8, 0xc93a48]; // la luce di Ysolde
 const danni = (n) => (n === 1 ? T`1 danno` : T`${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
   // computer: la squadra che non si gioca da questa pagina (il computer, oppure l'avversario online); rete: l'Incontro della partita online; invio: mossa inviata, si aspetta chi ospita
-  let diChi = null, p = null, ped = [], computer = null, rete = null, invio = false, livello = 'normale', round = 0, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null, lez = null, segnato = -1, spenti = new Set(); // spenti: i Nodus già assorbiti, come si vedono adesso; lez: la lezione guidata, segnato: il passo già indicato con la freccia; guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
+  let diChi = null, p = null, ped = [], computer = null, rete = null, invio = false, livello = 'normale', round = 0, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null, lez = null, segnato = -1, spenti = new Set(), piega = null; // piega: { p, lente } dove il raggio della Rifrazione sta per piegare; spenti: i Nodus già assorbiti, come si vedono adesso; lez: la lezione guidata, segnato: il passo già indicato con la freccia; guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
   const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && !lez?.passo().leggi && !lez?.passo().fine && p.turno !== computer && !occupato && p.fase !== 'fine' && (!rete || rete.collegato), LUI = () => (rete ? T`L'avversario` : T`Il computer`), lui = () => (rete ? T`l'avversario` : T`il computer`);
@@ -56,7 +58,7 @@ export function avviaGioco(E) {
   }
   // si apre una partita, nuova o già cominciata (online, quando si riprende)
   async function entra(altrui, partita) {
-    const mio = ++giro; diChi = null; occupato = true; invio = false; computer = altrui; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = carica = false; E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su'); $('annuncio').classList.remove('su');
+    const mio = ++giro; diChi = null; occupato = true; invio = false; computer = altrui; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = carica = false; togliPiega(); E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su'); $('annuncio').classList.remove('su');
     document.body.classList.remove('menu'); document.body.classList.add('partita'); $('svelto').textContent = rete ? T`Animazioni veloci` : T`Computer veloce`; $('esci').textContent = rete ? T`Lascia la partita` : T`Torna al menu`;
     E.pedine.slice().forEach(E.togliPedina); E.primoPiano(null); E.monta({ ...partita.pianta.mappa, oggetti: partita.pianta.oggetti }); pulisci(); $('segni').replaceChildren();
     p = partita; ped = []; vita = []; etichette = []; if (p.pedine.length && !(await mettiPedine())) return;
@@ -87,11 +89,12 @@ export function avviaGioco(E) {
   }
   function togliFreccia() { E.evidenzia('lezione', null); for (const d of $('segni').querySelectorAll('.freccia')) d.remove(); }
   function pulisci() { for (const n of ['arrivi', 'danno', 'meta', 'strada', 'posti', 'nemici', 'mira', 'riparo', 'abil', 'area']) E.evidenzia(n, null); E.fx?.linea(null); }
-  function menu() { tema('menu'); giro++; p = null; lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaLezione(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
+  function togliPiega() { piega?.lente.togli(); piega = null; }
+  function menu() { tema('menu'); giro++; p = null; togliPiega(); lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaLezione(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); colonna();
+    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); ped.forEach((k) => { k.vigile = false; }); for (const a of p.aree) if (a.tipo === 'occhio') { const k = ped[a.i], c = E.centro(a.k); k.vigile = true; if (Math.hypot(c.x - k.pos.x, c.z - k.pos.z) > 4) E.volta(k, c.x, c.z); } colonna(); // Ysolde torna a guardare l'area che sorveglia
     if (computer !== null && p.fase !== 'fine') { if (p.turno !== computer && diChi === computer) suona('tocca'); diChi = p.turno; } // tocca di nuovo a te
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; else if (lez && lez.passo().fa?.tipo !== 'seleziona' && p.turno === 'A') scelto = lez.passo().fa?.i ?? -1; if (!p.gratis) saltato = false;
@@ -181,9 +184,10 @@ export function avviaGioco(E) {
   }
   // il campione annuncia l'abilità e fa il suo gesto
   async function abilita(e) {
-    if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', zampe: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', contrappunto: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
+    if (e.id === 'carica' && q(e.i).sq !== computer) carica = { i: e.i }; const k = ped[e.i], x = q(e.i), a = E.centro(e.k), gesto = { muro: 'abilita', siepe: 'abilita', schiuma: 'abilita', gel: 'abilita', zampe: 'abilita', filo: 'abilita', fioritura: 'abilita', lanterna: 'abilita', contrappunto: 'abilita', occhio: 'abilita', ignifuga: 'attacco', doppione: 'attacco' }[e.id];
     $('cosa').textContent = `${x.nome}: ${D(e.nome)}`; $('cosa').className = x.sq; if (x.sq === computer) { guarda((k.pos.x + a.x) / 2, (k.pos.z + a.z) / 2); E.avviso(T`${x.nome} usa ${D(e.nome)}: ${TESTI[e.id]}`); }
     if (Math.hypot(a.x - k.pos.x, a.z - k.pos.z) > 4) E.volta(k, a.x, a.z); scritta(k, D(e.nome), e.quale === 'tecno' ? 'vis' : ''); suona(e.quale === 'tecno' ? 'vis' : 'abilita'); if (e.quale === 'tecno') { E.fx.scintille(petto(k, -20), VIS, 22, 70, 3, -60); E.fx.anello(k.pos, 0xffd84a, { da: 74, a: 14, d: 0.4 }); E.lampo(k, 0xffe27a, 0.6, 0.5); await attesa(320); }
+    if (e.id === 'occhio') k.vigile = true; // alza il fucile e resta a mirare
     if (gesto) await E.anima(k, gesto, { fps: e.id === 'filo' ? 16 : 11 }); else await attesa(220);
   }
   const premioNodus = (vis) => (vis ? T`${vis} Vis e 1 dado in più al prossimo attacco` : T`1 dado in più al prossimo attacco`);
@@ -211,6 +215,13 @@ export function avviaGioco(E) {
     // Leander alza la spada e aspetta; chi lo attacca in mischia riceve la risposta
     contrappunto: async (e, k) => { E.fx.anello(k.pos, ARGENTO[1], { da: 20, a: 52, d: 0.4 }); E.fx.onda(petto(k, -30), ARGENTO, 18, 80); scritta(k, T`In posa`); await attesa(350); },
     risposta: async (e, k, x) => { inTiro = true; scritta(k, T`Contrappunto!`); E.fx.onda(petto(k, -30), ARGENTO, 16, 90); E.avviso(T`${x.nome} risponde al colpo di ${q(e.j).nome}`); await attesa(450); },
+    // Ysolde: una lente si accende dove il raggio cambierà strada
+    piega: async (e, k) => { togliPiega(); const c = E.centro(e.k), l = c.clone().setY(c.y + 50); piega = { p: l, lente: E.fx.lente(l) }; E.volta(k, l.x, l.z); E.fx.anello(c, 0xffffff, { da: 6, a: 34, d: 0.4 }); E.fx.scintille(l, CREMISI, 10, 45, 2.5); await attesa(420); },
+    // un nemico si è mosso nell'area sorvegliata: il mirino si stringe su di lui, poi parte il colpo
+    vigile: async (e, k, x) => {
+      const b = ped[e.j]; inTiro = true; k.vigile = true; E.inquadra(k.pos.x * 0.35 + b.pos.x * 0.65, k.pos.z * 0.35 + b.pos.z * 0.65); E.volta(k, b.pos.x, b.pos.z); scritta(k, T`Occhio vigile!`); E.avviso(T`${x.nome} teneva d'occhio quest'area: colpo su ${q(e.j).nome}`);
+      E.fx.bagliore(petto(b, 6), 54, 0.3); for (const t of [0, 0.14, 0.28]) E.fx.anello(b.pos, t ? 0xffffff : 0xff6a78, { da: 100, a: 16, d: 0.42, t }); await attesa(560); E.sincronizza(p);
+    },
     creata: mostraOpere, sciolta: mostraOpere,
     // Vesna tende un filo fino al punto, e lì si accende l'ologramma
     doppione: async (e, k) => { const c = E.centro(e.k); await tira('vedova-di-seta', petto(k, 6), c.clone().setY(c.y + 40)); E.fx.fascio(c, 0x3ee0d0, { largo: 54, alto: 150, d: 0.9 }); for (const t of [0, 0.14, 0.28]) E.fx.anello(c, 0x3ee0d0, { a: 46, d: 0.5, t }); await mostraOpere(); },
@@ -220,6 +231,8 @@ export function avviaGioco(E) {
         const fiori = [0x9fe6ff, 0xffffff, 0x7ed28a]; E.fx.fascio(c, 0x7ed28a, { largo: 80, alto: 170, d: 1 }); E.fx.anello(c, 0x7ed28a, { a: 118, d: 0.7 }); E.fx.pioggia(c, fiori, 16, { su: 95 }); await attesa(160); for (const x of giro) { E.fx.pioggia(x, fiori, 9, { su: 80 }); E.fx.anello(x, 0x9fe6ff, { da: 6, a: 32, d: 0.4 }); }
       } else if (e.cosa === 'lanterna') { // la lanterna si accende in alto e il vapore sale da tutta l'area
         E.fx.fascio(c, 0x7dffc4, { largo: 130, alto: 190, d: 1.2, forza: 0.7 }); for (const t of [0, 0.2]) E.fx.anello(c, 0x7dffc4, { a: 118, d: 0.8, t }); for (const x of [c, ...giro]) E.fx.pioggia(x, [0x7dffc4, 0xd8ffee], 7, { su: 45, peso: -12, vita: 1.3, lato: 5 });
+      } else if (e.cosa === 'occhio') { // la lente si apre e un segno di mira si accende in ogni esagono, uno dopo l'altro
+        E.fx.fascio(c, 0xdfe9f5, { largo: 60, alto: 150, d: 0.8, forza: 0.6 }); for (const t of [0, 0.16]) E.fx.anello(c, 0xffffff, { da: 118, a: 26, d: 0.5, t }); await E.sincronizza(p); for (const x of giro) { E.fx.anello(x, 0xffffff, { da: 34, a: 10, d: 0.3 }); await attesa(55); }
       } else { // il getto di Thessa arriva al centro e la schiuma si spande
         const neve = [0xffffff, 0xd3f1ff, 0xa9c9dc]; await tira('campana-di-schiuma', petto(k), c.clone().setY(c.y + 6)); E.scossa(1.5); E.fx.anello(c, 0xd3f1ff, { a: 118, d: 0.55 }); E.fx.onda(c.clone().setY(c.y + 6), neve, 34, 190); for (const x of [c, ...giro]) E.fx.pioggia(x, neve, 9, { su: 70, peso: 150, lato: 6, vita: 0.9 });
       }
@@ -235,39 +248,44 @@ export function avviaGioco(E) {
     scambio: async (e, a, x) => {
       const v = ped[e.j], da = petto(v); E.volta(a, v.pos.x, v.pos.z); $('cosa').textContent = T`${x.nome} attacca ${q(e.j).nome}`; $('cosa').className = x.sq; inTiro = false; disegna(); await attesa(200);
       E.sincronizza(p); E.posa(v, ...rc(e.k)); E.fx.scintille(petto(v), IMPATTO['vedova-di-seta'], 24, 80);
-      await new Promise((fatto) => { E.anima(a, 'attacco', { fps: 12, colpo: async () => { sparo(e, x); await tira(colpoDi(e, x), bocca(a, da), da); suona('scambio'); E.fx.scintille(da, [0x3ee0d0, 0xffffff], 34, 110); fatto(); } }); });
+      await new Promise((fatto) => { E.anima(a, 'attacco', { fps: 12, colpo: async () => { await spara(e, x, a, da); suona('scambio'); E.fx.scintille(da, [0x3ee0d0, 0xffffff], 34, 110); fatto(); } }); });
       scritta(v, T`Era il doppione!`); E.avviso(T`${q(e.j).nome} si scambia con il doppione: l'attacco va a vuoto`); coloraZone(); await attesa(700);
     },
   };
   const sparo = (e, x) => suona(e.arma.nome === 'Calcio del fucile' ? 'arma-calcio' : e.arma.nome === 'Acuto' ? 'acuto' : `arma-${x.id}`);
   const colpoDi = (e, x) => (e.arma.nome === 'Calcio del fucile' ? '' : e.arma.nome === 'Acuto' ? 'acuto' : x.id); // che cosa si vede volare
+  // il colpo parte e arriva. Quello di Ysolde esce dalla punta della canna, e con la Rifrazione passa dalla lente e cambia strada
+  async function spara(e, x, a, segno) {
+    sparo(e, x); const id = colpoDi(e, x); if (x.id === 'occhio-cremisi') { const c = bocca(a, segno); E.fx.bagliore(c, 40); E.fx.scintille(c, CREMISI, 6, 60, 2); }
+    if (piega && e.arma.nome === 'Rifrazione') { const { p: l } = piega; await tira(id, bocca(a, l), l); suona('rifrazione'); E.fx.bagliore(l, 48, 0.24); E.fx.scintille(l, CREMISI, 16, 80, 2.5); await tira(id, l, segno); togliPiega(); } else await tira(id, bocca(a, segno), segno);
+  }
   const petto = (k, su = 0) => k.pos.clone().setY(k.pos.y + 44 + su);
-  function bocca(k, a) { const da = petto(k), d = a.clone().sub(da).setY(0).normalize(); return da.addScaledVector(d, 24); }
+  function bocca(k, a) { const c = E.canna(k); if (c) return c; const da = petto(k), d = a.clone().sub(da).setY(0).normalize(); return da.addScaledVector(d, 24); }
   // il colpo di x: scavalca quello che trova sulla linea
   const tira = (id, da, a) => E.fx.colpo(id, da, a, E.arco(da, a));
   const bersaglio = (e) => (e.k === undefined ? petto(ped[e.j]) : E.centro(e.k).setY(E.centro(e.k).y + 20));
   // i dadi rotolano e si annullano; il colpo parte dopo, quando nessuno ritira più
   async function dadi(e) {
     const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), segno = bersaglio(e), nome = b ? q(e.j).nome : COPERTURE[E.pianta.copertura(...rc(e.k))];
-    inTiro = true; E.volta(a, segno.x, segno.z); if (b) E.volta(b, a.pos.x, a.pos.z); if (x.sq === computer) guarda((a.pos.x + segno.x) / 2, (a.pos.z + segno.z) / 2);
+    const verso = piega && e.arma.nome === 'Rifrazione' ? piega.p : segno; inTiro = true; E.volta(a, verso.x, verso.z); if (b) E.volta(b, a.pos.x, a.pos.z); if (x.sq === computer) guarda((a.pos.x + segno.x) / 2, (a.pos.z + segno.z) / 2);
     $('cosa').textContent = T`${x.nome} attacca ${nome}`; $('cosa').className = x.sq; disegna(); E.evidenzia('mira', [b ? b.r * N + b.c : e.k], MIRA, { fondo: 0.2 });
     await tiro.lancia(e, x.sq, attesa, b ? T`Guardia ${q(e.j).guardia}` : '');
   }
   async function attacco(e) {
-    if (!e.tirato) await dadi(e); const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), fermo = !e.danno && e.riparo !== null, segno = fermo ? E.facciata(e.riparo, a.pos) : bersaglio(e); tiro.lascia(); $('azioni').replaceChildren();
+    if (!e.tirato) await dadi(e); const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), guardia = a.vigile && e.i !== p.attiva, fermo = !e.danno && e.riparo !== null, segno = fermo ? E.facciata(e.riparo, piega && e.arma.nome === 'Rifrazione' ? piega.p : a.pos) : bersaglio(e); tiro.lascia(); $('azioni').replaceChildren();
     const testo = e.danno ? (b ? danni(e.danno) : T`Resistenza −${Math.min(e.danno, E.pianta.resta(...rc(e.k)))}`) : e.A.some((d) => d > 3) ? T`Parato` : T`Mancato`; E.fx.linea(null); E.evidenzia('mira', null);
     await new Promise((fatto, no) => {
       const mio = giro, vai = setTimeout(() => { if (mio !== giro) no(FERMA); }, 6000), colpo = async () => {
         if (e.arma.nome === 'Fendente rovente') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xff8a2a, { specchia: lato, gira: lato ? 0.35 : -0.35 }); E.fx.pioggia(segno.clone().setY(segno.y - 20), [0xffa24a, 0xffd9a0, 0xffffff], 20, { su: 90, peso: 120, lato: 3 }); E.scossa(2.5); }
         if (e.arma.nome === 'Spadone') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0x6f8499, { lato: 98, d: 0.28, specchia: lato, gira: lato ? 0.5 : -0.5 }); } // la falciata dello spadone, uguale da ogni lato
         if (x.id === 'cicala') { const lato = E.proietta(segno.x, segno.y, segno.z)[0] < E.proietta(a.pos.x, a.pos.y, a.pos.z)[0]; E.fx.falce(bocca(a, segno), 0xa9bccb, { lato: e.arma.nome === 'Acuto' ? 92 : 74, d: 0.24, specchia: lato, gira: lato ? 0.25 : -0.25 }); } // la lama cantante: un taglio d'argento, più largo per l'Acuto
-        sparo(e, x); await tira(colpoDi(e, x), bocca(a, segno), segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === T`Parato` ? 'parato' : 'mancato'); tiro.esito(testo, e.danno); // sulle coperture suona la copertura
+        await spara(e, x, a, segno); if (mio !== giro) return no(FERMA); if (b || !e.danno) suona(e.danno ? (e.critici ? 'colpitoForte' : 'colpito') : testo === T`Parato` ? 'parato' : 'mancato'); tiro.esito(testo, e.danno); // sulle coperture suona la copertura
         const colori = IMPATTO[x.id]; if (b && e.danno) { E.lampo(b, 0xffffff, e.critici ? 1 : 0.8, e.critici ? 0.28 : 0.18); if (e.critici) E.scossa(Math.min(5, 2 + e.danno * 0.6)); vita[e.j] = Math.max(0, vita[e.j] - e.danno); scritta(b, `−${e.danno}`, e.critici ? 'danno forte' : 'danno'); E.fx.scintille(segno, colori, 10 + e.danno * 5, 90); await E.anima(b, 'colpo', { fps: 11 }); } else { if (b) scritta(b, testo); E.fx.scintille(segno, fermo ? SCHEGGE[E.pianta.copertura(...rc(e.riparo))] : colori, fermo ? 12 : 6, 55, 2.5); }
         clearTimeout(vai); fatto();
       };
-      E.anima(a, 'attacco', { fps: 12, colpo });
+      E.anima(a, 'attacco', { fps: 12, colpo, da: a.vigile ? 4 : 0 }); a.vigile = false; // chi sta già mirando spara subito
     });
-    await attesa(450);
+    await attesa(450); if (guardia && p.attiva >= 0) torna();
   }
   async function copertura(e) {
     const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = ['siepe', 'schiuma', 'guscio'].includes(e.cosa), mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
@@ -285,8 +303,8 @@ export function avviaGioco(E) {
     if (!p) return; for (const d of $('segni').children) if (d.dove) metti(d);
     const z = E.vista.zoom, visti = []; $('segni').style.setProperty('--barra', `${Math.round(Math.max(30, Math.min(40, z * 62)))}px`); // da lontano le barre si stringono, così due campioni vicini non se le coprono
     ped.forEach((k, i) => {
-      const d = etichette[i], x = q(i); k.piantato = x.zampe || x.contrappunto; const via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * z).toFixed(1)}px)`; visti.push({ d, x: a, y: b + 15 * z, su: (k.info.altezza + 15) * z + 31 });
-      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.zampe}|${x.contrappunto}|${x.ridotto}|${x.risuona}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.zampe && T`Piantato`, x.contrappunto && T`In posa`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`, x.risuona && T`Risonanza`].filter(Boolean).join(' · '); d.mezzo = d.lastChild.offsetWidth / 2;
+      const d = etichette[i], x = q(i); k.piantato = x.zampe || x.contrappunto || k.vigile; const via = !k.s.gruppo.visible; if (d.hidden !== via) d.hidden = via; if (via) return; const [a, b] = E.proietta(k.pos.x, k.pos.y, k.pos.z); d.style.transform = `translate(${a.toFixed(1)}px,${(b + 15 * z).toFixed(1)}px)`; visti.push({ d, x: a, y: b + 15 * z, su: (k.info.altezza + 15) * z + 31 });
+      const premio = p.premi.A === i || p.premi.B === i, stato = `${premio}|${vita[i]}|${x.inGuardia}|${x.radicato}|${x.registrato}|${x.muro}|${x.zampe}|${x.contrappunto}|${k.vigile}|${x.ridotto}|${x.risuona}|${k.spento}`; if (d.stato === stato) return; d.stato = stato; d.classList.toggle('spenta', !!k.spento); d.querySelector('i').style.width = vita[i] / x.massimo * 100 + '%'; d.querySelector('u').textContent = vita[i]; d.lastChild.textContent = [premio && T`Vale 2 punti`, x.inGuardia && T`Guardia`, x.muro && T`Muro`, x.zampe && T`Piantato`, x.contrappunto && T`In posa`, k.vigile && T`Vigila`, x.radicato && T`Radicato`, x.registrato && T`Registrato`, x.ridotto && T`2 azioni`, x.risuona && T`Risonanza`].filter(Boolean).join(' · '); d.mezzo = d.lastChild.offsetWidth / 2;
     });
     // lo stato («Radicato», «Guardia»…) sta sotto la barra; se lì coprirebbe la barra o lo stato di un altro campione, va sopra la testa
     for (const v of visti) { if (!v.d.mezzo) continue; const copre = visti.some((o) => o !== v && Math.abs(o.x - v.x) < v.d.mezzo + Math.max(20, o.d.mezzo || 0) && o.y < v.y + 29 && o.y + (o.d.mezzo ? 29 : 15) > v.y + 15); v.d.lastChild.style.translate = copre ? `0 ${-v.su.toFixed(1)}px` : ''; }
@@ -327,6 +345,7 @@ export function avviaGioco(E) {
     togliMeta(); meta = k; const v = abil.scelte.get(k), col = abil.quale === 'tecno' ? GIALLO : MIRA; if (v.area) segnaScelte(0.06, 0.35); E.evidenzia('meta', [k], 0xffffff, { fondo: 0.35, dentro: 5 });
     if (v.celle) E.evidenzia('strada', v.celle.slice(1, v.t ? undefined : -1), 0xffffff, { riga: 0, fondo: 0.34 }); if (v.area) E.evidenzia('area', v.area, col, { fondo: 0.34, dentro: 2, spesso: 4 });
     if (v.linea) { E.evidenzia('strada', v.linea, 0xffffff, { riga: 0, fondo: 0.34 }); E.evidenzia('mira', v.colpi.map((c) => p.cella(c.j)), MIRA, { fondo: 0.42, spesso: 4 }); } // l'Acuto: tutta la linea e tutti i bersagli
+    if (v.piega !== undefined) { const c = E.centro(v.piega), l = c.clone().setY(c.y + 50), da = petto(ped[scelto]), a = petto(ped[v.j]); E.evidenzia('strada', [v.piega], 0xffffff, { fondo: 0.34 }); E.fx.linea(da, a, MIRA, E.arco(da, l), { p: l, alza: E.arco(l, a) }); } // la Rifrazione: la strada del raggio, con la piega
     if (v.t) tiro.anteprima(v.t, q(scelto).sq, { base: q(scelto), bersaglio: q(v.j) }); disegna();
   }
   const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { togliMeta(); E.avviso(T`${D(abil.x.nome)}: qui non si può usare`); return; } if (abil.scelte.get(k).t) { if (meta === k && fissa) E.avviso(T`Premi «${tastoAbilita()}» per colpire`); else if (meta !== k) indicaAbilita(k); fissa = true; return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
@@ -348,6 +367,7 @@ export function avviaGioco(E) {
   function testoAbilita() {
     const { scelte } = abil, x = { ...abil.x, nome: D(abil.x.nome) }, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (!v) return T`${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
     if (v.colpi?.length > 1) return T`${x.nome} contro ${v.colpi.map((c) => `${q(c.j).nome} (${Math.round(c.t.prev.colpisce * 100)}%)`).join(T` e `)}: un tiro ciascuno`;
+    if (v.piega !== undefined) return v.t.scambio ? T`${y.nome} contro ${q(v.j).nome}: ha un doppione, l'attacco andrà a vuoto` : T`${x.nome} contro ${q(v.j).nome}: il raggio piega nell'esagono chiaro`;
     if (v.t) return T`${x.nome} contro ${q(v.j).nome}${v.sfonda?.length ? T`, sfondando ${v.sfonda.map((c) => COPERTURE[c]).join(T` e `)}` : ''}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? T`recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? T` e ` : ''}${q(v.j).radicato ? T`non è più Radicato` : ''}`;
     if (v.ripara) return T`${x.nome}: ripara ${COPERTURE[v.cosa]} di ${v.ripara}`; if (v.j !== undefined) return T`${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return T`${x.nome}: ${y.nome} arriva qui${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}` + avvisoNodus(meta); return `${x.nome}: ${TESTI[x.id]}`;
   }
@@ -423,7 +443,7 @@ export function avviaGioco(E) {
 
     const lista = p.pedine.map((_, i) => i).filter((i) => q(i).sq === sq); $('squadra').replaceChildren(...(p.fase === 'fine' ? [] : lista.map((i) => {
       const y = q(i), b = document.createElement('button'), via = piazza() ? y.r >= 0 : y.fatto; b.disabled = !mia || via || (p.attiva >= 0 && p.attiva !== i); b.setAttribute('aria-pressed', scelto === i); b.title = scheda(y, i);
-      const f = document.createElement('i'), n = document.createElement('strong'), d = document.createElement('small'); f.style.backgroundImage = `url(${E.foto(y.id)})`; n.textContent = y.nome.split(' ')[0]; d.textContent = p.fase === 'schieramento' && via ? T`schierato` : y.ko ? 'K.O.' : via && p.fase === 'attivazioni' ? T`fatto` : `Int. ${y.integrita}/${y.massimo}`; b.append(f, n, d);
+      const f = document.createElement('i'), n = document.createElement('strong'), d = document.createElement('small'); f.style.backgroundImage = `url(${E.foto(y.id)})`; n.textContent = y.nome.split(' ')[0]; d.textContent = p.fase === 'schieramento' && via ? T`schierato` : y.ko && !vita[i] ? 'K.O.' : via && p.fase === 'attivazioni' ? T`fatto` : `Int. ${vita[i]}/${y.massimo}`; b.append(f, n, d);
       if (y.r >= 0) { const g = document.createElement('em'); g.title = g.ariaLabel = T`Vis ${y.energia} su ${y.vis}`; for (let z = 0; z < y.vis; z++) g.append(Object.assign(document.createElement('s'), { className: z < y.energia ? 'piena' : '' })); b.append(g); }
       b.onclick = () => { if (!umano()) return; if (p.fase === 'sponsor') return E.avviso(scheda(y, i)); if (ped[i].s.gruppo.visible) guarda(ped[i].pos.x, ped[i].pos.z); seleziona(i); }; return b;
     })));

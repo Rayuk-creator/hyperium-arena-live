@@ -360,7 +360,7 @@ function muoviPedina(k, dt, t) {
     while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', crisalide: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
     if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); if (v.copia && (k.tCopia = (k.tCopia || 0) + dt) > (st.qualita === 'alta' ? 0.05 : 0.09)) { k.tCopia = 0; copia(k, v.copia); } } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
-  if (k.piantato && anim === 'attesa' && !k.via.length) { const j = lato(k); mostraFrame(k, k.info.abilita[j].at(-1), j); return luceSprite(k, dt); } // Zampe a terra: resta accovacciato
+  if (k.piantato && anim === 'attesa' && !k.via.length) { const j = lato(k); mostraFrame(k, k.info.abilita[j].at(-1), j); return luceSprite(k, dt); } // Zampe a terra, Contrappunto, Occhio vigile: resta in posa
   const j = lato(k), lista = (k.info[anim] || k.info.corsa)[j], v0 = k.via[0], n = Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length; mostraFrame(k, lista[anim === 'abilita' ? Math.min(4, lista.length - 1) : v0?.indietro ? lista.length - 1 - n : n], j); luceSprite(k, dt);
 }
 // direzione dello sprite: quella del mondo, vista dalla telecamera
@@ -376,7 +376,9 @@ function azioneSprite(k, dt) {
   if (a.colpo && i >= Math.min(5, lista.length - 2)) { const f = a.colpo; a.colpo = null; f(); }
   mostraFrame(k, lista[Math.min(i, lista.length - 1)], j);
 }
-function anima(k, nome, { fps = 12, colpo = null } = {}) { return new Promise((fine) => { k.azione = { nome, t: 0, fps, colpo, fine }; }); }
+function anima(k, nome, { fps = 12, colpo = null, da = 0 } = {}) { return new Promise((fine) => { k.azione = { nome, t: da, fps, colpo, fine }; }); } // da: il frame da cui si comincia
+// la punta della canna del campione com'è disegnata adesso, per chi ce l'ha misurata (bocca in campioni.json): il raggio parte proprio da lì, da ogni lato
+function canna(k) { const b = k.info.bocca?.[lato(k)]; return b ? k.pos.clone().add(v3(Math.cos(vista.az) * b[0], b[1] / cosI(), -Math.sin(vista.az) * b[0])) : null; }
 function luceSprite(k, dt) {
   if (k.lampo) { const l = k.lampo; l.t += dt; const f = Math.min(1, l.t / l.d); k.m.uniforms.lampo.value.w = l.forza * (1 - f); if (f === 1) k.lampo = null; }
   k.s.gruppo.position.copy(k.pos); k.ombra.position.copy(k.pos); k.ombra.scale.y = 1.2; k.anello.position.set(k.pos.x, k.pos.y + 1, k.pos.z);
@@ -631,7 +633,7 @@ function facciata(k, da) {
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

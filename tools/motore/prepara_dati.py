@@ -88,14 +88,19 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("riavvolgitore", "Reel-9", "Cecchino"), ("vedova-di-seta", "Vesna Thale", "Arcanista"),
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
-    ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama")]
+    ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama"),
+    ("occhio-cremisi", "Ysolde Kray", "Cecchino")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
 ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
 SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant", 7, 7)}
 FRAME = {("crisalide", "vittoria"): 9, ("occhio-cremisi", "vittoria"): 8}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
-        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5)}
+        "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5),
+        "occhio-cremisi": (r"^goes_down_on_one_knee", 5)}
+# finche' l'animazione dell'abilita' non c'e': quanti frame dell'attacco fanno le sue veci (Ysolde alza il fucile e resta a mirare)
+ABIL_DA_ATTACCO = {"occhio-cremisi": 5}
+CANNA = {"occhio-cremisi"}  # chi spara dalla punta della canna: il punto si misura sul frame dello sparo, il sesto dell'attacco
 COLONNE_C, RIGHE_C = 33, 9
 SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "west"): "east", ("mastodonte", "attacco", "west"): "east", ("mastodonte", "colpo", "west"): "east",
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
@@ -151,7 +156,9 @@ def campioni():
             assert len(t) == 1, (cart, regola, t)
             return t[0]
         foglio = Image.new("RGBA", (COLONNE_C * L, RIGHE_C * L))
-        tutte = {**ANIM, **({"abilita": (*ABIL[cart], 26)} if cart in ABIL else {})}
+        propria = cart in ABIL and any(re.search(ABIL[cart][0], a) for a in anim)
+        assert propria or cart not in ABIL or cart in ABIL_DA_ATTACCO, cart
+        tutte = {**ANIM, **({"abilita": (*ABIL[cart], 26)} if propria else {})}
         usa = {k: [] for k in tutte}
         for k, (regola, n, x0) in tutte.items():
             for j, d in enumerate(DIR):
@@ -167,11 +174,21 @@ def campioni():
                 m = (L - im.width) // 2
                 foglio.paste(im, ((x0 + i) * L + m, 8 * L + m))
             usa[k] = [x0 + i for i in SOLO.get((cart, k), range(n))]
+        if cart in ABIL_DA_ATTACCO and not propria:
+            usa["abilita"] = [l[:ABIL_DA_ATTACCO[cart]] for l in usa["attacco"]]
         # appoggio: riga piu' bassa del disegno, mediana delle 8 rotazioni, in coordinate della cella
         piedi = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA").getbbox() for d in DIR]
         basso = sorted(b[3] for b in piedi)[4] + (L - 80) // 2
         alto = basso - (sorted(b[1] for b in piedi)[4] + (L - 80) // 2)
         foglio.save(os.path.join(FUORI, "campioni", cart + ".png"), optimize=True)
+        if cart in CANNA:  # da sud a nord-est la canna guarda a destra, nelle altre direzioni a sinistra: e' il pixel piu' esterno. [quanto a destra del centro, quanto sopra i piedi]
+            usa["bocca"] = []
+            for j in range(8):
+                x0, a = usa["attacco"][j][5] * L, np.array(foglio.getchannel("A"))
+                cella = a[j * L:(j + 1) * L, x0:x0 + L] > 127
+                xs = np.where(cella.any(0))[0]
+                x = xs[-1] if j < 4 else xs[0]
+                usa["bocca"].append([int(x) - L // 2 + (j < 4), basso - int(round(np.where(cella[:, x])[0].mean()))])
         elenco.append({"id": cart, "nome": nome, "ruolo": ruolo, "piede": basso, "altezza": alto, **usa})
         print(cart, "piede", basso, "alto", alto)
     with open(os.path.join(FUORI, "campioni.json"), "w") as h:

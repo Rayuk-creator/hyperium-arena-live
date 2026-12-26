@@ -1,4 +1,4 @@
-// Le abilità dei 10 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
+// Le abilità degli 11 campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 import { BUIO } from './sponsor.js';

@@ -1,4 +1,4 @@
-// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask e Leander Sisk
+// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask, Leander Sisk e Ysolde Kray
 // Armi: critico = danni di un critico passato; fermo = +1 dado se non si è mosso; lontano = non si usa con un nemico adiacente;
 // fuoco = +1 dado se il bersaglio è almeno a quella distanza; reazione = in Reazione non perde il dado; solista = +1 dado se accanto al bersaglio non c'è nessun altro campione; abilità: base (1 azione) e tecno (1 azione + costo in Vis; libera: solo Vis, nessuna azione), gli effetti sono in abilita.js
 // effetto: spinta (se passa un critico), trazione, radicato, passo (se fa almeno 1 danno)
@@ -23,11 +23,10 @@ export const CAMPIONI = {
     base: { id: 'zampe', nome: 'Zampe a terra' }, tecno: { id: 'muta', nome: 'Muta', costo: 2 } },
   cicala: { nome: 'Leander Sisk', ruolo: 'Lama', passo: 5, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Lama cantante', dadi: 3, gittata: 1, solista: true }],
     base: { id: 'contrappunto', nome: 'Contrappunto' }, tecno: { id: 'acuto', nome: 'Acuto', costo: 2 } },
+  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 7, vis: 3, armi: [{ nome: 'Fucile ottico', dadi: 3, gittata: 8, fuoco: 5 }],
+    base: { id: 'rifrazione', nome: 'Rifrazione' }, tecno: { id: 'occhio', nome: 'Occhio vigile', costo: 2 } },
 };
 // quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione e 1 sola Lama (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)
 export const quantiRuolo = (ruolo) => (ruolo === 'Bastione' || ruolo === 'Lama' ? 1 : 2);
 // Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
-export const NUOVI = {
-  'occhio-cremisi': { nome: 'Ysolde Kray', ruolo: 'Cecchino', passo: 3, guardia: 2, integrita: 7, vis: 3, armi: [{ nome: 'Fucile ottico', dadi: 3, gittata: 8, fuoco: 5 }],
-    base: { id: 'rifrazione', nome: 'Rifrazione' }, tecno: { id: 'occhio', nome: 'Occhio vigile', costo: 2 } },
-};
+export const NUOVI = {};
