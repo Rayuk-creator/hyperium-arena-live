@@ -219,7 +219,7 @@ export function avviaGioco(E) {
     piega: async (e, k) => { togliPiega(); const c = E.centro(e.k), l = c.clone().setY(c.y + 50); piega = { p: l, lente: E.fx.lente(l) }; E.volta(k, l.x, l.z); E.fx.anello(c, 0xffffff, { da: 6, a: 34, d: 0.4 }); E.fx.scintille(l, CREMISI, 10, 45, 2.5); await attesa(420); },
     // un nemico si è mosso nell'area sorvegliata: il mirino si stringe su di lui, poi parte il colpo
     vigile: async (e, k, x) => {
-      const b = ped[e.j]; inTiro = true; k.vigile = true; E.inquadra(k.pos.x * 0.35 + b.pos.x * 0.65, k.pos.z * 0.35 + b.pos.z * 0.65); E.volta(k, b.pos.x, b.pos.z); scritta(k, T`Occhio vigile!`); E.avviso(T`${x.nome} teneva d'occhio quest'area: colpo su ${q(e.j).nome}`);
+      const b = ped[e.j]; inTiro = true; k.vigile = true; E.inquadra(k.pos.x * 0.12 + b.pos.x * 0.88, k.pos.z * 0.12 + b.pos.z * 0.88); $('cosa').textContent = `${x.nome}: ${D(x.tecno.nome)}`; $('cosa').className = x.sq; E.volta(k, b.pos.x, b.pos.z); scritta(k, T`Occhio vigile!`); E.avviso(T`${x.nome} sorvegliava quest'area`);
       E.fx.bagliore(petto(b, 6), 54, 0.3); for (const t of [0, 0.14, 0.28]) E.fx.anello(b.pos, t ? 0xffffff : 0xff6a78, { da: 100, a: 16, d: 0.42, t }); await attesa(560); E.sincronizza(p);
     },
     creata: mostraOpere, sciolta: mostraOpere,

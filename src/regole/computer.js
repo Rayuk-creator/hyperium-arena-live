@@ -9,8 +9,8 @@ import { ABILITA } from './abilita.js';
 import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5, risuona: 1.5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
-// quante partite su 100 vince ogni campione quando le squadre si scelgono a turno: 1000 partite tra computer del 25 dicembre 2026, con 10 campioni e al massimo 1 Bastione e 1 Lama per squadra. Da rifare se cambia l'equilibrio
-const FORZA = { mastodonte: 54, riavvolgitore: 53, 'lanterna-palude': 52, 'lupo-rovente': 51, cicala: 49, 'occhio-cremisi': 49, 'campana-di-schiuma': 48, 'vedova-di-seta': 48, crisalide: 47, 'serra-viva': 47, controcorrente: 46 };
+// quante partite su 100 vince ogni campione: media di 5000 partite tra computer del 26 dicembre 2026, con 11 campioni, scelti a turno (con voti diversi) e a caso. La percentuale di chi viene scelto quasi sempre per primo inganna: conta la media. Differenze un po' ristrette, così anche a Difficile si vedono tutti. Da rifare se cambia l'equilibrio
+const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 45 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni

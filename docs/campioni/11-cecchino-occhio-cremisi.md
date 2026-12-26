@@ -1,6 +1,6 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
-> **Confermati dall'utente il 26 dicembre 2026:** nome, frase, abilità, aspetto da tiratrice scelta (vista sud ritoccata, pantaloni compresi) e nome dell'arma, «Fucile ottico». Il primo aspetto, con lo scettro, è scartato: «troppo semplice», «sembra una classica maga», «lei è un cecchino». Regole provate sul ramo `cecchino-nuovo`; nel gioco pubblico non c'è ancora, perché mancano gli sprite.
+> **Confermati dall'utente il 26 dicembre 2026:** nome, frase, abilità, aspetto da tiratrice scelta (vista sud ritoccata, pantaloni compresi) e nome dell'arma, «Fucile ottico». Il primo aspetto, con lo scettro, è scartato: «troppo semplice», «sembra una classica maga», «lei è un cecchino». Montata nel gioco sul ramo `cecchino-nuovo` il 26 dicembre 2026, da provare sulla pagina privata; nel gioco pubblico non c'è ancora.
 
 - **Ruolo:** Cecchino (il secondo, con Reel-9)
 - **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con uno scettro con l'occhio. Spadone e scettro sono stati tolti.
@@ -102,7 +102,32 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Due Cecchini nella stessa squadra:** Ysolde e Reel-9 insieme vincono 156 partite su 400, il 39%. Non serve un limite di 1 per squadra come per Bastioni e Lame.
 - **Quanto si usano (dal computer):** Occhio vigile 1,4 volte a partita e Rifrazione 0,8, in media su tutte le partite, anche quelle senza di lei.
 - **Provati e scartati** (300–600 partite l'uno): Passo 4, Guardia 1, Integrità 7 (48%, ma danni 74,2 e K.O. 7,2 a partita: power creep, e lei andava K.O. 2 volte); Integrità 9 (58%); Passo 4 e Guardia 2 (57–62%, troppo forte); A fuoco da 6 esagoni (cambia poco); Rifrazione con al massimo 4 esagoni prima e 4 dopo la piega (non girava intorno ai ripari lontani).
-- Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `NUOVI=si SCELTA=si node tools/regole/torneo.mjs 1 501`.
+- Prova: `node tools/regole/prova_nuovi.mjs 40`; equilibrio: `SCELTA=si node tools/regole/torneo.mjs 1 501`.
+
+## Equilibrio rimisurato nel gioco (26 dicembre 2026, 11 campioni, 6000 partite tra computer Difficile)
+
+| Misura | Partite | Ysolde vince | Danni | K.O. | Punti |
+|---|---|---|---|---|---|
+| A turno, scelta nel 77% delle partite | 2000 | 50% | 69,3 | 6,5 | 17,5 |
+| A turno, scelta quasi sempre (99%) | 2000 | 40% | 69,8 | 6,4 | 17,3 |
+| A turno, con i voti finali (scelta nel 40%) | 1000 | 41% | 71,9 | 6,7 | 17,7 |
+| Squadre a caso | 1000 | 43% | 67,0 | 6,1 | 17,1 |
+
+- **Niente power creep:** danni, K.O. e punti a partita restano quelli di prima (con 10 campioni 70,6, 6,4 e 17,4 a turno; 67,6, 6,0 e 16,9 a caso).
+- **È tra i più deboli, come Tibor:** intorno al 43%. Il 49-50% delle prime prove dipendeva da come il computer formava le squadre.
+- **Thessa** sta tra il 46% e il 51%: il calo al 41% visto prima non c'è più.
+- **Variante provata, da decidere con l'utente:** Integrità 8 invece di 7. Con le squadre a caso sale dal 43% al 47%, danni 67,3, K.O. 6,0, punti 17,0: niente power creep. Non applicata.
+- **Occhio vigile** 1,2–1,6 volte a partita, **Rifrazione** 0,7–0,9.
+- **Voti del computer** (`FORZA` in `computer.js`): media di tutte le misure. Ysolde capita nel 65% delle partite a Facile, 60% a Normale, 40% a Difficile.
+
+## Nel gioco
+
+- **Fucile ottico:** un raggio bianco con l'alone cremisi. Parte dalla punta della canna, misurata direzione per direzione sul frame dello sparo (`bocca` in `campioni.json`, `CANNA` in `prepara_dati.py`).
+- **Rifrazione:** prima di confermare si vedono la strada del raggio e l'esagono in cui piega. Poi una lente si accende in quel punto e il raggio la attraversa.
+- **Occhio vigile:** un occhio-lente sospeso sull'area, segni di mira a terra e una linea che la spazza. Ysolde resta in mira con la scritta «Vigila»; quando un nemico si muove lì il mirino si stringe su di lui e lei spara subito.
+- **Posa di Occhio vigile:** per ora i primi 5 frame dell'Attacco (`ABIL_DA_ATTACCO` in `prepara_dati.py`). Appena c'è la cartella `goes_down_on_one_knee…` in `Idle/animations` la usa da sola, poi va misurata di nuovo la canna se spara in ginocchio.
+- **Disegni fatti dal codice** (lente, occhio, lampo): `src/motore/lente.js`. Suoni nuovi: `arma-occhio-cremisi`, `rifrazione`, `lente`, `occhio`, `vigile`.
+- **In inglese:** Scoped Rifle, Refraction, Watchful Eye, «On watch», «in focus».
 
 ## Aspetto: tiratrice scelta (confermato dall'utente il 26 dicembre 2026)
 
@@ -123,15 +148,15 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Vista sud (approvata dall'utente il 26 dicembre 2026):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../../assets/sprites/occhio-cremisi/riferimento-sud.png), dalla seconda prova dell'utente in PixelLab, ritoccata da Claude. Controllo delle 8 direzioni in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md). Il disegno fatto da Claude dal codice non si usa più.
+**Vista sud (approvata dall'utente il 26 dicembre 2026):** [`assets/sprites/occhio-cremisi/riferimento-sud.png`](../../assets/sprites/occhio-cremisi/riferimento-sud.png), dalla seconda prova dell'utente in PixelLab, ritoccata da Claude. Controllo delle 8 direzioni in [`STATO.md`](../../assets/sprites/occhio-cremisi/STATO.md). Il disegno fatto da Claude dal codice non si usa più.
 
 **Prova dell'utente in PixelLab (26 dicembre 2026, dalla sola descrizione), scartata:** oltre all'effetto maga, un secondo bastone sulla schiena, spallina sulla spalla sbagliata, scettro in una mano sola. Descrizione e animazioni qui sotto sono state riscritte con il fucile.
 
 **Ordine del lavoro:**
 
 1. Vista sud: approvata.
-2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
-3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: fatto, approvato. Colpo subito: ritoccato, approvato. K.O.: ritoccato, approvato. Vittoria: ritoccata, da approvare. Occhio vigile: consiglio di Claude, non farla (si ferma l'Attacco sul frame in cui mira); decide l'utente.
+2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../assets/sprites/occhio-cremisi/STATO.md).
+3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: fatto, approvato. Colpo subito: ritoccato, approvato. K.O.: ritoccato, approvato. Vittoria: ritoccata, approvata. Occhio vigile: la fa l'utente in PixelLab.
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 
@@ -166,7 +191,8 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente
 - **Vittoria** (6 frame, solo sud):
   `lowers the rifle butt to the ground on her left side, left hand holds it upright with the barrel below her head, raises her right hand to greet the crowd, feet planted, keeps original colors`
   (riscritto dopo il K.O.: con le mani nominate una per una, perché PixelLab tende a lasciarle tutte e due sul fucile)
-- **Occhio vigile** (4 frame, 8 direzioni, facoltativa):
-  `goes down on one knee, holds the rifle level at chest height with both hands, aims and stays still, no flash, no glow, keeps original colors`
+- **Occhio vigile** (4 frame, 8 direzioni; il 26 dicembre 2026 l'utente ha deciso di farla):
+  `goes down on one knee and stays there aiming, rifle raised level to her shoulder at chest height, both hands always on the rifle, looks through the scope, braid hangs down behind her back, holds perfectly still at the end, keeps original colors`
+  (tolte «no flash» e «no glow»: nominate, PixelLab le disegnava. Conta l'ultimo frame, su cui resta ferma)
 
-La Rifrazione usa l'Attacco. Se restano pochi crediti si salta Occhio vigile: si ferma l'Attacco sul frame in cui mira.
+La Rifrazione usa l'Attacco.

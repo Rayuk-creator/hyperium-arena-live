@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato e approvato dall'utente; K.O. ritoccato e approvato dall'utente; vittoria ritoccata, da approvare)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato e approvato dall'utente; K.O. ritoccato e approvato dall'utente; vittoria ritoccata e approvata dall'utente; montata nel gioco; manca solo Occhio vigile)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -28,7 +28,8 @@ Lo script riporta ogni pixel ai colori del personaggio fermo e toglie i pixel st
 | Attacco (`raises_the_rifle_to_her_shoulder`) | 9 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine dei frame in SOLO, `prepara_dati.py` |
 | Colpo subito (`takes_a_hit_flinches_back_one_step`) | 5 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine 1, 2, 3, 4, 0 in SOLO |
 | K.O. (`drops_the_rifle_falls_to_both_knees`) | 7 | sud | **Ritoccato** (sotto), approvato dall'utente |
-| Vittoria (`lowers_the_rifle_butt_to_the_ground`) | 8 | sud | **Ritoccata** (sotto), da approvare; FRAME e SOLO in `prepara_dati.py`, saluta tre volte |
+| Vittoria (`lowers_the_rifle_butt_to_the_ground`) | 8 | sud | **Ritoccata** (sotto), approvata dall'utente; FRAME e SOLO in `prepara_dati.py`, saluta tre volte |
+| Occhio vigile (`goes_down_on_one_knee_…`) | 5 | 8 | la fa l'utente in PixelLab (prompt nella scheda). Fino ad allora si usa l'Attacco fermo sulla mira |
 
 ### Ritocchi della corsa (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia`)
 
@@ -52,7 +53,7 @@ Anche in questo zip est e ovest sono scambiati («scambia») e il frame 0 è ugu
 - **Testa:** ripresa dalla posa ferma come nella corsa; mentre mira solo la parte non coperta dal fucile.
 - **Rinculo:** PixelLab non lo faceva. Nel frame 5 il busto arretra di 2 pixel, nel 6 di 1; le gambe restano ferme. Lo sparo parte sul sesto frame dell'elenco, che è il 5.
 - **Limite:** a sud il fucile punta a destra e a nord in alto a sinistra, non verso chi guarda o di spalle. Il raggio lo disegna il motore.
-- **Per il raggio, da fare con gli effetti:** quando mira la canna è a circa 55 pixel da terra e a circa 38 dal centro, mentre `petto` e `bocca` in `gioco.js` usano 44 e 24.
+- **Raggio:** parte dalla punta della canna, misurata da `prepara_dati.py` in ogni direzione sul frame dello sparo (`bocca` in `campioni.json`).
 
 ### Ritocchi del colpo subito (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia takes_a_hit_flinches_back_one_step`)
 

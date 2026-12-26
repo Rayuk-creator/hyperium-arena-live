@@ -145,6 +145,8 @@ I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi
 
 **Con Leander Sisk (25 dicembre 2026).** Al massimo 1 Bastione e 1 Lama per squadra (Varek e Leander insieme vincevano il 61%). Squadre scelte a turno, 1000 partite tra computer: Okoro 54%, Reel-9 53%, Ilka 52%, Varek 51%, Leander 49%, Thessa 48%, Vesna 48%, Tibor 47%, Nerine 47%, Ren 46%. A partita danni 70,6, K.O. 6,4, punti 17,4 (con 9 campioni, stessa misura: 71,1, 6,4, 17,5). Con le squadre a caso le differenze sono più larghe: numeri nella scheda di Leander.
 
+**Con Ysolde Kray (26 dicembre 2026).** 1000 partite a turno con i voti finali: Varek 55%, Okoro 52%, Thessa 51%, Ren 50%, Nerine 49%, Reel-9 48%, Ilka 48%, Tibor 48%, Vesna 46%, Leander 43%, Ysolde 41%. A partita danni 71,9, K.O. 6,7, punti 17,7. Le percentuali cambiano anche di 10 punti secondo come si formano le squadre: tutte le misure nella scheda di Ysolde.
+
 ### Campioni del lancio
 
 Gli 8 campioni del lancio sono reinterpretazioni originali di concept di riferimento, adattati al mondo di Hyperium. Le schede complete sono in [`campioni/`](campioni/).
@@ -164,14 +166,16 @@ Primo campione aggiunto dopo il lancio: il **vecchio spadaccino in armatura da b
 
 Secondo: la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Argento»](campioni/10-lama-cicala.md).
 
-Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni), il **mietitore d'ossa** (come Bastione) e la **guerriera rossa** ([Ysolde Kray, «l'Occhio Cremisi»](campioni/nuovi/11-cecchino-occhio-cremisi.md), scheda, regole e prompt confermati il 26 dicembre 2026; mancano gli sprite).
+Terza: la **guerriera rossa**, secondo Cecchino, [Ysolde Kray, «l'Occhio Cremisi»](campioni/11-cecchino-occhio-cremisi.md).
+
+Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa** (come Bastione).
 
 ## Scelta della squadra
 
 Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione e 1 sola Lama.
 
 - **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
-- **Ultimo campione:** con 10 campioni se ne scelgono 8 e 2 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
+- **Ultimo campione:** con 11 campioni se ne scelgono 8 e 3 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
 - **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.
