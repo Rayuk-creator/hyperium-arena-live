@@ -2,7 +2,7 @@
 
 Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia] [CARTELLA_ANIMAZIONE]
 CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), oppure lo zip di una sola animazione con le
-direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA o ATTACCO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
+direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA, ATTACCO o COLPO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
 Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite, e anche nello zip della corsa).
 Le animazioni gia' presenti in USCITA e assenti nello zip restano dove sono. I frame da usare li sceglie SOLO in
 tools/motore/prepara_dati.py. Descrizione in assets/sprites/occhio-cremisi/STATO.md.
@@ -158,10 +158,51 @@ def attacco(frames, ferme):
         frames[d][5] = rinculo(frames[d][5], v, 2); frames[d][6] = rinculo(frames[d][6], v, 1)
     print("attacco", sposta)
     return frames
+# --- Colpo subito ----------------------------------------------------------------------------------------------------
+def senza_lampo(a, d, i, primo):
+    """Prima di riportare i colori: a sud (1, 2) una fiammata alla canna, a nord (3) una scintilla arancione."""
+    m, m0 = (a.shape[0] - 80) // 2, (primo.shape[0] - 80) // 2
+    if d == "north" and i == 3:
+        a[m + 38:m + 45, m + 69:] = 0
+    if d == "south" and i in LAMPO:
+        x0, y0, dx, dy = LAMPO[i]; a[m + y0:, m + x0:] = 0
+        for y in range(48, 64):   # la canna torna quella della posa ferma
+            for x in range(x0 - dx, 80):
+                if primo[m0 + y, m0 + x, 3]: a[m + y + dy, m + x + dx] = primo[m0 + y, m0 + x]
+LAMPO = {1: (70, 48, 0, -1), 2: (70, 52, 0, 2)}
+def spinta(a, verso, forza):
+    """Il corpo va indietro per il colpo: di piu' in alto, sempre meno verso le ginocchia; piedi fermi."""
+    m = (a.shape[0] - 80) // 2; b = a.copy()
+    for y in range(a.shape[0]):
+        k = max(0, forza - (0 if y < m + 30 else 1 if y < m + 42 else 2 if y < m + 54 else 3))
+        if k: b[y] = np.roll(a[y], verso * k, axis=0)
+    return b
+def colpo(frames, ferme):
+    sposta = {}
+    # sud-est: nei frame 3 e 4 un braccio si stacca dal fucile; si torna indietro con i frame 2 e 1
+    frames["south-east"][3], frames["south-east"][4] = frames["south-east"][2].copy(), frames["south-east"][1].copy()
+    for d in ("south", "south-east", "south-west", "west", "north", "north-east", "north-west"):
+        for i in range(1, 5): frames[d][i], *sposta[d, i] = testa_ferma(frames[d][i], ferme[d], d)
+    for i in range(1, 5):   # sud: la lente del mirino del fucile ha pixel color pelle
+        a = frames["south"][i]; m = (a.shape[0] - 80) // 2; z = a[m + 38:m + 50, m + 54:m + 64]
+        z[(z[..., 0] > 200) & (z[..., 1] > 80) & (z[..., 0].astype(int) - z[..., 2] > 60)] = h("d91f42")
+    # est: ovest specchiato con la lente, come nella corsa
+    spec, est = ferme["west"][:, ::-1], ferme["east"]; diversi = np.argwhere((spec != est).any(-1) & (est[..., 3] > 0))
+    frames["east"] = [est.copy()]
+    for i in range(1, 5):
+        a = frames["west"][i][:, ::-1].copy(); dx, dy = sposta["west", i]; m = (a.shape[0] - 80) // 2
+        for y, x in diversi: a[m + y + dy, m + x - dx] = est[y, x]
+        frames["east"].append(a)
+    for d in D:
+        v = 1 if d in ("west", "south-west", "north-west", "north") else -1
+        for i, k in ((1, 3), (2, 2), (3, 1)): frames[d][i] = spinta(frames[d][i], v, k)
+    print("colpo", sposta)
+    return frames
+COLPO = "takes_a_hit_flinches_back_one_step"
 ATTACCO = "raises_the_rifle_to_her_shoulder"
 CORSA = "full_run_cycle_knees_lifting"
 # lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con corsa e attacco
-cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
+cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO, COLPO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
 for cart, nome in cartelle:
     tutti, ferme = {}, {}
     for d in D:
@@ -172,6 +213,7 @@ for cart, nome in cartelle:
         for i, f in enumerate(sorted(glob.glob(os.path.join(cart, S[d], "*.png")))):
             a = leggi(f)
             if nome == ATTACCO and d == "south-east": senza_scia(a, i)
+            if nome == COLPO and i: senza_lampo(a, d, i, primo)
             if i == 0: primo = a.copy()
             else: a, n = ai_colori(a, tavola); pulisci(a); tot += n
             if nome.startswith("calm_watchful"):
@@ -182,5 +224,6 @@ for cart, nome in cartelle:
         print(nome[:14], d, "pixel riportati ai colori:", tot)
     if nome == CORSA: tutti = corsa(tutti, ferme)
     if nome == ATTACCO: tutti = attacco(tutti, ferme)
+    if nome == COLPO: tutti = colpo(tutti, ferme)
     for d, ff in tutti.items():
         for i, a in enumerate(ff): Image.fromarray(a).save(os.path.join(A, "animations", nome, d, f"frame_{i:03d}.png"))

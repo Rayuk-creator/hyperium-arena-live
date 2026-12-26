@@ -122,6 +122,7 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         ("cicala", "attacco", "south"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "south-east"): [0, 2, 4, 5, 4, 3, 3, 8, 0], ("cicala", "attacco", "east"): [0, 3, 4, 5, 6, 7, 7, 8, 0],
         ("cicala", "attacco", "north-east"): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north"): [0, 1, 2, 2, 3, 4, 5, 6, 7, 8], ("cicala", "attacco", "north-west"): [0, 1, 3, 4, 4, 2, 2, 7, 8, 0], ("cicala", "attacco", "west"): [0, 1, 2, 3, 3, 2, 2, 1, 0],
         **{("occhio-cremisi", "attesa", d): [0, 1, 2, 1] for d in DIR},  # Ysolde: poi la treccia si raddrizza e gli occhi cambiano
+        **{("occhio-cremisi", "colpo", d): [1, 2, 3, 4, 0] for d in DIR},  # parte subito dal busto spinto indietro
         # attacco: lo sparo parte sul sesto frame dell'elenco, dove il busto arretra
         **{("occhio-cremisi", "attacco", d): [0, 1, 2, 3, 4, 5, 6, 7, 8, 0] for d in DIR},
         ("occhio-cremisi", "attacco", "north-east"): [0, 8, 7, 3, 4, 5, 6, 7, 8, 0], ("occhio-cremisi", "attacco", "north-west"): [0, 1, 2, 3, 4, 5, 6, 8, 2, 1, 0],

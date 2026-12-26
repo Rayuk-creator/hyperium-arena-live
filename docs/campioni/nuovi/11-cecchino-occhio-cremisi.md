@@ -131,7 +131,7 @@ Donna adulta, alta, treccia rosso scuro lunga fino alla vita. Cappotto lungo col
 
 1. Vista sud: approvata.
 2. 8 direzioni: fatte (due prove dell'utente in PixelLab, unite da Claude), approvate dall'utente il 26 dicembre 2026. Dettagli in [`STATO.md`](../../../assets/sprites/occhio-cremisi/STATO.md).
-3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: ritoccato, da approvare. Prossima: colpo subito.
+3. Animazioni, una alla volta. Attesa: fatta. Corsa: fatta, approvata. Attacco: fatto, approvato. Colpo subito: ritoccato, da approvare. Prossima: K.O.
 
 ### Descrizione (26 dicembre 2026, per Create from Reference con la vista sud ritoccata)
 
@@ -162,9 +162,9 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza. Niente
 - **Colpo subito** (4 frame, 8 direzioni):
   `takes a hit, flinches back one step, recovers to calm stance, both hands always on the rifle, rifle stays low, no flash, no glow, keeps original colors`
 - **K.O.** (6 frame, solo sud):
-  `drops the rifle, falls to both knees, then collapses forward and lies still face down, no flash, keeps original colors`
+  `drops the rifle, falls to both knees, then collapses forward and lies still face down, keeps original colors`
 - **Vittoria** (6 frame, solo sud):
-  `rests the rifle butt on the ground beside her, barrel upright below her head, and raises her free hand to greet the crowd, no flash, no glow, keeps original colors`
+  `rests the rifle butt on the ground beside her, barrel upright below her head, and raises her free hand to greet the crowd, keeps original colors`
 - **Occhio vigile** (4 frame, 8 direzioni, facoltativa):
   `goes down on one knee, holds the rifle level at chest height with both hands, aims and stays still, no flash, no glow, keeps original colors`
 
