@@ -122,6 +122,38 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Occhio vigile** 1,2–1,6 volte a partita, **Rifrazione** 0,7–0,9.
 - **Voti del computer** (`FORZA` in `computer.js`): media di tutte le misure. Ysolde capita nel 65% delle partite a Facile, 60% a Normale, 40% a Difficile.
 
+## «Quasi sempre parati»: controllo del 26 dicembre 2026, ore 15
+
+L'utente, giocandola: «al momento non ha fatto danni, quasi sempre parati». **Nessun errore nel gioco:**
+
+- **Schermo e regole uguali:** 12 partite intere nel gioco vero, 526 tiri su 526 con gli stessi dadi e lo stesso danno, vita dei campioni sempre giusta (`python3 tools/motore/prova_dadi.py 5`).
+- **Dadi onesti:** 1600 partite tra computer (metà Difficile, metà Normale), circa 7700 colpi di Fucile ottico: a segno quanto promette l'anteprima (previsti 77%, usciti 75–78%, senza contare i ritiri con l'Hype). Misura: `node tools/regole/misura_colpi.mjs 1 401 occhio-cremisi`.
+- **Il computer con lei fa danni:** circa 11 a partita, terza dopo Varek e Reel-9; partite con 0 danni meno di 1 su 100. Ma spara quasi sempre da lontano (A fuoco in circa 8 colpi di fucile su 10) e 4 volte su 10 dall'alto.
+
+**Dove è debole davvero** (computer Difficile, 400 partite):
+
+| Situazione | Probabilità di andare a segno | Danni a colpo |
+|---|---|---|
+| Da lontano e più in alto | 87% | 2,2 |
+| Da lontano | 78% | 1,5 |
+| Da vicino (meno di 5 esagoni) o con Rifrazione | 71% | 1,2 |
+| Da vicino o con Rifrazione, bersaglio al riparo o in Guardia | 56% | 0,7 |
+
+- **Occhio vigile** spara solo 1 volta su 4 a Difficile e 1 su 3 a Normale: nelle altre nessuno passa dall'area. Quando spara va a segno il 68% delle volte.
+- **Rifrazione** tira 3 dadi contro la Guardia piena: 58% contro Guardia 2, 46% contro Guardia 3.
+
+**Proposta di Claude, NON applicata, DECIDE L'UTENTE: «Di sorpresa».** Con Rifrazione e Occhio vigile il bersaglio tira 1 dado di difesa in meno (minimo 0): non se lo aspetta. Il Fucile ottico normale resta com'è.
+
+| 800 partite l'una, stessi semi, squadre a caso | Ysolde vince | Suoi danni | Danni a partita | K.O. a partita |
+|---|---|---|---|---|
+| Com'è adesso | 45% | 10,9 | 67,1 | 6,0 |
+| **Di sorpresa** | 44% | 11,5 | 67,2 | 6,0 |
+| Di sorpresa, Integrità 7 | 43% | 11,1 | 67,1 | 6,1 |
+| A fuoco da 4 esagoni invece di 5 | 45% | 11,2 | 66,9 | 6,0 |
+
+- Niente power creep. Rifrazione contro Guardia 2 passa dal 58% al 73%, Occhio vigile dal 72% all'84%; il computer usa la Rifrazione il doppio (da 0,8 a 1,5 volte a partita).
+- **Come si fa:** `tiro` in `partita.js` con l'opzione `sorpresa` (`meno.push(['Di sorpresa', -1])`), passata da `_vigila` e da `rifrazione.scelte`; in `computer.js` Guardia −1 nei due conti dell'Occhio vigile (`EFFETTI.occhio` e il passaggio sotto l'area in `piano`). Poi testi, inglese, prove, `versione.mjs`, zip.
+
 ## Nel gioco
 
 - **Fucile ottico:** un raggio bianco con l'alone cremisi. Parte dalla punta della canna, misurata direzione per direzione sul frame dello sparo (`bocca` in `campioni.json`, `CANNA` in `prepara_dati.py`).
