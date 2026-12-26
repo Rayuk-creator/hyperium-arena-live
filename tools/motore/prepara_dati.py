@@ -92,7 +92,7 @@ CAMPIONI = [  # cartella, nome, ruolo
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
 ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
 SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant", 7, 7)}
-FRAME = {("crisalide", "vittoria"): 9}  # chi ha un numero di frame diverso
+FRAME = {("crisalide", "vittoria"): 9, ("occhio-cremisi", "vittoria"): 8}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
         "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5)}
@@ -126,6 +126,7 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         # attacco: lo sparo parte sul sesto frame dell'elenco, dove il busto arretra
         **{("occhio-cremisi", "attacco", d): [0, 1, 2, 3, 4, 5, 6, 7, 8, 0] for d in DIR},
         ("occhio-cremisi", "attacco", "north-east"): [0, 8, 7, 3, 4, 5, 6, 7, 8, 0], ("occhio-cremisi", "attacco", "north-west"): [0, 1, 2, 3, 4, 5, 6, 8, 2, 1, 0],
+        ("occhio-cremisi", "vittoria"): [0, 1, 2, 3, 4, 5, 6, 7, 6, 7],  # saluta tre volte
         ("cicala", "colpo", "north"): [0, 1, 1, 1, 0], ("cicala", "vittoria"): [0, 1, 2, 3, 4], **{("cicala", "abilita", d): [0, 1, 2] for d in ("south-east", "east", "north", "north-west", "west", "south-west")},
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112

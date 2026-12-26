@@ -2,7 +2,7 @@
 
 Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia] [CARTELLA_ANIMAZIONE]
 CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), oppure lo zip di una sola animazione con le
-direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA, ATTACCO, COLPO o KO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
+direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA, ATTACCO, COLPO, KO o VITTORIA qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
 Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite, e anche nello zip della corsa).
 Le animazioni gia' presenti in USCITA e assenti nello zip restano dove sono. I frame da usare li sceglie SOLO in
 tools/motore/prepara_dati.py. Descrizione in assets/sprites/occhio-cremisi/STATO.md.
@@ -248,12 +248,67 @@ def ko(ff, ferma):
                 if not m[v, w]: a[v, w] = (0, 0, 0, 255)
     z = a[78:88, 60:66]; z[z[..., 3] == 0] = h("171825")   # il collo, tra colletto e guancia
     return [ff[0], *ff[2:7], a]
+# --- Vittoria (solo sud) ---------------------------------------------------------------------------------------------
+# Coordinate 112 x 112. Alza il fucile con la destra e saluta con la sinistra. TESTA_VIT: dove sta la testa rigida.
+TESTA_VIT = {1: (1, 1), 2: (1, 0), 3: (-1, -1), 4: (-2, -1), 5: (-2, -1), 6: (-1, -1), 7: (-1, -1), 8: (-1, -1)}
+SORRISO = {(41, 19): "7e172e", (42, 19): "7e172e", (43, 19): "7e172e"}   # bocca aperta, nei frame 6 e 8
+CANNOCCHIALE = {4: (28, 36), 5: (28, 35), 6: (29, 34), 7: (30, 34), 8: (29, 34)}   # punta del mirino del fucile
+MANO = {4: (0, 0), 5: (-1, -1), 6: (0, -2), 7: (-1, -2), 8: (0, -2)}   # mano sul fucile, rispetto al frame 4
+def sotto(a, x, y, c):
+    if a[y, x, 3] == 0: a[y, x] = h(c) if isinstance(c, str) else c
+def calcio(a, dx, dy):
+    """Sotto la mano il fucile finiva: si aggiunge il calcio, dietro a mano e cappotto."""
+    for t in range(12):
+        y, x = 64 + t + dy, 30 + (t + 1) // 4 + dx; largo = 4 if t < 7 else 5
+        fila = ["000000", *(("252a3b",) * largo if t == 10 else ("000000",) * largo if t == 11 else ("7e8f9a", "657681", "576674", "3d4658", "2c3245")[:largo]), "000000"]
+        for i, c in enumerate(fila):
+            if t < 11 or 0 < i <= largo: sotto(a, x + i, y, c)
+def vittoria(ff, ferma):
+    allegra = ferma.copy(); metti(allegra, SORRISO); ff = [a.copy() for a in ff]
+    for i in range(1, 9): ff[i], *_ = testa_ferma(ff[i], allegra if i in (6, 8) else ferma, "south", dove=TESTA_VIT[i])
+    f3, f4 = ff[3], ff[4].copy()
+    # la treccia spariva dietro alla spalla: torna quella del frame 4; la punta sotto al gomito e' quella del 6
+    f6 = ff[6].copy(); ff[8][49:68, 38:44] = f6[49:68, 38:44]; ff[5][57:67, 35:39] = 0
+    for i in range(4, 9):
+        a = ff[i]; dx = TESTA_VIT[i][0] + 2
+        for y in range(29, 51):
+            for x in range(31, 46):
+                p = f4[y, x]
+                if i > 4 and p[3] and (a[y, x + dx, 3] == 0 or (y < 38 and x < 43 and a[y, x + dx, :3].max() < 60)): a[y, x + dx] = p
+        for y in range(56, 68):
+            for x in range(35, 40):
+                if f6[y, x, 3]: sotto(a, x - 1 + dx, y, f6[y, x])
+        x, y = CANNOCCHIALE[i]; metti(a, {(x, y): "d91f42", (x + 1, y): "d44f49", (x, y + 1): "af2c3a", (x + 1, y + 1): "660e2b"})
+        calcio(a, *MANO[i])
+    # frame 3: il fucile si rompeva in due. Si parte dal 4: fucile coricato davanti alle gambe, braccio sinistro e treccia del 3
+    q = ff[4].copy(); fucile = np.zeros(q.shape[:2], bool); fucile[17:59, :33] = True; fucile[58:67, :30] = True; fucile &= q[..., 3] > 0; k = np.zeros_like(q); calcio(k, 0, 0)
+    a = f4.copy(); a[17:59, :33] = 0; a[58:67, :30] = 0
+    for y in range(36, 51):
+        s = 38 if y < 45 else 37 if y < 47 else 36 if y < 49 else 35
+        a[y, 27:s] = 0; a[y, s] = (0, 0, 0, 255)
+    a[34:61, 61:92] = f3[34:61, 62:93]
+    for y in range(30, 62):
+        for x in range(27, 46):
+            if f3[y, x, 3] and x < 47 - (y - 30) * .8 + (4 if y > 45 else 0): sotto(a, x - 1, y, f3[y, x])
+    mano = a[58:67, 30:36].copy(); PX, PY = 31, 61
+    for y, x in np.argwhere(fucile):
+        X, Y = PX + PY - y, PY - x + PX
+        a[Y, X] = q[y, x]
+    for y, x in np.argwhere(k[..., 3] > 0): sotto(a, PX + PY - y, PY - x + PX, k[y, x])
+    m = mano[..., 3] > 0; a[58:67, 30:36][m] = mano[m]
+    for y in range(57, 63): sotto(a, 29, y, "000000"); sotto(a, 30, y, "000000")
+    ff[3] = a
+    for a in ff[4:]:   # pixel grigi sparsi fuori dal contorno, vicino a canna e mano
+        p = np.pad(a[..., 3] > 0, 1); v = p[:-2, 1:-1].astype(int) + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]
+        q = (a[..., 3] > 0) & (v <= 2) & (a[..., :3].max(-1) > 40); q[34:] = False; q[:, 27:71] = False; a[q] = 0
+    return [ff[0], *ff[2:]]
+VITTORIA = "lowers_the_rifle_butt_to_the_ground"
 KO = "drops_the_rifle_falls_to_both_knees"
 COLPO = "takes_a_hit_flinches_back_one_step"
 ATTACCO = "raises_the_rifle_to_her_shoulder"
 CORSA = "full_run_cycle_knees_lifting"
 # lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con corsa e attacco
-cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO, COLPO, KO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
+cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO, COLPO, KO, VITTORIA) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
 for cart, nome in cartelle:
     tutti, ferme = {}, {}
     for d in D:
@@ -277,5 +332,6 @@ for cart, nome in cartelle:
     if nome == ATTACCO: tutti = attacco(tutti, ferme)
     if nome == COLPO: tutti = colpo(tutti, ferme)
     if nome == KO: tutti = {"south": ko(tutti["south"], ferme["south"])}
+    if nome == VITTORIA: tutti = {"south": vittoria(tutti["south"], ferme["south"])}
     for d, ff in tutti.items():
         for i, a in enumerate(ff): Image.fromarray(a).save(os.path.join(A, "animations", nome, d, f"frame_{i:03d}.png"))

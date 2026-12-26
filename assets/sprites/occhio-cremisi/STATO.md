@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato e approvato dall'utente; K.O. ritoccato, da approvare)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato e approvato dall'utente; K.O. ritoccato e approvato dall'utente; vittoria ritoccata, da approvare)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -27,8 +27,8 @@ Lo script riporta ogni pixel ai colori del personaggio fermo e toglie i pixel st
 | Corsa (`full_run_cycle_…`) | 7 | 8 | **Ritoccata** (sotto), approvata dall'utente; si usano i frame 1–6 (il 0 è la posa ferma) |
 | Attacco (`raises_the_rifle_to_her_shoulder`) | 9 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine dei frame in SOLO, `prepara_dati.py` |
 | Colpo subito (`takes_a_hit_flinches_back_one_step`) | 5 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine 1, 2, 3, 4, 0 in SOLO |
-| K.O. (`drops_the_rifle_falls_to_both_knees`) | 7 | sud | **Ritoccato** (sotto), da approvare |
-| Vittoria | – | – | da fare, prompt nella scheda |
+| K.O. (`drops_the_rifle_falls_to_both_knees`) | 7 | sud | **Ritoccato** (sotto), approvato dall'utente |
+| Vittoria (`lowers_the_rifle_butt_to_the_ground`) | 8 | sud | **Ritoccata** (sotto), da approvare; FRAME e SOLO in `prepara_dati.py`, saluta tre volte |
 
 ### Ritocchi della corsa (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia`)
 
@@ -76,3 +76,15 @@ Solo sud, 7 frame da 112 pixel; frame 0 uguale alla posa approvata. I numeri qui
 - **Frame 6:** gli stivali sparivano: rimessi, dal frame 5. Punta della treccia riattaccata.
 - **Testa:** ripresa dalla posa ferma, come nella corsa.
 - **Fucile:** non lo lascia cadere come chiesto nel prompt, ci finisce sopra. Tenuto così, come Reel-9.
+
+### Ritocchi della vittoria (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia lowers_the_rifle_butt_to_the_ground`)
+
+Solo sud, zip da 9 frame (l'utente ne ha chiesti 8) da 112 pixel; frame 0 uguale alla posa approvata. I numeri qui sotto sono quelli dello zip. Nessuna fiammata.
+
+- **Gesto:** invece di poggiare il fucile a terra lo alza con la destra, canna in su, e saluta con la sinistra. Tenuto così: si legge bene e la canna resta all'altezza della testa.
+- **Frame 1:** tolto, quasi uguale allo 0 e con il viso sbagliato.
+- **Frame 3:** il fucile si rompeva in due pezzi con due canne. Rifatto dal frame 4: fucile coricato davanti alle gambe, braccio sinistro e treccia del frame 3.
+- **Fucile (frame 4–8):** finiva sotto la mano: aggiunto il calcio. Rimessa la lente cremisi sul mirino.
+- **Treccia (frame 5–8):** spariva dietro alla spalla; torna quella del frame 4, con la punta che spunta sempre sotto al gomito.
+- **Testa:** ripresa dalla posa ferma (l'occhio azzurro andava e veniva); bocca aperta nei frame 6 e 8, quando agita la mano.
+- **Fibbia:** da qui si vede la cintura, con una fibbia bianca e cremisi che nella posa ferma sta dietro al fucile.
