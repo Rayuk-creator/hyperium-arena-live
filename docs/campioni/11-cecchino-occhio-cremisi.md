@@ -1,6 +1,6 @@
 # Ysolde Kray, «l'Occhio Cremisi»
 
-> **Confermati dall'utente il 26 dicembre 2026:** nome, frase, abilità, aspetto da tiratrice scelta (vista sud ritoccata, pantaloni compresi) e nome dell'arma, «Fucile ottico». Il primo aspetto, con lo scettro, è scartato: «troppo semplice», «sembra una classica maga», «lei è un cecchino». Montata nel gioco sul ramo `cecchino-nuovo` il 26 dicembre 2026, da provare sulla pagina privata; nel gioco pubblico non c'è ancora.
+> **Confermati dall'utente il 26 dicembre 2026:** nome, frase, abilità, aspetto da tiratrice scelta (vista sud ritoccata, pantaloni compresi) e nome dell'arma, «Fucile ottico». Il primo aspetto, con lo scettro, è scartato: «troppo semplice», «sembra una classica maga», «lei è un cecchino». PUBBLICATA il 26 dicembre 2026 su richiesta dell'utente, con Occhio vigile in ginocchio e Integrità 8.
 
 - **Ruolo:** Cecchino (il secondo, con Reel-9)
 - **Concept di riferimento:** la guerriera dai capelli rossi scelta dall'utente il 20 dicembre 2026, con uno scettro con l'occhio. Spadone e scettro sono stati tolti.
@@ -116,9 +116,9 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 | Squadre a caso | 1000 | 43% | 67,0 | 6,1 | 17,1 |
 
 - **Niente power creep:** danni, K.O. e punti a partita restano quelli di prima (con 10 campioni 70,6, 6,4 e 17,4 a turno; 67,6, 6,0 e 16,9 a caso).
-- **È tra i più deboli, come Tibor:** intorno al 43%. Il 49-50% delle prime prove dipendeva da come il computer formava le squadre.
+- **Con Integrità 7 era tra i più deboli, come Tibor:** intorno al 43%. Il 49-50% delle prime prove dipendeva da come il computer formava le squadre.
 - **Thessa** sta tra il 46% e il 51%: il calo al 41% visto prima non c'è più.
-- **Variante provata, da decidere con l'utente:** Integrità 8 invece di 7. Con le squadre a caso sale dal 43% al 47%, danni 67,3, K.O. 6,0, punti 17,0: niente power creep. Non applicata.
+- **Integrità 8, applicata** (decisa dall'utente il 26 dicembre 2026), 2000 partite: con le squadre a caso vince il 47% (prima 43%), a turno il 46% (prima 41%). Danni 67,3 e 71,9, K.O. 6,0 e 6,7, punti 17,0 e 17,7 a partita: come prima, niente power creep.
 - **Occhio vigile** 1,2–1,6 volte a partita, **Rifrazione** 0,7–0,9.
 - **Voti del computer** (`FORZA` in `computer.js`): media di tutte le misure. Ysolde capita nel 65% delle partite a Facile, 60% a Normale, 40% a Difficile.
 
