@@ -2,7 +2,7 @@
 
 Uso: python3 tools/arene/rifinisci_ysolde.py CARTELLA_PIXELLAB USCITA [scambia] [CARTELLA_ANIMAZIONE]
 CARTELLA_PIXELLAB e' Idle dello zip (con rotations/ e animations/), oppure lo zip di una sola animazione con le
-direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA, ATTACCO o COLPO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
+direzioni in cima: allora l'ultima parola e' il nome della cartella, CORSA, ATTACCO, COLPO o KO qui sotto; USCITA e' assets/sprites/occhio-cremisi/Idle.
 Con «scambia» est e ovest si scambiano (nel personaggio del 26 dicembre 2026, ore 00:34, le caselle erano invertite, e anche nello zip della corsa).
 Le animazioni gia' presenti in USCITA e assenti nello zip restano dove sono. I frame da usare li sceglie SOLO in
 tools/motore/prepara_dati.py. Descrizione in assets/sprites/occhio-cremisi/STATO.md.
@@ -63,12 +63,12 @@ def allarga(a, lato=144):
 def stringi(o, n):
     q = (o.shape[0] - n) // 2
     return o[q:q + n, q:q + n].copy()
-def testa_ferma(a, ferma, d, solo=None):
-    """solo = (vuoto, fasce) al posto di quelli di TESTA, quando il fucile copre un pezzo del viso."""
+def testa_ferma(a, ferma, d, solo=None, dove=None):
+    """solo = (vuoto, fasce) al posto di quelli di TESTA, quando il fucile copre un pezzo del viso; dove = spostamento gia' misurato."""
     (x0, y0, x1, y1), vuoto, fasce = TESTA[d]; vuoto, fasce = solo or (vuoto, fasce); n = a.shape[0]; a, r = allarga(a), allarga(ferma)
     pezzo = r[32 + y0:32 + y1, 32 + x0:32 + x1, :3].astype(int)
     _, dx, dy = min((int(np.abs(a[32 + y0 + j:32 + y1 + j, 32 + x0 + i:32 + x1 + i, :3].astype(int) - pezzo).sum()), i, j)
-                    for i in range(-5, 6) for j in range(-4, 5))
+                    for i in range(-5, 6) for j in range(-4, 5)) if not dove else (0, *dove)
     for fx0, fx1, fy0, fy1 in fasce:
         if fy0 == 0: a[:32 + dy, 32 + fx0 + dx:32 + fx1 + dx] = 0
         for y in range(fy0, fy1):
@@ -198,11 +198,62 @@ def colpo(frames, ferme):
         for i, k in ((1, 3), (2, 2), (3, 1)): frames[d][i] = spinta(frames[d][i], v, k)
     print("colpo", sposta)
     return frames
+# --- K.O. (solo sud) -------------------------------------------------------------------------------------------------
+# PixelLab la lasciava sdraiata a testa alta, a occhi aperti, come se mirasse. Il suo frame 1 e' quasi uguale allo 0 e si toglie;
+# alla fine se ne aggiunge uno con la testa a terra. Coordinate 112 x 112; TESTA_KO: dove PixelLab ha messo la testa rigida.
+TESTA_KO = {1: (2, 1), 2: (3, 3), 3: (5, 8), 4: (8, 19), 5: (11, 35), 6: (13, 43)}
+SPENTA = {(37, 14): "3d4658", (38, 14): "3d4658", (39, 14): "4b5867", (40, 14): "2c3245", (36, 15): "4b5867", (37, 15): "2c3245", (38, 15): "490727", (39, 15): "252a3b",
+          (40, 15): "2c3245", (36, 16): "4b5867", (37, 16): "490727", (38, 16): "660e2b", (39, 16): "490727", (36, 17): "2c3245", (37, 17): "4b5867",
+          (38, 17): "2c3245", (39, 17): "2c3245", (40, 17): "3d4658",   # mirino spento
+          (42, 15): "e26f5c", (43, 15): "f3997f", (44, 15): "f3997f", (42, 16): "490727", (43, 16): "490727", (44, 16): "490727"}   # occhio chiuso
+RIGHE_TESTA = {3: (35, 41), 4: (33, 42), 5: (32, 43), 6: (31, 44), 7: (30, 45), 8: (30, 46), 9: (30, 46), 10: (30, 46), 11: (30, 46), 12: (29, 46), 13: (29, 47),
+               14: (29, 47), 15: (29, 46), 16: (29, 46), 17: (30, 46), 18: (30, 45), 19: (32, 45), 20: (35, 45), 21: (36, 42), 22: (38, 42), 23: (39, 42)}
+def ko(ff, ferma):
+    dorme = ferma.copy(); metti(dorme, SPENTA); ff = [a.copy() for a in ff]; grezzo = ff[6].copy()
+    for i in range(1, 7): ff[i], *_ = testa_ferma(ff[i], dorme if i == 6 else ferma, "south", dove=TESTA_KO[i])
+    # frame 5: la treccia si apriva in tre punte; torna quella del frame 3, che sta ricadendo
+    a, b = ff[5], ff[3]; a[58:77, 26:47] = 0; a[58:70, 47:57] = 0
+    for y in range(36, 58):
+        for x in range(18, 51):
+            if b[y, x, 3] and (x < 43 or y < 44): a[y + 27, x + 6] = b[y, x]
+    metti(a, {**{(x, 69): "000000" for x in range(48, 54)}, (47, 70): "000000", (48, 70): "3d4658", (47, 71): "000000", (46, 72): "000000", (46, 73): "000000", (46, 74): "000000", (46, 75): "000000", (46, 76): "000000"})
+    # frame 6: gli stivali sparivano; tornano quelli del frame 5, dietro all'orlo del cappotto
+    ff[6][69:74, 55:59] = np.where(ff[6][69:74, 55:59, 3:] > 0, ff[6][69:74, 55:59], grezzo[69:74, 55:59])   # radice della treccia
+    def stivali(a):
+        for y in range(80, 94):
+            for x in range(12, 21):
+                if ff[5][y, x, 3] and not a[y + 2, x - 4, 3]: a[y + 2, x - 4] = ff[5][y, x]
+    stivali(ff[6]); stivali(grezzo)
+    for a in (ff[6], grezzo): metti(a, {(x, 82): "660e2b" for x in (40, 41, 42)})   # la punta della treccia era staccata
+    # frame aggiunto: testa del frame fermo girata di un quarto, guancia a terra, occhi chiusi, mirino spento
+    a = grezzo; q = a[:85, 60:80]; q[:] = 0; a[74:85, 60:62] = ff[6][74:85, 60:62]; a[:74, 56:62] = 0
+    X, Y = 61, 77; linea = [(54, 71), (57, 71), (60, 73), (63, 76), (64, 79)]; punti = []
+    for (x0, y0), (x1, y1) in zip(linea, linea[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0)); punti += [(round(x0 + (x1 - x0) * t / n), round(y0 + (y1 - y0) * t / n)) for t in range(n)]
+    for r, c in ((2, None), (1, 1)):
+        for k, (x, y) in enumerate(punti):
+            for j in range(-r, r + 1):
+                for i in range(-r, r + 1):
+                    if abs(i) + abs(j) > r + (r == 1) * 0: continue
+                    if c is None:
+                        if a[y + j, x + i, 3] == 0 or y + j > 72: a[y + j, x + i] = (0, 0, 0, 255)
+                    else: a[y + j, x + i] = h(("a1b4bb" if j < 1 else "657681") if k in (7, 8) else "9a2331" if j < 0 else "660e2b" if j == 0 else "490727")
+    m = np.zeros(a.shape[:2], bool)
+    for y, (x0, x1) in RIGHE_TESTA.items():
+        for x in range(x0, x1 + 1):
+            if dorme[y, x, 3]: a[Y + x - 28, X + 23 - y] = dorme[y, x]; m[Y + x - 28, X + 23 - y] = True
+    for y, x in np.argwhere(m):   # contorno nero dove la testa finisce con un colore
+        if a[y, x, :3].max() > 12:
+            for v, w in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if not m[v, w]: a[v, w] = (0, 0, 0, 255)
+    z = a[78:88, 60:66]; z[z[..., 3] == 0] = h("171825")   # il collo, tra colletto e guancia
+    return [ff[0], *ff[2:7], a]
+KO = "drops_the_rifle_falls_to_both_knees"
 COLPO = "takes_a_hit_flinches_back_one_step"
 ATTACCO = "raises_the_rifle_to_her_shoulder"
 CORSA = "full_run_cycle_knees_lifting"
 # lo zip di una sola animazione ha le direzioni in cima, senza rotations/ ne' animations/: per ora e' successo con corsa e attacco
-cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO, COLPO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
+cartelle = [(DA, sys.argv[-1] if sys.argv[-1] in (CORSA, ATTACCO, COLPO, KO) else CORSA)] if os.path.isdir(os.path.join(DA, "south")) else [(c, os.path.basename(c)) for c in sorted(glob.glob(os.path.join(DA, "animations", "*")))]
 for cart, nome in cartelle:
     tutti, ferme = {}, {}
     for d in D:
@@ -225,5 +276,6 @@ for cart, nome in cartelle:
     if nome == CORSA: tutti = corsa(tutti, ferme)
     if nome == ATTACCO: tutti = attacco(tutti, ferme)
     if nome == COLPO: tutti = colpo(tutti, ferme)
+    if nome == KO: tutti = {"south": ko(tutti["south"], ferme["south"])}
     for d, ff in tutti.items():
         for i, a in enumerate(ff): Image.fromarray(a).save(os.path.join(A, "animations", nome, d, f"frame_{i:03d}.png"))

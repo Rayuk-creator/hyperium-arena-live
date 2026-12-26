@@ -1,4 +1,4 @@
-# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato, da approvare)
+# Occhio Cremisi (Ysolde Kray) – stato degli sprite (26 dicembre 2026: 8 direzioni approvate dall'utente; attesa approvata dall'utente; corsa ritoccata e approvata dall'utente; attacco ritoccato e approvato dall'utente; colpo subito ritoccato e approvato dall'utente; K.O. ritoccato, da approvare)
 
 - `riferimento-sud.png`: vista sud approvata dall'utente (prova 1 ritoccata da `tools/arene/ritocca_ysolde_sud.py`).
 - `prova-pixellab-1/`: prima prova dell'utente con il fucile, dalla sola descrizione.
@@ -26,8 +26,9 @@ Lo script riporta ogni pixel ai colori del personaggio fermo e toglie i pixel st
 | Attesa (`calm_watchful_…`) | 5 | 8 | OK, si usano 0, 1, 2, 1 (SOLO in `prepara_dati.py`). Dal frame 3 la treccia vola, a sud-ovest si accendono due occhi rossi, a ovest l'occhio sparisce, a sud-est esce una scia dal mirino. Ritocchi: occhio azzurro a ovest nei frame 1 e 2; stivali fermi a nord-est |
 | Corsa (`full_run_cycle_…`) | 7 | 8 | **Ritoccata** (sotto), approvata dall'utente; si usano i frame 1–6 (il 0 è la posa ferma) |
 | Attacco (`raises_the_rifle_to_her_shoulder`) | 9 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine dei frame in SOLO, `prepara_dati.py` |
-| Colpo subito (`takes_a_hit_flinches_back_one_step`) | 5 | 8 | **Ritoccato** (sotto), da approvare; ordine 1, 2, 3, 4, 0 in SOLO |
-| K.O., Vittoria | – | – | da fare, prompt nella scheda |
+| Colpo subito (`takes_a_hit_flinches_back_one_step`) | 5 | 8 | **Ritoccato** (sotto), approvato dall'utente; ordine 1, 2, 3, 4, 0 in SOLO |
+| K.O. (`drops_the_rifle_falls_to_both_knees`) | 7 | sud | **Ritoccato** (sotto), da approvare |
+| Vittoria | – | – | da fare, prompt nella scheda |
 
 ### Ritocchi della corsa (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia`)
 
@@ -63,4 +64,15 @@ Est e ovest ancora scambiati («scambia»); frame 0 uguale alla posa approvata i
 - **Est:** ovest specchiato, con la lente, come nella corsa.
 - **Testa:** ripresa dalla posa ferma, come nella corsa.
 - **Contraccolpo:** quello di PixelLab si vedeva poco. Il corpo va indietro di 3, 2 e 1 pixel nei frame 1, 2 e 3, sempre meno verso le ginocchia; piedi fermi.
-- **Prompt:** con «no flash» e «no beam» PixelLab ha disegnato fiammate e raggi, senza quelle parole nominate forse no. Tolte dai prompt di K.O. e vittoria, da verificare.
+- **Prompt:** con «no flash» e «no beam» PixelLab ha disegnato fiammate e raggi, senza quelle parole nominate forse no. Tolte dal prompt del K.O.: nessuna fiammata e nessun raggio. Tenerle fuori anche dalla vittoria.
+
+### Ritocchi del K.O. (`rifinisci_ysolde.py CARTELLA_DELLO_ZIP Idle scambia drops_the_rifle_falls_to_both_knees`)
+
+Solo sud, 7 frame da 112 pixel; frame 0 uguale alla posa approvata. I numeri qui sotto sono quelli dello zip.
+
+- **Fine:** PixelLab la lasciava sdraiata a testa alta e a occhi aperti, come se mirasse. Nel frame 6 ora ha l'occhio chiuso e il mirino spento; dopo c'è un frame nuovo con la testa a terra (quella ferma girata di un quarto), su cui l'animazione si ferma.
+- **Frame 1:** tolto, quasi uguale allo 0. Così i frame restano 7, quanti ne prende il foglio: 0, 2, 3, 4, 5, 6 e quello nuovo.
+- **Frame 5:** la treccia si apriva in tre punte; ora è quella del frame 3, che ricade.
+- **Frame 6:** gli stivali sparivano: rimessi, dal frame 5. Punta della treccia riattaccata.
+- **Testa:** ripresa dalla posa ferma, come nella corsa.
+- **Fucile:** non lo lascia cadere come chiesto nel prompt, ci finisce sopra. Tenuto così, come Reel-9.
