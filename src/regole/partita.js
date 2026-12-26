@@ -126,7 +126,7 @@ export class Partita {
   }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
-  // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale) e piano (senza la Risonanza, che vale per un attacco solo)
+  // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale), sorpresa (1 dado di difesa in meno) e piano (senza la Risonanza, che vale per un attacco solo)
   tiro(i, j, mosso = this.attiva === i && this.mosso, opz) {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
@@ -142,6 +142,7 @@ export class Partita {
     if (riparo) meno.push([copertura !== null ? 'Copertura' : `Dietro ${this.pedine[chi].nome}`, riparo]);
     if (riparo && q.registrato) meno.push(['Registrato', -1]);
     if (d > 1 && this.pedine.some((x) => x.muro && x !== q && x.sq === q.sq && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) meno.push(['Muro di zanne', 1]);
+    if (opz?.sorpresa) meno.push(['Di sorpresa', -1]);
     if (q.inGuardia && !opz?.ignoraGuardia) meno.push(['In guardia', 1]);
     const attacco = Math.max(1, arma.dadi + somma(piu)), difesa = Math.max(0, q.guardia + somma(meno)), prev = previsione(attacco, difesa, arma.critico || 1);
     return { arma, attacco, difesa, piu, meno, copertura, distanza: d, prev, ko: almeno(prev.danni, q.integrita), scambio: q.doppione >= 0 };
@@ -294,7 +295,7 @@ export class Partita {
     scrivi(); if (opz.poi) this._poi(i, opz.poi, ev);
   }
   // Occhio vigile: l'area nemica che i ha appena toccato in k, se chi la sorveglia da lì può colpirlo. Spara una volta sola, poi l'area sparisce e il movimento riprende
-  _vigila(i, k) { for (const a of this.aree) if (a.tipo === 'occhio' && this.pedine[a.i].sq !== this.pedine[i].sq && a.celle.includes(k)) { const t = this.tiro(a.i, i, true); if (!t.no) return { a, t }; } return null; }
+  _vigila(i, k) { for (const a of this.aree) if (a.tipo === 'occhio' && this.pedine[a.i].sq !== this.pedine[i].sq && a.celle.includes(k)) { const t = this.tiro(a.i, i, true, { sorpresa: true }); if (!t.no) return { a, t }; } return null; }
   _chiedi(ev) { const i = this.reazione.chi[0]; this.fase = 'reazione'; this.turno = this.pedine[i].sq; ev.push({ tipo: 'chiede', i, j: this.attiva }); }
   // la parte di un'abilità che viene dopo il movimento
   _poi(i, poi, ev) { ABILITA[poi.id].dopo(this, i, poi, ev); }

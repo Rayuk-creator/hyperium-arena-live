@@ -111,8 +111,8 @@ function piano(p, i, az, att, mosso, da = -1) {
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
   for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : 0), a: usa(quale, k) }]);
-  // passare sotto un Occhio vigile nemico: il colpo che si prende
-  for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq) { const e = p.pedine[a.i], w = e.armi[0], male = L.pericolo * valore(previsione(w.dadi + 1, q.guardia, 1).danni, q.integrita) * 0.6; for (const [, v] of mete) if (v.a?.tipo === 'muovi' && v.celle.slice(1).some((x) => a.celle.includes(x))) v.extra = (v.extra || 0) + male; }
+  // passare sotto un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
+  for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq) { const e = p.pedine[a.i], w = e.armi[0], male = L.pericolo * valore(previsione(w.dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; for (const [, v] of mete) if (v.a?.tipo === 'muovi' && v.celle.slice(1).some((x) => a.celle.includes(x))) v.extra = (v.extra || 0) + male; }
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
   const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   // la Guardia di un Bastione in una zona può cambiarne il controllo
@@ -190,7 +190,7 @@ const EFFETTI = {
   rifrazione: (p, i, l) => { const x = meglioDi(l, (k, v) => (v.t.scambio ? 0.7 : valore(v.t.prev.danni, p.pedine[v.j].integrita))); return x && { ...x, attacchi: 1 }; },
   // il colpo atteso su chi può entrare nell'area, di più se copre una zona
   occhio: (p, i, l) => {
-    const q = p.pedine[i], z = new Set(Object.values(p.zone).flat()), w = q.armi[0], n = nemici(p, q.sq).filter((e) => !p.pedine[e].fatto).map((e) => ({ k: p.cella(e), passo: p.passo(e), v: valore(previsione(w.dadi + 1, p.pedine[e].guardia, 1).danni, p.pedine[e].integrita) }));
+    const q = p.pedine[i], z = new Set(Object.values(p.zone).flat()), w = q.armi[0], n = nemici(p, q.sq).filter((e) => !p.pedine[e].fatto).map((e) => ({ k: p.cella(e), passo: p.passo(e), v: valore(previsione(w.dadi + 1, Math.max(0, p.pedine[e].guardia - 1), 1).danni, p.pedine[e].integrita) }));
     return meglioDi(l, (k, v) => { const inZona = v.area.filter((x) => z.has(x)).length; let resta = 1, s = 0; for (const e of n) { const d = v.area.includes(e.k) ? 0 : distanza(e.k, k) - 1, pr = d > e.passo * 2 ? 0 : (d === 0 ? 0.35 : d <= e.passo ? 0.3 : 0.15) + (inZona ? 0.05 * Math.min(4, inZona) : 0); s += resta * pr * e.v; resta *= 1 - pr; } return s / VALE.effetto; });
   },
   registrazione: (p, i, l, spara) => meglioDi(l, (k, { j }) => { const t = p.tiro(i, j, p.mosso && p.attiva === i); return !t.no && spara && t.meno.some(([m]) => /^(Copertura|Dietro)/.test(m)) ? 1.1 : 0; }),

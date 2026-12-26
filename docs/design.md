@@ -79,6 +79,7 @@ Un critico si annulla solo con un 6 in difesa. I 6 in difesa annullano prima i c
 - Accerchiamento in mischia: +1 dado d'attacco per ogni altro alleato adiacente al bersaglio, massimo +2.
 - Gittata lunga (oltre la gittata dell'arma, fino al doppio): −1 dado d'attacco.
 - Guardia: +1 dado di difesa fino alla prossima attivazione del personaggio.
+- Di sorpresa (Rifrazione e Occhio vigile di Ysolde): −1 dado di difesa.
 - Limiti: i modificatori sommati valgono al massimo ±3 dadi; si tira sempre almeno 1 dado d'attacco.
 
 ### Danno atteso
@@ -145,7 +146,7 @@ I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi
 
 **Con Leander Sisk (25 dicembre 2026).** Al massimo 1 Bastione e 1 Lama per squadra (Varek e Leander insieme vincevano il 61%). Squadre scelte a turno, 1000 partite tra computer: Okoro 54%, Reel-9 53%, Ilka 52%, Varek 51%, Leander 49%, Thessa 48%, Vesna 48%, Tibor 47%, Nerine 47%, Ren 46%. A partita danni 70,6, K.O. 6,4, punti 17,4 (con 9 campioni, stessa misura: 71,1, 6,4, 17,5). Con le squadre a caso le differenze sono più larghe: numeri nella scheda di Leander.
 
-**Con Ysolde Kray (26 dicembre 2026).** 1000 partite a turno con i voti finali: Varek 55%, Okoro 52%, Thessa 51%, Ren 50%, Nerine 49%, Reel-9 48%, Ilka 48%, Tibor 48%, Vesna 46%, Leander 43%, Ysolde 41%. A partita danni 71,9, K.O. 6,7, punti 17,7. Le percentuali cambiano anche di 10 punti secondo come si formano le squadre: tutte le misure nella scheda di Ysolde. Con Integrità 8 invece di 7 (deciso dall'utente, applicato): 46% a turno e 47% con le squadre a caso, danni, K.O. e punti a partita invariati.
+**Con Ysolde Kray (26 dicembre 2026).** 1000 partite a turno con i voti finali: Varek 55%, Okoro 52%, Thessa 51%, Ren 50%, Nerine 49%, Reel-9 48%, Ilka 48%, Tibor 48%, Vesna 46%, Leander 43%, Ysolde 41%. A partita danni 71,9, K.O. 6,7, punti 17,7. Le percentuali cambiano anche di 10 punti secondo come si formano le squadre: tutte le misure nella scheda di Ysolde. Con Integrità 8 invece di 7 (deciso dall'utente, applicato): 46% a turno e 47% con le squadre a caso, danni, K.O. e punti a partita invariati. Poi Rifrazione e Occhio vigile «di sorpresa» (1 dado di difesa in meno, chiesto dall'utente): 49% a turno, 44% a caso, danni 72,1 e 67,2, K.O. 6,7 e 6,0: niente power creep.
 
 ### Campioni del lancio
 

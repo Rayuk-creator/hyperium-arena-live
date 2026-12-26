@@ -25,7 +25,7 @@ const TESTI = {
   fioritura: T`7 esagoni fioriti: i nemici dentro o che entrano sono Radicati`, lanterna: T`7 esagoni di vapore: 1 Integrità subito agli alleati dentro, e a chi ci finisce l'attivazione`, ignifuga: T`7 esagoni di schiuma: spegne gli effetti nemici e vieta ai nemici dentro le abilità tecnomagiche`, salto: T`salta entro 2 esagoni, a qualsiasi livello`,
   zampe: T`fino alla sua prossima attivazione nessuno lo spinge o lo tira, e ai nemici accanto allontanarsi costa 1 di movimento in più`, muta: T`si libera da Radicato e Registrazione, si sposta fino a 2 esagoni senza Reazioni e lascia un guscio vuoto che fa da copertura`,
   contrappunto: T`va in Guardia, e il primo nemico che lo attacca in mischia riceve subito un colpo di risposta`, acuto: T`un taglio in linea retta lungo 3 esagoni: attacca tutti i nemici sulla linea, con 3 dadi ciascuno`,
-  rifrazione: T`il raggio piega una volta e colpisce con 3 dadi anche chi sta dietro un riparo, a 8 esagoni di strada al massimo`, occhio: T`sorveglia 7 esagoni fino alla sua prossima attivazione: il primo nemico che ci si muove riceve subito un colpo di fucile`,
+  rifrazione: T`il raggio piega una volta e colpisce di sorpresa anche dietro un riparo, entro 8 esagoni: 3 dadi, difesa −1`, occhio: T`sorveglia 7 esagoni fino alla prossima attivazione: il primo nemico che ci si muove riceve un colpo di fucile, difesa −1`,
 };
 const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };

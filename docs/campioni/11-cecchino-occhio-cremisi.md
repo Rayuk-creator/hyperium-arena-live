@@ -38,7 +38,7 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 ## Abilità base: Rifrazione
 
 - **Costo:** 1 azione, una volta per attivazione; conta come uno dei 2 attacchi
-- **Effetto:** il raggio piega una volta, in un esagono libero in vista. Attacca con 3 dadi un nemico raggiungibile così, anche se è dietro un riparo o un maxischermo.
+- **Effetto:** il raggio piega una volta, in un esagono libero in vista. Attacca con 3 dadi un nemico raggiungibile così, anche se è dietro un riparo o un maxischermo. Lo prende **di sorpresa**: 1 dado di difesa in meno.
 - **Precisazioni (Claude, da rivedere giocando):**
   - la strada intera, prima e dopo la piega, è al massimo di 8 esagoni;
   - vista e coperture si contano dal punto della piega;
@@ -49,7 +49,7 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 ## Abilità tecnomagica: Occhio vigile
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione; non conta come attacco
-- **Effetto:** sorveglia un esagono in vista entro 8 e i 6 intorno, sullo stesso livello. Il primo nemico che ci entra, o che ci si muove dentro, riceve subito un colpo di Fucile ottico. Dura fino alla prossima attivazione di Ysolde.
+- **Effetto:** sorveglia un esagono in vista entro 8 e i 6 intorno, sullo stesso livello. Il primo nemico che ci entra, o che ci si muove dentro, riceve subito un colpo di Fucile ottico **di sorpresa**: 1 dado di difesa in meno. Dura fino alla prossima attivazione di Ysolde.
 - **Precisazioni (Claude, da rivedere giocando):**
   - un colpo solo, poi l'area sparisce; il nemico, se è ancora in piedi, continua il suo movimento;
   - scatta con Muovi e con la Carica; non con le abilità di movimento (Balzo, Filo d'ascesa, Scivolata, Salto, Riavvolgi, Muta), né con spinte e trazioni: è la stessa regola delle Reazioni;
@@ -73,11 +73,13 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 
 | Attacco | Dadi | Guardia 0 | Guardia 1 | Guardia 2 | Guardia 3 |
 |---|---|---|---|---|---|
-| Fucile ottico da vicino, Rifrazione | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
-| Fucile ottico A fuoco, anche con Occhio vigile | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Fucile ottico da vicino | 3 | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) | 0,61 (46%) |
+| Fucile ottico A fuoco | 4 | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) | 0,94 (60%) |
+| Rifrazione, di sorpresa | 3 | – | 1,50 (88%) | 1,12 (73%) | 0,83 (58%) |
+| Occhio vigile A fuoco, di sorpresa | 4 | – | 2,00 (94%) | 1,58 (84%) | 1,22 (72%) |
 | Fucile di Reel-9 con Mira ferma, per confronto | 5 | 2,50 (97%) | 2,05 (91%) | 1,65 (82%) | 1,31 (72%) |
 
-- **Rifrazione o Fucile ottico?** Contro Guardia 1 dietro un muretto (3 dadi di difesa in tutto) il Fucile ottico A fuoco fa 0,94 danni, la Rifrazione 1,12. Dietro una cassa sono 1,22 contro 1,12: lì la Rifrazione serve da vicino, o se in mezzo c'è un muro.
+- **Rifrazione o Fucile ottico?** Contro Guardia 1 allo scoperto da lontano sono quasi pari (1,50 contro 1,58); da vicino, o contro chi è al riparo, conviene la Rifrazione, una volta per attivazione.
 - **Vis:** ne ha 2 già alla prima attivazione, quindi Occhio vigile alla prima, alla terza e alla quinta, più spesso con i Nodus.
 
 ## Prove del 25 dicembre 2026 (partite tra computer Difficile, squadre scelte a turno)
@@ -142,7 +144,7 @@ L'utente, giocandola: «al momento non ha fatto danni, quasi sempre parati». **
 - **Occhio vigile** spara solo 1 volta su 4 a Difficile e 1 su 3 a Normale: nelle altre nessuno passa dall'area. Quando spara va a segno il 68% delle volte.
 - **Rifrazione** tira 3 dadi contro la Guardia piena: 58% contro Guardia 2, 46% contro Guardia 3.
 
-**Proposta di Claude, NON applicata, DECIDE L'UTENTE: «Di sorpresa».** Con Rifrazione e Occhio vigile il bersaglio tira 1 dado di difesa in meno (minimo 0): non se lo aspetta. Il Fucile ottico normale resta com'è.
+**«Di sorpresa»: proposta di Claude, APPLICATA su richiesta dell'utente (26 dicembre 2026, ore 14:36).** Con Rifrazione e Occhio vigile il bersaglio tira 1 dado di difesa in meno (minimo 0): non se lo aspetta. Il Fucile ottico normale resta com'è.
 
 | 800 partite l'una, stessi semi, squadre a caso | Ysolde vince | Suoi danni | Danni a partita | K.O. a partita |
 |---|---|---|---|---|
@@ -152,7 +154,8 @@ L'utente, giocandola: «al momento non ha fatto danni, quasi sempre parati». **
 | A fuoco da 4 esagoni invece di 5 | 45% | 11,2 | 66,9 | 6,0 |
 
 - Niente power creep. Rifrazione contro Guardia 2 passa dal 58% al 73%, Occhio vigile dal 72% all'84%; il computer usa la Rifrazione il doppio (da 0,8 a 1,5 volte a partita).
-- **Come si fa:** `tiro` in `partita.js` con l'opzione `sorpresa` (`meno.push(['Di sorpresa', -1])`), passata da `_vigila` e da `rifrazione.scelte`; in `computer.js` Guardia −1 nei due conti dell'Occhio vigile (`EFFETTI.occhio` e il passaggio sotto l'area in `piano`). Poi testi, inglese, prove, `versione.mjs`, zip.
+- **Rimisurato dopo averla applicata**, 800 partite con le squadre scelte a turno: Ysolde vince il 49% (prima 46%), a partita danni 72,1 (71,9), K.O. 6,7 (6,7), punti 17,6 (17,7). Rifrazione a segno 85 volte su 100 e parata 5 (prima 69 e 21).
+- **Nel codice:** opzione `sorpresa` di `tiro` (`partita.js`), usata da `_vigila` e da `rifrazione.scelte`; il computer ne tiene conto in `EFFETTI.occhio` e in `piano`. Nel pannello si legge «di sorpresa −1». Testi tenuti corti: sul telefono piccolo in orizzontale la scheda veniva tagliata.
 
 ## Nel gioco
 
