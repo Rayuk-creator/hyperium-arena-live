@@ -387,6 +387,10 @@
     coperture(b, rng);
     return b;
   }
+  // Al Mercato non ci sono zone da controllare ma una bandiera da rubare: compare in piazza, in uno dei due esagoni al centro (uno per lato).
+  // I posti delle zone restano spiazzi liberi. regola: 'zone' le rimette, solo per i confronti (tools/regole/torneo.mjs)
+  const BANDIERA = [[7, 7], [8, 8]];
+  function rubaBandiera(m) { m.scenario = 'ruba-bandiera'; m.oggetti = m.oggetti.filter((o) => o.tipo !== 'zona').concat(BANDIERA.map(([r, c]) => ({ tipo: 'bandiera', r, c }))); return m; }
   const LUOGHI = [{ id: 'studio-zenit', nome: 'Studio Zenit', prova: provaZenit }, { id: 'mercato-dei-canali', nome: 'Mercato dei Canali', prova: provaMercato }], SALTO = 100000;
   const luogoDi = (numero) => LUOGHI[Math.floor(numero / SALTO)] || LUOGHI[0];
 
@@ -468,6 +472,11 @@
       const ripari = [...bloccati].filter((k) => zone[nome].some((p) => distanza(p, k.split(',').map(Number)) <= 2));
       if (!ripari.length) errori.push('zona ' + nome + ' senza ripari vicini');
     }
+    const bandiere = m.oggetti.filter((o) => o.tipo === 'bandiera');
+    if (m.scenario === 'ruba-bandiera') {
+      if (bandiere.length !== 2 || distanza([bandiere[0].r, bandiere[0].c], [bandiere[1].r, bandiere[1].c]) !== 1) errori.push('posti della bandiera sbagliati');
+      for (const o of bandiere) { const d = [dist.A, dist.B].map((x) => x.get(chiave(o.r, o.c)) ?? 99); if (Math.min(...d) < opzioni.distanzaZonaMin || Math.max(...d) > opzioni.distanzaZonaMax) errori.push('bandiera a distanza ' + d.join('/')); }
+    }
     const nodi = m.oggetti.filter((o) => o.tipo === 'nodus');
     if (nodi.length !== 4) errori.push(nodi.length + ' Nodus invece di 4');
     nodi.forEach((o, i) => {
@@ -487,7 +496,9 @@
       const b = luogoDi(seme).prova(rng);
       if (!b) continue;
       const m = comeMappa(b, seme, t);
-      if (controllaArena(m, opzioni).ok) return m;
+      if (!controllaArena(m, opzioni).ok) continue;
+      if (m.luogo !== 'mercato-dei-canali' || opzioni?.regola === 'zone') return m;
+      if (controllaArena(rubaBandiera(m), opzioni).ok) return m;
     }
     throw new Error('nessuna arena valida per il seme ' + seme);
   }

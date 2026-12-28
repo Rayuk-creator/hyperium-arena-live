@@ -13,6 +13,8 @@ export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { riti
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 // Nodus Resonans: chi ci si ferma durante la sua attivazione assorbe la Vis e risuona (dadi in più al prossimo attacco); poi il cristallo è spento fino al round dopo
 export const NODUS = { vis: 1, dadi: 1 };
+// Ruba bandiera: punti della consegna, Passo in meno per chi la porta, esagoni a cui si passa a un alleato
+export const BANDIERA = { punti: 3, passo: 1, lancio: 3 };
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
 // radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni; risuona: ha un dado in più al prossimo attacco, preso da un Nodus
@@ -33,6 +35,9 @@ export class Partita {
       if (o.tipo === 'zona') (this.zone[o.zona] ||= []).push(chiave(o.r, o.c));
       if (o.tipo === 'schieramento') this.posti[o.squadra].push(chiave(o.r, o.c));
     }
+    // bandiere: { nasce: esagoni in cui compare, k: esagono a terra o -1, chi: chi la porta o -1 }. Consegnata o non ancora comparsa: k e chi a -1
+    const gruppi = new Map(); for (const o of pianta.oggetti) if (o.tipo === 'bandiera') { const g = o.gruppo || 'centro'; if (!gruppi.has(g)) gruppi.set(g, { nasce: [], k: -1, chi: -1, sq: o.squadra || null }); gruppi.get(g).nasce.push(chiave(o.r, o.c)); }
+    this.bandiere = [...gruppi.values()];
     this.primoSchiera = caso() < 0.5 ? 'A' : 'B'; this.turno = altra(this.primoSchiera); // lo sponsor lo sceglie prima chi schiera dopo
     if (!squadre) { this.fase = 'scelta'; this.turno = this.primoSchiera; } // il primo campione lo prende chi schiera per primo: così chi comincia si alterna a ogni fase
   }
@@ -45,8 +50,13 @@ export class Partita {
   // un nemico di sq, o il suo doppione, sbarra l'esagono
   sbarrato(k, sq) { return this.pedine.some((p) => p.sq !== sq && ((p.r >= 0 && this.#k(p) === k) || p.doppione === k)); }
   #k(p) { return p.r * N + p.c; }
-  // passi di un'abilità di movimento: da Radicato 2 in meno, minimo 1
-  passiAbilita(i, n) { return this.pedine[i].radicato ? Math.max(1, n - 2) : n; }
+  // passi di un'abilità di movimento: da Radicato 2 in meno, con la bandiera 1 in meno, minimo 1
+  passiAbilita(i, n) { return Math.max(1, n - (this.pedine[i].radicato ? 2 : 0) - (this.porta(i) ? BANDIERA.passo : 0)); }
+  // la bandiera che porta i, e quella a terra nell'esagono k
+  porta(i) { return this.bandiere.find((b) => b.chi === i); }
+  aTerra(k) { return this.bandiere.find((b) => b.k === k); }
+  // esagoni che devono restare liberi da coperture nuove: la bandiera a terra e i posti in cui compare
+  daBandiera(k) { return this.bandiere.some((b) => b.k === k || b.nasce.includes(k)); }
   // azioni di un campione quando si attiva: 2 se ha già reagito
   azioniDi(i) { return AZIONI - (this.pedine[i].ridotto ? 1 : 0); }
   // danno da caduta di un passo da un esagono al vicino: scendere dalla scala non ne fa
@@ -61,7 +71,7 @@ export class Partita {
   }
 
   cella(i) { return chiave(this.pedine[i].r, this.pedine[i].c); }
-  passo(i) { const p = this.pedine[i]; return p.radicato ? Math.max(1, p.passo - 2) : p.passo; }
+  passo(i) { const p = this.pedine[i]; return Math.max(1, p.passo - (p.radicato ? 2 : 0) - (this.porta(i) ? BANDIERA.passo : 0)); }
 
   // Zampe a terra di un nemico accanto all'esagono k, a 1 livello di differenza al massimo: uscirne con Muovi o con la Carica costa 1 in più
   trattenuto(k, sq) { const lv = this.pianta.lv, l = lv[Math.floor(k / N)][k % N]; return this.pedine.some((q) => q.zampe && q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && Math.abs(lv[q.r][q.c] - l) < 2) ? 1 : 0; }
@@ -234,6 +244,12 @@ export class Partita {
         if (!this.pedine[a.j]) no('Bersaglio sconosciuto'); const t = this.tiro(this.attiva, a.j); if (t.no) no(t.no);
         this.azioni--; this.attacchi++; this.gratis = false; this._attacca(this.attiva, a.j, t, ev); break;
       }
+      case 'raccogli': { // la bandiera a terra nel proprio esagono: 1 azione
+        const x = this.puoRaccogliere(); if (x.no) no(x.no); x.b.k = -1; x.b.chi = this.attiva; this.azioni--; this.gratis = false; ev.push({ tipo: 'bandiera', cosa: 'presa', i: this.attiva, k: this.cella(this.attiva), b: this.bandiere.indexOf(x.b) }); break;
+      }
+      case 'passa': { // la bandiera a un alleato vicino e in vista: 1 azione
+        const x = this.puoPassare(); if (x.no) no(x.no); if (!x.a.includes(a.j)) no(`Serve un alleato in vista entro ${BANDIERA.lancio} esagoni`); x.b.chi = a.j; this.azioni--; this.gratis = false; ev.push({ tipo: 'bandiera', cosa: 'passata', i: this.attiva, j: a.j, da: this.cella(this.attiva), k: this.cella(a.j), b: this.bandiere.indexOf(x.b) }); break;
+      }
       case 'passo': {
         if (this.attiva < 0 || !this.gratis) no('Nessuno spostamento gratis'); const k = chiave(a.r, a.c); if (!this.passiGratis(this.attiva).includes(k)) no('Serve un esagono libero accanto, non più in alto');
         const da = this.cella(this.attiva); p.r = a.r; p.c = a.c; this.gratis = false; ev.push({ tipo: 'mosso', i: this.attiva, celle: [da, k], danno: 0, modo: 'passo' }); if (this._fiorito(this.attiva)) this._radica(this.attiva, ev); break;
@@ -246,7 +262,7 @@ export class Partita {
       case 'fine': if (this.attiva < 0) no('Nessun campione attivo'); this.azioni = 0; this.gratis = false; this._chiudi(ev); return ev;
       default: no('Azione sconosciuta: ' + a.tipo);
     }
-    this._assorbe(ev);
+    this._assorbe(ev); this._consegna(ev);
     if (this.fase === 'attivazioni' && this.attiva >= 0 && this.azioni === 0 && !this.gratis && !this.puoAncora()) this._chiudi(ev); // finite le azioni si aspetta, se può comprarne un'altra con l'Hype o usare un'abilità che non ne costa
     return ev;
   }
@@ -258,6 +274,35 @@ export class Partita {
   _assorbe(ev) {
     const i = this.attiva, p = this.pedine[i]; if (this.fase !== 'attivazioni' || !p || p.r < 0 || this.reazione || !this.acceso(this.cella(i))) return;
     const vis = this.visNodus(i), k = this.cella(i); p.energia += vis; p.risuona = true; this.spenti.add(k); ev.push({ tipo: 'nodus', i, k, vis });
+  }
+  puoRaccogliere(i = this.attiva) {
+    if (i < 0 || this.fase !== 'attivazioni') return { no: 'Prima attiva un campione' }; const b = this.aTerra(this.cella(i)); if (!b || b.sq === this.pedine[i].sq) return { no: "Qui non c'è la bandiera" }; if (this.porta(i)) return { no: 'Ne porta già una' };
+    return this.attiva === i && this.azioni < 1 ? { no: 'Nessuna azione rimasta' } : { b };
+  }
+  // alleati a cui i può passare la bandiera
+  puoPassare(i = this.attiva) {
+    if (i < 0 || this.fase !== 'attivazioni') return { no: 'Prima attiva un campione' }; const b = this.porta(i); if (!b) return { no: 'Non porta la bandiera' }; if (this.attiva === i && this.azioni < 1) return { no: 'Nessuna azione rimasta' };
+    const a = this.pedine.map((q, j) => j).filter((j) => j !== i && this.pedine[j].sq === this.pedine[i].sq && this.pedine[j].r >= 0 && !this.porta(j) && distanza(this.cella(i), this.cella(j)) <= BANDIERA.lancio && this.pianta.vista(this.cella(i), this.cella(j)).libera);
+    return a.length ? { b, a } : { no: `Nessun alleato in vista entro ${BANDIERA.lancio} esagoni` };
+  }
+  // la bandiera cade nell'esagono k: chi la portava è andato K.O. o si è spostato di colpo (Riavvolgi, scambio con il doppione)
+  _lascia(i, k, ev) { const b = this.porta(i); if (b) { b.chi = -1; b.k = k; ev.push({ tipo: 'bandiera', cosa: 'cade', i, k, b: this.bandiere.indexOf(b) }); } }
+  // chi porta la bandiera è nel proprio schieramento: la consegna subito, senza spendere azioni. La bandiera torna al round dopo
+  _consegna(ev) {
+    for (const b of this.bandiere) { // solo prova «due bandiere»: chi arriva sulla propria caduta la riporta al suo posto
+      if (b.sq && b.k >= 0 && !b.nasce.includes(b.k)) { const c = this.chi(Math.floor(b.k / N), b.k % N); if (c >= 0 && this.pedine[c].sq === b.sq) { b.k = b.nasce[0]; ev.push({ tipo: 'bandiera', cosa: 'salva', i: c, k: b.k, b: this.bandiere.indexOf(b) }); } }
+    }
+    for (const b of this.bandiere) {
+      if (b.chi < 0 || this.fase !== 'attivazioni' || this.reazione) continue; const q = this.pedine[b.chi]; if (!this.posti[q.sq].includes(this.#k(q))) continue;
+      const i = b.chi, S = this.squadre[q.sq]; b.chi = b.k = -1; S.punti += BANDIERA.punti; ev.push({ tipo: 'bandiera', cosa: 'consegnata', i, k: this.#k(q), sq: q.sq, punti: BANDIERA.punti, b: this.bandiere.indexOf(b) });
+      if (S.punti >= TRAGUARDO) { this.attiva = -1; this._finisci(ev); return; }
+    }
+  }
+  // a inizio round una bandiera consegnata ricompare, dalla parte di chi comincia il round. Dalla parte dell'altro vinceva troppo chi schiera per primo: 63%, così 54% come con le zone
+  _spunta(ev) {
+    const casa = this.posti[this.turno]; for (const b of this.bandiere) if (b.k < 0 && b.chi < 0) {
+      const d = (k) => casa.reduce((s, x) => s + distanza(x, k), 0); b.k = [...b.nasce].sort((x, y) => d(x) - d(y) || x - y)[0]; ev.push({ tipo: 'bandiera', cosa: 'compare', k: b.k, b: this.bandiere.indexOf(b) });
+    }
   }
   puoAncora() { return this.puoAzione() || this.puoLibera() || !this.colpo().no; }
   // il colpo di scena della squadra di i, durante la sua attivazione (o prima, come se fosse già attivo): { no: motivo } oppure { id }
@@ -319,7 +364,7 @@ export class Partita {
   }
   _attacca(i, j, t, ev, reazione = false, coda = null) {
     if (this.pedine[j].doppione >= 0) { // la Vedova di Seta si scambia con il doppione prima del tiro
-      const v = this.pedine[j], da = this.cella(j), k = v.doppione; [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); if (coda) this._serie(i, coda, ev); if (reazione) this._riprendi(ev); return;
+      const v = this.pedine[j], da = this.cella(j), k = v.doppione; this._lascia(j, da, ev); [v.r, v.c] = [Math.floor(k / N), k % N]; v.doppione = -1; ev.push({ tipo: 'scambio', i, j, da, k, arma: t.arma }); if (this._fiorito(j)) this._radica(j, ev); if (coda) this._serie(i, coda, ev); if (reazione) this._riprendi(ev); return;
     }
     this._tira({ i, j, t, reazione, coda }, ev);
   }
@@ -381,8 +426,8 @@ export class Partita {
     if (celle.length < 2) return; q.integrita -= danno; ev.push({ tipo: 'spinto', i: j, celle, danno, tirato: verso < 0 }); if (q.integrita > 0 && this._fiorito(j)) this._radica(j, ev);
   }
   _ko(j, ev) {
-    const q = this.pedine[j], s = altra(q.sq), S = this.squadre[s], punti = this.premi[s] === j ? 2 : 1; if (punti > 1) this.premi[s] = -1; Object.assign(q, { integrita: 0, r: -1, c: -1, ko: true, fatto: true, ...LIBERO }); this._spegni(j); if (j === this.attiva) { this.azioni = 0; this.gratis = false; }
-    S.punti += punti; ev.push({ tipo: 'ko', i: j, sq: s, punti }); this._hype(altra(q.sq), 'ko', 1, ev);
+    const q = this.pedine[j], s = altra(q.sq), S = this.squadre[s], punti = this.premi[s] === j ? 2 : 1; if (punti > 1) this.premi[s] = -1; const qui = this.#k(q); Object.assign(q, { integrita: 0, r: -1, c: -1, ko: true, fatto: true, ...LIBERO }); this._spegni(j); if (j === this.attiva) { this.azioni = 0; this.gratis = false; }
+    S.punti += punti; ev.push({ tipo: 'ko', i: j, sq: s, punti }); this._lascia(j, qui, ev); this._hype(altra(q.sq), 'ko', 1, ev);
     if (S.punti >= TRAGUARDO) { this.attiva = -1; this._finisci(ev); } // il traguardo chiude subito la partita
   }
   _meglio(k) { const { A, B } = this.squadre; return A[k] === B[k] ? null : A[k] > B[k] ? 'A' : 'B'; }
@@ -396,7 +441,7 @@ export class Partita {
   // Comincia un round, da solo: il primo lo apre chi ha schierato per secondo, poi le squadre si alternano
   _comincia(ev) {
     this.round++; this.spenti.clear(); this.pedine.forEach((q) => { q.fatto = q.reagito = q.ridotto = false; }); this.fase = 'attivazioni'; this.attiva = -1;
-    this.turno = this.round % 2 ? altra(this.primoSchiera) : this.primoSchiera; ev.push({ tipo: 'round', n: this.round, sq: this.turno });
+    this.turno = this.round % 2 ? altra(this.primoSchiera) : this.primoSchiera; ev.push({ tipo: 'round', n: this.round, sq: this.turno }); this._spunta(ev);
   }
   _chiudi(ev) {
     const p = this.pedine[this.attiva]; p.fatto = true; p.radicato = Math.max(0, p.radicato - 1);

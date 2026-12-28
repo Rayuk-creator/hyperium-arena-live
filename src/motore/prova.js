@@ -11,7 +11,7 @@ import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
 import { volumeMusica, cambiaMusica, VOLUMI_MUSICA, statoMusica, velo } from './musica.js';
 
 const ZENIT = 'assets/arene/studio-zenit/', $ = (i) => document.getElementById(i);
-const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff;
+const CIANO = 0x3ee0d0, BLU = 0x2f7bff, ROSSO = 0xff4a4a, VERDE = 0x46f08a, VIOLA = 0xa45cff, GHIACCIO = 0xd9fbff;
 
 // ---------- valori da regolare insieme ----------
 const BASE = { l1: 1.15, l2: 1.32, l3: 1.52, coperchio: 1.25, ombra: 0.5, led: 0.6, bagliore: 0.7, sfocatura: 0.45, inclina: 40 };
@@ -34,10 +34,10 @@ const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 // ---------- avvio ----------
 function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
-  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 25 * 100) + '%'; return v; }); })();
+  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 26 * 100) + '%'; return v; }); })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
-  const [mappa, tj, cj, ti, no, si, sr, sch, scr, gu, gur, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'), img('assets/sprites/crisalide/guscio/guscio.png'), img('assets/sprites/crisalide/guscio/guscio-rovinato.png'),
+  const [mappa, tj, cj, ti, no, ban, si, sr, sch, scr, gu, gur, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img('dati/bandiera.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'), img('assets/sprites/crisalide/guscio/guscio.png'), img('assets/sprites/crisalide/guscio/guscio-rovinato.png'),
     img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'), img('assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png'),
     img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`)), ...Object.values(MARCHI_PNG).map(img)]); // i marchi si caricano subito: pronti nelle schermate e tenuti per il gioco senza rete
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
@@ -57,7 +57,7 @@ async function avvia() {
   scena.add(ambiente, sole);
 
   texArena = M.textureArena(ti, tj);
-  tex.nodus = M.textura(no); tex.rif = M.textura(rif); tex.drone = M.textura(dr); tex.struttura = M.textura(ts); tex.pubblico = [t1, t2, t3].map(M.textura);
+  tex.nodus = M.textura(no); tex.bandiera = M.textura(ban); tex.rif = M.textura(rif); tex.drone = M.textura(dr); tex.struttura = M.textura(ts); tex.pubblico = [t1, t2, t3].map(M.textura);
   tex.pubblico.forEach((t) => { t.magFilter = t.minFilter = THREE.NearestFilter; });
   tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
   preparaSchermi(); preparaMateriali(); creaCitta(); creaDecorazioni();
@@ -80,7 +80,7 @@ function preparaMateriali() {
   mat.nodus = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodus.uniforms.luce.value.setScalar(1.15); mat.nodusSpento = M.materialeSprite(tex.nodus, 48 * 7, 48); mat.nodusSpento.uniforms.luce.value.setScalar(0.34);
   const zona = { VERDE, BLU, ROSSO };
   for (const k in zona) { mat[k] = M.materialeLuce(zona[k], 0.95); mat[k].color.multiplyScalar(1.15); mat[k + 'f'] = M.materialeLuce(zona[k], 0.09); }
-  mat.anello = M.materialeLuce(VIOLA, 0.85);
+  mat.anello = M.materialeLuce(VIOLA, 0.85); mat.bandiera = M.materialeSprite(tex.bandiera, 64 * 9, 64); mat.bandiera.uniforms.luce.value.setScalar(0.94); mat.anelloBandiera = M.materialeLuce(GHIACCIO, 0.95);
 }
 
 // ---------- maxischermi: logo dello show e diretta ----------
@@ -136,7 +136,7 @@ const geoAloni = (b) => { const g = new THREE.BufferGeometry(); g.setAttribute('
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- montaggio di un'arena ----------
-let nodi = [], sprite = [], segniZona = {}, vetri = [];
+let nodi = [], bandiere = [], sprite = [], segniZona = {}, vetri = [];
 function mettiVetrate(l) {
   for (const v of vetri) { v.m.parent?.remove(v.m); v.m.geometry.dispose(); }
   vetri = l.map((o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(60, 48).translate(0, 24, 0), mat.vetrate[o.faccia]); m.position.set(o.x, o.y, o.z); m.rotation.y = o.ang; m.renderOrder = 3; gruppo.add(m); return { k: o.k, m }; });
@@ -195,6 +195,7 @@ function monta(mappa) {
     return { ...o, s, an, alone, spento: false, alto: 0, i, onda: i * 0.8, vapore: 0 };
   });
   const al = new THREE.Mesh(geoAloni(aloni), mat.alone); al.renderOrder = 2; gruppo.add(al);
+  bandiere = pianta.oggetti.some((o) => o.tipo === 'bandiera') ? [creaBandiera()] : [];
 
   const zone = {}, sch = { A: [], B: [] };
   for (const o of pianta.oggetti) { if (o.tipo === 'zona') (zone[o.zona] ||= []).push([o.r, o.c]); if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]); }
@@ -490,6 +491,7 @@ function disegna(t, dt = 0.016) {
     const chi = pedine.find((p) => p.r === n.r && p.c === n.c && !p.via.length && p.s.gruppo.visible), meta = chi ? chi.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
     n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, n.spento ? 0 : (fr + n.i * 2) % 7, 0, 7, 1); if (!n.spento) passoNodus(n, chi, dt, t);
   }
+  for (const b of bandiere) passoBandiera(b, dt, t);
   const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
   uni.uInsegna.value = Math.sin(t * 1.7) > 0.992 || G.caso(Math.floor(t * 14)) > 0.985 ? 0.45 : 1; uni.uInsegna.value *= 1 - 0.85 * buio;
   festa = Math.max(0, festa - dt); uni.uFesta.value = Math.min(1, festa * 1.5);
@@ -503,6 +505,24 @@ function disegna(t, dt = 0.016) {
 // i Nodus già assorbiti in questo round restano spenti: cristallo scuro e fermo, niente anello, bagliore e luce
 function spegniNodi(celle) {
   for (const n of nodi) { const via = celle.has(n.r * 16 + n.c); if (n.spento === via) continue; n.spento = via; n.s.m.material = via ? mat.nodusSpento : mat.nodus; n.an.visible = n.alone.visible = !via; n.luce.userData.spenta = via; n.onda = 0; } luciScena();
+}
+// ---------- bandiera del Mercato dei Canali: piantata a terra, o sulla schiena di chi la porta ----------
+function creaBandiera() {
+  const an = new THREE.Mesh(new THREE.RingGeometry(17, 21, 6, 1, Math.PI / 6), mat.anelloBandiera); an.rotation.x = -Math.PI / 2; an.renderOrder = 2;
+  const b = { p: [], c: [], i: [] }; aggiungiAlone(b, v3(0, 0, 0), v3(46, 0, 0), v3(0, 0, 46), GHIACCIO, 0.34); const alone = new THREE.Mesh(geoAloni(b), mat.alone); alone.renderOrder = 2; gruppo.add(an, alone);
+  const s = creaSprite(mat.bandiera, 64, 64, 62, 9, true); s.gruppo.visible = an.visible = alone.visible = false; return { s, an, alone, k: -1, ped: null, da: null, f: 1, onda: 0, su: 0 };
+}
+const dovEBandiera = (b) => (b.ped ? b.ped.pos : motore.centro(b.k));
+// dove si trova la bandiera n: un esagono a terra (k), un campione (ped), o da nessuna parte. vola: ci arriva con un arco
+function mettiBandiera(n, { k = -1, ped = null, vola = false } = {}) {
+  const b = bandiere[n]; if (!b || (b.k === k && b.ped === ped)) return; const prima = b.s.gruppo.visible && vola ? b.s.gruppo.position.clone().setY(b.s.gruppo.position.y + b.su) : null; Object.assign(b, { k, ped, da: prima, f: prima ? 0 : 1, onda: 0 });
+}
+function passoBandiera(b, dt, t) {
+  const c = b.k >= 0 || !!b.ped?.s.gruppo.visible; b.s.gruppo.visible = c; b.an.visible = b.alone.visible = c && !b.ped && b.f >= 1; if (!c) return;
+  const qui = dovEBandiera(b), chi = b.ped || pedine.find((q) => q.r * 16 + q.c === b.k && !q.via.length && q.s.gruppo.visible), alto = b.ped ? b.ped.info.altezza * 0.5 + b.ped.s.alza : chi ? chi.info.altezza * 0.5 : 0; // con un campione sopra si alza, così si vede sempre
+  if (b.f < 1) b.f = Math.min(1, b.f + dt * 2.4); b.su += (alto - b.su) * (b.f < 1 ? 1 : Math.min(1, dt * 14)); const g = b.s.gruppo.position; g.copy(qui); if (b.f < 1) { g.lerpVectors(b.da, v3(qui.x, qui.y + alto, qui.z), b.f); g.y += Math.sin(b.f * Math.PI) * 46 - b.su; }
+  b.s.alza = Math.round(b.su); b.s.avanti = b.ped || chi ? 7.5 : 9; b.s.m.position.x = b.ped || chi ? 15 : 12; fotogramma(b.s, Math.floor(t * 8) % 9, 0, 9, 1);
+  if (b.an.visible) { const y = 1 + 0.06 * Math.sin(t * 3); b.an.position.set(qui.x, qui.y + 0.9, qui.z); b.alone.position.set(qui.x, qui.y + 1.1, qui.z); b.an.scale.set(y, y, 1); b.onda -= dt; if (b.onda <= 0) { b.onda = 2.6; fx.anello(qui, GHIACCIO, { da: 20, a: 60, d: 1.2, forza: 0.6 }); } }
 }
 // Nodus Resonans: onde viola che si allargano a terra e scintille che salgono; con un campione sopra «risuona», più in fretta
 function passoNodus(n, chi, dt, t) {
@@ -518,7 +538,7 @@ function diretta(t) { // la telecamera del drone riprende il campione
 }
 
 // ---------- interfaccia ----------
-const NOMI = { cassa: T`cassa`, muretto: T`muretto blindato`, distributore: T`distributore`, vetrata: T`vetrata olografica`, maxischermo: T`maxischermo`, scala: T`scala`, nodus: 'Nodus Resonans', zona: T`zona`, schieramento: T`schieramento` };
+const NOMI = { cassa: T`cassa`, muretto: T`muretto blindato`, distributore: T`distributore`, vetrata: T`vetrata olografica`, maxischermo: T`maxischermo`, scala: T`scala`, nodus: 'Nodus Resonans', bandiera: T`posto della bandiera`, zona: T`zona`, schieramento: T`schieramento` };
 const NOMI_MERCATO = { cassa: T`cassa di merce`, muretto: T`parapetto di pietra`, distributore: T`bancarella` }, nomeDi = (k) => (pianta.mappa.luogo === 'mercato-dei-canali' && NOMI_MERCATO[k]) || NOMI[k];
 const TERRENI = { banchina: T`banchina`, acqua: T`acqua, 1 di movimento in più`, 'passerella-legno': T`passerella di legno`, piazza: T`piazza`, pontile: T`pontile`, 'ponte-alto': T`ponte alto`, altana: T`altana`, 'pista-led': T`pista LED`, tetto: T`tetto`, palco: T`palco`, pedana: T`pedana`, passerella: T`passerella`, 'tetto-insegna': T`tetto dell'insegna` };
 let tAvviso; function avviso(s) { $('avviso').textContent = s; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => $('avviso').classList.remove('su'), 3200); }
@@ -656,7 +676,7 @@ function facciata(k, da) {
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, spegniNodi, monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, spegniNodi, mettiBandiera, daBandiera: (n) => dovEBandiera(bandiere[n]).clone(), monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

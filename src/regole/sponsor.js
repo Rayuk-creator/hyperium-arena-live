@@ -28,7 +28,7 @@ function lasciaPassare(p, celle) {
   } return true;
 }
 // niente casse su campioni, coperture anche rotte, scale e oggetti
-const adatto = (p, k) => p.libero(k) && !p.pianta.copertura(...rc(k)) && !p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
+const adatto = (p, k) => p.libero(k) && !p.daBandiera(k) && !p.pianta.copertura(...rc(k)) && !p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
 const vicine = (celle) => TUTTE.some((k) => celle.every((x) => distanza(k, x) <= RAGGIO_CASSE));
 export const casseValide = (p, celle) => celle.length > 0 && celle.length <= CASSE && new Set(celle).size === celle.length && celle.every((k) => Number.isInteger(k) && k >= 0 && k < N * N && adatto(p, k)) && vicine(celle) && lasciaPassare(p, celle);
 // dove può andare la prossima cassa, date quelle già scelte

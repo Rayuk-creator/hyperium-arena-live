@@ -4,6 +4,7 @@ Uso: python3 tools/motore/prepara_dati.py [texture]   (con «texture» rifa solo
 Scrive in dati/:
   texture.png + texture.json   tutte le facce opache in celle 64 x 96 (una cella = uno strato del motore)
   nodus.png                    i 7 frame di attesa in fila
+  bandiera.png                 i 9 frame del telo in fila
   campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco, colpo subito e abilita' in 8 direzioni (righe 0-7),
                                K.O. e vittoria solo verso sud (riga 8)
   campioni.json                frame da usare per ogni direzione e punto d'appoggio
@@ -87,6 +88,15 @@ def nodus():
         o.paste(Image.open(p).convert("RGBA"), (48 * i, 0))
     o.save(os.path.join(FUORI, "nodus.png"))
     print("nodus:", len(f), "frame")
+
+
+def bandiera():  # la bandiera del Mercato dei Canali: i frame del telo in fila
+    f = sorted(glob.glob(os.path.join(MERCATO, "bandiera", "animazione", "*.png")))
+    o = Image.new("RGBA", (64 * len(f), 64))
+    for i, p in enumerate(f):
+        o.paste(Image.open(p).convert("RGBA"), (64 * i, 0))
+    o.save(os.path.join(FUORI, "bandiera.png"))
+    print("bandiera:", len(f), "frame")
 
 
 DIR = ["south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west"]
@@ -209,4 +219,5 @@ if __name__ == "__main__":
     texture()
     if sys.argv[1:] != ["texture"]:
         nodus()
+        bandiera()
         campioni()

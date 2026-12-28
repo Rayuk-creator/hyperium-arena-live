@@ -8,7 +8,7 @@ import { VERSIONE } from './versione.js';
 
 const intero = (x) => Number.isInteger(x) && x >= -1 && x < 256;
 // campi ammessi per ogni azione: quello che arriva dalla rete si ricopia solo se è a posto
-const CAMPI = { prendi: ['id'], sponsor: ['id'], colpo: ['celle', 'j'], schiera: ['i', 'r', 'c'], attiva: ['i'], muovi: ['r', 'c'], abilita: ['quale', 'k'], reagisci: ['si'], ritira: ['dadi'], azione: [], guardia: [], attacca: ['j', 'k'], passo: ['r', 'c'], rientra: ['i', 'r', 'c'], fine: [] };
+const CAMPI = { prendi: ['id'], sponsor: ['id'], colpo: ['celle', 'j'], schiera: ['i', 'r', 'c'], attiva: ['i'], muovi: ['r', 'c'], abilita: ['quale', 'k'], reagisci: ['si'], ritira: ['dadi'], azione: [], guardia: [], attacca: ['j', 'k'], passo: ['r', 'c'], rientra: ['i', 'r', 'c'], raccogli: [], passa: ['j'], fine: [] };
 const GIUSTO = { id: (x) => typeof x === 'string' && x.length < 40, quale: (x) => x === 'base' || x === 'tecno', si: (x) => typeof x === 'boolean', celle: (x) => Array.isArray(x) && x.length < 9 && x.every(intero), dadi: (x) => Array.isArray(x) && x.length < 9 && x.every(intero) };
 export function pulita(a) {
   if (!a || typeof a !== 'object' || !Object.hasOwn(CAMPI, a.tipo)) return null; const b = { tipo: a.tipo };
@@ -18,7 +18,7 @@ export function pulita(a) {
 // un numero che riassume lo stato: se le due pagine ne hanno uno diverso, le partite si sono separate
 export function impronta(p) {
   const s = JSON.stringify([p.fase, p.round, p.turno, p.attiva, p.azioni, p.attacchi, p.mosso, p.gratis, p.usate, p.squadre, p.scelti, p.premi, p.buio, p.vince, p.sospeso && [p.sospeso.A, p.sospeso.D, p.sospeso.chi], p.reazione && p.reazione.chi,
-    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.zampe, q.contrappunto, q.doppione, q.reagito, q.ridotto, q.ko]), p.aree.map((a) => [a.tipo, a.i, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length]);
+    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.zampe, q.contrappunto, q.doppione, q.reagito, q.ridotto, q.ko]), p.aree.map((a) => [a.tipo, a.i, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length, p.bandiere.map((b) => [b.k, b.chi])]);
   let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0;
 }
 

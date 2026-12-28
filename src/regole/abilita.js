@@ -9,7 +9,7 @@ const tutte = Array.from({ length: N * N }, (_, k) => k);
 const inVista = (p, i, raggio) => { const a = p.cella(i); return tutte.filter((k) => distanza(a, k) <= raggio && p.pianta.vista(a, k).libera); };
 // un esagono e i 6 intorno, sullo stesso livello
 export const area = (p, k) => { const [r, c] = rc(k), l = p.pianta.lv; return [k, ...vicini(k)].filter((x) => l[Math.floor(x / N)][x % N] === l[r][c]); };
-const oggetto = (p, k) => p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
+const oggetto = (p, k) => p.daBandiera(k) || p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
 // un campione che si attiva spegne i propri effetti: il suo vecchio doppione non occupa più l'esagono
 const libero = (p, i, k) => p.libero(k) || (p.attiva < 0 && p.pedine[i].doppione === k && p.chi(...rc(k)) < 0);
 const dentroArea = (p, celle, f) => p.pedine.map((q, j) => j).filter((j) => p.pedine[j].r >= 0 && celle.includes(p.cella(j)) && f(p.pedine[j]));
@@ -111,7 +111,7 @@ export const ABILITA = {
   },
   riavvolgi: { // al posto di uno dei 2 attacchi: con Riavvolgi se ne fa al massimo uno
     attacco: true, vuoto: "è già dove ha iniziato, o l'esagono è occupato", scelte: (p, i) => new Map(p.attiva === i && p.inizio !== p.cella(i) && p.libero(p.inizio) ? [[p.inizio, {}]] : []),
-    fai(p, i, k, v, ev) { p.attacchi++; salta(p, i, k, 'riavvolgi', ev); },
+    fai(p, i, k, v, ev) { p.attacchi++; p._lascia(i, p.cella(i), ev); salta(p, i, k, 'riavvolgi', ev); },
   },
   doppione: { vuoto: 'nessun esagono libero entro 4 esagoni in vista', scelte: (p, i) => new Map(inVista(p, i, 4).filter((k) => libero(p, i, k)).map((k) => [k, {}])), fai(p, i, k, v, ev) { p.pedine[i].doppione = k; ev.push({ tipo: 'doppione', i, k }); } },
   fioritura: { vuoto: '', scelte: fioritura.scelte, fai(p, i, k, v, ev) { fioritura.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq !== p.pedine[i].sq)) p._radica(j, ev); } },
