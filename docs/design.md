@@ -480,9 +480,11 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 L'utente gioca con il mouse sul tablet e ogni tanto il comando non partiva. Riprodotto nel gioco vero, sei casi, tutti corretti in `src/motore/prova.js` (`topo`, `segui`, `FERMO`):
 
-- **Mano in movimento:** contava la strada fatta (8 pixel in tutto), così un clic con un tremolio diventava un trascinamento. Ora conta la distanza dal punto premuto: 10 pixel col mouse, 12 col dito, 20 se dura meno di un quarto di secondo. Vale il punto in cui si preme, cioè l'esagono illuminato.
+- **Mano in movimento:** contava la strada fatta (8 pixel in tutto), così un clic con un tremolio diventava un trascinamento. Ora conta la distanza dal punto premuto: 14 pixel col mouse, 12 col dito, 22 se dura meno di un quarto di secondo. Vale il punto in cui si preme, cioè l'esagono illuminato.
 - **Palmo o dito appoggiato, o un tocco mai finito:** il clic valeva come secondo dito e apriva lo zoom. Ora il mouse è a parte dalle dita.
 - **Tasto destro e sinistro insieme:** il clic si perdeva e gli esagoni non si illuminavano più. Ora si guarda quali tasti sono giù a ogni evento.
+
+- **Visuale che scivola** (segnalata dopo la prima correzione: «sembra che il mouse sposti in automatico la visuale, o il punto ove schiaccio»): l'arena è centrata sopra il riquadro in basso, che cresce di 84 pixel quando si passa su un nemico e compaiono i dadi. L'arena scivolava di 42 pixel, più di un esagono, sotto il puntatore fermo. Ora col mouse conta l'altezza del riquadro a riposo (`altoBasso` in `src/motore/prova.js`), che durante la partita può solo crescere. Col dito resta come prima.
 
 Durante le animazioni e il turno dell'avversario i clic restano senza effetto, come prima. Prova, dopo ogni modifica a mouse e tocchi: `python3 tools/motore/prova_mouse.py`.
 

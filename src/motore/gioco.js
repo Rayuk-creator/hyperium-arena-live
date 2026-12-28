@@ -538,5 +538,5 @@ export function avviaGioco(E) {
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };
   addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && !/^(BUTTON|SUMMARY)$/.test(document.activeElement?.tagName)) conferma(); });
   tema('menu');
-  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
+  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, get indicando() { return meta !== null || !!mira || !!abil || !!spon || inTiro || p?.fase === 'reazione' || p?.fase === 'ritiro'; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
 }
