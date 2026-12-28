@@ -195,7 +195,7 @@ function monta(mappa) {
     return { ...o, s, an, alone, spento: false, alto: 0, i, onda: i * 0.8, vapore: 0 };
   });
   const al = new THREE.Mesh(geoAloni(aloni), mat.alone); al.renderOrder = 2; gruppo.add(al);
-  bandiere = pianta.oggetti.some((o) => o.tipo === 'bandiera') ? [creaBandiera()] : [];
+  bandiere = pianta.oggetti.some((o) => o.tipo === 'bandiera') ? [creaBandiera()] : []; if (bandiere.length && !st.gioco) mettiBandiera(0, { k: 7 * 16 + 7 }); // nella prova libera si guarda e basta
 
   const zone = {}, sch = { A: [], B: [] };
   for (const o of pianta.oggetti) { if (o.tipo === 'zona') (zone[o.zona] ||= []).push([o.r, o.c]); if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]); }

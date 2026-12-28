@@ -23,7 +23,7 @@ La disposizione di blocchi e oggetti è **casuale ma simmetrica** tra le squadre
 
 La prima arena è lo **Studio Zenit**, il set dello show sul tetto di un grattacielo: ambientazione, colori, pianta di «Prima serata» e pezzi da disegnare sono in [`arene/studio-zenit.md`](arene/studio-zenit.md). Le strutture (esagoni, coperture, maxischermi, console, portali) sono forme 3D con texture pixel; sono sprite solo campioni, Nucleo, Nodus, droni ed effetti.
 
-La seconda arena è il **Mercato dei Canali** ([`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md)), in preparazione: entrare in acqua costa 1 di movimento in più.
+La seconda arena è il **Mercato dei Canali** ([`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md)), in preparazione: entrare in acqua costa 1 di movimento in più, e al posto delle zone si gioca a **ruba bandiera**.
 
 ### Livelli
 
@@ -344,6 +344,10 @@ Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra 
 - Hackerare costa 1 azione da un esagono adiacente: si tirano 3 dadi e servono almeno 2 successi (probabilità 50%).
 - Il Tecnico tira 4 dadi (probabilità 69%).
 - Una console hackerata passa al colore della squadra e dà i punti una volta sola. L'avversario può riprenderla, e prende i punti a sua volta.
+
+### Ruba bandiera (solo Mercato dei Canali)
+
+Una bandiera in piazza da riportare nel proprio schieramento: 3 punti. Raccoglierla o passarla costa 1 azione, chi la porta ha Passo −1, se va K.O. cade. Regole complete e misure in [`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md), «Ruba bandiera». Prende il posto del Nucleo, che non è stato costruito.
 
 ### Nucleo
 

@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import http from 'node:http'; import { createRequire } from 'node:module';
 const FILE = new URL('../../src/motore/suoni.js', import.meta.url), { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
 const VUOLE = [[/^tasto$/, -36], [/^(passo|guado)/, -33], [/^dado$/, -30], [/^(preso|tocca|dadiFermi|rientro|guardia|abilita|registrato|libero|spento|nodus)$/, -26], [/^(crepa|parato|mancato|spinto|tirato|atterra)/, -25], [/^(arma-|balzo|filo|scivolata|salto|riavvolgi|vis|cura|radicato|crescono|schiuma|vapore|ologramma|scambio|muro|cassa|droni|bibita|premio|hype|azione|zampe|muta|guscio|acuto|contrappunto|rifrazione|lente|occhio)/, -23],
-  [/^(colpito|critico|reazione|caduta|carica|buio|vigile)$/, -21], [/^(colpitoForte|ko|rompe|boato|sigla|fineRound|sponsor|vittoria|sconfitta)/, -19]], vuole = (n) => VUOLE.find(([r]) => r.test(n))[1];
+  [/^bandiera(Torna|Passa|Cade)$/, -25], [/^bandieraPresa$/, -22], [/^(colpito|critico|reazione|caduta|carica|buio|vigile)$/, -21], [/^(colpitoForte|ko|rompe|boato|sigla|fineRound|sponsor|vittoria|sconfitta|bandieraConsegnata)/, -19]], vuole = (n) => VUOLE.find(([r]) => r.test(n))[1];
 const testo = fs.readFileSync(FILE, 'utf8'), sito = http.createServer((q, r) => { r.setHeader('content-type', q.url === '/suoni.js' ? 'text/javascript' : 'text/html'); r.end(q.url === '/suoni.js' ? testo : '<!doctype html>'); }).listen(0);
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] }), p = await b.newPage(); await p.goto(`http://localhost:${sito.address().port}/`);
 const l = await p.evaluate(async () => {

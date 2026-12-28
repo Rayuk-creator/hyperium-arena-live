@@ -121,11 +121,11 @@ export const SUONI = {
   vis: [0.55, (k) => { k.tono(196, { a: 784, d: 0.42, tipo: 'sawtooth', v: 0.16, taglio: 1800, att: 0.08 }); k.scala([784, 988, 1175, 1568], 0.065, { d: 0.3, v: 0.2 }); }],
   abilita: [0.34, (k) => { k.scala([523, 784], 0.07, { d: 0.2, tipo: 'triangle', v: 0.4 }); k.rumore(1800, { a: 3600, d: 0.18, v: 0.2, q: 2, att: 0.04 }); }],
   nodus: [0.23, (k) => { k.metallo(660, { d: 0.9, v: 0.3, parti: [1, 1.5, 2.67, 4] }); k.tono(165, { a: 330, d: 0.7, v: 0.3, att: 0.15 }); }],
-  bandieraTorna: [0.3, (k) => { k.scala([784, 1175, 1568], 0.09, { d: 0.4, v: 0.24 }); k.rumore(1200, { a: 4200, d: 0.4, v: 0.25, q: 1.6, att: 0.12 }); }],
-  bandieraPresa: [0.4, (k) => { k.rumore(500, { a: 1700, d: 0.16, v: 0.6, q: 0.8, att: 0.02 }); k.rumore(900, { a: 400, d: 0.14, t: 0.15, v: 0.45, q: 0.8 }); k.scala([587, 880, 1175], 0.07, { t: 0.06, d: 0.24, tipo: 'triangle', v: 0.4 }); }], // il telo che schiocca
-  bandieraPassa: [0.5, (k) => { k.rumore(700, { a: 2600, d: 0.3, v: 0.5, q: 1, att: 0.08 }); k.tono(440, { a: 880, d: 0.26, tipo: 'triangle', v: 0.3 }); k.rumore(1100, { a: 500, d: 0.1, t: 0.34, v: 0.5, q: 0.9 }); }],
-  bandieraCade: [0.4, (k) => { k.tono(660, { a: 220, d: 0.34, tipo: 'triangle', v: 0.35 }); k.metallo(240, { d: 0.4, t: 0.3, v: 0.32 }); k.metallo(310, { d: 0.3, t: 0.42, v: 0.18 }); k.rumore(700, { a: 260, d: 0.14, t: 0.3, v: 0.4, q: 0.8 }); }],
-  bandieraConsegnata: [0.6, (k) => { k.scala([523, 659, 784, 1047], 0.1, { d: 0.2, tipo: 'square', v: 0.2 }); k.accordo([659, 784, 1047], { t: 0.42, d: 0.7, tipo: 'sawtooth', v: 0.16, taglio: 2600 }); k.metallo(1568, { d: 0.8, t: 0.42, v: 0.16 }); }],
+  bandieraTorna: [0.43, (k) => { k.scala([784, 1175, 1568], 0.09, { d: 0.4, v: 0.24 }); k.rumore(1200, { a: 4200, d: 0.4, v: 0.25, q: 1.6, att: 0.12 }); }],
+  bandieraPresa: [0.51, (k) => { k.rumore(500, { a: 1700, d: 0.16, v: 0.6, q: 0.8, att: 0.02 }); k.rumore(900, { a: 400, d: 0.14, t: 0.15, v: 0.45, q: 0.8 }); k.scala([587, 880, 1175], 0.07, { t: 0.06, d: 0.24, tipo: 'triangle', v: 0.4 }); }], // il telo che schiocca
+  bandieraPassa: [0.44, (k) => { k.rumore(700, { a: 2600, d: 0.3, v: 0.5, q: 1, att: 0.08 }); k.tono(440, { a: 880, d: 0.26, tipo: 'triangle', v: 0.3 }); k.rumore(1100, { a: 500, d: 0.1, t: 0.34, v: 0.5, q: 0.9 }); }],
+  bandieraCade: [0.29, (k) => { k.tono(660, { a: 220, d: 0.34, tipo: 'triangle', v: 0.35 }); k.metallo(240, { d: 0.4, t: 0.3, v: 0.32 }); k.metallo(310, { d: 0.3, t: 0.42, v: 0.18 }); k.rumore(700, { a: 260, d: 0.14, t: 0.3, v: 0.4, q: 0.8 }); }],
+  bandieraConsegnata: [0.74, (k) => { k.scala([523, 659, 784, 1047], 0.1, { d: 0.2, tipo: 'square', v: 0.2 }); k.accordo([659, 784, 1047], { t: 0.42, d: 0.7, tipo: 'sawtooth', v: 0.16, taglio: 2600 }); k.metallo(1568, { d: 0.8, t: 0.42, v: 0.16 }); }],
   guardia: [0.22, (k) => { k.metallo(330, { d: 0.3, v: 0.35 }); k.tono(150, { d: 0.12, v: 0.5 }); }],
   muro: [0.31, (k) => { k.tono(98, { a: 65, d: 0.5, v: 0.9 }); k.metallo(220, { d: 0.6, v: 0.35 }); k.rumore(420, { d: 0.16, v: 0.5 }); }],
   zampe: [0.51, (k) => { for (let i = 0; i < 4; i++) { k.tono(130 - i * 8, { a: 55, d: 0.12, t: i * 0.075, v: 0.85 }); k.rumore(1500, { a: 500, d: 0.05, t: i * 0.075, v: 0.55, q: 1.8 }); } k.metallo(260, { d: 0.35, t: 0.28, v: 0.22 }); }],

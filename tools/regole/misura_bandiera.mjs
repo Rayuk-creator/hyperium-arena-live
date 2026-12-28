@@ -1,0 +1,29 @@
+// Quanto si ammucchiano i campioni, e come va la bandiera: partite tra computer con varianti del ruba bandiera al Mercato dei Canali.
+// Uso: node tools/regole/misura_bandiera.mjs VARIANTE DA A [modifica] [modifica del solo computer in prova]
+// VARIANTE: A una bandiera in piazza (quella del gioco), zone, zenit, AL bandiera e zone laterali, G due bandiere neutre ai lati, D una bandiera per squadra
+// modifica: per esempio BANDIERA.punti=4 o RUBA.folla=3. LIV=difficile,normale mette contro due livelli; PER=si aggiunge i campioni
+// mischione5: attivazioni che finiscono con almeno 5 campioni entro 2 esagoni dallo stesso punto; celle: esagoni diversi calpestati in una partita
+import { createRequire } from 'node:module';
+const B=process.env.BASE ? process.env.BASE+'/' : new URL('../../', import.meta.url).pathname;
+const { Pianta, N, distanza } = await import(B+'src/regole/pianta.js'); const PA = await import(B+'src/regole/partita.js'); const { Partita, BANDIERA={}, squadreACaso } = PA;
+const CO = await import(B+'src/regole/computer.js'); const { scegli, RUBA={} } = CO; const { SPONSOR } = await import(B+'src/regole/sponsor.js'); const { CAMPIONI } = await import(B+'src/regole/campioni.js');
+const { generaArena, casuale } = createRequire(B)(B+'src/arene/generatore.js');
+const [,, variante='A', da=1, a=51, mod, mod2] = process.argv; if (mod) eval(mod); // mod: su BANDIERA, RUBA
+const livelli=(process.env.LIV||'difficile,difficile').split(',');
+export function mappa(s,v){ const m=generaArena((v==='zenit'?0:100000)+s,{regola:'zone'}); if(v==='zone'||v==='zenit') return m; const z=m.oggetti.filter(o=>o.tipo==='zona'), sp=o=>({...o,r:15-o.r,c:15-o.c});
+  m.oggetti=m.oggetti.filter(o=>o.tipo!=='zona'&&o.tipo!=='bandiera'); const cen=[[7,7],[8,8]].map(([r,c])=>({tipo:'bandiera',r,c}));
+  if(v==='A') m.oggetti.push(...cen); if(v==='AL') m.oggetti.push(...cen,...z.filter(o=>o.zona!=='centro'));
+  if(v==='G'){ const o=z.find(o=>o.zona==='lato-a'); m.oggetti.push({tipo:'bandiera',gruppo:'x',r:o.r,c:o.c},{tipo:'bandiera',gruppo:'y',r:15-o.r,c:15-o.c}); }
+  if(v==='D'){ const S=m.oggetti.filter(o=>o.tipo==='schieramento'&&o.squadra==='A'), cx=S.reduce((t,o)=>t+o.c,0)/S.length, occ=new Set(m.oggetti.map(o=>o.r*16+o.c)); let best=null; for(const r of [2,3]) for(let c=0;c<16;c++) if(!occ.has(r*16+c)&&m.livelli[r][c]==='0'&&m.terreno[r][c]!=='acqua'){ const d=Math.abs(c-cx)+(r-2)*2; if(!best||d<best.d) best={d,r,c}; } m.oggetti.push({tipo:'bandiera',gruppo:'a',squadra:'A',r:best.r,c:best.c},{tipo:'bandiera',gruppo:'b',squadra:'B',r:15-best.r,c:15-best.c}); }
+  return m; }
+const T={n:0,danni:0,ko:0,punti:0,prese:0,cadute:0,passate:0,consegne:0,pari:0,primo:0,vinc:0,div:0,ricatto:0,zero:0}, cl=Array(9).fill(0), rnd=Array(6).fill(0), per={}; let att=0, sparsi=0, blocco=0, duelN=0, nuovoV=0; const coppie=Object.keys(SPONSOR).flatMap(x=>Object.keys(SPONSOR).filter(y=>y!==x).map(y=>[x,y])); const consHist={}; let celle=0; const t0=Date.now();
+const doppio = mod2 ? 1 : 0; let mod2on=()=>{}, mod2off=()=>{}; if(mod2){ const orig={...RUBA}; mod2on=()=>eval(mod2); mod2off=()=>Object.assign(RUBA,orig); }
+for(let s=+da;s<+a;s++) for(const lato of (mod2||livelli[0]!==livelli[1]?['A','B']:['A'])){ const caso=casuale(s*7+3), p=new Partita(new Pianta(mappa(s,variante)),null,caso); const sc=()=>{ const mio=p.turno===lato; if(mod2&&mio) mod2on(); const x=scegli(p,mio?livelli[0]:livelli[1]); if(mod2&&mio) mod2off(); return x; };
+  while(p.fase==='scelta') p.fai(sc()); const l=coppie[s%coppie.length]; p.fai({tipo:'sponsor',id:l[0]}); p.fai({tipo:'sponsor',id:l[1]}); let cons=0, g=0; const visti=new Set();
+  while(p.fase!=='fine'){ if(++g>4000) throw new Error('infinita '+s); const prima=p.attiva; for(const e of p.fai(sc())){ if(e.tipo==='attacco'&&e.j!==undefined) T.danni+=e.danno; if(e.tipo==='ko') T.ko++; if(e.tipo==='mosso') e.celle.forEach(k=>visti.add(k));
+      if(e.tipo==='bandiera'){ if(e.cosa==='presa') T.prese++; if(e.cosa==='cade') T.cadute++; if(e.cosa==='passata') T.passate++; if(e.cosa==='consegnata'){ (globalThis.CR||={})[p.round+(e.sq===p.primoSchiera?'p':'s')]=(globalThis.CR[p.round+(e.sq===p.primoSchiera?'p':'s')]||0)+1; T.consegne++; cons++; rnd[p.round]++; const x=per[p.pedine[e.i].id]||={n:0,v:0,c:0}; x.c++; } } }
+    if(prima>=0&&p.attiva<0){ const c=p.pedine.filter(q=>q.r>=0).map(q=>q.r*N+q.c); if(c.length>=6){ let max=0; for(let k=0;k<256;k++){ let n=0; for(const x of c) if(distanza(k,x)<=2) n++; if(n>max) max=n; } cl[max]++; att++; let t=0,n=0; for(let i=0;i<c.length;i++) for(let j=i+1;j<c.length;j++){ t+=distanza(c[i],c[j]); n++; } sparsi+=t/n; } } }
+  T.n++; celle+=visti.size; T.punti+=p.squadre.A.punti+p.squadre.B.punti; T.div+=Math.abs(p.squadre.A.punti-p.squadre.B.punti); if(!p.vince) T.pari++; else { T.vinc++; if(p.vince===p.primoSchiera) T.primo++; } if(p.vince===lato) nuovoV++; consHist[cons]=(consHist[cons]||0)+1; p.pedine.forEach(q=>{ const x=per[q.id]||={n:0,v:0,c:0}; x.n++; if(p.vince===q.sq) x.v++; }); }
+const f=(x,d=2)=>(x/T.n).toFixed(d), pc=(x,y)=>Math.round(x/y*100)+'%';
+console.log(JSON.stringify({variante,mod,mod2,n:T.n,danni:f(T.danni,1),ko:f(T.ko),punti:f(T.punti,1),consegne:f(T.consegne),prese:f(T.prese),cadute:f(T.cadute),passate:f(T.passate),scarto:f(T.div,1),pari:pc(T.pari,T.n),primo:pc(T.primo,T.vinc),lato:pc(nuovoV,T.n-T.pari),mischione5:pc(cl.slice(5).reduce((a,b)=>a+b,0),att),mischione6:pc(cl.slice(6).reduce((a,b)=>a+b,0),att),grappolo:(cl.reduce((t,x,i)=>t+x*i,0)/att).toFixed(2),distMedia:(sparsi/att).toFixed(2),celle:f(celle,0),consHist,cr:globalThis.CR,perRound:rnd.slice(1).join(' '),s:Math.round((Date.now()-t0)/1000)}));
+if(process.env.PER) console.log(Object.entries(per).sort((a,b)=>b[1].v/b[1].n-a[1].v/a[1].n).map(([k,x])=>`${k} ${pc(x.v,x.n)} cons ${(x.c/x.n).toFixed(2)}`).join(', '));

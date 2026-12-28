@@ -10,6 +10,52 @@ Decisioni dell'utente (28 dicembre 2026):
 - **Una regola tutta sua:** l'acqua rallenta e si passa dai ponti.
 - **Acqua più realistica:** chiesta dopo la prima versione. Rifatta nel motore; vedi «Acqua».
 
+- **Ruba bandiera al posto delle zone** (idea dell'utente, 28 dicembre 2026): una bandiera sola al centro, K.O. sempre 1 punto, oggetto una bandiera futuristica. Il suo timore: «non vorrei che diventasse un mischione e basta».
+
+## Ruba bandiera
+
+Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
+
+- La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
+- **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
+- Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
+- **Consegna: 3 punti**, appena chi la porta si trova nel proprio schieramento, senza spendere azioni. La bandiera ricompare in piazza al round dopo.
+- **Passarla costa 1 azione**: a un alleato in vista entro 3 esagoni, senza tiri.
+- Se chi la porta va **K.O.** cade lì, e la può raccogliere chiunque. Se non la prende nessuno resta dov'è.
+- **Riavvolgi** di Reel-9 e lo scambio di Vesna con il doppione la lasciano a terra: la bandiera non salta da un posto all'altro.
+- Spinta e trazione spostano anche la bandiera, insieme a chi la porta.
+- Siepi, schiuma, gusci e casse non si possono mettere sulla bandiera a terra né dove compare.
+- **K.O.: 1 punto**, come sempre. Traguardo 15 punti e 5 round, come sempre.
+
+Regole nel codice: `BANDIERA`, `puoRaccogliere`, `puoPassare`, `_consegna`, `_lascia`, `_spunta` in `src/regole/partita.js`. Computer: `RUBA` e `bandiera` in `src/regole/computer.js`. Prova: `node tools/regole/prova_bandiera.mjs 60`.
+
+### Misure (28 dicembre 2026, più di 9000 partite tra computer in tutto)
+
+Strumento: `tools/regole/misura_bandiera.mjs`. «Mischione» = attivazioni che finiscono con almeno 5 degli 8 campioni entro 2 esagoni dallo stesso punto.
+
+| A partita | Zone (600) | **Una bandiera (700)** | Due bandiere neutre ai lati (700) | Una bandiera per squadra (300) |
+|---|---|---|---|---|
+| Mischione | 10% | **10%** | 1% | 8% |
+| Esagoni diversi calpestati | 82 | **67** | 90 | 75 |
+| Danni | 71,0 | **73,1** | 59,3 | 76,9 |
+| K.O. | 6,6 | **6,9** | 5,6 | 7,2 |
+| Punti | 17,9 | **14,1** | 18,3 | 9,1 |
+| Consegne | – | **2,4** | 4,2 | 0,6 |
+| Partite senza consegne | – | **meno di 1 su 100** | 0 | 53 su 100 |
+
+- **Una bandiera (scelta e nel gioco):** non si ammucchiano più che con le zone, però la partita usa meno mappa.
+- **Una per squadra** (quella che all'utente piaceva di più): il problema non è l'equilibrio, è che in 5 round più di metà delle partite finisce senza nemmeno una consegna.
+- **Due neutre ai lati** (idea di Claude, NON nel gioco): la più lontana dal mischione, con gli stessi punti delle zone. Da proporre se la bandiera unica non convince.
+- **Dove compare:** dalla parte di chi gioca per secondo, chi schiera per primo vinceva il 61% delle volte; dalla parte di chi comincia il round il 55% (con le zone il 54%).
+- **Passarla serve:** senza il passaggio le consegne scendono da 2,3 a 1,7.
+- **Equilibrio dei campioni,** 1000 partite Difficile con squadre a turno (`LUOGO=1 SCELTA=si node tools/regole/torneo.mjs 5001 5501`): da 40% (Tibor) a 54% (Nerine), come con le zone. Danni 73,1, K.O. 6,9: 2 danni in più che con le zone, uguale allo Studio Zenit (72,9).
+- **Livelli:** Difficile batte Normale 79 volte su 100, Normale batte Facile 74.
+- **Il ponte alto** il computer quasi non lo usa (0,1% dei passi, con le zone 0,6%): passa da passerelle e acqua. Da guardare giocando.
+
+### Disegno
+
+`assets/arene/mercato-dei-canali/bandiera/`: disegno PixelLab dell'utente, scelto tra due, e animazione di 9 frame usata com'è (dettagli in STATO.md nella stessa cartella). A terra è piantata al centro dell'esagono con un anello bianco; con un campione sopra, o in mano a lui, sale sulla sua schiena. Suoni: `bandieraTorna`, `bandieraPresa`, `bandieraPassa`, `bandieraCade`, `bandieraConsegnata`.
+
 ## Regola dell'acqua
 
 - Entrare in un esagono d'acqua costa **1 di movimento in più**, come le macerie. Macerie e acqua insieme non si sommano.
@@ -17,7 +63,7 @@ Decisioni dell'utente (28 dicembre 2026):
 - Vale per Muovi, Carica, Balzo del lupo, Filo d'ascesa e Muta. La **Scivolata di Ren la ignora**, come già le macerie.
 - Un **blocco di schiuma** di Thessa galleggia e fa da passerella: lì l'acqua non conta finché il blocco c'è.
 - Una cassa di Zefirax calata in acqua galleggia e ripara come le altre.
-- Zone, Nodus, schieramenti e coperture di partenza non sono mai in acqua.
+- Bandiera, Nodus, schieramenti e coperture di partenza non sono mai in acqua.
 
 Regole nel codice: `acqua` e `fatica` in `src/regole/pianta.js`. Prova: `node tools/regole/prova_acqua.mjs 40`.
 
@@ -27,19 +73,20 @@ Generatore: `provaMercato` in `src/arene/generatore.js`. Il **numero dell'arena 
 
 | Elemento | Quanti | Note |
 |---|---|---|
-| Piazza | 10 esagoni, livello 1 | Isola al centro, con la zona centrale: sempre presente |
+| Piazza | 10 esagoni, livello 1 | Isola al centro, con i posti della bandiera: sempre presente |
 | Canale | da 26 a 58 esagoni | Gira intorno alla piazza e serpeggia fino ai due bordi, largo 1 o 2; nel 60% delle arene prova ad aggiungere un rio cieco |
 | Passerelle di legno | 1–2 per squadra verso la piazza, 1–2 sul canale | Livello 0: si passa senza fatica |
 | Ponte alto | 1 per squadra, 3–5 esagoni | Livello 2, scavalca il canale, con una scala per sponda |
 | Altana | 1 per squadra, 3 esagoni | Livello 3, al posto dell'insegna gigante |
 | Pontili | 2–3 gruppi per squadra | Livello 1 |
-| Zone laterali | 2 da 5 esagoni | Sulla riva |
+| Bandiera | 2 posti in piazza | Uno per lato, ne compare una sola |
+| Spiazzi | 2 da 5 esagoni | Sulla riva, senza coperture: erano le zone laterali |
 | Nodus | 4 | A terra, come allo Studio Zenit |
 | Coperture | gli stessi numeri dello Studio Zenit | Stessi tipi, resistenza e ripari; cambia l'aspetto |
 
 Prova: `node tools/arene/prova_generatore.js 3000 "" 1`. Risultato: 3000 valide su 3000, in media 5 tentativi. Venti ricontrollate con `tools/arene/controlla_pianta.py`, scritto a parte: nessun errore.
 
-## Equilibrio
+## Equilibrio (con le zone, prima del ruba bandiera)
 
 1000 partite per arena tra computer Difficile, squadre scelte a turno (`LUOGO=1 SCELTA=si node tools/regole/torneo.mjs 1 501`, `LUOGO=0` per lo Studio Zenit):
 
@@ -105,6 +152,6 @@ Controllo: messa 3 × 3 non si devono vedere giunture né macchie che si ripeton
 
 ## Cosa manca per pubblicarla
 
-1. Prova dell'utente sulla pagina privata: regola dell'acqua, leggibilità, fluidità sul Lenovo.
+1. Prova dell'utente sulla pagina privata: ruba bandiera, regola dell'acqua, leggibilità, fluidità sul Lenovo.
 2. Disegni PixelLab, oppure la scelta di pubblicarla con quelli provvisori.
 3. Unire `seconda-arena` a `main`, controllare il sito, rifare lo zip per itch.io (e, se si vuole, un'immagine e una riga nella descrizione).

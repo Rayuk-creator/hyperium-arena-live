@@ -7,8 +7,9 @@ import fs from 'node:fs'; import path from 'node:path'; import { createRequire }
 import { Pianta } from '../../src/regole/pianta.js'; import { Partita, squadreACaso, NODUS } from '../../src/regole/partita.js'; import { scegli as nuovo, SCENA, LIVELLI as LIV } from '../../src/regole/computer.js'; import { CAMPIONI as C, NUOVI } from '../../src/regole/campioni.js'; import { ABILITA as X } from '../../src/regole/abilita.js'; import { SPONSOR } from '../../src/regole/sponsor.js';
 const { generaArena, casuale, SALTO } = createRequire(import.meta.url)('../../src/arene/generatore.js'), serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url))), [, , da = 1, a = 101, file] = process.argv, [l1, l2] = (process.env.LIVELLI || 'difficile,difficile').split(','), altro = file || l1 !== l2;
 const vecchio = file ? (await import(pathToFileURL(path.resolve(file)))).scegli : nuovo; if (process.env.NUOVI) for (const id of process.env.NUOVI === 'si' ? Object.keys(NUOVI) : process.env.NUOVI.split(',')) C[id] = NUOVI[id]; if (process.env.MOD) eval(process.env.MOD);
+// ZONE=si: al Mercato le zone al posto del ruba bandiera, per confronto
 // LUOGO=0 solo arene casuali dello Studio Zenit, LUOGO=1 solo Mercato dei Canali; senza, metà «Prima serata» e metà casuali dello Studio Zenit
-const mappa = (s) => (process.env.LUOGO ? generaArena(+process.env.LUOGO * SALTO + s) : s % 2 ? serata : generaArena(s));
+const mappa = (s) => (process.env.LUOGO ? generaArena(+process.env.LUOGO * SALTO + s, process.env.ZONE ? { regola: 'zone' } : undefined) : s % 2 ? serata : generaArena(s));
 const primi = [0, 0], vinte = [0, 0, 0], per = {}, perS = {}, coppie = Object.keys(SPONSOR).flatMap((x) => Object.keys(SPONSOR).filter((y) => y !== x).map((y) => [x, y])); // sponsor: a rotazione, tutte le coppie; con SPONSOR=no si gioca senza
  let diff = 0, n = 0; const tot = { danni: 0, ko: 0, punti: 0 }, usi = {};
 for (let s = +da; s < +a; s++) for (const lato of ['A', 'B']) {
