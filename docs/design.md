@@ -398,7 +398,7 @@ L'utente ha detto, ridendo, di perdere sempre. Misurato con il computer Normale 
 
 Al Mercato chi fa più consegne vince il 91–97% delle volte, chi fa la prima il 73–82%, chi fa più K.O. solo il 63–69%. Allo Studio Zenit chi fa più K.O. vince l'84–91%. La difficoltà non è stata toccata.
 
-### Livello in mezzo (28 dicembre 2026, proposto, NON nel gioco)
+### Livello in mezzo (28 dicembre 2026, SCARTATO dall'utente: «va bene così»)
 
 A Normale l'utente perde ancora sempre. Misurati due livelli possibili tra Facile e Normale: 400 partite tra computer per casella, pareggi esclusi, incertezza circa ±5 punti.
 
