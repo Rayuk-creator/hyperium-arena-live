@@ -13,8 +13,8 @@ export const HYPE = { critico: 1, alto: 1, ko: 2, copertura: 1 }, COSTO = { riti
 export const altra = (sq) => (sq === 'A' ? 'B' : 'A');
 // Nodus Resonans: chi ci si ferma durante la sua attivazione assorbe la Vis e risuona (dadi in più al prossimo attacco); poi il cristallo è spento fino al round dopo
 export const NODUS = { vis: 1, dadi: 1 };
-// Ruba bandiera: punti della consegna, Passo in meno per chi la porta, esagoni a cui si passa a un alleato
-export const BANDIERA = { punti: 3, passo: 1, lancio: 3 };
+// Ruba bandiera: punti della consegna, Passo in meno per chi la porta, esagoni a cui si passa a un alleato; intorno: quanti avversari accanto circondano chi la porta, difesa: i dadi di difesa che gli tolgono
+export const BANDIERA = { punti: 3, passo: 1, lancio: 3, intorno: 2, difesa: 1 };
 const chiave = (r, c) => r * N + c, somma = (l) => Math.max(-3, Math.min(3, l.reduce((t, x) => t + x[1], 0)));
 
 // radicato: quante fini di attivazione mancano perché passi; reagito: Reazione già usata in questo round; ridotto: si attiva con 2 azioni; risuona: ha un dado in più al prossimo attacco, preso da un Nodus
@@ -54,7 +54,12 @@ export class Partita {
   // con: l'alleato che porta con sé (Consegna espressa): conta anche la sua bandiera
   passiAbilita(i, n, con = -1) { return Math.max(1, n - (this.pedine[i].radicato ? 2 : 0) - (this.porta(i) || this.porta(con) ? BANDIERA.passo : 0)); }
   // la bandiera che porta i, e quella a terra nell'esagono k
-  porta(i) { return this.bandiere.find((b) => b.chi === i); }
+  porta(i) { return i < 0 ? undefined : this.bandiere.find((b) => b.chi === i); } // senza il controllo, -1 troverebbe la bandiera che non porta nessuno
+  // i ha la bandiera e, stando in k, avrebbe accanto almeno BANDIERA.intorno avversari, a 1 livello di differenza al massimo: perde dadi di difesa contro tutti gli attacchi
+  circondato(i, k) {
+    if (!this.porta(i)) return false; k ??= this.cella(i); const lv = this.pianta.lv, l = lv[Math.floor(k / N)][k % N], { sq } = this.pedine[i];
+    return this.pedine.filter((q) => q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && Math.abs(lv[q.r][q.c] - l) < 2).length >= BANDIERA.intorno;
+  }
   aTerra(k) { return this.bandiere.find((b) => b.k === k); }
   // esagoni che devono restare liberi da coperture nuove: la bandiera a terra e i posti in cui compare
   daBandiera(k) { return this.bandiere.some((b) => b.k === k || b.nasce.includes(k)); }
@@ -159,6 +164,7 @@ export class Partita {
     if (riparo && q.registrato) meno.push(['Registrato', -1]);
     if (d > 1 && this.pedine.some((x) => x.muro && x !== q && x.sq === q.sq && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) meno.push(['Muro di zanne', 1]);
     if (opz?.sorpresa) meno.push(['Di sorpresa', -1]);
+    if (this.circondato(j)) meno.push(['Circondato con la bandiera', -BANDIERA.difesa]);
     if (q.inGuardia && !opz?.ignoraGuardia) meno.push(['In guardia', 1]);
     const attacco = Math.max(1, arma.dadi + somma(piu)), difesa = Math.max(0, q.guardia + somma(meno)), prev = previsione(attacco, difesa, arma.critico || 1);
     return { arma, attacco, difesa, piu, meno, copertura, distanza: d, prev, ko: almeno(prev.danni, q.integrita), scambio: q.doppione >= 0 };

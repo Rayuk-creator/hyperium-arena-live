@@ -24,6 +24,15 @@ p = crea({ 2: [0, 7] }, { attiva: 2, k: h(0, 7) }); assert.equal(tipi(p.fai({ ti
 p = crea({ 2: [7, 5], 4: [7, 7] }, { attiva: 2, dadi: [6, 6, 6, 1] }); B(p).k = -1; B(p).chi = 4; p.pedine[4].integrita = 1; muovi(p, 7, 6); ev = p.fai({ tipo: 'attacca', j: 4 }); assert(tipi(ev).includes('ko cade')); assert.deepEqual([B(p).k, B(p).chi, p.squadre.A.punti], [h(7, 7), -1, 1]); muovi(p, 7, 7);
 // spinta e trazione: la bandiera va con chi la porta
 p = crea({ 3: [7, 3], 4: [7, 7] }, { attiva: 3, dadi: [6, 1, 1, 1] }); B(p).k = -1; B(p).chi = 4; p.fai({ tipo: 'attacca', j: 4 }); assert.deepEqual([B(p).chi, p.cella(4)], [4, h(7, 5)]);
+// circondato: con la bandiera e almeno 2 avversari accanto, 1 dado di difesa in meno contro ogni attacco, anche da lontano; mai sotto 0. Non vale senza bandiera, con 1 solo avversario, con gli alleati, o a 2 livelli di differenza
+const giro = { 4: [7, 7], 1: [7, 6], 2: [7, 8], 0: [2, 7] }, porta = (x) => { B(x).k = -1; B(x).chi = 4; return x; }, difesa = (x, i, j = 4) => x.tiro(i, j).difesa, G = 1; // 4: Nerine, Guardia 1
+p = crea(giro, { attiva: 2 }); assert(!p.circondato(4)); assert.equal(difesa(p, 2), G); porta(p); assert(p.circondato(4)); for (const i of [0, 1, 2]) { const t = p.tiro(i, 4); assert.equal(t.difesa, G - BANDIERA.difesa); assert(t.meno.some((x) => x[0] === 'Circondato con la bandiera')); } p.pedine[4].inGuardia = true; assert.equal(difesa(p, 2), G); p.pedine[4].guardia = 0; p.pedine[4].inGuardia = false; assert.equal(difesa(p, 2), 0);
+p = porta(crea({ ...giro, 1: [7, 3] }, { attiva: 2 })); assert(!p.circondato(4)); assert.equal(difesa(p, 2), G); assert(!p.circondato(4, h(9, 9)));
+p = porta(crea({ ...giro, 1: [7, 3], 5: [7, 6], 6: [6, 7] }, { attiva: 2 })); assert(!p.circondato(4), 'gli alleati non contano');
+for (const [l, si] of [['1', true], ['2', false]]) { p = porta(crea({ ...giro, 1: [6, 7] }, { attiva: 2, righe: { 6: l.repeat(16) } })); assert.equal(p.circondato(4), si, 'altezza ' + l); }
+p = crea(giro, { attiva: 2 }); assert(!p.circondato(-1) && !p.porta(-1));
+// con la bandiera a terra, o in mano a un altro, le abilità di movimento restano intere
+p = crea({ 5: [7, 5], 2: [12, 4] }, {}); assert.deepEqual([p.passiAbilita(5, 4), p.passiAbilita(2, 3)], [4, 3]); porta(p); assert.deepEqual([p.passiAbilita(5, 4), p.passiAbilita(4, 3), p.passiAbilita(5, 4, 4)], [4, 2, 3]);
 // passare: 1 azione, alleato in vista entro 3 esagoni, non un nemico, non troppo lontano, non dietro un maxischermo; a un alleato già a casa vale subito
 p = crea({ 2: [7, 5], 1: [7, 8], 0: [7, 9], 4: [7, 4] }, { attiva: 2 }); B(p).k = -1; B(p).chi = 2; assert.deepEqual(p.puoPassare().a, [1]); for (const j of [0, 4, 2]) assert.throws(() => p.fai({ tipo: 'passa', j }), /alleato/); ev = p.fai({ tipo: 'passa', j: 1 }); assert.deepEqual([tipi(ev), B(p).chi, p.azioni, p.passo(1), p.passo(2)], ['passata', 1, 2, 2, 5]);
 p = crea({ 2: [7, 5], 1: [7, 8] }, { attiva: 2, altro: [{ tipo: 'maxischermo', r: 7, c: 7 }] }); B(p).k = -1; B(p).chi = 2; assert(p.puoPassare().no);

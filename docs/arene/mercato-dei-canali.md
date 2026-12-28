@@ -19,6 +19,7 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 - La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
 - **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla dalla piazza e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
 - Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
+- **Circondato** (idea dell'utente, 28 dicembre 2026): se chi la porta ha **almeno 2 avversari accanto**, a 1 livello di differenza al massimo, ha **1 dado di difesa in meno** contro tutti gli attacchi, anche da lontano, finché resta circondato. Mai sotto 0 dadi. Si somma all'Accerchiamento in mischia, che dà 1 dado in più a chi attacca.
 - **Consegna: 3 punti**, appena chi la porta si trova nel proprio schieramento, senza spendere azioni. La bandiera ricompare in piazza al round dopo.
 - **Passarla costa 1 azione**: a un alleato in vista entro 3 esagoni, senza tiri.
 - Se chi la porta va **K.O.** cade lì, e la può raccogliere chiunque. Se non la prende nessuno resta dov'è.
@@ -27,7 +28,7 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 - Siepi, schiuma, gusci e casse non si possono mettere sulla bandiera a terra né dove compare.
 - **K.O.: 1 punto**, come sempre. Traguardo 15 punti e 5 round, come sempre.
 
-Regole nel codice: `BANDIERA`, `puoRaccogliere`, `puoPassare`, `_consegna`, `_lascia`, `_spunta` in `src/regole/partita.js`. Computer: `RUBA` e `bandiera` in `src/regole/computer.js`. Prova: `node tools/regole/prova_bandiera.mjs 60`.
+Regole nel codice: `BANDIERA`, `circondato`, `puoRaccogliere`, `puoPassare`, `_consegna`, `_lascia`, `_spunta` in `src/regole/partita.js`. Computer: `RUBA` e `bandiera` in `src/regole/computer.js`. Prova: `node tools/regole/prova_bandiera.mjs 60`.
 
 ### Misure (28 dicembre 2026, più di 9000 partite tra computer in tutto)
 
@@ -51,6 +52,24 @@ Strumento: `tools/regole/misura_bandiera.mjs`. «Mischione» = attivazioni che f
 - **Equilibrio dei campioni,** 1000 partite Difficile con squadre a turno (`LUOGO=1 SCELTA=si node tools/regole/torneo.mjs 5001 5501`): da 40% (Tibor) a 54% (Nerine), come con le zone. Danni 73,1, K.O. 6,9: 2 danni in più che con le zone, uguale allo Studio Zenit (72,9).
 - **Livelli:** Difficile batte Normale 79 volte su 100, Normale batte Facile 74.
 - **Il ponte alto** il computer quasi non lo usa (0,1% dei passi, con le zone 0,6%): passa da passerelle e acqua. Da guardare giocando.
+
+### Circondato: varianti misurate (28 dicembre 2026)
+
+L'utente ha chiesto un malus per chi ha la bandiera ed è circondato da almeno due avversari; quale malus l'ha scelto Claude con queste misure. Partite tra computer Difficile, stessi semi:
+
+| A partita | Senza malus (2100) | **Difesa −1 (2100)** | Passo −1 (500) | Passo −2 (500) | Non può passarla (500) |
+|---|---|---|---|---|---|
+| Bandiere perse | 1,31 | **1,42** | 1,29 | 1,31 | 1,30 |
+| Danni | 74,3 | **74,6** | 74,0 | 73,9 | 73,8 |
+| K.O. | 7,01 | **7,05** | 6,99 | 6,97 | 6,98 |
+| Punti | 14,3 | **14,3** | 14,3 | 14,3 | 14,3 |
+
+- **Difesa −1** è l'unica che si sente: chi è circondato perde la bandiera più spesso (+9%), senza power creep. Con 4 dadi contro Guardia 1 il colpo va a segno 94 volte su 100 invece di 84.
+- Rallentarlo o vietargli il passaggio non cambia quasi niente: circondato all'inizio della sua attivazione lo è una volta su 12.
+- Difesa −1 insieme a Passo −1 dà gli stessi numeri di Difesa −1 da sola.
+- Chi schiera per primo vince il 60% invece del 58%: differenza dentro l'incertezza, da tenere d'occhio.
+
+**Errore corretto insieme:** al Mercato, quando la bandiera non era in mano a nessuno, le abilità di movimento di tutti (Balzo, Filo d'ascesa, Scivolata, Scia di vapore, Carica, Salto, Consegna espressa) facevano 1 esagono in meno del dovuto. C'era dalla pubblicazione di Dulcie. Le misure delle altre tabelle sono con l'errore: rifatte senza, i totali non cambiano (danni 73,8 e 73,5, K.O. 6,98 e 6,92).
 
 ### Disegno
 

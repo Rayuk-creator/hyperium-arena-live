@@ -82,6 +82,7 @@ Un critico si annulla solo con un 6 in difesa. I 6 in difesa annullano prima i c
 - Gittata lunga (oltre la gittata dell'arma, fino al doppio): −1 dado d'attacco.
 - Guardia: +1 dado di difesa fino alla prossima attivazione del personaggio.
 - Di sorpresa (Rifrazione e Occhio vigile di Ysolde): −1 dado di difesa.
+- Circondato con la bandiera (solo Mercato dei Canali), con almeno 2 avversari accanto: −1 dado di difesa.
 - Limiti: i modificatori sommati valgono al massimo ±3 dadi; si tira sempre almeno 1 dado d'attacco.
 
 ### Danno atteso
@@ -347,7 +348,7 @@ Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra 
 
 ### Ruba bandiera (solo Mercato dei Canali)
 
-Una bandiera in piazza da riportare nel proprio schieramento: 3 punti. Raccoglierla o passarla costa 1 azione, chi la porta ha Passo −1, se va K.O. cade. Regole complete e misure in [`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md), «Ruba bandiera». Prende il posto del Nucleo, che non è stato costruito.
+Una bandiera in piazza da riportare nel proprio schieramento: 3 punti. Raccoglierla o passarla costa 1 azione, chi la porta ha Passo −1 e, con almeno 2 avversari accanto, 1 dado di difesa in meno; se va K.O. cade. Regole complete e misure in [`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md), «Ruba bandiera». Prende il posto del Nucleo, che non è stato costruito.
 
 ### Nucleo
 
