@@ -3,7 +3,7 @@
 Frase breve da incollare in una nuova chat (28 dicembre 2026):
 
 ```
-Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live, leggi docs/RIPARTENZA.md (ramo main) e segui quello che c'è scritto, partendo da «PRIMA COSA ADESSO». La seconda arena, Mercato dei Canali, è sul ramo seconda-arena.
+Riprendiamo Hyperium: Arena Live. Collega il repository Rayuk-creator/hyperium-arena-live, leggi docs/RIPARTENZA.md (ramo seconda-arena, NON main) e segui quello che c'è scritto, partendo da «PRIMA COSA ADESSO». La seconda arena, Mercato dei Canali, si prova sulla pagina privata.
 
 Mercato dei Canali: [va bene / da cambiare: …]
 Acqua: [va bene così / provo il disegno PixelLab]
