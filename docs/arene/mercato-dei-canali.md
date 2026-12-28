@@ -19,6 +19,13 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 - La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
 - **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla dalla piazza e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
 - Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
+- **Circondato: deve sganciarsi** (regola dell'utente, 28 dicembre 2026). Chi porta la bandiera e ha **almeno 2 avversari accanto**, a 1 livello di differenza al massimo, per muoversi deve prima riuscire in un tiro:
+  - tira **un dado per ogni punto di Passo del campione** (quello della scheda, senza malus) e gli serve **un successo (4, 5 o 6) per ogni avversario accanto**;
+  - se **fallisce** resta lì e perde l'azione; può riprovare con le azioni che restano, oppure colpire, mettersi in Guardia o passare la bandiera;
+  - se **riesce** si muove con la stessa azione, ma ha **Passo −4** fino a fine attivazione, oltre al −1 della bandiera: per tutti **1 esagono per azione**. Un solo tiro riuscito basta per tutta l'attivazione;
+  - quell'esagono si fa sempre, anche se è acqua, macerie o 1 livello più in alto (non da Radicato): senza, 6 volte su 100 chi era circondato non aveva dove andare;
+  - vale anche per le abilità che muovono (Balzo, Filo d'ascesa, Scivolata, Scia di vapore, Carica, Salto, Muta, Consegna espressa): 1 esagono e lo stesso tiro. Se fallisce, Vis e abilità restano. Il passo gratis di Ren non si può usare prima di essersi sganciati;
+  - **senza tiro** se ne esce passando la bandiera, mandando K.O. o spingendo via un avversario, facendosi portare via da Dulcie, o con Riavvolgi e il doppione, che però lasciano a terra la bandiera.
 - **Consegna: 3 punti**, appena chi la porta si trova nel proprio schieramento, senza spendere azioni. La bandiera ricompare in piazza al round dopo.
 - **Passarla costa 1 azione**: a un alleato in vista entro 3 esagoni, senza tiri.
 - Se chi la porta va **K.O.** cade lì, e la può raccogliere chiunque. Se non la prende nessuno resta dov'è.
@@ -27,7 +34,7 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 - Siepi, schiuma, gusci e casse non si possono mettere sulla bandiera a terra né dove compare.
 - **K.O.: 1 punto**, come sempre. Traguardo 15 punti e 5 round, come sempre.
 
-Regole nel codice: `BANDIERA`, `puoRaccogliere`, `puoPassare`, `_consegna`, `_lascia`, `_spunta` in `src/regole/partita.js`. Computer: `RUBA` e `bandiera` in `src/regole/computer.js`. Prova: `node tools/regole/prova_bandiera.mjs 60`.
+Regole nel codice: `BANDIERA`, `circondato`, `puoRaccogliere`, `puoPassare`, `_consegna`, `_lascia`, `_spunta` in `src/regole/partita.js`. Computer: `RUBA` e `bandiera` in `src/regole/computer.js`. Prova: `node tools/regole/prova_bandiera.mjs 60`.
 
 ### Misure (28 dicembre 2026, più di 9000 partite tra computer in tutto)
 
@@ -51,6 +58,34 @@ Strumento: `tools/regole/misura_bandiera.mjs`. «Mischione» = attivazioni che f
 - **Equilibrio dei campioni,** 1000 partite Difficile con squadre a turno (`LUOGO=1 SCELTA=si node tools/regole/torneo.mjs 5001 5501`): da 40% (Tibor) a 54% (Nerine), come con le zone. Danni 73,1, K.O. 6,9: 2 danni in più che con le zone, uguale allo Studio Zenit (72,9).
 - **Livelli:** Difficile batte Normale 79 volte su 100, Normale batte Facile 74.
 - **Il ponte alto** il computer quasi non lo usa (0,1% dei passi, con le zone 0,6%): passa da passerelle e acqua. Da guardare giocando.
+
+### Sganciarsi: probabilità e misure (28 dicembre 2026)
+
+| Passo | Campioni | 2 avversari | 3 avversari |
+|---|---|---|---|
+| 3 | Okoro, Tibor, Ysolde | 50% | 13% |
+| 4 | Reel-9, Vesna, Nerine, Ilka, Thessa | 69% | 31% |
+| 5 | Varek, Leander, Dulcie | 81% | 50% |
+| 6 | Ren | 89% | 66% |
+
+Partite tra computer Difficile, stessi semi, 1100 per colonna:
+
+| A partita | Senza la regola | **Con la regola** |
+|---|---|---|
+| Bandiere perse | 1,29 | **1,42** |
+| Consegne | 2,36 | **2,20** |
+| Danni | 74,3 | **75,4** |
+| K.O. | 7,03 | **7,11** |
+| Punti | 14,3 | **13,9** |
+| Mischione | 12% | **14%** |
+| Partite senza consegne | 0,6% | **2%** |
+
+- I punti scendono; danni e K.O. salgono dell'1%, al limite dell'incertezza: niente power creep.
+- Il computer conosce la regola: circonda chi porta la bandiera (`RUBA.chiudi`), evita di farsi circondare e conta la probabilità del tiro. Lo circonda più del doppio di prima, ma non ne vince di più: 52% contro quello che non ci prova, differenza dentro l'incertezza.
+- Scartato: 1 dado di difesa in meno a chi è circondato, prima idea di Claude. L'utente voleva un malus al movimento.
+- Scartato: malus che cambia con la distanza da casa. La bandiera nasce sempre a 6–7 esagoni dallo schieramento (1000 arene su 1000) e con −4 tutti sono già al minimo.
+
+**Errore corretto insieme:** al Mercato, quando la bandiera non era in mano a nessuno, le abilità di movimento di tutti (Balzo, Filo d'ascesa, Scivolata, Scia di vapore, Carica, Salto, Consegna espressa) facevano 1 esagono in meno del dovuto. C'era dalla pubblicazione di Dulcie. Le misure delle altre tabelle sono con l'errore: rifatte senza, i totali non cambiano (danni 73,8 e 73,5, K.O. 6,98 e 6,92).
 
 ### Disegno
 

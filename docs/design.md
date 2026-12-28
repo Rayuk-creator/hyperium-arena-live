@@ -347,7 +347,7 @@ Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra 
 
 ### Ruba bandiera (solo Mercato dei Canali)
 
-Una bandiera in piazza da riportare nel proprio schieramento: 3 punti. Raccoglierla o passarla costa 1 azione, chi la porta ha Passo −1, se va K.O. cade. Regole complete e misure in [`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md), «Ruba bandiera». Prende il posto del Nucleo, che non è stato costruito.
+Una bandiera in piazza da riportare nel proprio schieramento: 3 punti. Raccoglierla o passarla costa 1 azione, chi la porta ha Passo −1 e, con almeno 2 avversari accanto, deve sganciarsi con un tiro per muoversi; se va K.O. cade. Regole complete e misure in [`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md), «Ruba bandiera». Prende il posto del Nucleo, che non è stato costruito.
 
 ### Nucleo
 
