@@ -178,7 +178,7 @@ Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 9
 Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione e 1 sola Lama.
 
 - **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
-- **Ultimo campione:** con 11 campioni se ne scelgono 8 e 3 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
+- **Ultimo campione:** con 12 campioni se ne scelgono 8 e 4 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
 - **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.

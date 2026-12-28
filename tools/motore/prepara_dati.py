@@ -106,7 +106,7 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
     ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama"),
-    ("occhio-cremisi", "Ysolde Kray", "Cecchino")]
+    ("occhio-cremisi", "Ysolde Kray", "Cecchino"), ("scia-dolce", "Dulcie Marr", "Corridore")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
 ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge|^strong_forward_kick", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
 SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant|^stomps_her", 7, 7)}
@@ -152,6 +152,10 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         **{("occhio-cremisi", "abilita", d): [0, 1, 2, 3, 4] for d in DIR},  # resta ferma sul 4; il 5 e il 6 sono il rinculo (SPARO)
         ("occhio-cremisi", "vittoria"): [0, 1, 2, 3, 4, 5, 6, 7, 6, 7],  # saluta tre volte
         ("cicala", "colpo", "north"): [0, 1, 1, 1, 0], ("cicala", "vittoria"): [0, 1, 2, 3, 4], **{("cicala", "abilita", d): [0, 1, 2] for d in ("south-east", "east", "north", "north-west", "west", "south-west")},
+        # Dulcie: attesa solo dove le braccia restano vicine al corpo; calcio con la gamba tesa sul sesto frame; colpo a nord senza il frame a mezz'aria
+        **{("scia-dolce", "attesa", d): [0, 1, 2, 1] for d in ("south-east", "east", "west", "south-west")}, ("scia-dolce", "attesa", "north-west"): [0, 1, 4, 4, 1],
+        ("scia-dolce", "attacco", "north"): [0, 1, 2, 3, 4, 5, 6, 3, 2, 0], **{("scia-dolce", "attacco", d): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8] for d in ("west", "south-west")},
+        ("scia-dolce", "colpo", "north"): [0, 1, 2, 4, 1],
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 

@@ -38,17 +38,18 @@ for (const [round, k] of [[1, null], [2, null], [1, h(9, 9)]]) { p = crea({}, {}
 // 15 punti con una consegna chiudono la partita
 p = crea({ 2: [4, 7] }, { attiva: 2 }); B(p).k = -1; B(p).chi = 2; p.squadre.A.punti = 13; ev = muovi(p, 0, 7); assert.deepEqual([p.fase, p.vince, p.attiva], ['fine', 'A', -1]);
 // partite intere, con i tre livelli del computer
+// lampo: presa dalla piazza e consegnata partendo da casa, nella stessa attivazione. Una bandiera già caduta vicino a casa invece si può riportare, con la terza azione dell'Hype (circa 2 partite su 100)
 const tante = +(process.argv[2] || 40), t = { prese: 0, consegne: 0, passate: 0, cadute: 0, lampo: 0 }; let azioni = 0;
 for (let n = 1; n <= tante; n++) {
-  const caso = casuale(n), p = new Partita(new Pianta(generaArena(SALTO + n)), null, caso), l = Object.keys(LIVELLI), conto = { A: 0, B: 0 }, primaPresa = new Map(); assert.equal(p.bandiere.length, 1); assert.equal(Object.keys(p.zone).length, 0);
+  const caso = casuale(n), p = new Partita(new Pianta(generaArena(SALTO + n)), null, caso), l = Object.keys(LIVELLI), conto = { A: 0, B: 0 }, primaPresa = new Map(), piazza = p.pianta.mappa.oggetti.filter((o) => o.tipo === 'bandiera').map((o) => h(o.r, o.c)); assert(piazza.length); assert.equal(p.bandiere.length, 1); assert.equal(Object.keys(p.zone).length, 0);
   while (p.fase !== 'fine') {
     const attiva = p.attiva, da = p.inizio, a = scegli(p, l[(n + (p.turno === 'A' ? 0 : 1)) % 3]); for (const e of p.fai(a)) {
-      if (e.tipo === 'ko') conto[e.sq] += e.punti; if (e.tipo !== 'bandiera') continue; if (e.cosa === 'presa') { t.prese++; primaPresa.set(e.i, [p.round, da]); } if (e.cosa === 'passata') t.passate++; if (e.cosa === 'cade') t.cadute++;
+      if (e.tipo === 'ko') conto[e.sq] += e.punti; if (e.tipo !== 'bandiera') continue; if (e.cosa === 'presa') { t.prese++; if (piazza.includes(e.k)) primaPresa.set(e.i, [p.round, da]); else primaPresa.delete(e.i); } if (e.cosa === 'passata') t.passate++; if (e.cosa === 'cade') t.cadute++;
       if (e.cosa === 'consegnata') { t.consegne++; conto[e.sq] += BANDIERA.punti; assert(p.posti[e.sq].includes(e.k)); const x = primaPresa.get(e.i); if (x && x[0] === p.round && attiva === e.i && p.posti[e.sq].includes(x[1])) t.lampo++; }
     }
     azioni++; const b = p.bandiere[0]; assert(!(b.k >= 0 && b.chi >= 0), 'in due posti'); if (b.chi >= 0) { const q = p.pedine[b.chi]; assert(q.r >= 0 && !q.ko, 'la porta chi non è in campo'); } if (b.k >= 0) assert(!p.pianta.bloccato(Math.floor(b.k / N), b.k % N), 'sotto una copertura');
     if (p.fase === 'attivazioni' && p.round <= ROUND) assert.deepEqual([p.squadre.A.punti, p.squadre.B.punti], [conto.A, conto.B], 'i punti sono K.O. e consegne');
   }
 }
-assert.equal(t.lampo, 0, 'nessuno la prende da casa e la riporta nella stessa attivazione');
+assert.equal(t.lampo, 0, 'partendo da casa nessuno la prende dalla piazza e la riporta nella stessa attivazione');
 console.log(`Ruba bandiera: situazioni a posto, ${tante} partite e ${azioni} azioni senza errori. A partita: ${Object.entries(t).map(([k, v]) => `${k} ${(v / tante).toFixed(2)}`).join(', ')}`);

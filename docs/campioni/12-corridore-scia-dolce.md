@@ -90,7 +90,7 @@ Vapore a terra e sbuffi, movimento, 5 suoni (da ascoltare), testi in italiano e 
 tall slim adult woman pilot with very long legs, gigantic rounded glossy pink armored boots from the knees to the floor, each boot wider than her waist, round glass tank full of pink candy pearls on the outer side of each boot, big rounded glossy pink forearm gauntlets with cream gloves, tight dark brown bodysuit on thin arms and thighs, short rounded glossy pink chest armor with a high wide collar, rounded retro pilot helmet with a wide clear curved visor showing her face, chocolate-brown bob hair, two thick curved exhaust pipes with cream and chocolate stripes on her back, empty hands, confident stance
 ```
 
-Fatta dall'utente al primo colpo: sprite in [`assets/sprites/scia-dolce/`](../../../assets/sprites/scia-dolce/), controllo in [`STATO.md`](../../../assets/sprites/scia-dolce/STATO.md). Le animazioni si fanno sullo stesso personaggio di PixelLab, senza importarlo di nuovo: la macchia sulla schiena la toglie Claude da ogni zip. Il vapore lo disegna il motore: non nominarlo nei prompt.
+Fatta dall'utente al primo colpo: sprite in [`assets/sprites/scia-dolce/`](../../assets/sprites/scia-dolce/), controllo in [`STATO.md`](../../assets/sprites/scia-dolce/STATO.md). Le animazioni si fanno sullo stesso personaggio di PixelLab, senza importarlo di nuovo: la macchia sulla schiena la toglie Claude da ogni zip. Il vapore lo disegna il motore: non nominarlo nei prompt.
 
 ### Animazioni (una alla volta)
 
