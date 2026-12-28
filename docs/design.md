@@ -477,6 +477,16 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 - **Inglese:** scelta nel menu; la prima volta vale la lingua del dispositivo. Nel codice i testi restano in italiano: ``T`testo ${x}` `` per quelli scritti nella grafica, `D(testo)` per quelli che arrivano da regole e rete, traduzioni in `src/motore/inglese.js`. Le regole non cambiano con la lingua, quindi online un italiano e un inglese possono giocare insieme.
 - **Nodus Resonans:** onde viola a terra e scintille che salgono, più veloci con un campione sopra; quando lo si assorbe il viola si stringe sul campione e diventa giallo (Vis). Fino al round dopo il cristallo è scuro e fermo, senza anello né luce. Sotto il campione c'è scritto «Risonanza» finché ha il dado, e il gioco avvisa prima di muoversi su un Nodus acceso.
 
+### Mouse e dita sull'arena (28 dicembre 2026)
+
+L'utente gioca con il mouse sul tablet e ogni tanto il comando non partiva. Riprodotto nel gioco vero, sei casi, tutti corretti in `src/motore/prova.js` (`topo`, `segui`, `FERMO`):
+
+- **Mano in movimento:** contava la strada fatta (8 pixel in tutto), così un clic con un tremolio diventava un trascinamento. Ora conta la distanza dal punto premuto: 10 pixel col mouse, 12 col dito, 20 se dura meno di un quarto di secondo. Vale il punto in cui si preme, cioè l'esagono illuminato.
+- **Palmo o dito appoggiato, o un tocco mai finito:** il clic valeva come secondo dito e apriva lo zoom. Ora il mouse è a parte dalle dita.
+- **Tasto destro e sinistro insieme:** il clic si perdeva e gli esagoni non si illuminavano più. Ora si guarda quali tasti sono giù a ogni evento.
+
+Durante le animazioni e il turno dell'avversario i clic restano senza effetto, come prima. Prova, dopo ogni modifica a mouse e tocchi: `python3 tools/motore/prova_mouse.py`.
+
 ### Pannello «Regola» (23 dicembre 2026)
 
 In vista: suoni, qualità, comandi della partita, «Come funziona l'Hype» e tasti. I nove cursori di luci e telecamera, con «Copia i valori» e «Valori di partenza», stanno nella parte chiusa «Luci e telecamera» (deciso dall'utente).

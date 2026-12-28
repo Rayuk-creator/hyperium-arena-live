@@ -583,18 +583,35 @@ function interfaccia() {
   $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = T`Prima serata (tutorial)`; };
   const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; suona('boato', { ogni: 1 }); }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
 
-  const tela = $('tela'), dita = new Map(); let mosso = 0, pizzico = 0, destro = null;
+  const tela = $('tela'), dita = new Map(); let pizzico = 0, destro = null, premuto = null;
+  // un clic o un tocco: conta quanto ci si è allontanati dal punto premuto, non la strada fatta, così una mano che trema non diventa un trascinamento. Se è veloce si perdona di più
+  const FERMO = { mouse: 10, dito: 12, svelto: 20, tempo: 250 };
+  const premi = (e) => ({ x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t: e.timeStamp, lontano: 0, trascina: false });
+  // muove il tasto o il dito premuto; quando diventa un trascinamento sposta la vista, senza perdere la strada già fatta
+  function segui(d, e, fermo) {
+    d.lontano = Math.max(d.lontano, Math.hypot(e.clientX - d.x0, e.clientY - d.y0)); if (!d.trascina && d.lontano > (e.timeStamp - d.t < FERMO.tempo ? FERMO.svelto : fermo)) d.trascina = true;
+    if (d.trascina) { sposta(e.clientX - d.x, e.clientY - d.y); d.x = e.clientX; d.y = e.clientY; }
+  }
   tela.oncontextmenu = (e) => e.preventDefault();
   tela.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }); // dopo un tocco il browser manda anche un clic: se intanto il riquadro in basso si è alzato, premerebbe un pulsante comparso sotto il dito
   tela.onpointerleave = () => { mouse.su = false; };
-  tela.onpointerdown = (e) => { mouse.su = false; if (e.pointerType === 'mouse' && e.button === 2) { destro = e.clientX; tela.setPointerCapture(e.pointerId); return; } if (e.button > 1) return; tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, [e.clientX, e.clientY]); if (dita.size === 1) mosso = 0; pizzico = 0; };
-  tela.onpointermove = (e) => {
-    if (destro !== null) { if (Math.abs(e.clientX - destro) > 90) { gira(e.clientX > destro ? -1 : 1); destro = e.clientX; } return; } // tasto destro: trascina per girare a scatti
-    if (e.pointerType === 'mouse' && !dita.size) { mouse.su = true; mouse.x = e.clientX; mouse.y = e.clientY; mouse.nuovo = true; }
-    const p = dita.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; dita.set(e.pointerId, [e.clientX, e.clientY]); mosso += Math.hypot(dx, dy);
-    if (dita.size === 1) { if (mosso > 8) sposta(dx, dy); } else { const [a, b] = [...dita.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pizzico) { ingrandisci(d / pizzico); vista.zoom = vista.zoomA; } pizzico = d; mosso = 99; sposta(dx / 2, dy / 2); }
+  // il mouse è a parte dalle dita: un palmo sullo schermo non gli toglie il clic. Conta quali tasti sono giù adesso (buttons), perché con due tasti insieme il browser manda un solo pointerdown e un solo pointerup
+  function topo(e) {
+    const via = e.type === 'pointercancel', sinistro = !via && (e.buttons & 5) > 0, giu = !via && (e.buttons & 2) > 0; if (e.type === 'pointerdown') tela.setPointerCapture(e.pointerId);
+    if (!giu) destro = null; else if (destro === null) destro = e.clientX; else if (!premuto && Math.abs(e.clientX - destro) > 90) { gira(e.clientX > destro ? -1 : 1); destro = e.clientX; } // tasto destro: trascina per girare a scatti
+    if (sinistro && !premuto) premuto = premi(e); else if (sinistro) segui(premuto, e, FERMO.mouse);
+    else if (premuto) { const d = premuto; premuto = null; if (!via && !d.trascina) tocca(d.x0, d.y0, true); } // vale il punto premuto: è l'esagono che era illuminato
+    if (e.type === 'pointermove' && !sinistro && !giu) { mouse.su = true; mouse.x = e.clientX; mouse.y = e.clientY; mouse.nuovo = true; } else mouse.su = false;
+  }
+  tela.onpointerdown = (e) => {
+    if (e.pointerType === 'mouse') return topo(e); mouse.su = false; if (e.button > 0) return; if (e.isPrimary) dita.clear(); // il primo dito che si appoggia: quelli rimasti segnati non ci sono più
+    tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, premi(e)); if (dita.size > 1) for (const d of dita.values()) d.trascina = true; pizzico = 0;
   };
-  const su = (e) => { if (destro !== null && e.button === 2) { destro = null; return; } if (dita.has(e.pointerId) && dita.size === 1 && mosso <= 8 && e.type === 'pointerup') tocca(e.clientX, e.clientY, e.pointerType === 'mouse'); dita.delete(e.pointerId); pizzico = 0; }; tela.onpointerup = su; tela.onpointercancel = su;
+  tela.onpointermove = (e) => {
+    if (e.pointerType === 'mouse') return topo(e); const p = dita.get(e.pointerId); if (!p) return; if (dita.size === 1) return segui(p, e, FERMO.dito);
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; const [a, b] = [...dita.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pizzico) { ingrandisci(d / pizzico); vista.zoom = vista.zoomA; } pizzico = d; sposta(dx / 2, dy / 2);
+  };
+  const su = (e) => { if (e.pointerType === 'mouse') return topo(e); const d = dita.get(e.pointerId); if (!d) return; const solo = dita.size === 1; dita.delete(e.pointerId); pizzico = 0; if (solo && !d.trascina && e.type === 'pointerup') tocca(d.x0, d.y0); }; tela.onpointerup = su; tela.onpointercancel = su; tela.onlostpointercapture = (e) => { if (e.pointerType !== 'mouse') dita.delete(e.pointerId); };
   tela.addEventListener('wheel', (e) => { e.preventDefault(); const a = vista.zoomA; ingrandisci(Math.exp(-e.deltaY * (e.deltaMode ? 0.04 : 0.0014))); const f = 1 - a / vista.zoomA; sposta(-(e.clientX - largo() / 2) * f * vista.zoom / a, -(e.clientY - altoF() / 2) * f * vista.zoom / a); mouse.nuovo = true; }, { passive: false });
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
     c: () => $('centra').click(), r: () => pannello(), m: muto, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
