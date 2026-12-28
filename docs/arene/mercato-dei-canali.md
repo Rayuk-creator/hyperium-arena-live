@@ -2,7 +2,7 @@
 
 Un mercato notturno sull'acqua dove lo show Vis-à-Vis va in trasferta: una piazza su un'isola, canali che la circondano, passerelle di legno, due ponti alti, bancarelle con la tenda a righe e la laguna tutto intorno.
 
-**Stato:** PUBBLICATA il 28 dicembre 2026 su richiesta dell'utente («pubblica tutto, anche la mappa nuova»), con grafica ancora **provvisoria** fatta dal codice. Ruba bandiera, mercato e acqua provati da lui: vanno bene. Resta da provare la fluidità sul Lenovo.
+**Stato:** PUBBLICATA il 28 dicembre 2026 su richiesta dell'utente («pubblica tutto, anche la mappa nuova»), con grafica ancora **provvisoria** fatta dal codice. Ruba bandiera, mercato e acqua provati da lui: vanno bene. Fluidità sul Lenovo: va bene.
 
 Decisioni dell'utente (28 dicembre 2026):
 
@@ -150,7 +150,7 @@ Restano in comune anche scala, Nodus, riflettori, tribune e drone-telecamera.
 
 ### Acqua
 
-La disegna il motore (`ACQUA` in `src/motore/materiali.js`), così scorre senza giunture da un esagono all'altro: onde deformate, increspature, luci della città specchiate, ombra e schiuma lungo le rive, filo tenue degli esagoni per contare i passi. Chi ci entra affonda di qualche pixel, con cerchi, spruzzi e un suono (`guado`). In qualità Bassa ha uno strato in meno e niente luci specchiate. **Da provare sul Lenovo:** qui non c'è una scheda grafica per misurare la fluidità.
+La disegna il motore (`ACQUA` in `src/motore/materiali.js`), così scorre senza giunture da un esagono all'altro: onde deformate, increspature, luci della città specchiate, ombra e schiuma lungo le rive, filo tenue degli esagoni per contare i passi. Chi ci entra affonda di qualche pixel, con cerchi, spruzzi e un suono (`guado`). In qualità Bassa ha uno strato in meno e niente luci specchiate. Sul Lenovo è fluida (provata dall'utente il 28 dicembre 2026).
 
 ## Disegni PixelLab
 
@@ -187,5 +187,4 @@ Controllo: messa 3 × 3 non si devono vedere giunture né macchie che si ripeton
 
 ## Cosa manca
 
-1. Fluidità sul Lenovo, da provare.
-2. I disegni PixelLab al posto della grafica provvisoria, nell'ordine di «Disegni PixelLab», dal 14 gennaio 2027.
+1. I disegni PixelLab al posto della grafica provvisoria, nell'ordine di «Disegni PixelLab», dal 14 gennaio 2027.
