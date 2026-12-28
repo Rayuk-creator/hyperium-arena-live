@@ -398,6 +398,18 @@ L'utente ha detto, ridendo, di perdere sempre. Misurato con il computer Normale 
 
 Al Mercato chi fa più consegne vince il 91–97% delle volte, chi fa la prima il 73–82%, chi fa più K.O. solo il 63–69%. Allo Studio Zenit chi fa più K.O. vince l'84–91%. La difficoltà non è stata toccata.
 
+### Livello in mezzo (28 dicembre 2026, proposto, NON nel gioco)
+
+A Normale l'utente perde ancora sempre. Misurati due livelli possibili tra Facile e Normale: 400 partite tra computer per casella, pareggi esclusi, incertezza circa ±5 punti.
+
+| Livello provato | Contro Facile, Zenit | Contro Facile, Mercato | Contro Normale, Zenit | Contro Normale, Mercato |
+|---|---|---|---|---|
+| A (consigliato) | vince 70% | vince 68% | vince 33% | vince 33% |
+| B | vince 72% | vince 70% | vince 42% | vince 36% |
+| Normale (confronto) | vince 82% | vince 80% | – | – |
+
+A sta quasi esattamente a metà. Valori per `LIVELLI`: A `errore: 15, mira: 0.75, pericolo: 0.3, abilita: 0.5, hype: 0.4, sponsor: 0.5, schiera: 6, scelta: 45`; B `errore: 12, mira: 0.7, pericolo: 0.4, abilita: 0.5, hype: 0.4, sponsor: 0.5, schiera: 5, scelta: 45`. È una prova tra computer: non dice quante partite vincerà una persona.
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
