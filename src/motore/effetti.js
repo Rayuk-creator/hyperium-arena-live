@@ -15,8 +15,11 @@ export const VIS = [0xffe27a, 0xfff6cf];
 export const SCHEGGE = { vetrata: [0x3ee0d0, 0xbdfdf6, 0xffffff], cassa: [0xb9c2d0, 0x3a4152, 0x7d879a], distributore: [0xf0f4fa, 0x46506a, 0xb9c2d0], muretto: [0x6b7488, 0x434b5e, 0x9aa3b5], siepe: [0x2f7d5e, 0x1f5c4c, 0x9fe6ff], schiuma: [0xffffff, 0xd3e8f3, 0xa9c9dc], guscio: [0x7f9c74, 0xc6d8b8, 0x3f5a4a] };
 
 // forma dei colpi che scavalcano un ostacolo: salgono subito, restano alti, scendono sul bersaglio. f da 0 a 1
-export const curva = (f) => 1 - (2 * f - 1) ** 4;
-const lungo = (da, a, alza, f) => { const p = da.clone().lerp(a, f); p.y += alza * curva(f); return p; };
+// l: quanto è lungo il colpo visto dall'alto. Più è lungo, più sale e scende in fretta ai due capi, così anche da lontano passa sopra a quello che sta proprio davanti al bersaglio
+export const curva = (f, l = 0) => 1 - Math.abs(2 * f - 1) ** Math.max(4, l / 60);
+const inPiano = (da, a) => Math.hypot(a.x - da.x, a.z - da.z), lungo = (da, a, alza, f) => { const p = da.clone().lerp(a, f); p.y += alza * curva(f, inPiano(da, a)); return p; };
+// il raggio è fatto di pezzi dritti: di più se è lungo, e più corti ai due capi, dove l'arco piega
+export const pezziRaggio = (da, a, alza) => (alza ? Math.max(14, Math.ceil(inPiano(da, a) / 36)) : 1), nodo = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 
 export function creaEffetti(scena) {
   const pezzi = [], linee = [], semi = [], m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide }), QUANTE), t = new THREE.Matrix4(), scala = v3(1, 1, 1), col = new THREE.Color();
@@ -35,7 +38,7 @@ export function creaEffetti(scena) {
   // il colpo parte da `da` e arriva in `a`: la promessa si chiude all'impatto. alza: di quanto si alza per scavalcare gli ostacoli
   function colpo(id, da, a, alza = 0) {
     const c = COLPI[id]; if (!c) return Promise.resolve();
-    return new Promise((arriva) => { if (c.tipo === 'raggio') { const l = Array.from({ length: alza ? 14 : 1 }, () => { const b = barra(c.colore, c.spesso); b.material.color.multiplyScalar(1.6); return b; }); linee.push({ l, da, a, alza, c, t: 0, arriva }); if (c.alone) linee.push({ l: l.map(() => { const b = barra(c.alone[0], c.alone[1], { blending: THREE.AdditiveBlending, opacity: c.alone[2] }); b.userData.forza = c.alone[2]; return b; }), da, a, alza, c, t: 0 }); } else semi.push({ da, a, alza, c, t: 0, arriva }); });
+    return new Promise((arriva) => { if (c.tipo === 'raggio') { const l = Array.from({ length: pezziRaggio(da, a, alza) }, () => { const b = barra(c.colore, c.spesso); b.material.color.multiplyScalar(1.6); return b; }); linee.push({ l, da, a, alza, c, t: 0, arriva }); if (c.alone) linee.push({ l: l.map(() => { const b = barra(c.alone[0], c.alone[1], { blending: THREE.AdditiveBlending, opacity: c.alone[2] }); b.userData.forza = c.alone[2]; return b; }), da, a, alza, c, t: 0 }); } else semi.push({ da, a, alza, c, t: 0, arriva }); });
   }
   // effetti a tempo: ognuno è una mesh con la sua durata e una funzione che la muove, f da 0 a 1
   const tempi = [], ESAGONO = new THREE.RingGeometry(0.84, 1, 6, 1, Math.PI / 6).rotateX(-Math.PI / 2);
@@ -60,10 +63,10 @@ export function creaEffetti(scena) {
   function tratteggia(da, a, colore, alza) { const n = Math.max(2, Math.round(da.distanceTo(a) / 14)); for (let i = 0; i < n; i++) { const b = barra(colore, 1.8, { depthTest: false, opacity: 0.85 }); stendi(b, lungo(da, a, alza, (i + 0.2) / n), lungo(da, a, alza, (i + 0.75) / n)); mira.push(b); } }
   function passo(dt, cam) {
     passoLenti(dt, cam);
-    for (let i = linee.length - 1; i >= 0; i--) { const l = linee[i]; l.t += dt; const f = Math.min(1, l.t / l.c.va); l.l.forEach((b, i) => { const n = l.l.length, x = i / n, y = Math.min(f, (i + 1) / n); b.visible = y > x; if (b.visible) stendi(b, lungo(l.da, l.a, l.alza, x), lungo(l.da, l.a, l.alza, y)); }); if (f === 1 && l.arriva) { l.arriva(); l.arriva = null; } const r = (l.t - l.c.va) / l.c.resta; if (r > 0) l.l.forEach((b) => { b.material.opacity = Math.max(0, 1 - r) * (b.userData.forza || 1); }); if (r >= 1) { l.l.forEach(via); linee.splice(i, 1); } }
+    for (let i = linee.length - 1; i >= 0; i--) { const l = linee[i]; l.t += dt; const f = Math.min(1, l.t / l.c.va); l.l.forEach((b, i) => { const n = l.l.length, x = nodo(i / n), y = Math.min(f, nodo((i + 1) / n)); b.visible = y > x; if (b.visible) stendi(b, lungo(l.da, l.a, l.alza, x), lungo(l.da, l.a, l.alza, y)); }); if (f === 1 && l.arriva) { l.arriva(); l.arriva = null; } const r = (l.t - l.c.va) / l.c.resta; if (r > 0) l.l.forEach((b) => { b.material.opacity = Math.max(0, 1 - r) * (b.userData.forza || 1); }); if (r >= 1) { l.l.forEach(via); linee.splice(i, 1); } }
     for (let i = semi.length - 1; i >= 0; i--) {
       const s = semi[i]; s.t += dt; const f = Math.min(1, s.t / s.c.va), p = s.da.clone().lerp(s.a, f), dir = s.a.clone().sub(s.da);
-      if (s.c.tipo === 'seme') { p.y += Math.max(Math.sin(f * Math.PI) * 26, s.alza * curva(f)); pezzo(p, v3(0, 0, 0), 0.05, 7, 0xffffff, 0); pezzo(p.clone(), v3(0, 6, 0), 0.22, 4, s.c.colore, 0); }
+      if (s.c.tipo === 'seme') { p.y += Math.max(Math.sin(f * Math.PI) * 26, s.alza * curva(f, inPiano(s.da, s.a))); pezzo(p, v3(0, 0, 0), 0.05, 7, 0xffffff, 0); pezzo(p.clone(), v3(0, 6, 0), 0.22, 4, s.c.colore, 0); }
       else if (s.alza) for (let n = 0; n < 4; n++) { const o = v3((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 12); pezzo(s.da.clone(), v3(0, 0, 0), s.c.va, 3 + Math.random() * 3, n ? s.c.colore : 0xffffff, 0); pezzi.at(-1).lungo = (g) => lungo(s.da, s.a, s.alza, g).addScaledVector(o, g); }
       else for (let n = 0; n < 4; n++) pezzo(s.da.clone(), dir.clone().divideScalar(s.c.va).add(v3((Math.random() - 0.5) * 34, (Math.random() - 0.5) * 34 + 12, (Math.random() - 0.5) * 34)), s.c.va, 3 + Math.random() * 3, n ? s.c.colore : 0xffffff, 90);
       if (f === 1) { s.arriva(); semi.splice(i, 1); }

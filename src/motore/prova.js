@@ -5,6 +5,7 @@ import * as M from './materiali.js';
 import { avviaGioco, MARCHI_PNG } from './gioco.js';
 import { creaEffetti, curva } from './effetti.js';
 import { creaScena } from './scena.js';
+import { creaDintorni } from './citta.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
 import { preparaApp } from './app.js';
 import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
@@ -60,7 +61,7 @@ async function avvia() {
   tex.nodus = M.textura(no); tex.bandiera = M.textura(ban); tex.rif = M.textura(rif); tex.drone = M.textura(dr); tex.struttura = M.textura(ts); tex.pubblico = [t1, t2, t3].map(M.textura);
   tex.pubblico.forEach((t) => { t.magFilter = t.minFilter = THREE.NearestFilter; });
   tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
-  preparaSchermi(); preparaMateriali(); creaCitta(); creaDecorazioni();
+  preparaSchermi(); preparaMateriali(); dintorni = creaDintorni(scena, uni.uTempo); creaDecorazioni();
   fx = creaEffetti(scena); post = creaPost();
   opere = creaScena({ scena, uni, fx: () => fx, pianta: () => pianta, creaSprite: (m, w, h, p, a) => creaSprite(m, w, h, p, a), togliSprite: (s) => { scena.remove(s.gruppo); sprite = sprite.filter((x) => x !== s); s.geo.dispose(); }, fotogramma, colori: { A: BLU, B: ROSSO }, drone: M.textura(dl), siepe: M.textura(si), siepeRotta: M.textura(sr), schiuma: sch, schiumaRotta: scr, guscio: M.textura(gu), guscioRotto: M.textura(gur),
     info: (id) => { const c = elencoCampioni.find((x) => x.id === id), f = pedine.find((k) => k.info.id === id); return { ...f.foglio, L: foglioInfo.cella, piede: c.piede, attesa: c.attesa[0], colonne: foglioInfo.colonne, righe: foglioInfo.righe }; } });
@@ -68,7 +69,7 @@ async function avvia() {
   vista.zoom = vista.zoomA = zoomIniziale();
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
   gioco = avviaGioco(motore);
-  window.prova = { musica: statoMusica, gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
+  window.prova = { musica: statoMusica, gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, quota, cima, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
   requestAnimationFrame(ciclo); preparaApp($, elencoCampioni.map((c) => `dati/campioni/${c.id}.png`));
 }
 
@@ -168,7 +169,7 @@ function passoConsegne(dt) {
 }
 // blackout: si abbassano le luci di scena, restano i segni di zone e campioni
 let buio = 0, buioMeta = 0;
-function luciScena() { const f = 1 - 0.58 * buio; if (fasci) fasci.visible = buio < 0.5 && !vista.girando; ambiente.intensity = Math.PI * val.ombra * f; sole.intensity = Math.PI * (1.03 - val.ombra) / VERSO_SOLE.y * f; uni.uLed.value = val.led * (1 - 0.9 * buio); uni.uSchermo.value = 1.25 * (1 - 0.88 * buio); luciPunto.forEach((l) => { l.intensity = l.userData.spenta ? 0 : l.userData.i * (1 - (l.color.getHex() === VIOLA ? 0 : 0.95) * buio); }); }
+function luciScena() { const f = 1 - 0.58 * buio; dintorni?.buio(buio); if (fasci) fasci.visible = buio < 0.5 && !vista.girando; ambiente.intensity = Math.PI * val.ombra * f; sole.intensity = Math.PI * (1.03 - val.ombra) / VERSO_SOLE.y * f; uni.uLed.value = val.led * (1 - 0.9 * buio); uni.uSchermo.value = 1.25 * (1 - 0.88 * buio); luciPunto.forEach((l) => { l.intensity = l.userData.spenta ? 0 : l.userData.i * (1 - (l.color.getHex() === VIOLA ? 0 : 0.95) * buio); }); }
 const incrina = (k) => { const v = vetri.find((x) => x.k === k); if (v) v.m.material = mat.vetrate['vetrata-incrinata']; };
 function coloraZona(n, sq) { const k = sq === 'A' ? 'BLU' : sq === 'B' ? 'ROSSO' : 'VERDE', z = segniZona[n]; if (z) { z.a.material = mat[k]; z.b.material = mat[k + 'f']; } }
 function monta(mappa) {
@@ -186,7 +187,7 @@ function monta(mappa) {
     aggiungiAlone(aloni, v3(o.x + f.x * 34, o.y + 1, o.z + f.z * 34), a.multiplyScalar(52), f.clone().multiplyScalar(34), CIANO, 0.075);
   }
   for (const o of p.insegne) aggiungiAlone(aloni, v3(o.x + o.dx * 14, 1, o.z + o.dz * 14), v3(-o.dz * 44, 0, o.dx * 44), v3(o.dx * 40, 0, o.dz * 40), CIANO, 0.11);
-  creaLaguna(); if (citta) citta.visible = !A.laguna; case_.visible = laguna.visible = !!A.laguna;
+  if (A.laguna) creaLaguna(); if (laguna) laguna.visible = !!A.laguna; dintorni.mostra(!!A.laguna);
 
   nodi = p.nodus.map((o, i) => {
     const an = new THREE.Mesh(new THREE.RingGeometry(15, 18, 6, 1, Math.PI / 6), mat.anello); an.rotation.x = -Math.PI / 2; an.position.set(o.x, o.y + 0.9, o.z); an.renderOrder = 2; gruppo.add(an);
@@ -225,7 +226,7 @@ function fotogramma(s, i, j, col, righe) {
 const cosI = () => Math.cos(val.inclina * Math.PI / 180);
 
 // ---------- decorazioni fuori dagli esagoni ----------
-let riflettori = [], tribune = [], fasci, drone;
+let riflettori = [], tribune = [], fasci, drone, quotaDrone = 128;
 function creaDecorazioni() {
   const mr = M.materialeSprite(tex.rif, 64, 64); mr.uniforms.luce.value.setScalar(1.1);
   const posti = [...[1, 5, 10, 14].flatMap((c) => [[-1, c, 0, -1], [16, c, 0, 1]]), ...[3, 8, 12].flatMap((r) => [[r, -1, -1, 0], [r, 16, 1, 0]])];
@@ -261,24 +262,13 @@ function orienta(ora) { // tutto quello che dipende dal lato da cui si guarda
     k += 62; s.gruppo.position.set(ox + fx * k, 14, oz + fz * k); s.m.scale.x = i % 2 ? -1 : 1; s.gruppo.children.forEach((c) => { c.scale.x = i % 2 ? -1 : 1; });
   });
 }
-function creaCitta() {
-  const n = 420, m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, -0.5, 0), M.materialeCitta(), n), t = new THREE.Matrix4(); let i = 0;
-  for (let k = 0; i < n; k++) {
-    const x = (G.caso(k, 1) - 0.5) * 7600, z = (G.caso(k, 2) - 0.5) * 7600; if (Math.abs(x) < 720 && Math.abs(z) < 660) continue;
-    const d = Math.hypot(x, z), w = 110 + G.caso(k, 3) * 190; t.makeScale(w, 1400, 110 + G.caso(k, 4) * 190); t.setPosition(x, -330 - G.caso(k, 5) * 620 + Math.min(120, d * 0.03), z); m.setMatrixAt(i++, t);
-  }
-  m.name = 'citta'; m.frustumCulled = false; scena.add(m); citta = m;
-}
-// Mercato dei Canali: al posto dei tetti c'è la laguna, con le case basse sull'altra riva. Si fanno una volta sola, la prima volta che servono
-let citta, laguna, case_;
+// Mercato dei Canali: al posto della città c'è la laguna. Si fa una volta sola, la prima volta che serve. Palazzi e case sono in citta.js
+let dintorni, laguna;
 function creaLaguna() {
   if (laguna) return; const L = 4200, y = -G.PELO - 0.4, g = new THREE.BufferGeometry(), p = [], a = [], u = [], i = [], n = 24; // a quadri, perché il colore cambia con la distanza
   for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) { const x = (c / n * 2 - 1) * L, z = (r / n * 2 - 1) * L; p.push(x, y, z); u.push(x / 64, z / 96, 0); a.push(6, 0.62, 0); if (r < n && c < n) { const b = r * (n + 1) + c; i.push(b, b + n + 1, b + 1, b + 1, b + n + 1, b + n + 2); } }
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, k) => (k % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('aUv', new THREE.Float32BufferAttribute(u, 3)); g.setAttribute('aDati', new THREE.Float32BufferAttribute(a, 3)); g.setIndex(i);
   laguna = new THREE.Mesh(g, mat.arena); laguna.name = 'laguna'; laguna.frustumCulled = false; scena.add(laguna);
-  const q = 260, t = new THREE.Matrix4(); case_ = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, -0.5, 0), M.materialeCitta(), q); case_.name = 'case'; case_.frustumCulled = false;
-  for (let k = 0; k < q; k++) { const ang = G.caso(k, 11) * Math.PI * 2, d = 900 + G.caso(k, 12) ** 0.8 * 1500, alto = 36 + G.caso(k, 13) * 110 + (d - 900) * 0.06; t.makeScale(90 + G.caso(k, 14) * 130, 400, 90 + G.caso(k, 15) * 130); t.setPosition(Math.cos(ang) * d * 1.12, alto, Math.sin(ang) * d); case_.setMatrixAt(k, t); }
-  scena.add(case_);
 }
 
 // ---------- campione ----------
@@ -317,17 +307,38 @@ function vai(r, c) {
   percorri(k, celle); mostraPercorso(celle); return T`${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
 }
 // come si muove ogni abilità: secondi a esagono, altezza dell'arco, animazione, colore della scia
-const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, muta: { t: 0.26, arco: 5, anim: 'corsa', scia: 0xc6d8b8 }, scia: { t: 0.2, arco: 0, anim: 'corsa', scia: 0xffd9e6 }, espressa: { t: 0.16, arco: 4, anim: 'corsa', scia: 0xffa9cb, copia: 0xffd9e6 }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
+const MODI = { carica: { t: 0.13, cammina: true, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, muta: { t: 0.26, arco: 5, anim: 'corsa', scia: 0xc6d8b8 }, scia: { t: 0.2, cammina: true, arco: 0, anim: 'corsa', scia: 0xffd9e6 }, espressa: { t: 0.16, arco: 4, anim: 'corsa', scia: 0xffa9cb, copia: 0xffd9e6 }, portato: { t: 0.14, arco: 8, anim: 'attesa', scia: 0xffd9e6 }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
+// Altezza dei piedi lungo un tratto, f da 0 a 1: come un salto vero. Su un gradino si arriva in cima prima del bordo, che sta a metà strada; giù si va dritti fino al bordo e poi si cade, sempre più in fretta.
+// Così nessuno passa mai dentro lo spigolo di un piano. Nei voli (v.volo) la forma è un arco che scavalca tutto quello che c'è sotto
+function quota(v, f) {
+  const h = v.a.y - v.da.y, g = 1 - (1 - 2 * f) ** 2; if (v.volo) return v.da.y + h * f + v.arco * (v.volo === 2 ? curva(f) : g); if (Math.abs(h) < 1) return v.da.y + h * f + v.arco * g;
+  const gobba = Math.max(v.arco, Math.abs(h) * 0.17); return (f < 0.5) === h > 0 ? Math.min(v.da.y, v.a.y) + (Math.abs(h) + gobba) * g : Math.max(v.da.y, v.a.y) + gobba * g;
+}
+// l'arco di un volo da `da` ad `a`: almeno `minimo`, e abbastanza da passare sopra a piani e coperture. 1: parabola, 2: più ripido ai lati, se c'è qualcosa di alto vicino alla partenza o all'arrivo
+function volo(da, a, minimo) {
+  const l = Math.hypot(a.x - da.x, a.z - da.z), serve = [], n = Math.max(8, Math.ceil(l / 6)); let par = minimo, ripido = minimo;
+  for (let i = 1; i < n; i++) { const f = i / n, x = da.x + (a.x - da.x) * f, z = da.z + (a.z - da.z) * f; serve.push([f, cima(x, z) + 3 - da.y - (a.y - da.y) * f]); }
+  for (const [f, h] of serve) { par = Math.max(par, h / (1 - (1 - 2 * f) ** 2)); ripido = Math.max(ripido, h / curva(f)); } return par <= Math.max(minimo, 100) ? [par, 1] : [ripido, 2];
+}
+// quanto è alto quello che c'è in un punto dell'arena: il pavimento, o la copertura che ci sta sopra, con 8 pixel in più intorno per il corpo di chi passa
+function cima(x, z) {
+  let alto = -G.PELO; for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) {
+    const [cx, cz] = G.centro(r, c), dx = x - cx, dz = z - cz; if (Math.hypot(dx, dz) > 46) continue; const pav = pianta.y(r, c); if (VERSI.every(([u, v]) => Math.abs(dx * u + dz * v) < 33)) alto = Math.max(alto, pav);
+    const tipo = pianta.resta(r, c) > 0 ? pianta.copertura(r, c) : null, [w, h, p] = G.INGOMBRO[tipo] || [0, 0, 0]; if (!h) continue; const an = giro(r, c, tipo), co = Math.cos(an), si = Math.sin(an);
+    if (Math.abs(dx * co - dz * si) < w / 2 + 8 && Math.abs(dx * si + dz * co) < p / 2 + 8) alto = Math.max(alto, pav + h);
+  } return alto;
+}
 // salto diretto da dove si trova a un altro esagono
 function salta(k, a, modo) {
   const [r, c] = [Math.floor(a / 16), a % 16], [x, z] = G.centro(r, c), q = v3(x, pianta.y(r, c), z), m = MODI[modo], d = q.clone().sub(k.pos).setY(0).normalize(), v = m.indietro ? -1 : 1; k.azione = null; k.tp = 0;
-  k.via = [{ da: k.pos.clone(), a: q, t: m.t, arco: m.arco + Math.max(0, q.y - k.pos.y) * 0.25, dir: [d.x * v, d.z * v], anim: m.anim, scia: m.scia, copia: m.copia, indietro: m.indietro, r, c }];
+  const [arco, forma] = volo(k.pos, q, m.arco);
+  k.via = [{ da: k.pos.clone(), a: q, t: m.t * (1 + Math.max(0, arco - 74) / 260), arco, volo: forma, dir: [d.x * v, d.z * v], anim: m.anim, scia: m.scia, copia: m.copia, indietro: m.indietro, r, c }];
 }
 // il pavimento sotto è cambiato (blocco di schiuma sciolto): il campione scende
 function assesta() { for (const k of pedine) if (!k.via.length && k.s.gruppo.visible) { const y = pianta.y(k.r, k.c); if (Math.abs(y - k.pos.y) > 1) { k.tp = 0; k.via = [{ da: k.pos.clone(), a: k.pos.clone().setY(y), t: 0.22, arco: 0, dir: k.dir, anim: 'attesa', r: k.r, c: k.c }]; } } }
 // fa camminare una pedina lungo una lista di esagoni vicini
 function percorri(k, celle, modo) {
-  const m = MODI[modo]; if (m && modo !== 'carica') {
+  const m = MODI[modo]; if (m && !m.cammina) {
     let p = k.pos.clone(); k.azione = null; k.tp = 0; k.via = celle.slice(1).map((x) => { const r = Math.floor(x / 16), c = x % 16, [a, b] = G.centro(r, c), q = v3(a, pianta.y(r, c), b), d = q.clone().sub(p).setY(0).normalize(), su = Math.abs(q.y - p.y), v = { da: p, a: q, t: m.t + su / 420, arco: m.arco + su * 0.15, dir: [d.x, d.z], anim: m.anim, scia: m.scia, r, c }; p = q; return v; }); return;
   }
   k.azione = null; let p = k.pos.clone(); k.via = [];
@@ -345,7 +356,7 @@ function percorri(k, celle, modo) {
 // spinto o tirato: scivola senza girarsi; giù da un bordo fa un arco
 function spingi(k, celle) {
   k.azione = null; let p = k.pos.clone(); k.via = []; k.tp = 0;
-  for (const x of celle.slice(1)) { const r = Math.floor(x / 16), c = x % 16, [a, b] = G.centro(r, c), q = v3(a, pianta.y(r, c), b), giu = p.y - q.y; k.via.push({ da: p, a: q, t: 0.2 + giu / 260, arco: giu > 1 ? 10 : 0, dir: k.dir, anim: 'attesa', r, c }); p = q; }
+  for (const x of celle.slice(1)) { const r = Math.floor(x / 16), c = x % 16, [a, b] = G.centro(r, c), q = v3(a, pianta.y(r, c), b), giu = p.y - q.y; k.via.push({ da: p, a: q, t: 0.2 + giu / 260, arco: giu > G.PELO + 1 ? 6 : 0, dir: k.dir, anim: 'attesa', r, c }); p = q; }
 }
 function volta(k, x, z) { const dx = x - k.pos.x, dz = z - k.pos.z, l = Math.hypot(dx, dz); if (l > 1) k.dir = [dx / l, dz / l]; }
 let segnoPercorso;
@@ -374,7 +385,7 @@ function muoviPedina(k, dt, t) {
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
     while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (pianta.acqua(k.r, k.c)) { suona('guado', { ogni: 0.12 }); fx.anello(k.pos, 0x9fe6ff, { da: 10, a: 30, d: 0.7, forza: 0.35 }); fx.scintille(k.pos.clone().setY(k.pos.y + 4), [0xbfeeee, 0x5fb3bd], 7, 46, 3); } else if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', crisalide: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
-    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); if (v.copia && (k.tCopia = (k.tCopia || 0) + dt) > (st.qualita === 'alta' ? 0.05 : 0.09)) { k.tCopia = 0; copia(k, v.copia); } } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
+    if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y = quota(v, f); k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); if (v.copia && (k.tCopia = (k.tCopia || 0) + dt) > (st.qualita === 'alta' ? 0.05 : 0.09)) { k.tCopia = 0; copia(k, v.copia); } } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
   if (k.piantato && anim === 'attesa' && !k.via.length) { const j = lato(k); mostraFrame(k, k.info.abilita[j].at(-1), j); return luceSprite(k, dt); } // Zampe a terra, Contrappunto, Occhio vigile: resta in posa
   const j = lato(k), lista = (k.info[anim] || k.info.corsa)[j], v0 = k.via[0], n = Math.floor(t * (anim === 'corsa' ? 11 : 5)) % lista.length; mostraFrame(k, lista[anim === 'abilita' ? Math.min(4, lista.length - 1) : v0?.indietro ? lista.length - 1 - n : n], j); luceSprite(k, dt);
@@ -459,8 +470,8 @@ function mettiCam() {
   vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12; vista.fianco = (vista.fianco || 0) + (fianco - (vista.fianco || 0)) * 0.12;
   const q = scossaT < 0.32 ? scossaForza * (1 - scossaT / 0.32) ** 2 * Math.min(1.4, Math.max(0.7, vista.zoom)) : 0, sx = Math.sin(scossaT * 95) * q, sy = Math.cos(scossaT * 77) * q * 0.8;
   if (Math.abs(vista.giu) > 0.5 || Math.abs(vista.fianco) > 0.5 || q) cam.setViewOffset(largo(), altoF(), sx - vista.fianco, vista.giu + sy, largo(), altoF()); else cam.clearViewOffset();
-  cam.near = Math.max(50, d - 1800); cam.far = d + 6500; cam.updateProjectionMatrix();
-  cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z);
+  cam.near = Math.max(50, d - 1800); cam.far = d + 17000; cam.updateProjectionMatrix();
+  cam.position.set(vista.x + Math.sin(vista.az) * o, 16 + Math.sin(i) * d, vista.z + Math.cos(vista.az) * o); cam.lookAt(vista.x, 16, vista.z); dintorni.guarda(vista.az, val.inclina);
 }
 const LIM = 560;
 function sposta(dx, dy) { // trascinamento in pixel dello schermo
@@ -500,7 +511,8 @@ function disegna(t, dt = 0.016) {
     n.s.alza = 6 + Math.round(n.alto) + Math.round(Math.sin(t / 2.1 * Math.PI * 2 + n.i) * 2); n.s.m.position.y = n.s.alza; fotogramma(n.s, n.spento ? 0 : (fr + n.i * 2) % 7, 0, 7, 1); if (!n.spento) passoNodus(n, chi, dt, t);
   }
   for (const b of bandiere) passoBandiera(b, dt, t);
-  const g = t * 0.13; drone.gruppo.position.set(Math.cos(g) * 330, 128 + Math.sin(t * 1.3) * 4, Math.sin(g) * 270);
+  const g = t * 0.13; { const x = Math.cos(g) * 330, z = Math.sin(g) * 270; let su = 128; for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) if (pianta.lv[r][c] > 1) { const [a, b] = G.centro(r, c); if (Math.hypot(a - x, b - z) < 120) su = Math.max(su, pianta.lv[r][c] * G.ALTO + 92); } // sopra torri e passerelle vola più alto, così non passa dentro chi ci sta sopra
+    quotaDrone += (su - quotaDrone) * Math.min(1, dt * 1.6); drone.gruppo.position.set(x, quotaDrone + Math.sin(t * 1.3) * 4, z); }
   uni.uInsegna.value = Math.sin(t * 1.7) > 0.992 || G.caso(Math.floor(t * 14)) > 0.985 ? 0.45 : 1; uni.uInsegna.value *= 1 - 0.85 * buio;
   festa = Math.max(0, festa - dt); uni.uFesta.value = Math.min(1, festa * 1.5);
   // schermi: 6 secondi di logo, 6 di diretta, con una tendina a scatti
@@ -674,8 +686,8 @@ function evidenzia(nome, celle, colore, { riga = 0.9, fondo = 0.16, spesso = 3, 
   if (riga) luci[nome].push(new THREE.Mesh(G.contorno(pianta, l, spesso, dentro), M.materialeLuce(colore, riga))); if (fondo) luci[nome].push(new THREE.Mesh(G.riempimento(pianta, l, 3), M.materialeLuce(colore, fondo)));
   for (const m of luci[nome]) { m.renderOrder = 2; m.position.y = 0.3; scena.add(m); }
 }
-// di quanto è girata una copertura: solo muretti e vetrate seguono la linea della pianta
-const giro = (r, c, tipo) => (tipo === 'muretto' || tipo === 'vetrata' ? pianta.angolo({ r, c, tipo }) : 0);
+// di quanto è girata una copertura: solo muretti, vetrate e maxischermi seguono la linea della pianta
+const giro = (r, c, tipo) => (tipo === 'muretto' || tipo === 'vetrata' || tipo === 'maxischermo' ? pianta.angolo({ r, c, tipo }) : 0);
 // tratto di un colpo dentro una forma vista dall'alto, da 0 a 1, o null: ogni lato è [distanza del punto di partenza, quanto cambia fino all'arrivo, mezza misura]
 function tratto(lati) {
   let t0 = 0, t1 = 1;
@@ -683,16 +695,23 @@ function tratto(lati) {
   return t0 < t1 ? [t0, t1] : null;
 }
 const VERSI = [0, 1, 2].map((i) => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)]); // i tre versi dei lati di un esagono
+const ARCO_MASSIMO = 150;
+// da dove esce un colpo che va da `petto` verso `a`: dalla punta dell'arma (24 pixel più avanti, o `canna` se è misurata). Con un riparo o un gradino proprio davanti all'arma parte dal corpo, così ha lo spazio per scavalcarlo
+function uscita(petto, a, canna = null) {
+  const d = a.clone().sub(petto).setY(0), l = d.length() || 1; d.divideScalar(l); const p = canna || petto.clone().addScaledVector(d, 24);
+  for (let i = 0; i <= 40 && i < l - 60; i += 5) if (cima(p.x + d.x * i, p.z + d.z * i) > p.y - 3) return petto.clone(); return p;
+}
 // di quanto deve alzarsi un colpo da `da` ad `a` per scavalcare le coperture e gli spigoli che trova sulla linea: 0 se passa già
 // conta la forma vera di esagoni e coperture, un po' più larga: il colpo dev'essere sopra la cima dove ci entra e dove ne esce
 function arco(da, a) {
   const dx = a.x - da.x, dz = a.z - da.z, l2 = dx * dx + dz * dz; let alza = 0; if (l2 < 1) return 0;
   for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) {
-    const [x, z] = G.centro(r, c), ox = da.x - x, oz = da.z - z, f = -(ox * dx + oz * dz) / l2; if (Math.hypot(ox, oz) < 30 || Math.hypot(x - a.x, z - a.z) < 30 || Math.hypot(ox + dx * f, oz + dz * f) > 40) continue;
-    const pav = pianta.y(r, c), tipo = pianta.resta(r, c) > 0 ? pianta.copertura(r, c) : null, [w, h, p] = G.INGOMBRO[tipo] || [0, 0, 0], sopra = [[pav, tratto(VERSI.map(([u, v]) => [ox * u + oz * v, dx * u + dz * v, 33]))]];
+    const [x, z] = G.centro(r, c), ox = da.x - x, oz = da.z - z, f = -(ox * dx + oz * dz) / l2; if (Math.hypot(ox, oz) < 30 || Math.hypot(ox + dx * f, oz + dz * f) > 40) continue;
+    const pav = pianta.y(r, c), meta = Math.hypot(x - a.x, z - a.z) < 30; if (meta && a.y < pav) continue; // l'esagono del bersaglio: conta solo il suo bordo, se sta più in alto
+    const tipo = !meta && pianta.resta(r, c) > 0 ? pianta.copertura(r, c) : null, [w, h, p] = G.INGOMBRO[tipo] || [0, 0, 0], sopra = [[pav, tratto(VERSI.map(([u, v]) => [ox * u + oz * v, dx * u + dz * v, 33]))]];
     if (h) { const an = giro(r, c, tipo), co = Math.cos(an), si = Math.sin(an); sopra.push([pav + h, tratto([[ox * co - oz * si, dx * co - dz * si, w / 2 + 3], [ox * si + oz * co, dx * si + dz * co, p / 2 + 3]])]); }
-    for (const [cima, t] of sopra) for (const g of t || []) if (g > 0.02 && g < 0.98) alza = Math.max(alza, (cima + 5 - da.y - (a.y - da.y) * g) / curva(g));
-  } return Math.min(alza, 110);
+    for (const [cima, t] of sopra) for (const g of t || []) if (g > 0.02 && g < 0.98) alza = Math.max(alza, (cima + 5 - da.y - (a.y - da.y) * g) / curva(g, Math.sqrt(l2)));
+  } return Math.min(alza, ARCO_MASSIMO);
 }
 // il punto della copertura in k dove si ferma un colpo che arriva da `da`: sulla faccia da quella parte, a 7 decimi dell'altezza
 function facciata(k, da) {
@@ -702,7 +721,7 @@ function facciata(k, da) {
 }
 // quello che la partita può usare
 const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, spegniNodi, mettiBandiera, daBandiera: (n) => dovEBandiera(bandiere[n]).clone(), monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+  scossa, lampo, spegniNodi, mettiBandiera, daBandiera: (n) => dovEBandiera(bandiere[n]).clone(), monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, uscita, ARCO_MASSIMO, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

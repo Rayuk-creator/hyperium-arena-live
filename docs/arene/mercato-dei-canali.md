@@ -148,6 +148,10 @@ Colori: pietra grigia, legno slavato, tegole ardesia, tende verde acqua e bianch
 
 Restano in comune anche scala, Nodus, riflettori, tribune e drone-telecamera.
 
+### Dintorni
+
+Case, banchine, lampioni, barche e campanile intorno alla laguna: rifatti il 28 dicembre 2026, vedi «Dintorni delle arene» in [`../design.md`](../design.md).
+
 ### Acqua
 
 La disegna il motore (`ACQUA` in `src/motore/materiali.js`), così scorre senza giunture da un esagono all'altro: onde deformate, increspature, luci della città specchiate, ombra e schiuma lungo le rive, filo tenue degli esagoni per contare i passi. Chi ci entra affonda di qualche pixel, con cerchi, spruzzi e un suono (`guado`). In qualità Bassa ha uno strato in meno e niente luci specchiate. Sul Lenovo è fluida (provata dall'utente il 28 dicembre 2026).

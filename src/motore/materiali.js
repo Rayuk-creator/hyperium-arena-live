@@ -48,7 +48,7 @@ vec3 acqua(vec2 p, float b, float riva){
   c+=mix(vec3(.05,.30,.29),vec3(.20,.27,.30),step(.965,col))*step(.90,col)*smoothstep(0.,.3,lungo)*smoothstep(1.,.5,lungo)*smoothstep(.42,.72,vn(vec2(g.x*.10+n2*3.,g.y*.27+t*.9)))*mix(.34,.2,lontano); }
   if(riva>.5){ float s=b+(n2-.5)*.13+sin(t*1.4+n1*9.)*.022; c=mix(c,c*.45,smoothstep(.62,.9,b)*.75); c=mix(c,vec3(.20,.36,.37),step(.955,s)*.75); c=mix(c,vec3(.05,.16,.17),step(.89,s)*step(s,.915)*.6); } // ombra della sponda, schiuma
   else c=mix(c,c+vec3(.024,.078,.084),step(.95,b)); // filo dell'esagono, per contare i passi
-  float d=length(p*vec2(1.,1.15)); return mix(c,vec3(.0018,.0030,.0070),smoothstep(560.,1500.,d)); }
+  float d=length(p*vec2(1.,1.15)); return mix(c,vec3(.0018,.0030,.0070),smoothstep(900.,4600.,d)); }
 `;
 
 export function materialeArena(tex, uni) {
@@ -156,11 +156,3 @@ export const materialeSchermo = (maschera, uni) => base({
 export const materialeLuce = (colore, opacita, extra = {}) => new THREE.MeshBasicMaterial({ color: colore, transparent: true, opacity: opacita, depthWrite: false, side: THREE.DoubleSide, ...extra });
 // Alone morbido (bagliore del Nodus, luce degli schermi a terra, fascio dei riflettori): sfuma con il colore dei vertici
 export const materialeAlone = () => new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-
-export const materialeCitta = () => new THREE.ShaderMaterial({
-  vertexShader: `varying vec3 vP, vN; varying float vS; void main(){ vec4 w=modelMatrix*instanceMatrix*vec4(position,1.); vP=w.xyz; vN=normal; vS=fract(sin(instanceMatrix[3].x*12.98+instanceMatrix[3].z*78.2)*437.5); gl_Position=projectionMatrix*viewMatrix*w; }`,
-  fragmentShader: `varying vec3 vP, vN; varying float vS; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5); }
-    void main(){ vec3 c=vec3(.0065,.0095,.021)*(1.+vN.x*.35); if(abs(vN.y)<.5){ float u=abs(vN.x)>.5?vP.z:vP.x; vec2 q=vec2(u/13.,vP.y/19.), i=floor(q), f=fract(q);
-        float a=h(i+vS*91.); float on=step(.8,a)*step(.25,f.x)*step(f.x,.75)*step(.3,f.y)*step(f.y,.72);
-        c+=on*mix(vec3(.02,.16,.17),vec3(.09,.12,.2),step(.93,a))*(.5+vS); } else c*=1.5;
-      float n=clamp((vP.y+1100.)/950.,0.,1.); c=mix(vec3(.0035,.005,.012),c,n); gl_FragColor=vec4(c,1.); ${FINE} }` });

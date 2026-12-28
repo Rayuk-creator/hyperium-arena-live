@@ -130,3 +130,7 @@ Le macerie sono una texture esagonale come il terreno (faccia superiore dell'esa
 ## Prossimo passo
 
 La grafica dello Studio Zenit è completa (22 dicembre 2026): prompt in [`prompt-pixellab.md`](prompt-pixellab.md), stato e regole per il motore in [`assets/arene/studio-zenit/STATO.md`](../../assets/arene/studio-zenit/STATO.md). La prima prova nel motore è pronta (`index.html`, sezione «Prova nel motore» di STATO.md): misure, scritta ZENIT e distributore sono decisi, i valori delle luci sono confermati.
+
+## Dintorni
+
+La città intorno al tetto è stata rifatta il 28 dicembre 2026: vedi «Dintorni delle arene» in [`../design.md`](../design.md).

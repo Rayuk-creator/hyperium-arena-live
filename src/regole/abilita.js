@@ -149,7 +149,8 @@ export const ABILITA = {
       for (const [k, v] of m) Object.assign(v, [...v.con.values()][0]); return m; // senza indicarne uno, il primo
     },
     fai(p, i, k, v, ev) {
-      const j = v.porta, q = p.pedine[j], da = p.cella(j); q.r = q.c = -1; p._cammina(i, v.celle, { reazioni: false, cade: true, modo: 'espressa' }, ev); [q.r, q.c] = rc(v.dove); if (da !== v.dove) ev.push({ tipo: 'portato', i: j, chi: i, da, k: v.dove }); if (p._fiorito(j)) p._radica(j, ev);
+      const j = v.porta, q = p.pedine[j], da = p.cella(j); q.r = q.c = -1; p._cammina(i, v.celle, { reazioni: false, cade: true, modo: 'espressa' }, ev); [q.r, q.c] = rc(v.dove); if (da !== v.dove) { const via = v.celle.slice(0, -1), n = via.indexOf(da); ev.push({ tipo: 'portato', i: j, chi: i, da, k: v.dove, celle: n < 0 ? [da, ...via] : via.slice(n) }); } // celle: la segue sulla stessa strada, senza tagliare per le coperture
+      if (p._fiorito(j)) p._radica(j, ev);
     },
   },
   // si libera, si sposta senza salire e lascia il guscio dov'era: uno alla volta, non su Nodus e scale né dove c'è già un blocco di schiuma

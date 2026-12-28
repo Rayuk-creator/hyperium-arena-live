@@ -222,7 +222,7 @@ export function avviaGioco(E) {
   const avvisoConsegna = (k) => (ruba() && p.porta(abil.j) && p.posti[q(abil.j).sq].includes(k) ? T`. ${q(abil.j).nome} consegna la bandiera: ${BANDIERA.punti} punti` : '');
   const EFFETTI = {
     // Dulcie lo ha preso al volo: la segue e le arriva accanto
-    portato: async (e, k, x) => { suona('portato'); await new Promise((f) => { k.arrivo = f; E.spingi(k, [e.da, e.k]); }); const [r, c] = rc(e.k); Object.assign(k, { r, c }); E.fx.anello(k.pos, ROSA[0], { da: 12, a: 46, d: 0.35 }); E.fx.scintille(petto(k, -30), ROSA, 12, 60); scritta(k, T`Consegnato!`); coloraZone(); await attesa(300); },
+    portato: async (e, k, x) => { suona('portato'); await new Promise((f) => { k.arrivo = f; E.percorri(k, e.celle, 'portato'); }); const [r, c] = rc(e.k); Object.assign(k, { r, c }); E.fx.anello(k.pos, ROSA[0], { da: 12, a: 46, d: 0.35 }); E.fx.scintille(petto(k, -30), ROSA, 12, 60); scritta(k, T`Consegnato!`); coloraZone(); await attesa(300); },
     // con la bandiera e circondato: il tiro prima di muoversi
     sgancio: async (e, k, x) => {
       inTiro = true; if (x.sq === computer) guarda(k.pos.x, k.pos.z); disegna(); $('cosa').textContent = T`${x.nome} prova a sganciarsi`; $('cosa').className = x.sq; E.fx.anello(k.pos, 0xd9fbff, { da: 70, a: 24, d: 0.4 }); await tiro.sgancia(e, x.sq, attesa);
@@ -295,10 +295,10 @@ export function avviaGioco(E) {
     if (piega && e.arma.nome === 'Rifrazione') { const { p: l } = piega; await tira(id, bocca(a, l), l); suona('rifrazione'); E.fx.bagliore(l, 48, 0.24); E.fx.scintille(l, CREMISI, 16, 80, 2.5); await tira(id, l, segno); togliPiega(); } else await tira(id, bocca(a, segno), segno);
   }
   const petto = (k, su = 0) => k.pos.clone().setY(k.pos.y + 44 + su);
-  function bocca(k, a) { const c = E.canna(k); if (c) return c; const da = petto(k), d = a.clone().sub(da).setY(0).normalize(); return da.addScaledVector(d, 24); }
+  const bocca = (k, a) => E.uscita(petto(k), a, E.canna(k));
   // il colpo di x: scavalca quello che trova sulla linea
   const tira = (id, da, a) => E.fx.colpo(id, da, a, E.arco(da, a));
-  const bersaglio = (e) => (e.k === undefined ? petto(ped[e.j]) : E.centro(e.k).setY(E.centro(e.k).y + 20));
+  const bersaglio = (e) => { if (e.k === undefined) return petto(ped[e.j]); const c = E.centro(e.k); return c.setY(c.y + (E.pianta.copertura(...rc(e.k)) === 'schiuma' ? -12 : 20)); }; // il centro di un blocco di schiuma è la sua cima: si mira al fianco
   // i dadi rotolano e si annullano; il colpo parte dopo, quando nessuno ritira più
   async function dadi(e) {
     const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), segno = bersaglio(e), nome = b ? q(e.j).nome : cosa(E.pianta.copertura(...rc(e.k)));
