@@ -317,7 +317,7 @@ function vai(r, c) {
   percorri(k, celle); mostraPercorso(celle); return T`${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
 }
 // come si muove ogni abilità: secondi a esagono, altezza dell'arco, animazione, colore della scia
-const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, muta: { t: 0.26, arco: 5, anim: 'corsa', scia: 0xc6d8b8 }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
+const MODI = { carica: { t: 0.13, arco: 0, anim: 'corsa', scia: 0xffe27a, copia: 0xfff3b8 }, balzo: { t: 0.24, arco: 30, anim: 'corsa', scia: 0xffa24a }, filo: { t: 0.32, arco: 34, anim: 'abilita', scia: 0xf2f4ff }, scivolata: { t: 0.15, arco: 0, anim: 'abilita', scia: 0xbfe9ff }, salto: { t: 0.62, arco: 74, anim: 'abilita', scia: 0xbfe9ff, copia: 0x8fd6ff }, muta: { t: 0.26, arco: 5, anim: 'corsa', scia: 0xc6d8b8 }, scia: { t: 0.2, arco: 0, anim: 'corsa', scia: 0xffd9e6 }, espressa: { t: 0.16, arco: 4, anim: 'corsa', scia: 0xffa9cb, copia: 0xffd9e6 }, riavvolgi: { t: 0.55, arco: 22, anim: 'corsa', scia: 0xffe27a, copia: 0xfff1cf, indietro: true } };
 // salto diretto da dove si trova a un altro esagono
 function salta(k, a, modo) {
   const [r, c] = [Math.floor(a / 16), a % 16], [x, z] = G.centro(r, c), q = v3(x, pianta.y(r, c), z), m = MODI[modo], d = q.clone().sub(k.pos).setY(0).normalize(), v = m.indietro ? -1 : 1; k.azione = null; k.tp = 0;

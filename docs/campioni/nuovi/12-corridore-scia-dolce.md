@@ -53,6 +53,25 @@ Un po' più lenta di Ren, ma l'imbottitura la protegge meglio.
 
 Nessun altro campione sposta un alleato: con lei Okoro o Tibor possono arrivare prima dove servono.
 
+## Equilibrio (28 dicembre 2026)
+
+1700 partite tra computer Difficile con lei nel gruppo dei campioni e 1700 senza, stesse arene. Incertezza circa ±5 punti sulle vittorie.
+
+| Misura | Partite | Dulcie vince | Danni con / senza | K.O. con / senza | Punti con / senza |
+|---|---|---|---|---|---|
+| Studio Zenit, scelta a turno | 500 | 46% | 73,6 / 73,4 | 6,89 / 6,84 | 17,6 / 17,9 |
+| Mercato, scelta a turno | 500 | 52% | 73,9 / 72,9 | 6,97 / 6,80 | 14,5 / 14,0 |
+| Studio Zenit, squadre a caso | 350 | 49% | 68,1 / 68,5 | 6,11 / 6,18 | 17,3 / 17,3 |
+| Mercato, squadre a caso | 350 | 51% | 69,4 / 67,4 | 6,43 / 6,11 | 13,4 / 13,2 |
+
+Niente ritocchi: è in mezzo agli altri, e allo Studio Zenit danni, K.O. e punti non salgono. Al Mercato salgono di poco (danni +1–3%, punti +2–4%): da rimisurare con più partite prima di pubblicarla. Il computer usa poco la Consegna espressa: 0,1 volte a partita allo Studio Zenit, 0,3 al Mercato.
+
+## Nel gioco (pronto, si vede quando passa in `CAMPIONI`)
+
+Vapore a terra e sbuffi, movimento, 5 suoni (da ascoltare), testi in italiano e inglese, online. Per la Consegna si tocca l'alleato da portare o il suo pulsante, poi l'esagono d'arrivo; in giallo si vede dove finisce lui. Provata nel gioco vero in una copia, con gli sprite fermi: 3 partite intere senza errori, una per arena.
+
+**Per pubblicarla:** animazioni, `CAMPIONI` in tools/motore/prepara_dati.py (le regole per riconoscere le cartelle ci sono già), da `NUOVI` a `CAMPIONI`, `FORZA` in computer.js (circa 49), griglia di scelta con 12 campioni, guida PDF, testo «11 campioni» del menu, lezione e zip per itch.io.
+
 ## Aspetto
 
 **Prima prova dell'utente in PixelLab (28 dicembre 2026), SCARTATA: «Non mi piace. Preferisco lo stile dell'immagine».** Era una fattorina normale: piumino, casco da moto, zaino a cassa enorme, stivali piccoli. Parole da non usare più: delivery, padded, quilted, jacket, backpack, helmet with goggles.

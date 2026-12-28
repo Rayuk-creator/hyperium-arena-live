@@ -108,8 +108,8 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama"),
     ("occhio-cremisi", "Ysolde Kray", "Cecchino")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
-ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
-SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant", 7, 7)}
+ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge|^strong_forward_kick", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
+SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant|^stomps_her", 7, 7)}
 FRAME = {("crisalide", "vittoria"): 9, ("occhio-cremisi", "vittoria"): 8}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),

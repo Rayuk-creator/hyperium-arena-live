@@ -29,15 +29,16 @@ const TESTI = {
   zampe: T`fino alla sua prossima attivazione nessuno lo spinge o lo tira, e ai nemici accanto allontanarsi costa 1 di movimento in più`, muta: T`si libera da Radicato e Registrazione, si sposta fino a 2 esagoni senza Reazioni e lascia un guscio vuoto che fa da copertura`,
   contrappunto: T`va in Guardia, e il primo nemico che lo attacca in mischia riceve subito un colpo di risposta`, acuto: T`un taglio in linea retta lungo 3 esagoni: attacca tutti i nemici sulla linea, con 3 dadi ciascuno`,
   rifrazione: T`il raggio piega una volta e colpisce di sorpresa anche dietro un riparo, entro 8 esagoni: 3 dadi, difesa −1`, occhio: T`sorveglia 7 esagoni fino alla prossima attivazione: il primo nemico che ci si muove riceve un colpo di fucile, difesa −1`,
+  scia: T`fino a 3 esagoni, e dove passa resta il vapore: i colpi da lontano che lo attraversano hanno 1 dado in meno, per tutti`, espressa: T`fino a 4 esagoni, senza Reazioni, portando con sé un alleato accanto`,
 };
-const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento` };
+const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento`, vapore: T`Vapore spento` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };
 // marchi degli sponsor, di PixelLab: 32 × 32, sempre a grandezza vera (regole in assets/sponsor/STATO.md)
 export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png', noctelia: 'assets/sponsor/noctelia.png', frizzalume: 'assets/sponsor/frizzalume.png', tutelior: 'assets/sponsor/tutelior.png' };
 const marchio = (id) => Object.assign(new Image(32, 32), { src: dato(MARCHI_PNG[id]), alt: '', draggable: false });
 const LUCE_SPONSOR = { zefirax: [0x7fb4ff, 0xffffff], noctelia: [0x5ee0c8, 0x15403a], frizzalume: [0xb8f55e, 0xffffff], tutelior: [0xff9ecb, 0xffffff] };
 // suoni: di che cosa è fatta ogni copertura, cosa si sente quando un'abilità lascia qualcosa in arena, e gli eventi che ne hanno sempre lo stesso
-const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma', guscio: 'Guscio' }, OPERA = { guscio: 'guscio', siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma', occhio: 'occhio' };
+const MATERIA = { cassa: 'Metallo', distributore: 'Metallo', maxischermo: 'Metallo', muretto: 'Pietra', vetrata: 'Vetro', siepe: 'Foglie', schiuma: 'Schiuma', guscio: 'Guscio' }, OPERA = { guscio: 'guscio', siepe: 'crescono', schiuma: 'schiuma', fioritura: 'crescono', lanterna: 'vapore', ignifuga: 'schiuma', occhio: 'occhio', vapore: 'sbuffi' };
 const SUONO = { preso: 'preso', sponsor: 'preso', schierato: 'atterra', rientrato: 'rientro', radicato: 'radicato', guardia: 'guardia', nodus: 'nodus', azione: 'azione', hype: 'hype', round: 'sigla', fineRound: 'fineRound', colpo: 'sponsor', buio: 'buio', consegna: 'droni', bibita: 'bibita', premio: 'premio', muro: 'muro', registrato: 'registrato', doppione: 'ologramma', riparata: 'cura', curato: 'cura', liberato: 'libero', spento: 'spento', bandiera: '', zampe: 'zampe', piantato: 'parato', contrappunto: 'contrappunto', risposta: 'reazione', piega: 'lente', vigile: 'vigile', sciolta: 'spento', reazione: 'reazione', ko: 'ko' };
 const ARGENTO = [0xffffff, 0xc9d6e4, 0x8fa3b8]; // i colori di Leander
 const CREMISI = [0xffffff, 0xffb3b8, 0xc93a48]; // la luce di Ysolde
@@ -201,6 +202,7 @@ export function avviaGioco(E) {
   const mostraOpere = async () => { E.sincronizza(p); await attesa(380); };
   // quello che resta dopo un'abilità, evento per evento
   const torna = () => { const k = ped[p.attiva]; if (k) guarda(k.pos.x, k.pos.z); }; // la vista torna su chi sta giocando
+  const ROSA = [0xffa9cb, 0xfff3e6, 0xffffff];
   const NEVE = [0xffffff, 0xd9fbff, 0x35e6f2];
   const BANDIERE = {
     compare: async (e) => { E.mettiBandiera(e.b, { k: e.k }); const c = E.centro(e.k); if (round > 1 || p.round > 1) guarda(c.x, c.z); suona('bandieraTorna'); E.fx.fascio(c, 0xbff6ff, { largo: 70, alto: 200, d: 0.8 }); E.fx.anello(c, 0xd9fbff, { a: 90, d: 0.6 }); E.avviso(T`La bandiera è in piazza`); await attesa(700); },
@@ -213,7 +215,11 @@ export function avviaGioco(E) {
     },
   };
   const avvisoBandiera = (k) => (!ruba() ? '' : p.aTerra(k) ? T`. Qui c'è la bandiera: raccoglierla costa 1 azione` : p.porta(scelto) && p.posti[q(scelto).sq].includes(k) ? T`. Qui consegna la bandiera: ${BANDIERA.punti} punti` : '');
+  // l'alleato portato da Dulcie ha la bandiera e finisce nel proprio schieramento
+  const avvisoConsegna = (k) => (ruba() && p.porta(abil.j) && p.posti[q(abil.j).sq].includes(k) ? T`. ${q(abil.j).nome} consegna la bandiera: ${BANDIERA.punti} punti` : '');
   const EFFETTI = {
+    // Dulcie lo ha preso al volo: la segue e le arriva accanto
+    portato: async (e, k, x) => { suona('portato'); await new Promise((f) => { k.arrivo = f; E.spingi(k, [e.da, e.k]); }); const [r, c] = rc(e.k); Object.assign(k, { r, c }); E.fx.anello(k.pos, ROSA[0], { da: 12, a: 46, d: 0.35 }); E.fx.scintille(petto(k, -30), ROSA, 12, 60); scritta(k, T`Consegnato!`); coloraZone(); await attesa(300); },
     bandiera: async (e, k, x) => { await BANDIERE[e.cosa](e, k, x); },
     preso: async (e) => { guardato = null; if (e.sq === computer) E.avviso(T`${LUI()} prende ${CAMPIONI[e.id].nome}`); disegna(); await attesa(e.sq === computer ? 500 : 200); },
     squadre: async () => { await mettiPedine(); },
@@ -252,6 +258,7 @@ export function avviaGioco(E) {
         E.fx.fascio(c, 0x7dffc4, { largo: 130, alto: 190, d: 1.2, forza: 0.7 }); for (const t of [0, 0.2]) E.fx.anello(c, 0x7dffc4, { a: 118, d: 0.8, t }); for (const x of [c, ...giro]) E.fx.pioggia(x, [0x7dffc4, 0xd8ffee], 7, { su: 45, peso: -12, vita: 1.3, lato: 5 });
       } else if (e.cosa === 'occhio') { // la lente si apre e un segno di mira si accende in ogni esagono, uno dopo l'altro
         E.fx.fascio(c, 0xdfe9f5, { largo: 60, alto: 150, d: 0.8, forza: 0.6 }); for (const t of [0, 0.16]) E.fx.anello(c, 0xffffff, { da: 118, a: 26, d: 0.5, t }); await E.sincronizza(p); for (const x of giro) { E.fx.anello(x, 0xffffff, { da: 34, a: 10, d: 0.3 }); await attesa(55); }
+      } else if (e.cosa === 'vapore') { await E.sincronizza(p); for (const x of e.celle.map((y) => E.centro(y))) E.fx.pioggia(x, ROSA, 6, { su: 40, peso: -14, vita: 1.1, lato: 5, largo: 22 }); return; // i tubi di Dulcie sbuffano dove è passata
       } else { // il getto di Thessa arriva al centro e la schiuma si spande
         const neve = [0xffffff, 0xd3f1ff, 0xa9c9dc]; await tira('campana-di-schiuma', petto(k), c.clone().setY(c.y + 6)); E.scossa(1.5); E.fx.anello(c, 0xd3f1ff, { a: 118, d: 0.55 }); E.fx.onda(c.clone().setY(c.y + 6), neve, 34, 190); for (const x of [c, ...giro]) E.fx.pioggia(x, neve, 9, { su: 70, peso: 150, lato: 6, vita: 0.9 });
       }
@@ -355,9 +362,12 @@ export function avviaGioco(E) {
   }
   // ---------- abilità: si sceglie il pulsante, poi un esagono tra quelli illuminati, poi si conferma ----------
   function apri(quale) {
-    if (!umano() || scelto < 0) return; const o = p.opzioni(scelto, quale); if (o.no) { E.avviso(D(o.no)); return; } const i = scelto; seleziona(i); pulisci(); abil = { quale, x: q(i)[quale], scelte: o.scelte };
+    if (!umano() || scelto < 0) return; const o = p.opzioni(scelto, quale); if (o.no) { E.avviso(D(o.no)); return; } const i = scelto; seleziona(i); pulisci(); abil = { quale, x: q(i)[quale], scelte: o.scelte }; if (abil.x.id === 'espressa') { abil.tutte = o.scelte; return porta([...new Set([...o.scelte.values()].flatMap((v) => [...v.con.keys()]))][0]); }
     const celle = [...o.scelte.keys()]; segnaScelte(); if (celle.length === 1) indicaAbilita(celle[0]); else disegna();
   }
+  // Consegna espressa: chi porta con sé. Le mete sono quelle in cui può portare lui; per cambiarlo si tocca un altro alleato accanto, o il suo pulsante
+  const portabili = () => (abil?.tutte ? [...new Set([...abil.tutte.values()].flatMap((v) => [...v.con.keys()]))].sort((a, b) => a - b) : []);
+  function porta(j) { pulisci(); meta = null; abil.j = j; abil.scelte = new Map([...abil.tutte].filter(([, v]) => v.con.has(j)).map(([k, v]) => [k, v.con.get(j)])); segnaScelte(); E.evidenzia('nemici', [p.cella(j)], 0xffffff, { fondo: 0.3, dentro: 5 }); disegna(); }
   // passare la bandiera: gli alleati a portata si illuminano, si tocca chi la riceve
   function apriPassa() {
     if (!umano() || scelto < 0) return; const o = p.puoPassare(scelto); if (o.no) { E.avviso(D(o.no)); return; } seleziona(scelto); pulisci(); abil = { quale: 'passa', x: { id: 'passa', nome: 'Passa la bandiera' }, scelte: new Map(o.a.map((j) => [p.cella(j), { passa: j }])) };
@@ -368,11 +378,12 @@ export function avviaGioco(E) {
   function indicaAbilita(k) {
     togliMeta(); meta = k; const v = abil.scelte.get(k), col = abil.quale === 'tecno' ? GIALLO : MIRA; if (v.area) segnaScelte(0.06, 0.35); E.evidenzia('meta', [k], 0xffffff, { fondo: 0.35, dentro: 5 });
     if (v.celle) E.evidenzia('strada', v.celle.slice(1, v.t ? undefined : -1), 0xffffff, { riga: 0, fondo: 0.34 }); if (v.area) E.evidenzia('area', v.area, col, { fondo: 0.34, dentro: 2, spesso: 4 });
+    if (v.dove !== undefined) E.evidenzia('riparo', [v.dove], GIALLO, { fondo: 0.4, dentro: 8 }); // dove finisce l'alleato portato
     if (v.linea) { E.evidenzia('strada', v.linea, 0xffffff, { riga: 0, fondo: 0.34 }); E.evidenzia('mira', v.colpi.map((c) => p.cella(c.j)), MIRA, { fondo: 0.42, spesso: 4 }); } // l'Acuto: tutta la linea e tutti i bersagli
     if (v.piega !== undefined) { const c = E.centro(v.piega), l = c.clone().setY(c.y + 50), da = petto(ped[scelto]), a = petto(ped[v.j]); E.evidenzia('strada', [v.piega], 0xffffff, { fondo: 0.34 }); E.fx.linea(da, a, MIRA, E.arco(da, l), { p: l, alza: E.arco(l, a) }); } // la Rifrazione: la strada del raggio, con la piega
     if (v.t) tiro.anteprima(v.t, q(scelto).sq, { base: q(scelto), bersaglio: q(v.j) }); disegna();
   }
-  const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { togliMeta(); E.avviso(T`${D(abil.x.nome)}: qui non si può usare`); return; } if (abil.scelte.get(k).t) { if (meta === k && fissa) E.avviso(T`Premi «${tastoAbilita()}» per colpire`); else if (meta !== k) indicaAbilita(k); fissa = true; return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
+  const toccaAbilita = (k, mouse) => { if (!abil.scelte.has(k)) { const j = p.chi(...rc(k)); if (portabili().includes(j)) return porta(j); togliMeta(); E.avviso(T`${D(abil.x.nome)}: qui non si può usare`); return; } if (abil.scelte.get(k).t) { if (meta === k && fissa) E.avviso(T`Premi «${tastoAbilita()}» per colpire`); else if (meta !== k) indicaAbilita(k); fissa = true; return; } if (meta === k) conferma(); else { indicaAbilita(k); if (mouse) conferma(); } };
   // ---------- colpo di scena dello sponsor ----------
   function apriSponsor() { if (!umano() || scelto < 0) return; const c = p.colpo(scelto); if (c.no) { E.avviso(D(c.no)); return; } seleziona(scelto); spon = { id: c.id, celle: [], j: -1 }; segnaSponsor(); }
   function segnaSponsor() {
@@ -390,11 +401,11 @@ export function avviaGioco(E) {
   const avvisoReazioni = (celle) => { const l = p.reazioniSu(scelto, celle); return l.length ? T`. Può reagire ${l.map((j) => q(j).nome).join(T` e `)}` : ''; };
   function testoAbilita() {
     if (abil.quale === 'passa') return meta === null ? T`Tocca l'alleato a cui passare la bandiera` : T`${q(scelto).nome} passa la bandiera a ${q(abil.scelte.get(meta).passa).nome}: costa 1 azione`;
-    const { scelte } = abil, x = { ...abil.x, nome: D(abil.x.nome) }, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (!v) return T`${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
+    const { scelte } = abil, x = { ...abil.x, nome: D(abil.x.nome) }, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (abil.j !== undefined) return v ? T`${y.nome} arriva qui e porta con sé ${q(abil.j).nome}` + (v.danno ? T`, cadendo perde ${v.danno} Integrità` : '') + avvisoNodus(meta) + avvisoConsegna(v.dove) + avvisoBandiera(meta) : T`${y.nome} porta con sé ${q(abil.j).nome}. Tocca dove${portabili().length > 1 ? T`, oppure un altro alleato accanto` : ''}`; if (!v) return T`${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
     if (v.colpi?.length > 1) return T`${x.nome} contro ${v.colpi.map((c) => `${q(c.j).nome} (${Math.round(c.t.prev.colpisce * 100)}%)`).join(T` e `)}: un tiro ciascuno`;
     if (v.piega !== undefined) return v.t.scambio ? T`${y.nome} contro ${q(v.j).nome}: ha un doppione, l'attacco andrà a vuoto` : T`${x.nome} contro ${q(v.j).nome}: il raggio piega nell'esagono chiaro`;
     if (v.t) return T`${x.nome} contro ${q(v.j).nome}${v.sfonda?.length ? T`, sfondando ${v.sfonda.map((c) => cosa(c)).join(T` e `)}` : ''}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? T`recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? T` e ` : ''}${q(v.j).radicato ? T`non è più Radicato` : ''}`;
-    if (v.ripara) return T`${x.nome}: ripara ${cosa(v.cosa)} di ${v.ripara}`; if (v.j !== undefined) return T`${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return T`${x.nome}: ${y.nome} arriva qui${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}` + avvisoNodus(meta) + avvisoBandiera(meta); return `${x.nome}: ${TESTI[x.id]}`;
+    if (v.ripara) return T`${x.nome}: ripara ${cosa(v.cosa)} di ${v.ripara}`; if (v.j !== undefined) return T`${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return T`${x.nome}: ${y.nome} arriva qui${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}` + (abil.x.id === 'scia' ? avvisoReazioni(v.celle) : '') + avvisoNodus(meta) + avvisoBandiera(meta); return `${x.nome}: ${TESTI[x.id]}`;
   }
   const puoTirare = () => umano() && scelto >= 0 && p.fase === 'attivazioni' && !gratis() && (p.attiva !== scelto || (p.azioni > 0 && p.attacchi < ATTACCHI));
   // quello che si può colpire sotto il dito: prima il nemico disegnato lì, poi la copertura dell'esagono
@@ -408,7 +419,7 @@ export function avviaGioco(E) {
     if (!umano() || scelto < 0 || p.fase === 'ritiro') return; const i = scelto;
     if (spon) return sponsorPronto() ? agisci(i, { tipo: 'colpo', celle: spon.celle, j: spon.j }) : undefined;
     if (abil?.quale === 'passa') return meta === null ? undefined : agisci(i, { tipo: 'passa', j: abil.scelte.get(meta).passa });
-    if (abil) return meta === null ? undefined : agisci(i, { tipo: 'abilita', quale: abil.quale, k: meta });
+    if (abil) return meta === null ? undefined : agisci(i, { tipo: 'abilita', quale: abil.quale, k: meta, ...(abil.j === undefined ? {} : { j: abil.j }) });
     if (mira) return agisci(i, { tipo: 'attacca', j: mira.j, k: mira.k });
     if (meta === null) return; const [r, c] = rc(meta);
     if (piazza()) return fai({ tipo: p.fase === 'rientro' ? 'rientra' : 'schiera', i, r, c });
@@ -480,7 +491,7 @@ export function avviaGioco(E) {
     if (p.fase === 'sponsor') { carteSponsor(); bottone(indicato ? T`Scegli ${SPONSOR[indicato].nome}` : T`Tocca uno sponsor`, () => { if (indicato) fai({ tipo: 'sponsor', id: indicato }); }, true).disabled = !indicato; return; }
     if (p.fase === 'reazione') { bottone(T`Reagisci`, () => fai({ tipo: 'reagisci', si: true }), true); bottone(T`Lascia passare`, () => fai({ tipo: 'reagisci', si: false })); return; }
     if (spon) { bottone(spon.id === 'zefirax' && spon.celle.length ? T`Cala ${spon.celle.length === 1 ? T`1 cassa` : T`${spon.celle.length} casse`} · ${COSTO.colpo} Hype` : T`Usa · ${COSTO.colpo} Hype`, conferma, true).disabled = !sponsorPronto(); bottone(T`Annulla`, () => seleziona(scelto)).dataset.via = 'si'; return; }
-    if (abil) { if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone(T`Annulla`, () => seleziona(scelto)).dataset.via = 'si'; return; }
+    if (abil) { const altri = portabili(); if (altri.length > 1) for (const j of altri) if (j !== abil.j) bottone(T`Porta ${q(j).nome}`, () => porta(j)).dataset.porta = j; if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone(T`Annulla`, () => seleziona(scelto)).dataset.via = 'si'; return; }
     if (mira) { bottone(T`Attacca`, conferma, true); bottone(T`Annulla`, togliMeta).dataset.via = 'si'; return; }
     if (meta !== null) bottone(p.fase === 'rientro' ? T`Rientra qui` : p.fase === 'schieramento' ? T`Schiera qui` : T`Muovi qui`, conferma, true);
     if (gratis()) { bottone(T`Resta qui`, () => { if (!p.azioni && !p.puoAncora()) return agisci(scelto, { tipo: 'fine' }); saltato = true; seleziona(scelto); }); return; }
