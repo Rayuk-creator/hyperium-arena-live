@@ -476,7 +476,7 @@ Controllo totale chiesto dall'utente, nelle due arene. Le regole di movimento er
 | Che cosa non andava | Quanto | Adesso |
 |---|---|---|
 | Colpi che passavano dentro lo spigolo di torri, passerelle e ponti | 1,4% delle linee libere, fino a 40 pixel | Nessuno |
-| Colpi fermati da un maxischermo che la linea non toccava | 7% delle linee chiuse | Nessuno: conta il pannello vero, con 3 pixel d'aria; ci si può tirare accanto e, dall'alto, sopra |
+| Colpi fermati da un maxischermo che la linea non toccava | circa il 5% delle linee chiuse | Nessuno: conta il pannello vero, con 3 pixel d'aria; ci si può tirare accanto e, dall'alto, sopra |
 | Salti giù, spinte, Scivolata, Muta e Scia di vapore: i piedi entravano nello spigolo del piano | fino a 49 pixel | Si arriva al bordo e poi si cade, sempre più in fretta (`quota`) |
 | Scia di vapore sulle scale: attraversava la parete | sempre | Sale e scende dalla scala come con Muovi |
 | Salto della cascata e Riavvolgi: passavano dentro coperture e torri | fino a 60 e 120 pixel | L'arco si alza quanto serve (`volo`, `cima`) |
