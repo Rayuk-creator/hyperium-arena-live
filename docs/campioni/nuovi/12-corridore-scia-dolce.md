@@ -70,7 +70,7 @@ Niente ritocchi: è in mezzo agli altri, e allo Studio Zenit danni, K.O. e punti
 
 Vapore a terra e sbuffi, movimento, 5 suoni (da ascoltare), testi in italiano e inglese, online. Per la Consegna si tocca l'alleato da portare o il suo pulsante, poi l'esagono d'arrivo; in giallo si vede dove finisce lui. Provata nel gioco vero in una copia, con gli sprite fermi: 3 partite intere senza errori, una per arena.
 
-**Per pubblicarla:** animazioni, `CAMPIONI` in tools/motore/prepara_dati.py (le regole per riconoscere le cartelle ci sono già), da `NUOVI` a `CAMPIONI`, `FORZA` in computer.js (circa 49), griglia di scelta con 12 campioni, guida PDF, testo «11 campioni» del menu, lezione e zip per itch.io.
+**Per pubblicarla:** animazioni, `CAMPIONI` in tools/motore/prepara_dati.py (le regole per riconoscere le cartelle ci sono già), da `NUOVI` a `CAMPIONI`, `FORZA` in computer.js (circa 49), griglia di scelta con 12 campioni, guida PDF (Dulcie c’è già, segnata «in arrivo»: basta rifarla), testo «11 campioni» del menu, lezione e zip per itch.io.
 
 ## Aspetto
 

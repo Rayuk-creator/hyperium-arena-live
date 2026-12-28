@@ -4,7 +4,8 @@
 import base64, io, json, os, subprocess, sys, tempfile
 from PIL import Image
 QUI = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); USCITA = os.path.abspath(sys.argv[1])
-C = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{CAMPIONI}} from '{QUI}/src/regole/campioni.js'; console.log(JSON.stringify(CAMPIONI))"]))
+C = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{CAMPIONI, NUOVI}} from '{QUI}/src/regole/campioni.js'; console.log(JSON.stringify([CAMPIONI, NUOVI]))"]))
+C, NUOVI = C; C = {**C, **NUOVI}  # quelli in preparazione ci sono, segnati «in arrivo»
 
 # soprannome, in una riga, effetto dell'arma, abilità base, tecnomagica, come usarlo, attenzione
 TESTI = {
@@ -74,6 +75,12 @@ TESTI = {
   tecno='Sorveglia un esagono in vista entro <b>8</b> e i 6 intorno. Il primo nemico che ci entra o ci si muove riceve un colpo, con <b>1 dado di difesa in meno</b>. Dura fino alla sua prossima attivazione.',
   usa=['Stai lontana: da 5 esagoni in su tira 4 dadi anche dopo un Muovi.', 'Metti l\'Occhio vigile su un ponte, in piazza o all\'ingresso di una zona.', 'La Rifrazione costa solo 1 azione: usala contro chi si nasconde.'],
   occhio='È lenta e da vicino è debole. Chi si muove con Balzo, Scivolata, Salto o Filo d\'ascesa non fa scattare l\'Occhio.'),
+ 'scia-dolce': dict(sop='la Scia Dolce', riga='Porta i compagni dove servono e copre la strada',
+  arma='<b>Rincorsa:</b> 1 dado in più se in questa attivazione ha già usato Muovi. Non vale in Reazione.',
+  base='Si muove fino a <b>3 esagoni</b> e lascia vapore dove è passata, fino alla sua prossima attivazione. I colpi da lontano che lo toccano tirano <b>1 dado in meno</b>, per tutti. Provoca Reazioni.',
+  tecno='Si muove fino a <b>4 esagoni</b> portando con sé <b>un alleato accanto</b>, che arriva accanto a lei. <b>Nessuno dei due provoca Reazioni.</b> Con la bandiera, sua o di lui, 1 esagono in meno.',
+  usa=['Porta Okoro o Tibor in una zona: da soli ci mettono di più.', 'Muovi, poi due Stivalate: colpisce a 4 dadi.', 'Al Mercato porta verso casa chi ha la bandiera.', 'Passa davanti ai compagni con la Scia quando i nemici sparano da lontano.'],
+  occhio='Il vapore disturba anche i tuoi che sparano. La Consegna serve solo se ha un compagno accanto.'),
 }
 manca = [i for i in C if i not in TESTI]
 if manca: sys.exit(f'Mancano i testi di: {manca}')
@@ -87,14 +94,14 @@ ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', '
 
 def scheda(n, i):
     c, t = C[i], TESTI[i]; armi = ' '.join(f"<h3>{w['nome']} <em>{w['dadi']} dadi, {dove(w)}</em></h3>" for w in c['armi'])
-    return f'''<section class="camp"><header><img src="{png(i)}" alt=""><div><p class="ruolo">{c['ruolo']}</p><h2>{c['nome']}</h2><p class="sop">«{t['sop']}»</p><p class="riga">{t['riga']}</p></div></header>
+    return f'''<section class="camp"><header><img src="{png(i)}" alt=""><div><p class="ruolo">{c['ruolo']}{' · in arrivo' if i in NUOVI else ''}</p><h2>{c['nome']}</h2><p class="sop">«{t['sop']}»</p><p class="riga">{t['riga']}</p></div></header>
 <dl>{''.join(f'<div><dt>{a}</dt><dd>{c[b]}</dd></div>' for a, b in [('Passo','passo'),('Guardia','guardia'),('Integrità','integrita'),('Vis massima','vis')])}</dl>
 <div class="corpo"><div class="voce"><p class="tipo">Attacco</p><div>{armi}<p>{t['arma']}</p></div></div>
 <div class="voce"><p class="tipo">Abilità base</p><div><h3>{c['base']['nome']} <em>1 azione</em></h3><p>{t['base']}</p></div></div>
 <div class="voce vis"><p class="tipo">Tecno&shy;magica</p><div><h3>{c['tecno']['nome']} <em>{costo(c['tecno'])}</em></h3><p>{t['tecno']}</p></div></div>
-<h4>Come usarlo bene</h4><ul>{''.join(f'<li>{x}</li>' for x in t['usa'])}</ul><p class="occhio"><b>Attento:</b> {t['occhio']}</p></div><footer>{n}</footer></section>'''.replace('Come usarlo bene', 'Come usarla bene' if i in ('vedova-di-seta','serra-viva','lanterna-palude','campana-di-schiuma','occhio-cremisi') else 'Come usarlo bene')
+<h4>Come usarlo bene</h4><ul>{''.join(f'<li>{x}</li>' for x in t['usa'])}</ul><p class="occhio"><b>Attento:</b> {t['occhio']}</p></div><footer>{n}</footer></section>'''.replace('Come usarlo bene', 'Come usarla bene' if i in ('vedova-di-seta','serra-viva','lanterna-palude','campana-di-schiuma','occhio-cremisi','scia-dolce') else 'Come usarlo bene')
 
-tab = ''.join(f"<tr><td><img src='{png(i,x=2)}'></td><td><b>{C[i]['nome']}</b><br><span>{C[i]['ruolo']}</span></td><td>{C[i]['passo']}</td><td>{C[i]['guardia']}</td><td>{C[i]['integrita']}</td><td>{C[i]['armi'][0]['dadi']}</td><td>{'1' if C[i]['armi'][0]['gittata']==1 else C[i]['armi'][0]['gittata']}</td><td class='p'>{PRIMA+n}</td></tr>" for n, i in enumerate(ordine))
+tab = ''.join(f"<tr><td><img src='{png(i,x=2)}'></td><td><b>{C[i]['nome']}</b><br><span>{C[i]['ruolo']}{', in arrivo' if i in NUOVI else ''}</span></td><td>{C[i]['passo']}</td><td>{C[i]['guardia']}</td><td>{C[i]['integrita']}</td><td>{C[i]['armi'][0]['dadi']}</td><td>{'1' if C[i]['armi'][0]['gittata']==1 else C[i]['armi'][0]['gittata']}</td><td class='p'>{PRIMA+n}</td></tr>" for n, i in enumerate(ordine))
 html = f'''<!doctype html><html lang="it"><meta charset="utf-8"><title>Hyperium: Arena Live, guida ai campioni</title><style>
 @font-face{{font-family:CP;font-weight:500;src:url(data:font/woff2;base64,{font(500)})}}@font-face{{font-family:CP;font-weight:700;src:url(data:font/woff2;base64,{font(700)})}}
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}body{{font:500 10.5pt/1.38 CP;color:#131a2e;-webkit-print-color-adjust:exact}}
@@ -115,14 +122,14 @@ dl{{display:grid;grid-template-columns:repeat(4,1fr);background:#e8edf6}}dl div{
 <h4>I dadi</h4><table><tr><th>Esce</th><th>Se attacchi</th><th>Se difendi</th></tr><tr><td>1, 2, 3</td><td>Niente</td><td>Niente</td></tr><tr><td>4, 5</td><td>1 danno</td><td>Annulla un 4 o un 5</td></tr><tr><td><b>6</b></td><td><b>Critico:</b> 1 danno</td><td>Annulla un critico, o un 4 o 5</td></tr></table><p style="margin-top:1.5mm">Un critico si ferma solo con un 6.</p>
 <h4>Dadi in più per chi attacca</h4><ul><li>Sei più in alto del bersaglio: 1 dado.</li><li>In mischia, 1 dado per ogni altro tuo campione accanto al bersaglio, fino a 2.</li><li>Ti sei fermato su un cristallo viola (Nodus): 1 Vis e 1 dado al prossimo attacco.</li><li>Oltre la gittata, fino al doppio: 1 dado in meno.</li></ul>
 <h4>Dadi in più per chi difende</h4><ul><li>Guardia: 1 dado fino alla prossima attivazione.</li><li>Copertura subito davanti: 1 dado, 2 se è un muretto.</li></ul>
-<h4>Vis e Reazione</h4><p>Ogni campione parte con 1 Vis e ne prende 1 quando si attiva: già alla prima attivazione può usare la tecnomagica.</p><p><b>Reazione:</b> se un nemico ti entra accanto e non hai ancora giocato, puoi colpirlo con 1 dado in meno. Poi avrai 2 azioni invece di 3. Possono farlo Okoro, Tibor, Varek, Leander, Reel-9 e Ren.</p><footer>2</footer></section>
+<h4>Vis e Reazione</h4><p>Ogni campione parte con 1 Vis e ne prende 1 quando si attiva: già alla prima attivazione può usare la tecnomagica.</p><p><b>Reazione:</b> se un nemico ti entra accanto e non hai ancora giocato, puoi colpirlo con 1 dado in meno. Poi avrai 2 azioni invece di 3. Possono farlo Okoro, Tibor, Varek, Leander, Reel-9, Ren e Dulcie.</p><footer>2</footer></section>
 <section class="testo fitta"><h2>Come guadagnare Hype</h2>
 <table><tr><th>Cosa fai</th><th class="n">Hype</th></tr><tr><td>Ogni critico (6) che l'avversario non annulla</td><td class="n"><b>+1</b></td></tr><tr><td>Mandi K.O. un avversario</td><td class="n"><b>+2</b></td></tr><tr><td>Attacchi da almeno 2 livelli più in alto, anche se manchi</td><td class="n"><b>+1</b></td></tr><tr><td>Rompi una copertura con un nemico subito dietro</td><td class="n"><b>+1</b></td></tr></table>
 <p style="margin-top:3mm">In 300 partite tra computer a Normale ogni squadra ne guadagna circa 20 a partita: <b>due terzi dai critici, quasi tutto il resto dai K.O.</b> Quindi servono più attacchi, con più dadi, contro chi si difende con meno dadi.</p>
 <h4>Quante volte passa almeno un critico, su 100 attacchi</h4><table><tr><th>Dadi di chi attacca</th><th class="n">1 dado in difesa</th><th class="n">2 dadi</th><th class="n">3 dadi</th></tr><tr><td>3</td><td class="n">36</td><td class="n">31</td><td class="n">27</td></tr><tr><td>4</td><td class="n">45</td><td class="n">40</td><td class="n">35</td></tr><tr><td>5</td><td class="n">53</td><td class="n">47</td><td class="n">42</td></tr><tr><td>6</td><td class="n">60</td><td class="n">54</td><td class="n">48</td></tr></table>
 <h4>In pratica</h4><ul><li>Fai <b>2 attacchi</b> ogni volta che puoi.</li><li>Prima di colpire cerca un dado in più: un gradino, un compagno accanto al bersaglio, un Nodus.</li><li>Finisci i feriti: un K.O. vale 1 punto e 2 Hype.</li><li>I critici contano anche in Reazione. Non contano contro le coperture.</li></ul>
 <h4>Come spenderlo</h4><table><tr><td>Ritirare fino a 2 dadi, in attacco o in difesa</td><td class="n"><b>2</b></td></tr><tr><td>Un'azione in più, una volta per attivazione</td><td class="n"><b>3</b></td></tr><tr><td>Il colpo di scena dello sponsor, una volta a partita</td><td class="n"><b>4</b></td></tr></table><p style="margin-top:2mm">Il massimo è 10: quello in più si perde, quindi non tenerlo da parte.</p><footer>3</footer></section>
-<section class="testo"><h2>Tutti a confronto</h2><table class="elenco"><tr><th></th><th>Campione</th><th>Passo</th><th>Guardia</th><th>Integrità</th><th>Dadi</th><th>Gittata</th><th>Pagina</th></tr>{tab}</table><p style="margin-top:2.5mm;font-size:9.5pt">Dadi e gittata sono quelli dell'arma principale; gittata 1 vuol dire mischia.</p><footer>4</footer></section>
+<section class="testo"><h2>Tutti a confronto</h2><table class="elenco"><tr><th></th><th>Campione</th><th>Passo</th><th>Guardia</th><th>Integrità</th><th>Dadi</th><th>Gittata</th><th>Pagina</th></tr>{tab}</table><p style="margin-top:2.5mm;font-size:9.5pt">Dadi e gittata sono quelli dell'arma principale; gittata 1 vuol dire mischia.{' «In arrivo»: nel gioco non si può ancora scegliere.' if NUOVI else ''}</p><footer>4</footer></section>
 {''.join(scheda(PRIMA+n, i) for n, i in enumerate(ordine))}
 <section class="testo"><h2>Parole e sponsor</h2>
 <h4 style="margin-top:0">Che cosa vuol dire</h4><ul><li><b>Radicato:</b> ogni Muovi e ogni abilità di movimento vale 2 esagoni in meno (almeno 1). Finisce con la prossima attivazione di chi lo subisce.</li><li><b>Registrato:</b> le coperture danno 1 dado di difesa in meno, fino a fine round.</li><li><b>Risonanza:</b> 1 dado in più al prossimo attacco, presa da un Nodus.</li><li><b>In vista:</b> nessun maxischermo o piano più alto in mezzo. Le coperture normali non bloccano la vista.</li><li><b>Resistenza:</b> quanti danni regge una copertura prima di rompersi.</li></ul>
