@@ -1,4 +1,4 @@
-"""Prova il mouse e il dito sull'arena, nel gioco vero e con lo schermo di un tablet: clic fermi, clic con la mano che si muove, trascinamenti, palmo sullo schermo, tasto destro.
+"""Prova il mouse e il dito sull'arena, nel gioco vero e con lo schermo di un tablet: clic fermi, clic con la mano che si muove, trascinamenti, palmo sullo schermo, tasto destro, visuale ferma mentre il puntatore passa sui nemici.
 
 Uso: python3 tools/motore/prova_mouse.py
 Servono playwright per Python con Chromium (CHROME=/percorso per sceglierne uno). Gli eventi sono mandati alla tela come fa il browser, con pointerType, button e buttons.
@@ -40,6 +40,12 @@ PROVE = {
 }
 # il puntatore illumina ancora gli esagoni dopo il tasto destro rilasciato fuori ordine
 PASSA = """async()=>{ const {x,y}=await pronto(); ev('pointerdown',x,y,{button:2,buttons:2}); ev('pointermove',x,y,{button:0,buttons:3}); ev('pointermove',x,y,{button:2,buttons:1}); ev('pointerup',5,5,{button:0}); await F.passi(.2); await F.finche(()=>!G_().occupato,20); const m=await pronto(); ev('pointermove',m.x+1,m.y); ev('pointermove',m.x,m.y); await F.passi(.3); return document.querySelector('#cosa').textContent; }"""
+# il puntatore fermo su un nemico, su un esagono libero o sul vuoto: compaiono i dadi e il riquadro cresce, ma sotto il puntatore resta lo stesso esagono; poi il clic fa quello che si vedeva
+FERMA = """async()=>{ await pronto(); const p=P_(),i=idx('lupo-rovente'); Object.assign(p.pedine[idx('mastodonte')],{r:8,c:8}); E_.posa(ped_('mastodonte'),8,8); G_().prossimo(); G_().seleziona(i); ev('pointermove',5,300); await F.passi(1.5); const male=[]; let crescita=0;
+  const basso=()=>document.querySelector('#basso').offsetHeight, h0=basso();
+  for(let giro=0;giro<2;giro++) for(const [r,c] of [[8,8],[9,7],[8,8],[4,7],[7,7],[8,8]]) for(const su of [4,-30]){ const v=E_.centro(r*16+c),[x,a]=E_.proietta(v.x,v.y,v.z),y=a+su; if(document.elementFromPoint(x,y)!==tela) continue; const chi=()=>`${prova.cellaIn(x,y)}`, prima=chi(); ev('pointermove',x-1,y); ev('pointermove',x,y);
+    for(let n=0;n<30;n++){ await F.passi(1/15,1/15); crescita=Math.max(crescita,basso()-h0); if(chi()!==prima){ male.push(`${r},${c}: ${prima} diventa ${chi()}`); break; } } }
+  const v=E_.centro(8*16+8),[x,y]=E_.proietta(v.x,v.y,v.z); ev('pointermove',x,y-30); await F.passi(1); ev('pointerdown',x,y-30,{buttons:1}); ev('pointerup',x,y-30); await F.passi(.5); const cosa=document.querySelector('#cosa').textContent; if(!/Okoro/.test(cosa)) male.push('il clic sul nemico: '+cosa); if(crescita<30) male.push('il riquadro non è cresciuto: la prova non prova niente'); return male; }"""
 SOPRA = """async()=>{ await pronto(); document.querySelector('#avviso').classList.remove('su'); await F.passi(.5); const m={}; for(let x=5;x<innerWidth;x+=15) for(let y=5;y<innerHeight;y+=15){ const e=document.elementFromPoint(x,y); if(!e||e.id==='tela') continue; let v=e; while(v&&!v.id) v=v.parentElement; let o=1; for(let z=e;z;z=z.parentElement) o*=+getComputedStyle(z).opacity; if(o<.05) m[v?.id||e.className||e.tagName]=(m[v?.id||e.className||e.tagName]||0)+1; } return m; }"""
 
 if __name__ == "__main__":
@@ -58,6 +64,9 @@ if __name__ == "__main__":
         bene = "moves" in t or "si muove di" in t
         male += not bene
         print("OK " if bene else "NO ", "esagono illuminato sotto il puntatore dopo destro e sinistro insieme:", t[:70])
+        f = g.evaluate(FERMA)
+        male += bool(f)
+        print("NO " if f else "OK ", "la visuale resta ferma sotto il puntatore:", f or "sì")
         m = g.evaluate(SOPRA)
         male += bool(m)
         print("NO " if m else "OK ", "riquadri invisibili sopra l'arena:", m or "nessuno")

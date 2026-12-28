@@ -442,11 +442,19 @@ function misura() {
 }
 // telefono in orizzontale a partita cominciata: comandi a sinistra e arena a destra (regole .disteso in index.html). La lezione e le scelte prima della partita hanno il riquadro largo
 const telefonoDisteso = () => !!(st.gioco && altoF() <= 480 && largo() >= 600 && gioco?.partita && !gioco.lezione && !/^(scelta|sponsor)$/.test(gioco.partita.fase));
+// quanto è alto il riquadro in basso, per centrare l'arena sopra. Col mouse conta quello a riposo: se contassero anche i dadi che compaiono passando su un nemico,
+// l'arena scivolerebbe sotto il puntatore fermo e il clic finirebbe su un altro esagono. Durante la partita può solo crescere, così non si muove a ogni turno
+const riposo = { chiave: '', alto: 0 };
+function altoBasso() {
+  const h = $('basso').offsetHeight; if (!mouse.usa || !gioco?.partita) { riposo.chiave = ''; return h; }
+  const f = gioco.partita.fase, chiave = `${largo()}x${altoF()}/${/^(scelta|sponsor|schieramento|fine)$/.test(f) ? f : 'gioco'}`; if (chiave !== riposo.chiave) Object.assign(riposo, { chiave, alto: gioco.indicando ? 0 : h });
+  if (!gioco.indicando) riposo.alto = Math.max(riposo.alto, h); return riposo.alto || h;
+}
 function mettiCam() {
   const i = val.inclina * Math.PI / 180, d = altoF() / (2 * Math.tan(10 * Math.PI / 180) * vista.zoom), o = Math.cos(i) * d;
   // in partita il centro dell'inquadratura sta nella parte libera, sopra il pannello
   // (telefono in orizzontale: a destra del riquadro, fino ai pulsanti della vista; il campione sta un po' sotto la metà, sopra di lui serve posto per la figura)
-  const lato = telefonoDisteso(), giu = lato ? -14 : st.gioco ? ($('basso').offsetHeight - 60) / 2 : 0, fianco = lato ? ($('comando').getBoundingClientRect().right + $('vista').getBoundingClientRect().left - largo()) / 2 : 0;
+  const lato = telefonoDisteso(), giu = lato ? -14 : st.gioco ? (altoBasso() - 60) / 2 : 0, fianco = lato ? ($('comando').getBoundingClientRect().right + $('vista').getBoundingClientRect().left - largo()) / 2 : 0;
   if (document.body.classList.contains('disteso') !== lato) document.body.classList.toggle('disteso', lato);
   vista.giu = (vista.giu || 0) + (giu - (vista.giu || 0)) * 0.12; vista.fianco = (vista.fianco || 0) + (fianco - (vista.fianco || 0)) * 0.12;
   const q = scossaT < 0.32 ? scossaForza * (1 - scossaT / 0.32) ** 2 * Math.min(1.4, Math.max(0.7, vista.zoom)) : 0, sx = Math.sin(scossaT * 95) * q, sy = Math.cos(scossaT * 77) * q * 0.8;
@@ -585,7 +593,7 @@ function interfaccia() {
 
   const tela = $('tela'), dita = new Map(); let pizzico = 0, destro = null, premuto = null;
   // un clic o un tocco: conta quanto ci si è allontanati dal punto premuto, non la strada fatta, così una mano che trema non diventa un trascinamento. Se è veloce si perdona di più
-  const FERMO = { mouse: 10, dito: 12, svelto: 20, tempo: 250 };
+  const FERMO = { mouse: 14, dito: 12, svelto: 22, tempo: 250 };
   const premi = (e) => ({ x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t: e.timeStamp, lontano: 0, trascina: false });
   // muove il tasto o il dito premuto; quando diventa un trascinamento sposta la vista, senza perdere la strada già fatta
   function segui(d, e, fermo) {
@@ -597,6 +605,7 @@ function interfaccia() {
   tela.onpointerleave = () => { mouse.su = false; };
   // il mouse è a parte dalle dita: un palmo sullo schermo non gli toglie il clic. Conta quali tasti sono giù adesso (buttons), perché con due tasti insieme il browser manda un solo pointerdown e un solo pointerup
   function topo(e) {
+    mouse.usa = true;
     const via = e.type === 'pointercancel', sinistro = !via && (e.buttons & 5) > 0, giu = !via && (e.buttons & 2) > 0; if (e.type === 'pointerdown') tela.setPointerCapture(e.pointerId);
     if (!giu) destro = null; else if (destro === null) destro = e.clientX; else if (!premuto && Math.abs(e.clientX - destro) > 90) { gira(e.clientX > destro ? -1 : 1); destro = e.clientX; } // tasto destro: trascina per girare a scatti
     if (sinistro && !premuto) premuto = premi(e); else if (sinistro) segui(premuto, e, FERMO.mouse);
@@ -604,7 +613,7 @@ function interfaccia() {
     if (e.type === 'pointermove' && !sinistro && !giu) { mouse.su = true; mouse.x = e.clientX; mouse.y = e.clientY; mouse.nuovo = true; } else mouse.su = false;
   }
   tela.onpointerdown = (e) => {
-    if (e.pointerType === 'mouse') return topo(e); mouse.su = false; if (e.button > 0) return; if (e.isPrimary) dita.clear(); // il primo dito che si appoggia: quelli rimasti segnati non ci sono più
+    if (e.pointerType === 'mouse') return topo(e); mouse.su = mouse.usa = false; if (e.button > 0) return; if (e.isPrimary) dita.clear(); // il primo dito che si appoggia: quelli rimasti segnati non ci sono più
     tela.setPointerCapture(e.pointerId); dita.set(e.pointerId, premi(e)); if (dita.size > 1) for (const d of dita.values()) d.trascina = true; pizzico = 0;
   };
   tela.onpointermove = (e) => {
@@ -626,7 +635,7 @@ function interfaccia() {
   setInterval(() => { $('zoom').textContent = virgola(vista.zoom.toFixed(1)) + '×'; }, 200);
 }
 // ---------- mouse e tastiera (PC) ----------
-const mouse = { su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
+const mouse = { usa: false, su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
 function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso(T`Schermo intero non permesso qui`)); }
 const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? T`vetrata rotta` : T`macerie, 1 di movimento in più`) : nomeDi(k) + (G.RESISTENZA[k] ? T` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(T`${{ siepe: T`siepe di neon`, guscio: T`guscio vuoto` }[a.tipo] || T`blocco di schiuma`} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return T`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
 function comandiPC(dt) {
