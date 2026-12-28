@@ -1,0 +1,110 @@
+# Mercato dei Canali – la seconda arena
+
+Un mercato notturno sull'acqua dove lo show Vis-à-Vis va in trasferta: una piazza su un'isola, canali che la circondano, passerelle di legno, due ponti alti, bancarelle con la tenda a righe e la laguna tutto intorno.
+
+**Stato (28 dicembre 2026):** giocabile con grafica **provvisoria** fatta dal codice, sul ramo `seconda-arena` (NON unito a `main`: cambia l'impronta delle regole, quindi va pubblicata insieme allo zip di itch.io). Da provare dall'utente sulla pagina privata.
+
+Decisioni dell'utente (28 dicembre 2026):
+
+- **Ambientazione:** Mercato dei Canali, tra Mercato dei Canali, Svincolo Neon e Fonderia Thermacore.
+- **Una regola tutta sua:** l'acqua rallenta e si passa dai ponti.
+- **Acqua più realistica:** chiesta dopo la prima versione. Rifatta nel motore; vedi «Acqua».
+
+## Regola dell'acqua
+
+- Entrare in un esagono d'acqua costa **1 di movimento in più**, come le macerie. Macerie e acqua insieme non si sommano.
+- L'acqua è a livello 0, non ripara, non fa danno e non toglie dadi. Vista e tiri passano sopra.
+- Vale per Muovi, Carica, Balzo del lupo, Filo d'ascesa e Muta. La **Scivolata di Ren la ignora**, come già le macerie.
+- Un **blocco di schiuma** di Thessa galleggia e fa da passerella: lì l'acqua non conta finché il blocco c'è.
+- Una cassa di Zefirax calata in acqua galleggia e ripara come le altre.
+- Zone, Nodus, schieramenti e coperture di partenza non sono mai in acqua.
+
+Regole nel codice: `acqua` e `fatica` in `src/regole/pianta.js`. Prova: `node tools/regole/prova_acqua.mjs 40`.
+
+## Arene casuali
+
+Generatore: `provaMercato` in `src/arene/generatore.js`. Il **numero dell'arena dice anche il luogo**: da 1 a 99999 Studio Zenit, da 100001 a 199999 Mercato dei Canali. Così online, partite salvate e prove usano un numero solo, e le arene dello Studio Zenit sono rimaste identiche (confrontate 3000 su 3000).
+
+| Elemento | Quanti | Note |
+|---|---|---|
+| Piazza | 10 esagoni, livello 1 | Isola al centro, con la zona centrale: sempre presente |
+| Canale | da 26 a 58 esagoni | Gira intorno alla piazza e serpeggia fino ai due bordi, largo 1 o 2; nel 60% delle arene prova ad aggiungere un rio cieco |
+| Passerelle di legno | 1–2 per squadra verso la piazza, 1–2 sul canale | Livello 0: si passa senza fatica |
+| Ponte alto | 1 per squadra, 3–5 esagoni | Livello 2, scavalca il canale, con una scala per sponda |
+| Altana | 1 per squadra, 3 esagoni | Livello 3, al posto dell'insegna gigante |
+| Pontili | 2–3 gruppi per squadra | Livello 1 |
+| Zone laterali | 2 da 5 esagoni | Sulla riva |
+| Nodus | 4 | A terra, come allo Studio Zenit |
+| Coperture | gli stessi numeri dello Studio Zenit | Stessi tipi, resistenza e ripari; cambia l'aspetto |
+
+Prova: `node tools/arene/prova_generatore.js 3000 "" 1`. Risultato: 3000 valide su 3000, in media 5 tentativi. Venti ricontrollate con `tools/arene/controlla_pianta.py`, scritto a parte: nessun errore.
+
+## Equilibrio
+
+1000 partite per arena tra computer Difficile, squadre scelte a turno (`LUOGO=1 SCELTA=si node tools/regole/torneo.mjs 1 501`, `LUOGO=0` per lo Studio Zenit):
+
+| A partita | Studio Zenit | Mercato dei Canali |
+|---|---|---|
+| Danni | 72,9 | 71,2 |
+| K.O. | 6,79 | 6,62 |
+| Punti | 17,8 | 17,9 |
+| Vince chi prende il primo campione | 55% | 57% |
+| Campioni, dal meno al più vincente | 41% (Tibor) – 54% (Okoro) | 40% (Tibor) – 54% (Okoro) |
+
+Niente power creep. Altre 600 partite per arena con le squadre a caso danno lo stesso quadro: danni 68,1 al Mercato e 68,6 allo Studio Zenit, K.O. 6,2 e 6,3, punti 17,3 e 17,4. Le differenze dei singoli campioni tra le due arene cambiano segno da una prova all'altra, quindi stanno nell'incertezza. Il computer cammina in acqua nel 5,7% dei passi e sulle passerelle nel 9,2%. Il ponte alto lo usa poco (livello 2: 0,6% dei passi, allo Studio Zenit 0,3%).
+
+## Aspetto
+
+Colori: pietra grigia, legno slavato, tegole ardesia, tende verde acqua e bianche. Restano riservati giallo (Vis), viola (Nodus), rosso e arancione (squadra rossa) e il verde acceso delle zone. Il controllo è in `tools/arene/provvisorie_mercato.py`.
+
+| Copertura nelle regole | Allo Studio Zenit | Al Mercato |
+|---|---|---|
+| `cassa` | baule da tournée | cassa di merce |
+| `distributore` | distributore di bibite | bancarella |
+| `muretto` | muretto blindato | parapetto di pietra |
+| `vetrata`, `maxischermo` | – | gli stessi: è attrezzatura dello show |
+
+Restano in comune anche scala, Nodus, riflettori, tribune e drone-telecamera.
+
+### Acqua
+
+La disegna il motore (`ACQUA` in `src/motore/materiali.js`), così scorre senza giunture da un esagono all'altro: onde deformate, increspature, luci della città specchiate, ombra e schiuma lungo le rive, filo tenue degli esagoni per contare i passi. Chi ci entra affonda di qualche pixel, con cerchi, spruzzi e un suono (`guado`). In qualità Bassa ha uno strato in meno e niente luci specchiate. **Da provare sul Lenovo:** qui non c'è una scheda grafica per misurare la fluidità.
+
+## Disegni PixelLab
+
+L'utente li comincia quando vuole; Claude non li propone prima del **14 gennaio 2027** (restano circa 600 crediti). Eccezione: l'acqua, chiesta dall'utente il 28 dicembre 2026.
+
+Ogni disegno approvato si salva in `assets/arene/mercato-dei-canali/pezzi/` **con lo stesso nome** del file in `provvisorie/`; poi `python3 tools/motore/prepara_dati.py texture` lo mette al posto di quello provvisorio. Metodo e impostazioni: [`prompt-pixellab.md`](prompt-pixellab.md).
+
+| Ordine | Pezzo | File | Misura |
+|---|---|---|---|
+| 1 | Banchina | `m-banchina-1…4` | tassello esagonale 64 × 64 |
+| 2 | Bancarella intatta e danneggiata | `m-bancarella-1…4`, `-danneggiata`, `-tetto` | 40 × 60, tetto 40 × 24 |
+| 3 | Cassa di merce: lati e sopra | `m-cassa-lato-…`, `m-cassa-coperchio-…` | 32 × 32 |
+| 4 | Parapetto | `m-parapetto-…` | 64 × 40 |
+| 5 | Ponte alto e arco | `m-ponte-1…2`, `m-arco-1…2` | 64 × 64, 32 × 32 |
+| 6 | Passerella e pontile | `m-legno-1…2`, `m-pontile-1…3` | 64 × 64 |
+| 7 | Piazza | `m-piazza-1…3` | 64 × 64 |
+| 8 | Altana e stendardo | `m-altana-1…2`, `m-stendardo` | 64 × 64, 36 × 93 |
+| 9 | Lati di pietra e di legno | `m-lato-pietra-1…4`, `m-lato-legno-1…4` | 32 × 32 |
+| 10 | Macerie | `m-macerie-legno-…`, `m-macerie-pietra-…` | 64 × 64 |
+
+Se i crediti non bastano si può fermarsi dopo i primi 4: il resto regge anche provvisorio.
+
+### Acqua: prompt (prova facoltativa)
+
+Una sola texture **quadrata che si ripete**, non tasselli esagonali: quelli sarebbero fermi, con le ripetizioni in vista. Il motore la farebbe scorrere in due direzioni e terrebbe riflessi, ombra e schiuma. Non è ancora collegata: si collega quando il disegno è approvato.
+
+- Strumento: **Create S-XL image (Pro)**, 128 × 128, No background **spento**, nessuna immagine di stile.
+
+```
+Seamless tileable water texture, top-down view straight from above, dark night canal water, deep teal and blue-black, soft irregular ripples and thin broken light lines, natural realistic water surface, pixel art, low contrast, even brightness across the whole image, edges match so it repeats without visible seams, no shore, no objects, no fish, no foam, no text, no yellow, no purple, no red, no orange
+```
+
+Controllo: messa 3 × 3 non si devono vedere giunture né macchie che si ripetono; luminosità media bassa, sotto quella della banchina.
+
+## Cosa manca per pubblicarla
+
+1. Prova dell'utente sulla pagina privata: regola dell'acqua, leggibilità, fluidità sul Lenovo.
+2. Disegni PixelLab, oppure la scelta di pubblicarla con quelli provvisori.
+3. Unire `seconda-arena` a `main`, controllare il sito, rifare lo zip per itch.io (e, se si vuole, un'immagine e una riga nella descrizione).

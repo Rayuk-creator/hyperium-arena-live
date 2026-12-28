@@ -2,7 +2,7 @@
 // Uso: node tools/regole/prova_ostacoli.mjs [arene]   (di partenza 40, più «Prima serata»; circa 10 secondi)
 import fs from 'node:fs'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
 import { N, PETTO, Pianta, distanza } from '../../src/regole/pianta.js'; import { Partita } from '../../src/regole/partita.js';
-const { generaArena } = createRequire(import.meta.url)('../../src/arene/generatore.js'), serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url)));
+const { generaArena: genera, SALTO } = createRequire(import.meta.url)('../../src/arene/generatore.js'), generaArena = (s) => genera(s % 2 ? s : SALTO + s), /* semi pari: Mercato dei Canali */ serata = JSON.parse(fs.readFileSync(new URL('../../assets/arene/studio-zenit/prima-serata.json', import.meta.url)));
 const LARGO = 64, RAGGIO = LARGO / Math.sqrt(3), ALTO = 32, rc = (k) => [Math.floor(k / N), k % N], centro = (k) => { const [r, c] = rc(k); return [(c + (r & 1) * 0.5) * LARGO, r * RAGGIO * 1.5]; };
 // tratto del segmento a-b dentro un rettangolo largo w e profondo d, girato di ang: [inizio, fine] tra 0 e 1, o null
 function dentroPannello(a, b, m, w, d, ang) {

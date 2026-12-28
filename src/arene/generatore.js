@@ -1,5 +1,5 @@
 /*
- * Hyperium: Arena Live – generatore di arene casuali (Studio Zenit).
+ * Hyperium: Arena Live – generatore di arene casuali (Studio Zenit e Mercato dei Canali).
  *
  * Le mappe sono casuali ma simmetriche: si sceglie a caso una metà e la si
  * copia ruotata di 180° per l'altra squadra, (r, c) <-> (15 - r, 15 - c).
@@ -11,6 +11,10 @@
  * due righe di ogni squadra. Tutto il resto è casuale. Ogni mappa viene
  * controllata (controllaArena) e, se non passa, rifatta con lo stesso
  * generatore di numeri, quindi il risultato resta deterministico.
+ *
+ * Il numero dell'arena dice anche il luogo: da 1 a 99999 Studio Zenit, da
+ * 100001 a 199999 Mercato dei Canali (100000 + seme). Così basta un numero
+ * solo per online, partite salvate e prove, e le arene di prima non cambiano.
  *
  * Formato di uscita: lo stesso di assets/arene/studio-zenit/prima-serata.json.
  * Funziona nel browser (window.HyperiumArene) e in Node (require).
@@ -30,6 +34,7 @@
   const CENTRO = [[7, 6], [7, 7], [7, 8], [8, 7], [8, 8], [8, 9]]; // zona centrale sul palco
 
   // Nodus: costo di movimento dallo schieramento più vicino (min, max) e da quello più lontano (lontano), esagoni tra due cristalli (tra)
+  const ACQUA = { min: 26, max: 58 }; // esagoni d'acqua al Mercato, passerelle escluse
   const NODUS = { min: 4, max: 8, lontano: 11, tra: 4 };
 
   // ---------- utilità esagoni ----------
@@ -56,6 +61,21 @@
     }));
   }
 
+  // costo di movimento minimo da un gruppo di esagoni a tutti gli altri: 1 per passo, 1 per livello salito, 1 per l'acqua; 2 livelli solo con la scala
+  function costiDa(partenze, lv, ter, scale, bloccati) {
+    const dist = new Map(partenze.map((p) => [chiave(...p), 0])), code = [partenze.map((p) => [p[0], p[1]])];
+    for (let d = 0; d < code.length; d++) for (const [r, c] of code[d] || []) {
+      if (d > dist.get(chiave(r, c))) continue;
+      for (const [rr, cc, dir] of vicini(r, c)) {
+        const k = chiave(rr, cc); if (bloccati.has(k)) continue;
+        const su = lv[rr][cc] - lv[r][c]; if (su >= 2 && scale.get(chiave(r, c)) !== dir) continue;
+        const nd = d + 1 + Math.max(su, 0) + (ter[rr][cc] === 'acqua' ? 1 : 0);
+        if (nd < (dist.has(k) ? dist.get(k) : 1e9)) { dist.set(k, nd); (code[nd] = code[nd] || []).push([rr, cc]); }
+      }
+    }
+    return dist;
+  }
+
   // generatore di numeri casuali con seme (mulberry32)
   function casuale(seme) {
     let a = seme >>> 0;
@@ -73,14 +93,15 @@
   }
 
   // ---------- costruzione di una mappa ----------
-  function nuovaBozza() {
+  // terreno: quello di partenza, a livello 0; bordo: quello delle due colonne esterne
+  function nuovaBozza(terreno, bordo) {
     const b = {
       lv: Array.from({ length: N }, () => Array(N).fill(0)),
-      ter: Array.from({ length: N }, () => Array(N).fill('pista-led')),
+      ter: Array.from({ length: N }, () => Array(N).fill(terreno)),
       oggetti: [],
       uso: new Map(), // esagono -> cosa lo occupa ("palco", "zona", "copertura", ...)
     };
-    for (let r = 0; r < N; r++) { b.ter[r][0] = 'tetto'; b.ter[r][N - 1] = 'tetto'; }
+    for (let r = 0; r < N; r++) { b.ter[r][0] = bordo; b.ter[r][N - 1] = bordo; }
     return b;
   }
   const libero = (b, r, c) => dentro(r, c) && !b.uso.has(chiave(r, c)) && !b.uso.has(chiave(...specchio(r, c)));
@@ -105,8 +126,73 @@
   // un esagono vicino a uno con livello 3 non può stare a livello 2 (al tetto si sale solo con le scale)
   function vicinoA(b, r, c, liv) { return vicini(r, c).some(([rr, cc]) => b.lv[rr][cc] === liv); }
 
-  function prova(rng) {
-    const b = nuovaBozza();
+  // ---------- parti in comune ai due luoghi ----------
+  // torre a livello 3 della squadra A (l'insegna gigante, o l'altana del Mercato): 3 esagoni, con una pedana e la scala. Falso se non ci sta
+  function torre(b, rng, lontanoDaSchieramento, terTetto, terPedana) {
+    let insegna = null;
+    for (let t = 0; t < 60 && !insegna; t++) {
+      const r = rng.intero(1, 5), c = rng.intero(0, N - 1);
+      const i = rng.intero(0, 5);
+      const d1 = DIREZIONI[i], d2 = DIREZIONI[(i + 1) % 6];
+      const celle = [[r, c], vicino(r, c, d1), vicino(r, c, d2)];
+      if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] === 0 && lontanoDaSchieramento(rr, cc, 2) && !vicinoA(b, rr, cc, 2))) continue;
+      // lontana dalla zona centrale: dall'insegna non si deve dominare il palco
+      if (celle.some((p) => CENTRO.some((q) => distanza(p, q) < 4))) continue;
+      // la pedana con la scala: un vicino libero dell'insegna
+      const intorno = [];
+      for (const [rr, cc] of celle) for (const [r2, c2, d] of vicini(rr, cc)) {
+        if (celle.some(([a, bb]) => a === r2 && bb === c2)) continue;
+        if (libero(b, r2, c2) && b.lv[r2][c2] === 0 && lontanoDaSchieramento(r2, c2, 1)) intorno.push([r2, c2, OPPOSTA[d]]);
+      }
+      if (!intorno.length) continue;
+      insegna = { celle, pedana: rng.scegli(intorno) };
+    }
+    if (!insegna) return false;
+    for (const [r, c] of insegna.celle) { livello(b, r, c, 3, terTetto); occupa(b, r, c, 'insegna'); }
+    const [pr, pc, verso] = insegna.pedana;
+    livello(b, pr, pc, 1, terPedana); occupa(b, pr, pc, 'scala');
+    oggetto(b, 'scala', pr, pc, { verso });
+    return true;
+  }
+  // buono(p): un controllo in più prima di metterli, se il luogo lo vuole
+  function nodus(b, rng, buono = () => true) {
+    // Due per metà, tutti a terra (mai in cima all'insegna: nessuno ci arrivava), righe 3-7, fuori dalle zone e lontani tra loro.
+    //    Che ci si arrivi in fretta lo guarda controllaArena, quando ci sono anche le coperture
+    const cristalli = [];
+    for (let t = 0; t < 120 && cristalli.length < 4; t++) {
+      const p = [rng.intero(3, 7), rng.intero(0, N - 1)], q = specchio(p[0], p[1]);
+      if (!libero(b, p[0], p[1]) || b.ter[p[0]][p[1]] === 'acqua' || b.lv[p[0]][p[1]] !== 0 || coperto(b.lv, p[0], p[1], () => false) || distanza(p, q) < NODUS.tra || cristalli.some((x) => distanza(p, x) < NODUS.tra)) continue;
+      if (!buono(p)) continue;
+      oggetto(b, 'nodus', p[0], p[1]); occupa(b, p[0], p[1], 'nodus'); cristalli.push(p, q);
+    }
+    if (cristalli.length < 4) return false;
+    return true;
+  }
+  // coperture e maxischermi: gli stessi tipi e gli stessi numeri in tutti i luoghi, cambia solo l'aspetto
+  function coperture(b, rng) {
+    const posa = (tipo, quanti, gruppo) => {
+      for (let g = 0, t = 0; g < quanti && t < 120; t++) {
+        const r = rng.intero(1, 10), c = rng.intero(0, N - 1);
+        const celle = [[r, c]];
+        if (gruppo === 2) { const v = rng.scegli(vicini(r, c)); celle.push([v[0], v[1]]); }
+        if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.ter[rr][cc] !== 'acqua' && b.lv[rr][cc] <= 1)) continue;
+        if (celle.some((p) => celle.some((q) => distanza(p, specchio(q[0], q[1])) < 1))) continue;
+        // niente coperture davanti a una scala né sul suo arrivo
+        if (celle.some(([rr, cc]) => b.oggetti.some((o) => o.tipo === 'scala' && ((o.r === rr && o.c === cc) || (() => { const [x, y] = vicino(o.r, o.c, o.verso); return x === rr && y === cc; })())))) continue;
+        for (const [rr, cc] of celle) { oggetto(b, tipo, rr, cc); occupa(b, rr, cc, 'copertura'); }
+        g++;
+      }
+    };
+    posa('maxischermo', rng.intero(1, 2), 2);
+    posa('muretto', rng.intero(1, 2), rng() < 0.5 ? 2 : 1);
+    posa('distributore', rng.intero(1, 2), 1);
+    posa('vetrata', rng.intero(2, 4), 1);
+    posa('cassa', rng.intero(4, 7), 1);
+  }
+
+  // ---------- Studio Zenit ----------
+  function provaZenit(rng) {
+    const b = nuovaBozza('pista-led', 'tetto');
 
     // 1. Palco centrale fisso (livello 1) con la zona centrale
     const palco = [[6, 7], [6, 8], [7, 6], [7, 7], [7, 8]];
@@ -122,29 +208,7 @@
     const lontanoDaSchieramento = (r, c, d) => schieramento.every((p) => distanza(p, [r, c]) >= d);
 
     // 3. Insegna gigante della squadra A (3 esagoni a livello 3) con pedana e scala
-    let insegna = null;
-    for (let t = 0; t < 60 && !insegna; t++) {
-      const r = rng.intero(1, 5), c = rng.intero(0, N - 1);
-      const i = rng.intero(0, 5);
-      const d1 = DIREZIONI[i], d2 = DIREZIONI[(i + 1) % 6];
-      const celle = [[r, c], vicino(r, c, d1), vicino(r, c, d2)];
-      if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] === 0 && lontanoDaSchieramento(rr, cc, 2))) continue;
-      // lontana dalla zona centrale: dall'insegna non si deve dominare il palco
-      if (celle.some((p) => CENTRO.some((q) => distanza(p, q) < 4))) continue;
-      // la pedana con la scala: un vicino libero dell'insegna
-      const intorno = [];
-      for (const [rr, cc] of celle) for (const [r2, c2, d] of vicini(rr, cc)) {
-        if (celle.some(([a, bb]) => a === r2 && bb === c2)) continue;
-        if (libero(b, r2, c2) && b.lv[r2][c2] === 0 && lontanoDaSchieramento(r2, c2, 1)) intorno.push([r2, c2, OPPOSTA[d]]);
-      }
-      if (!intorno.length) continue;
-      insegna = { celle, pedana: rng.scegli(intorno) };
-    }
-    if (!insegna) return null;
-    for (const [r, c] of insegna.celle) { livello(b, r, c, 3, 'tetto-insegna'); occupa(b, r, c, 'insegna'); }
-    const [pr, pc, verso] = insegna.pedana;
-    livello(b, pr, pc, 1, 'pedana'); occupa(b, pr, pc, 'scala');
-    oggetto(b, 'scala', pr, pc, { verso });
+    if (!torre(b, rng, lontanoDaSchieramento, 'tetto-insegna', 'pedana')) return null;
 
     // 4. Zone laterali: 5 esagoni a livello 0, su un lato, righe 5-8
     let zona = null;
@@ -221,42 +285,116 @@
       g++;
     }
 
-    // 7. Nodus: due per metà, tutti a terra (mai in cima all'insegna: nessuno ci arrivava), righe 3-7, fuori dalle zone e lontani tra loro.
-    //    Che ci si arrivi in fretta lo guarda controllaArena, quando ci sono anche le coperture
-    const cristalli = [];
-    for (let t = 0; t < 120 && cristalli.length < 4; t++) {
-      const p = [rng.intero(3, 7), rng.intero(0, N - 1)], q = specchio(p[0], p[1]);
-      if (!libero(b, p[0], p[1]) || b.lv[p[0]][p[1]] !== 0 || coperto(b.lv, p[0], p[1], () => false) || distanza(p, q) < NODUS.tra || cristalli.some((x) => distanza(p, x) < NODUS.tra)) continue;
-      oggetto(b, 'nodus', p[0], p[1]); occupa(b, p[0], p[1], 'nodus'); cristalli.push(p, q);
-    }
-    if (cristalli.length < 4) return null;
-
-    // 8. Coperture e maxischermi
-    const posa = (tipo, quanti, gruppo) => {
-      for (let g = 0, t = 0; g < quanti && t < 120; t++) {
-        const r = rng.intero(1, 10), c = rng.intero(0, N - 1);
-        const celle = [[r, c]];
-        if (gruppo === 2) { const v = rng.scegli(vicini(r, c)); celle.push([v[0], v[1]]); }
-        if (!celle.every(([rr, cc]) => libero(b, rr, cc) && b.lv[rr][cc] <= 1)) continue;
-        if (celle.some((p) => celle.some((q) => distanza(p, specchio(q[0], q[1])) < 1))) continue;
-        // niente coperture davanti a una scala né sul suo arrivo
-        if (celle.some(([rr, cc]) => b.oggetti.some((o) => o.tipo === 'scala' && ((o.r === rr && o.c === cc) || (() => { const [x, y] = vicino(o.r, o.c, o.verso); return x === rr && y === cc; })())))) continue;
-        for (const [rr, cc] of celle) { oggetto(b, tipo, rr, cc); occupa(b, rr, cc, 'copertura'); }
-        g++;
-      }
-    };
-    posa('maxischermo', rng.intero(1, 2), 2);
-    posa('muretto', rng.intero(1, 2), rng() < 0.5 ? 2 : 1);
-    posa('distributore', rng.intero(1, 2), 1);
-    posa('vetrata', rng.intero(2, 4), 1);
-    posa('cassa', rng.intero(4, 7), 1);
-
+    if (!nodus(b, rng)) return null;
+    coperture(b, rng);
     return b;
   }
 
+  // ---------- Mercato dei Canali ----------
+  // Un canale attraversa il campo da un bordo all'altro e gira intorno alla piazza centrale, che è un'isola. Guadare costa 1 in più:
+  // le strade buone sono le passerelle di legno (livello 0) e il ponte alto di ogni squadra (livello 2, una scala per sponda).
+  const ISOLA = [[6, 7], [6, 8], [7, 6], [7, 7], [7, 8]]; // con la copia: 10 esagoni a livello 1
+  const ANELLO = (() => { const isola = new Set(ISOLA.flatMap(([r, c]) => [chiave(r, c), chiave(...specchio(r, c))])), out = new Map(); for (const k of isola) for (const [r, c] of vicini(...k.split(',').map(Number))) if (!isola.has(chiave(r, c))) out.set(chiave(r, c), [r, c]); return [...out.values()]; })();
+  function provaMercato(rng) {
+    const b = nuovaBozza('banchina', 'banchina'), acqua = (r, c) => dentro(r, c) && b.ter[r][c] === 'acqua', bagna = (r, c) => { livello(b, r, c, 0, 'acqua'); occupa(b, r, c, 'acqua'); };
+
+    // 1. La piazza sull'isola, con la zona centrale, e l'acqua tutto intorno
+    for (const [r, c] of ISOLA) { livello(b, r, c, 1, 'piazza'); occupa(b, r, c, 'piazza'); }
+    for (const [r, c] of [[7, 6], [7, 7], [7, 8]]) oggetto(b, 'zona', r, c, { zona: 'centro' });
+    for (const [r, c] of [[6, 7], [6, 8]]) if (rng() < 0.6) { oggetto(b, 'vetrata', r, c); occupa(b, r, c, 'copertura'); }
+    for (const [r, c] of ANELLO) if (!b.uso.has(chiave(r, c))) bagna(r, c);
+
+    // 2. Schieramento, come allo Studio Zenit
+    const s0 = rng.intero(2, 8), schieramento = [];
+    for (const r of [0, 1]) for (let c = s0; c < s0 + 6; c++) { oggetto(b, 'schieramento', r, c, { squadra: 'A' }); occupa(b, r, c, 'schieramento'); schieramento.push([r, c]); }
+    const lontanoDaSchieramento = (r, c, d) => schieramento.every((p) => distanza(p, [r, c]) >= d);
+
+    // 3. Il canale: dall'anello verso il bordo sinistro (a destra ci va la copia), largo 2, a volte 1. Serpeggia tra le righe 4 e 11
+    const corso = []; let r = rng.intero(7, 8), c = 5, verso = rng() < 0.5 ? -1 : 1;
+    while (c >= 0) {
+      if (!dentro(r, c)) return null; corso.push([r, c]);
+      if (rng() < 0.3) verso = -verso;
+      const nr = r + verso, piega = rng() < 0.55 && nr >= 4 && nr <= 11;
+      if (piega) { [r, c] = vicino(r, c, verso < 0 ? 'NO' : 'SO'); } else c--;
+    }
+    const lato = rng() < 0.5 ? 'NO' : 'SO', stretto = rng.intero(1, 3); // il lato dell'allargamento, e quanti esagoni restano larghi 1
+    corso.forEach(([rr, cc], i) => { if (libero(b, rr, cc)) bagna(rr, cc); const [x, y] = vicino(rr, cc, lato); if (i % 5 >= stretto - 1 && libero(b, x, y)) bagna(x, y); });
+
+    // 4. Un rio cieco: 2-4 esagoni che si staccano dal canale verso una delle due squadre
+    if (rng() < 0.6) {
+      let p = rng.scegli(corso); const d = rng.scegli(['NO', 'NE', 'SO', 'SE']);
+      for (let i = rng.intero(3, 5); i > 0; i--) { p = vicino(p[0], p[1], d); if (!dentro(...p) || !lontanoDaSchieramento(...p, 2) || !lontanoDaSchieramento(...specchio(...p), 2)) break; if (libero(b, ...p)) bagna(...p); }
+    }
+
+    // 5. Ponte alto (livello 2) della squadra A: scavalca il canale da sponda a sponda, con una scala per parte
+    const terra = (rr, cc) => libero(b, rr, cc) && b.lv[rr][cc] === 0 && b.ter[rr][cc] === 'banchina'; let ponte = null;
+    for (let t = 0; t < 80 && !ponte; t++) {
+      const p0 = [rng.intero(3, 9), rng.intero(0, N - 1)], giu = rng() < 0.5 ? ['SO', 'SE'] : ['SE', 'SO'], linea = [p0]; let zig = rng() < 0.5;
+      while (linea.length < 7) { const p = linea[linea.length - 1]; linea.push(vicino(p[0], p[1], giu[zig ? 0 : 1])); zig = !zig; }
+      if (!terra(...p0) || !linea.every((p) => dentro(...p))) continue;
+      // scala, 3-5 esagoni di ponte di cui almeno 1 sull'acqua, scala
+      let n = 1; while (n < 6 && (acqua(...linea[n]) || n < 4)) n++;
+      const arco = linea.slice(1, n), fine = linea[n]; if (!terra(...fine) || arco.filter((p) => acqua(...p)).length < 1) continue;
+      if (!arco.every((p) => (acqua(...p) || terra(...p)) && !ANELLO.some((q) => q[0] === p[0] && q[1] === p[1]))) continue;
+      const tutto = linea.slice(0, n + 1); if (tutto.some((a) => tutto.some((q) => distanza(a, specchio(...q)) < 2)) || arco.some((p) => !lontanoDaSchieramento(...p, 2) || !lontanoDaSchieramento(...specchio(...p), 2) || CENTRO.some((q) => distanza(p, q) < 3))) continue;
+      ponte = { arco, scale: [[p0, arco[0]], [fine, arco[arco.length - 1]]] };
+    }
+    if (!ponte) return null;
+    for (const p of ponte.arco) { livello(b, ...p, 2, 'ponte-alto'); occupa(b, ...p, 'ponte-alto'); }
+    for (const [da, a] of ponte.scale) { oggetto(b, 'scala', ...da, { verso: DIREZIONI.find((d) => { const [x, y] = vicino(...da, d); return x === a[0] && y === a[1]; }) }); occupa(b, ...da, 'scala'); }
+
+    // 6. Passerelle di legno: 2 tra la piazza e la riva della squadra A, 1-2 sul canale. Tolgono l'acqua dal loro esagono
+    const legno = (p) => { livello(b, ...p, 0, 'passerella-legno'); occupa(b, ...p, 'passerella-legno'); };
+    const verso_piazza = rng.mescola(ANELLO.filter(([rr, cc]) => rr < 7 && acqua(rr, cc) && vicini(rr, cc).some(([x, y]) => b.ter[x][y] === 'piazza' && !b.oggetti.some((o) => o.tipo === 'vetrata' && o.r === x && o.c === y)) && vicini(rr, cc).some(([x, y]) => terra(x, y)))), messe = [];
+    for (const p of verso_piazza) if (messe.length < 2 && messe.every((q) => distanza(p, q) >= 3)) { legno(p); messe.push(p); }
+    if (!messe.length) return null;
+    let passaggi = 0; const quanti = rng.intero(1, 2);
+    for (let t = 0; t < 60 && passaggi < quanti; t++) {
+      const cc = rng.intero(0, 4), linea = []; let p = [4, cc]; for (let i = 0, z = rng() < 0.5; i < 9 && dentro(...p); i++) { linea.push(p); p = vicino(p[0], p[1], z ? 'SO' : 'SE'); z = !z; }
+      const bagnati = linea.filter((q) => acqua(...q)), da = linea.indexOf(bagnati[0]); if (!bagnati.length || bagnati.length > 3 || linea.indexOf(bagnati[bagnati.length - 1]) !== da + bagnati.length - 1) continue;
+      if (da === 0 || !terra(...linea[da - 1]) || !linea[da + bagnati.length] || !terra(...linea[da + bagnati.length]) || messe.some((q) => bagnati.some((w) => distanza(q, w) < 3))) continue;
+      bagnati.forEach((q) => { legno(q); messe.push(q, specchio(...q)); }); passaggi++;
+    }
+    if (!passaggi) return null;
+    const bagnati = b.ter.reduce((t, riga) => t + riga.filter((x) => x === 'acqua').length, 0); if (bagnati < ACQUA.min || bagnati > ACQUA.max) return null;
+
+    // 7. Altana della squadra A: la torre a livello 3
+    if (!torre(b, rng, lontanoDaSchieramento, 'altana', 'pontile')) return null;
+
+    // quanto costa arrivare dai due schieramenti prima di mettere le coperture, che possono solo allungare la strada: scarta subito i posti troppo lontani
+    let strada; const misura = () => { const scale = new Map(b.oggetti.filter((o) => o.tipo === 'scala').map((o) => [chiave(o.r, o.c), o.verso])), da = (l) => costiDa(l, b.lv, b.ter, scale, new Set()); strada = [da(schieramento), da(schieramento.map((p) => specchio(...p)))]; };
+    const costo = (p) => strada.map((d) => d.get(chiave(...p)) ?? 99); misura();
+
+    // 8. Zone laterali: 5 esagoni di banchina, con almeno uno sull'acqua
+    let zona = null;
+    for (let t = 0; t < 160 && !zona; t++) {
+      const p = [rng.intero(4, 11), rng() < 0.5 ? rng.intero(1, 4) : rng.intero(11, 14)], vic = rng.mescola(vicini(...p)).filter(([x, y]) => terra(x, y)).slice(0, 4).map(([x, y]) => [x, y]);
+      if (!terra(...p) || vic.length < 4) continue; const celle = [p].concat(vic), copia = celle.map((q) => specchio(...q));
+      if (celle.some((q) => CENTRO.some((w) => distanza(q, w) < 3) || !lontanoDaSchieramento(...q, 3) || !lontanoDaSchieramento(...specchio(...q), 3)) || celle.some((q) => copia.some((w) => distanza(q, w) < 3))) continue;
+      if (!celle.some((q) => vicini(...q).some(([x, y]) => acqua(x, y)))) continue;
+      if ([0, 1].some((sq) => { const d = Math.min(...celle.map((q) => costo(q)[sq])); return d < 5 || d > 9; })) continue; zona = celle;
+    }
+    if (!zona) return null;
+    for (const p of zona) { oggetto(b, 'zona', ...p, { zona: 'lato-a' }); occupa(b, ...p, 'zona'); }
+
+    // 9. Pontili (livello 1): da 2 a 3 gruppi di 1-3 esagoni, sulla terra
+    for (let g = 0, t = 0, n = rng.intero(2, 3); g < n && t < 60; t++) {
+      const celle = [[rng.intero(2, 9), rng.intero(0, N - 1)]]; if (!terra(...celle[0])) continue;
+      for (let l = rng.intero(1, 3); celle.length < l;) { const av = rng.mescola(vicini(...celle[celle.length - 1])).filter(([x, y]) => terra(x, y) && !celle.some((q) => q[0] === x && q[1] === y)); if (!av.length) break; celle.push([av[0][0], av[0][1]]); }
+      if (celle.some((q) => celle.some((w) => distanza(q, specchio(...w)) < 1))) continue; for (const q of celle) livello(b, ...q, 1, 'pontile'); g++;
+    }
+    misura(); if (!nodus(b, rng, (p) => { const [a, z] = costo(p).sort((x, y) => x - y); return a >= NODUS.min && a < NODUS.max && z < NODUS.lontano; })) return null;
+    coperture(b, rng);
+    return b;
+  }
+  const LUOGHI = [{ id: 'studio-zenit', nome: 'Studio Zenit', prova: provaZenit }, { id: 'mercato-dei-canali', nome: 'Mercato dei Canali', prova: provaMercato }], SALTO = 100000;
+  const luogoDi = (numero) => LUOGHI[Math.floor(numero / SALTO)] || LUOGHI[0];
+
   function comeMappa(b, seme, tentativo) {
+    const luogo = luogoDi(seme);
     return {
-      nome: 'Studio Zenit – arena casuale ' + seme,
+      nome: luogo.nome + ' – arena casuale ' + seme % SALTO,
+      luogo: luogo.id,
       scenario: 'prima-serata',
       seme,
       tentativo,
@@ -304,23 +442,7 @@
       scale.set(chiave(o.r, o.c), o.verso);
     }
 
-    function costi(partenze) {
-      const dist = new Map(partenze.map((p) => [chiave(...p), 0]));
-      const coda = partenze.map((p) => [0, p[0], p[1]]);
-      while (coda.length) {
-        coda.sort((a, b2) => a[0] - b2[0]);
-        const [d, r, c] = coda.shift();
-        if (d > dist.get(chiave(r, c))) continue;
-        for (const [rr, cc, dir] of vicini(r, c)) {
-          if (bloccati.has(chiave(rr, cc))) continue;
-          const su = lv[rr][cc] - lv[r][c];
-          if (su >= 2 && scale.get(chiave(r, c)) !== dir) continue;
-          const nd = d + 1 + Math.max(su, 0);
-          if (nd < (dist.has(chiave(rr, cc)) ? dist.get(chiave(rr, cc)) : 1e9)) { dist.set(chiave(rr, cc), nd); coda.push([nd, rr, cc]); }
-        }
-      }
-      return dist;
-    }
+    const costi = (partenze) => costiDa(partenze, lv, m.terreno, scale, bloccati);
     const sch = { A: [], B: [] };
     for (const o of m.oggetti) if (o.tipo === 'schieramento') sch[o.squadra].push([o.r, o.c]);
     if (sch.A.length !== 12 || sch.B.length !== 12) errori.push('schieramenti incompleti');
@@ -328,6 +450,10 @@
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
       if (bloccati.has(chiave(r, c))) continue;
       for (const s of ['A', 'B']) if (!dist[s].has(chiave(r, c))) { errori.push('squadra ' + s + ': ' + chiave(r, c) + ' irraggiungibile'); }
+    }
+    if (m.luogo === 'mercato-dei-canali') {
+      const bagnati = m.terreno.reduce((t, riga) => t + riga.filter((x) => x === 'acqua').length, 0); if (bagnati < ACQUA.min || bagnati > ACQUA.max) errori.push(bagnati + ' esagoni d\'acqua');
+      for (const o of m.oggetti) if (m.terreno[o.r][o.c] === 'acqua') errori.push(o.tipo + ' in acqua in ' + chiave(o.r, o.c));
     }
     const zone = {};
     for (const o of m.oggetti) if (o.tipo === 'zona') (zone[o.zona] = zone[o.zona] || []).push([o.r, o.c]);
@@ -358,7 +484,7 @@
     seme = (seme >>> 0) || 1;
     const rng = casuale(seme);
     for (let t = 1; t <= 300; t++) {
-      const b = prova(rng);
+      const b = luogoDi(seme).prova(rng);
       if (!b) continue;
       const m = comeMappa(b, seme, t);
       if (controllaArena(m, opzioni).ok) return m;
@@ -366,7 +492,7 @@
     throw new Error('nessuna arena valida per il seme ' + seme);
   }
 
-  const api = { generaArena, controllaArena, casuale, N };
+  const api = { generaArena, controllaArena, casuale, N, LUOGHI: LUOGHI.map(({ id, nome }) => ({ id, nome })), SALTO, luogoDi: (n) => luogoDi(n).id };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else radice.HyperiumArene = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

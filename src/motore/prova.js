@@ -24,7 +24,7 @@ const val = { ...BASE, ...salvati.val };
 const st = { qualita: salvati.qualita || (salvati.lento ? 'bassa' : 'alta'), scelta: !!salvati.qualita, lento: !!salvati.lento, stato: 'intatte', campione: salvati.campione || 'mastodonte', seme: 0, griglia: true };
 const salva = () => { try { localStorage.setItem('zenit-prova-2', JSON.stringify({ val, qualita: st.scelta ? st.qualita : undefined, lento: st.lento || undefined, campione: st.campione })); } catch { /* */ } };
 
-const uni = { uTempo: { value: 0 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
+const uni = { uTempo: { value: 0 }, uAz: { value: 0 }, uFine: { value: 1 }, uFattori: { value: [1, 1, 1, 1, 1, 1] }, uLed: { value: 0.6 }, uInsegna: { value: 1 }, uFesta: { value: 0 }, uVelo: { value: 1 }, uSquadra: { value: new THREE.Color(BLU) },
   uLogo: { value: null }, uDiretta: { value: null }, uMix: { value: 0 }, uSchermo: { value: 1.25 } };
 
 let fx, opere, render, scena, cam, sole, ambiente, luciPunto = [], pianta, arena, gruppo, dati, texArena, tex = {}, elencoCampioni, foglioInfo, campione, post, camDiretta, rtDiretta;
@@ -172,6 +172,7 @@ function luciScena() { const f = 1 - 0.58 * buio; if (fasci) fasci.visible = bui
 const incrina = (k) => { const v = vetri.find((x) => x.k === k); if (v) v.m.material = mat.vetrate['vetrata-incrinata']; };
 function coloraZona(n, sq) { const k = sq === 'A' ? 'BLU' : sq === 'B' ? 'ROSSO' : 'VERDE', z = segniZona[n]; if (z) { z.a.material = mat[k]; z.b.material = mat[k + 'f']; } }
 function monta(mappa) {
+  const A = G.aspetto(mappa);
   opere?.svuota(); consegne.forEach(togliConsegna); consegne = []; buio = buioMeta = 0; if (gruppo) { scena.remove(gruppo); gruppo.traverse((o) => o.geometry && o.geometry.dispose()); sprite = sprite.filter((s) => !s.arena); }
   gruppo = new THREE.Group(); scena.add(gruppo); pianta = new G.Pianta(mappa, st.stato);
   const p = G.costruisci(pianta, dati.facce);
@@ -185,6 +186,7 @@ function monta(mappa) {
     aggiungiAlone(aloni, v3(o.x + f.x * 34, o.y + 1, o.z + f.z * 34), a.multiplyScalar(52), f.clone().multiplyScalar(34), CIANO, 0.075);
   }
   for (const o of p.insegne) aggiungiAlone(aloni, v3(o.x + o.dx * 14, 1, o.z + o.dz * 14), v3(-o.dz * 44, 0, o.dx * 44), v3(o.dx * 40, 0, o.dz * 40), CIANO, 0.11);
+  creaLaguna(); if (citta) citta.visible = !A.laguna; case_.visible = laguna.visible = !!A.laguna;
 
   nodi = p.nodus.map((o, i) => {
     const an = new THREE.Mesh(new THREE.RingGeometry(15, 18, 6, 1, Math.PI / 6), mat.anello); an.rotation.x = -Math.PI / 2; an.position.set(o.x, o.y + 0.9, o.z); an.renderOrder = 2; gruppo.add(an);
@@ -264,7 +266,18 @@ function creaCitta() {
     const x = (G.caso(k, 1) - 0.5) * 7600, z = (G.caso(k, 2) - 0.5) * 7600; if (Math.abs(x) < 720 && Math.abs(z) < 660) continue;
     const d = Math.hypot(x, z), w = 110 + G.caso(k, 3) * 190; t.makeScale(w, 1400, 110 + G.caso(k, 4) * 190); t.setPosition(x, -330 - G.caso(k, 5) * 620 + Math.min(120, d * 0.03), z); m.setMatrixAt(i++, t);
   }
-  m.name = 'citta'; m.frustumCulled = false; scena.add(m);
+  m.name = 'citta'; m.frustumCulled = false; scena.add(m); citta = m;
+}
+// Mercato dei Canali: al posto dei tetti c'è la laguna, con le case basse sull'altra riva. Si fanno una volta sola, la prima volta che servono
+let citta, laguna, case_;
+function creaLaguna() {
+  if (laguna) return; const L = 4200, y = -G.PELO - 0.4, g = new THREE.BufferGeometry(), p = [], a = [], u = [], i = [], n = 24; // a quadri, perché il colore cambia con la distanza
+  for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) { const x = (c / n * 2 - 1) * L, z = (r / n * 2 - 1) * L; p.push(x, y, z); u.push(x / 64, z / 96, 0); a.push(6, 0.62, 0); if (r < n && c < n) { const b = r * (n + 1) + c; i.push(b, b + n + 1, b + 1, b + 1, b + n + 1, b + n + 2); } }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, k) => (k % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('aUv', new THREE.Float32BufferAttribute(u, 3)); g.setAttribute('aDati', new THREE.Float32BufferAttribute(a, 3)); g.setIndex(i);
+  laguna = new THREE.Mesh(g, mat.arena); laguna.name = 'laguna'; laguna.frustumCulled = false; scena.add(laguna);
+  const q = 260, t = new THREE.Matrix4(); case_ = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, -0.5, 0), M.materialeCitta(), q); case_.name = 'case'; case_.frustumCulled = false;
+  for (let k = 0; k < q; k++) { const ang = G.caso(k, 11) * Math.PI * 2, d = 900 + G.caso(k, 12) ** 0.8 * 1500, alto = 36 + G.caso(k, 13) * 110 + (d - 900) * 0.06; t.makeScale(90 + G.caso(k, 14) * 130, 400, 90 + G.caso(k, 15) * 130); t.setPosition(Math.cos(ang) * d * 1.12, alto, Math.sin(ang) * d); case_.setMatrixAt(k, t); }
+  scena.add(case_);
 }
 
 // ---------- campione ----------
@@ -297,7 +310,7 @@ function mettiCampione() {
 }
 function vai(r, c) {
   const k = campione; if (k.via.length) return T`In movimento`;
-  if (pianta.bloccato(r, c)) return T`Occupato da: ${NOMI[pianta.copertura(r, c)]}`;
+  if (pianta.bloccato(r, c)) return T`Occupato da: ${nomeDi(pianta.copertura(r, c))}`;
   const { costo, da } = pianta.percorsi(k.r, k.c), fine = r * 16 + c; if (!costo.has(fine)) return T`Non raggiungibile`;
   const celle = [fine]; while (da.has(celle[0])) celle.unshift(da.get(celle[0]));
   percorri(k, celle); mostraPercorso(celle); return T`${celle.length - 1} esagoni, costo ${costo.get(fine)}`;
@@ -354,11 +367,12 @@ const raggio = new THREE.Raycaster();
 function luceIn(p) { raggio.set(v3(p.x, p.y + 26, p.z), VERSO_SOLE); raggio.far = 600; return raggio.intersectObject(arena).length ? 0 : 1; }
 function muoviPedina(k, dt, t) {
   if (!k.s.gruppo.visible) return; let anim = 'attesa';
+  if (k.s.alza || pianta.acqua(k.r, k.c)) k.s.alza += ((pianta.acqua(k.r, k.c) ? -6 : 0) - k.s.alza) * Math.min(1, dt * 14); if (Math.abs(k.s.alza) < 0.05) k.s.alza = 0; // in acqua i piedi vanno sotto il pelo
   if (k.azione?.nome === 'alzati' && k.via.length) k.azione = null; // si stava rialzando e parte: corre subito
   if (k.azione && !k.via.length) { azioneSprite(k, dt); return luceSprite(k, dt); }
   if (k.via.length) {
     k.tp += dt; let v = k.via[0];
-    while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', crisalide: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
+    while (v && k.tp >= v.t) { k.tp -= v.t; k.pos.copy(v.a); k.r = v.r; k.c = v.c; if (pianta.acqua(k.r, k.c)) { suona('guado', { ogni: 0.12 }); fx.anello(k.pos, 0x9fe6ff, { da: 10, a: 30, d: 0.7, forza: 0.35 }); fx.scintille(k.pos.clone().setY(k.pos.y + 4), [0xbfeeee, 0x5fb3bd], 7, 46, 3); } else if (v.anim === 'corsa' && !v.scia) suona({ mastodonte: 'passoPesante', crisalide: 'passoPesante', riavvolgitore: 'passoRobot' }[k.info.id] || 'passo', { ogni: 0.09 }); k.via.shift(); v = k.via[0]; }
     if (v) { const f = k.tp / v.t; k.pos.lerpVectors(v.da, v.a, f); k.pos.y += Math.sin(f * Math.PI) * v.arco; k.dir = v.dir; anim = v.anim; if (v.scia) fx.scia(k.pos, v.scia); if (v.copia && (k.tCopia = (k.tCopia || 0) + dt) > (st.qualita === 'alta' ? 0.05 : 0.09)) { k.tCopia = 0; copia(k, v.copia); } } else { mostraPercorso(null); const f = k.arrivo; k.arrivo = null; f?.(); }
   }
   if (k.piantato && anim === 'attesa' && !k.via.length) { const j = lato(k); mostraFrame(k, k.info.abilita[j].at(-1), j); return luceSprite(k, dt); } // Zampe a terra, Contrappunto, Occhio vigile: resta in posa
@@ -459,7 +473,7 @@ function velocita(ms) { // se il dispositivo non ce la fa, passa da solo alla qu
   if (lento.n === 90) { if (lento.t / 90 > 42) { st.qualita = 'bassa'; st.lento = true; applica(); misura(); avviso(T`Passato alla qualità bassa: più fluida su questo dispositivo. Si cambia da «Regola»`); } lento = { n: 0, t: 0 }; }
 }
 function disegna(t, dt = 0.016) {
-  uni.uTempo.value = t; const k = 1 - Math.exp(-dt * 9);
+  uni.uTempo.value = t; uni.uAz.value = vista.az; const k = 1 - Math.exp(-dt * 9);
   if (vista.girando) { // le tribune svaniscono, si gira, ricompaiono dal lato giusto
     const d = vista.azA - vista.az; vista.az += Math.abs(d) < 0.004 ? d : d * k; const resta = Math.abs(vista.azA - vista.az);
     uni.uVelo.value = 0; tribune.forEach((s) => { s.gruppo.visible = false; }); riflettori.forEach((o) => { o.s.gruppo.visible = false; }); fasci.visible = false;
@@ -470,7 +484,7 @@ function disegna(t, dt = 0.016) {
   if (buio !== buioMeta) { buio = Math.abs(buioMeta - buio) < 0.02 ? buioMeta : buio + (buioMeta - buio) * Math.min(1, dt * 7); luciScena(); }
   passoConsegne(dt); passoCopie(dt); scossaT += dt; gioco?.aggiorna(t); opere.passo(dt, t); fx.passo(dt, cam);
   const bx = Math.sin(vista.az), bz = Math.cos(vista.az), sy = 1 / cosI();
-  for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s.pedina) m.position.z = s.avanti; s.m.position.z = s.avanti; }
+  for (const s of sprite) { s.gruppo.rotation.y = vista.az; s.gruppo.scale.y = sy; s.m.position.y = s.alza; for (const m of s.gruppo.children) if (m !== s.m && s.pedina) { m.position.z = s.avanti; m.position.y = s.alza; } s.m.position.z = s.avanti; }
   const fr = Math.floor(t / 0.15);
   for (const n of nodi) {
     const chi = pedine.find((p) => p.r === n.r && p.c === n.c && !p.via.length && p.s.gruppo.visible), meta = chi ? chi.info.altezza - 8 : 0; n.alto += (meta - n.alto) * k;
@@ -505,13 +519,14 @@ function diretta(t) { // la telecamera del drone riprende il campione
 
 // ---------- interfaccia ----------
 const NOMI = { cassa: T`cassa`, muretto: T`muretto blindato`, distributore: T`distributore`, vetrata: T`vetrata olografica`, maxischermo: T`maxischermo`, scala: T`scala`, nodus: 'Nodus Resonans', zona: T`zona`, schieramento: T`schieramento` };
-const TERRENI = { 'pista-led': T`pista LED`, tetto: T`tetto`, palco: T`palco`, pedana: T`pedana`, passerella: T`passerella`, 'tetto-insegna': T`tetto dell'insegna` };
+const NOMI_MERCATO = { cassa: T`cassa di merce`, muretto: T`parapetto di pietra`, distributore: T`bancarella` }, nomeDi = (k) => (pianta.mappa.luogo === 'mercato-dei-canali' && NOMI_MERCATO[k]) || NOMI[k];
+const TERRENI = { banchina: T`banchina`, acqua: T`acqua, 1 di movimento in più`, 'passerella-legno': T`passerella di legno`, piazza: T`piazza`, pontile: T`pontile`, 'ponte-alto': T`ponte alto`, altana: T`altana`, 'pista-led': T`pista LED`, tetto: T`tetto`, palco: T`palco`, pedana: T`pedana`, passerella: T`passerella`, 'tetto-insegna': T`tetto dell'insegna` };
 let tAvviso; function avviso(s) { $('avviso').textContent = s; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => $('avviso').classList.remove('su'), 3200); }
 function applica() {
   uni.uFattori.value = [1, +val.l1, +val.l2, +val.l3, 1, +val.coperchio]; uni.uLed.value = val.led;
   // calibrazione: un pavimento di livello 0 in piena luce ha esattamente il colore del disegno
   ambiente.color.set(0xeef2ff); luciScena();
-  const alta = st.qualita === 'alta', mis = alta ? 2048 : 1024; if (sole.shadow.mapSize.x !== mis) { sole.shadow.mapSize.set(mis, mis); if (sole.shadow.map) { sole.shadow.map.dispose(); sole.shadow.map = null; } }
+  const alta = st.qualita === 'alta'; uni.uFine.value = alta ? 1 : 0; const mis = alta ? 2048 : 1024; if (sole.shadow.mapSize.x !== mis) { sole.shadow.mapSize.set(mis, mis); if (sole.shadow.map) { sole.shadow.map.dispose(); sole.shadow.map = null; } }
   luciPunto.forEach((l) => { l.visible = alta; }); if (mat.struttura) mat.struttura.uniforms.luce.value.setScalar(0.95);
   render.shadowMap.needsUpdate = true; orienta(); $('qualita').value = st.qualita; salva();
   // bagliore e sfocatura esistono solo in qualità alta: in bassa i cursori si spengono e lo dicono
@@ -544,6 +559,7 @@ function interfaccia() {
   $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
   $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = T`Arena casuale, seme ${st.seme}`; };
+  $('mercato').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(100000 + st.seme)); $('quale').textContent = T`Mercato dei Canali, seme ${st.seme}`; };
   $('serata').onclick = () => { st.seme = 0; monta(dati.mappa); $('quale').textContent = T`Prima serata (tutorial)`; };
   const esulta = (c) => { uni.uSquadra.value.set(c); festa = 3; suona('boato', { ogni: 1 }); }; $('festaA').onclick = () => esulta(BLU); $('festaB').onclick = () => esulta(ROSSO);
 
@@ -575,7 +591,7 @@ function interfaccia() {
 // ---------- mouse e tastiera (PC) ----------
 const mouse = { su: false, nuovo: false, x: 0, y: 0, k: -2 }, premuti = new Set(); let segnoMouse;
 function schermoIntero() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => avviso(T`Schermo intero non permesso qui`)); }
-const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? T`vetrata rotta` : T`macerie, 1 di movimento in più`) : NOMI[k] + (G.RESISTENZA[k] ? T` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(T`${{ siepe: T`siepe di neon`, guscio: T`guscio vuoto` }[a.tipo] || T`blocco di schiuma`} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return T`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
+const descrivi = (r, c) => { const t = pianta.tipi(r, c).map((k) => (G.BLOCCA[k] && !pianta.restaFissa(r, c) ? (k === 'vetrata' ? T`vetrata rotta` : T`macerie, 1 di movimento in più`) : nomeDi(k) + (G.RESISTENZA[k] ? T` (resistenza ${pianta.restaFissa(r, c)} su ${G.RESISTENZA[k]})` : ''))); const a = pianta.aggiunte.get(r * 16 + c); if (a) t.push(T`${{ siepe: T`siepe di neon`, guscio: T`guscio vuoto` }[a.tipo] || T`blocco di schiuma`} (resistenza ${pianta.resta(r, c)} su ${G.RESISTENZA[a.tipo]})`); return T`Riga ${r}, colonna ${c}: ${TERRENI[pianta.mappa.terreno[r][c]]}, livello ${pianta.livello(r, c)}${t.length ? ', ' + t.join(', ') : ''}`; };
 function comandiPC(dt) {
   const t = (...l) => l.some((k) => premuti.has(k)) ? 1 : 0, dx = t('a', 'arrowleft') - t('d', 'arrowright'), dy = t('w', 'arrowup') - t('s', 'arrowdown'); if (dx || dy) { sposta(dx * 620 * dt, dy * 620 * dt); mouse.nuovo = true; }
   if (mouse.su && !mouse.nuovo && !(campione?.via.length) && mouse.fermo) return; // niente da ricalcolare

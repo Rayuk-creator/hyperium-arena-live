@@ -30,18 +30,40 @@ export function textureArena(img, dati) {
   return t;
 }
 
+// Acqua dei canali: onde che si deformano a vicenda, increspature chiare, luci della città che si allungano verso chi guarda, schiuma lungo le rive.
+// I toni vanno a gradini con un retino, così resta pixel art. p: punto del mondo; b: 0 al centro dell'esagono, 1 sul bordo (0 fuori dal campo); riva: 1 se da quel lato c'è terra
+const ACQUA = /* glsl */`
+float semeA(vec2 p){ p=fract(p*vec2(.1031,.1137)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(semeA(i),semeA(i+vec2(1.,0.)),f.x),mix(semeA(i+vec2(0.,1.)),semeA(i+1.),f.x),f.y); }
+vec3 acqua(vec2 p, float b, float riva){
+  float lontano=smoothstep(1.1,3.2,fwidth(p.x)+fwidth(p.y)); vec2 q=floor(p)+4096.; float t=floor(uTempo*10.)/10.;
+  vec2 v=vec2(sin(uAz),cos(uAz)), g=vec2(dot(q,vec2(v.y,-v.x)),dot(q,v)); // g: di traverso e in profondità, per chi guarda
+  float n1=vn(q*.017+vec2(t*.11,t*.05)), n2=vn(q*.041+vec2(-t*.13,t*.10)+n1*1.6);
+  float cr=1.-abs(2.*vn(g*vec2(.050,.105)+vec2(t*.16,t*.22)+n2*1.5)-1.), cs=uFine>.5?1.-abs(2.*vn(g*vec2(.071,.150)-vec2(t*.20,-t*.13)+n1*1.9+7.)-1.):n2; // in qualità Bassa uno strato in meno e niente luci specchiate
+  float h=n1*.42+n2*.30+cr*cs*.42; float ret=mod(q.x+q.y*2.,4.)/4.-.375; // retino 4 x 2
+  h=floor(h*7.+ret*(1.-lontano)*.9)/7.;
+  vec3 c=mix(vec3(.0016,.0125,.0200),vec3(.0062,.0440,.0600),smoothstep(.12,.58,h)); c=mix(c,vec3(.0170,.0950,.1150),smoothstep(.55,.95,h));
+  c+=vec3(.10,.27,.28)*step(.90,cr)*step(.62,cs)*mix(1.,.16,lontano)*(.4+n2); // cresta che prende luce
+  if(uFine>.5){ float col=semeA(vec2(floor((g.x+(vn(vec2(g.x*.03,g.y*.13+t*.7))-.5)*15.)/6.),floor(g.y/210.)+3.)), lungo=fract(g.y/210.); // luci della città specchiate, spezzate dalle onde
+  c+=mix(vec3(.05,.30,.29),vec3(.20,.27,.30),step(.965,col))*step(.90,col)*smoothstep(0.,.3,lungo)*smoothstep(1.,.5,lungo)*smoothstep(.42,.72,vn(vec2(g.x*.10+n2*3.,g.y*.27+t*.9)))*mix(.34,.2,lontano); }
+  if(riva>.5){ float s=b+(n2-.5)*.13+sin(t*1.4+n1*9.)*.022; c=mix(c,c*.45,smoothstep(.62,.9,b)*.75); c=mix(c,vec3(.20,.36,.37),step(.955,s)*.75); c=mix(c,vec3(.05,.16,.17),step(.89,s)*step(s,.915)*.6); } // ombra della sponda, schiuma
+  else c=mix(c,c+vec3(.024,.078,.084),step(.95,b)); // filo dell'esagono, per contare i passi
+  float d=length(p*vec2(1.,1.15)); return mix(c,vec3(.0018,.0030,.0070),smoothstep(560.,1500.,d)); }
+`;
+
 export function materialeArena(tex, uni) {
   const m = new THREE.MeshLambertMaterial();
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni, { uTex: { value: tex } });
     s.vertexShader = 'attribute vec3 aUv; attribute vec3 aDati; varying vec3 vUvS; flat varying vec3 vDati;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvS=aUv; vDati=aDati;');
-    s.fragmentShader = 'precision highp sampler2DArray; uniform sampler2DArray uTex; uniform float uFattori[6]; uniform float uLed, uInsegna; varying vec3 vUvS; flat varying vec3 vDati; float gLed;\n' + NITIDO + s.fragmentShader
+    s.fragmentShader = 'precision highp sampler2DArray; uniform sampler2DArray uTex; uniform float uFattori[6]; uniform float uLed, uInsegna, uTempo, uAz, uFine; varying vec3 vUvS; flat varying vec3 vDati; float gLed;\n' + NITIDO + ACQUA + s.fragmentShader
       .replace('#include <map_fragment>', /* glsl */`
         vec4 tx = textureGrad(uTex, vec3(nitido(vUvS.xy, vec2(64.,96.)), floor(vUvS.z+.5)), dFdx(vUvS.xy), dFdy(vUvS.xy));
         gLed = tx.a;
         // il fattore del livello non tocca i LED ciano
-        float fat = mix(uFattori[int(vDati.x+.5)], 1., gLed);
-        diffuseColor.rgb = tx.rgb * pow(fat, 2.2) * vDati.y;`)
+        if (vDati.x > 5.5) { gLed = 0.; diffuseColor.rgb = acqua(vUvS.xy * vec2(64.,96.), vUvS.z, vDati.z) * vDati.y; }
+        else { float fat = mix(uFattori[int(vDati.x+.5)], 1., gLed);
+        diffuseColor.rgb = tx.rgb * pow(fat, 2.2) * vDati.y; }`)
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += tx.rgb * gLed * vDati.y * (vDati.z > 5. ? uInsegna * vDati.z * .17 : vDati.z * uLed);');
   };
   return m;

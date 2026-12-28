@@ -11,7 +11,7 @@ assert.deepEqual(pulita({ tipo: 'muovi', i: 7, r: 1, c: 2 }), { tipo: 'muovi', r
 const quante = +process.argv[2] || 60; let mosse = 0, cadute = 0, ricariche = 0, max = 0, rivincite = 0, rifiuti = 0;
 for (let g = 1; g <= quante; g++) {
   const rnd = casuale(g * 7919), filo = { su: false, epoca: 0, coda: [] }, lati = {}; let salvata = null;
-  const crea = (lato) => { const x = new Incontro({ lato, mappa, caso: rnd, invia: (m) => { if (filo.su) { filo.coda.push({ a: lato === 'A' ? 'B' : 'A', m: copia(m), e: filo.epoca }); max = Math.max(max, JSON.stringify(m).length); } }, su: { comincia() {}, mosse() {}, cambia() {}, libera(t) { if (t) rifiuti++; }, ferma: (t) => { throw new Error(t); } } }); x.opzioni = { arena: g % 2 ? 'caso' : 0, aCaso: g % 3 === 0 }; return x; };
+  const crea = (lato) => { const x = new Incontro({ lato, mappa, caso: rnd, invia: (m) => { if (filo.su) { filo.coda.push({ a: lato === 'A' ? 'B' : 'A', m: copia(m), e: filo.epoca }); max = Math.max(max, JSON.stringify(m).length); } }, su: { comincia() {}, mosse() {}, cambia() {}, libera(t) { if (t) rifiuti++; }, ferma: (t) => { throw new Error(t); } } }); x.opzioni = { arena: ['caso', 'mercato', 0][g % 3], aCaso: g % 2 === 0 }; return x; };
   const collega = (si) => { filo.su = si; filo.epoca++; filo.coda = []; lati.A.filo(si); lati.B.filo(si); };
   lati.A = crea('A'); lati.B = crea('B'); collega(true); let giri = 0, prima = '';
   while (giri++ < 60000) {

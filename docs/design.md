@@ -23,6 +23,8 @@ La disposizione di blocchi e oggetti è **casuale ma simmetrica** tra le squadre
 
 La prima arena è lo **Studio Zenit**, il set dello show sul tetto di un grattacielo: ambientazione, colori, pianta di «Prima serata» e pezzi da disegnare sono in [`arene/studio-zenit.md`](arene/studio-zenit.md). Le strutture (esagoni, coperture, maxischermi, console, portali) sono forme 3D con texture pixel; sono sprite solo campioni, Nucleo, Nodus, droni ed effetti.
 
+La seconda arena è il **Mercato dei Canali** ([`arene/mercato-dei-canali.md`](arene/mercato-dei-canali.md)), in preparazione: entrare in acqua costa 1 di movimento in più.
+
 ### Livelli
 
 | Livello | Esempi | Note |

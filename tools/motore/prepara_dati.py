@@ -1,6 +1,6 @@
 """Prepara i dati per il motore 3D a partire dagli asset approvati.
 
-Uso: python3 tools/motore/prepara_dati.py
+Uso: python3 tools/motore/prepara_dati.py [texture]   (con «texture» rifa solo texture.png e texture.json)
 Scrive in dati/:
   texture.png + texture.json   tutte le facce opache in celle 64 x 96 (una cella = uno strato del motore)
   nodus.png                    i 7 frame di attesa in fila
@@ -18,12 +18,14 @@ import glob
 import json
 import os
 import re
+import sys
 
 import numpy as np
 from PIL import Image
 
 RADICE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 ZENIT = os.path.join(RADICE, "assets", "arene", "studio-zenit")
+MERCATO = os.path.join(RADICE, "assets", "arene", "mercato-dei-canali")
 SPRITE = os.path.join(RADICE, "assets", "sprites")
 FUORI = os.path.join(RADICE, "dati")
 CW, CH, COLONNE = 64, 96, 16
@@ -56,6 +58,11 @@ def texture():
     facce = []
     for c in cartelle:
         facce += [f for f in sorted(glob.glob(os.path.join(ZENIT, c, "*.png"))) if "anteprima" not in f]
+    # Mercato dei Canali: le facce provvisorie fatte dal codice; un disegno PixelLab con lo stesso nome in pezzi/ prende il loro posto
+    for f in sorted(glob.glob(os.path.join(MERCATO, "provvisorie", "*.png"))):
+        vero = os.path.join(MERCATO, "pezzi", os.path.basename(f))
+        facce.append(vero if os.path.exists(vero) else f)
+    assert len(facce) <= 256, "un foglio regge al massimo 256 facce (strati garantiti da WebGL2)"
     righe = -(-len(facce) // COLONNE)
     foglio = np.zeros((righe * CH, COLONNE * CW, 3), np.uint8)
     indice = {}
@@ -200,5 +207,6 @@ def campioni():
 if __name__ == "__main__":
     os.makedirs(FUORI, exist_ok=True)
     texture()
-    nodus()
-    campioni()
+    if sys.argv[1:] != ["texture"]:
+        nodus()
+        campioni()

@@ -1,7 +1,7 @@
 // Geometria dell'arena: dai dati della pianta (JSON) ai triangoli.
 // Unità: 1 unità del mondo = 1 pixel dei disegni. y verso l'alto, x a est, z a sud (riga che cresce).
 import * as THREE from 'three';
-import { N, ALTO, DIREZIONI, BLOCCA, vicino, dentro } from '../regole/pianta.js';
+import { N, ALTO, PELO, DIREZIONI, BLOCCA, vicino, dentro } from '../regole/pianta.js';
 export * from '../regole/pianta.js';
 
 export const LARGO = 64;                      // esagono largo 64 pixel (da lato a lato)
@@ -41,11 +41,35 @@ const VARIANTI = {
 };
 const MACERIE = { cassa: gruppo('macerie', [1, 2]), distributore: [['macerie-3-1', 2], ['macerie-3-4', 2], ['macerie-3-2', 1], ['macerie-3-3', 1]], muretto: gruppo('macerie', [4]) };
 
-// quale fattore di luminosità usa un triangolo: 0–3 = faccia superiore di quel livello, 4 = nessuno, 5 = coperchio cassa
-const NESSUNO = 4, COPERCHIO = 5;
+// quale fattore di luminosità usa un triangolo: 0–3 = faccia superiore di quel livello, 4 = nessuno, 5 = coperchio cassa, 6 = acqua (la disegna il motore)
+const NESSUNO = 4, COPERCHIO = 5, ACQUA = 6;
+
+// ---------- aspetto di ogni luogo: quali facce usano le stesse forme. h: numero a caso tra 0 e 1 ----------
+const uno = (nome, quante) => (h) => `${nome}-${1 + Math.floor(h * quante)}`, m4 = (nome) => [1, 2, 3, 4].map((i) => [`m-${nome}-${i}`, 1]);
+const ASPETTI = {
+  'studio-zenit': {
+    fuori: 'tetto', varianti: VARIANTI, macerie: MACERIE, metallo: uno('lato-1', 4),
+    lato: (ter, l, giu, h, h2) => (ter === 'palco' ? `lato-3-${1 + Math.floor(h * 4)}` : `lato-${h < 0.62 ? 1 : 2}-${1 + Math.floor(h2 * 4)}`),
+    cassa: (danno) => ({ lati: (danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3']).map((x) => `cassa-lato-${danno ? 'danneggiato-' : ''}${x}`), sopra: (danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2']).map((x) => `cassa-coperchio-${danno ? 'danneggiato-' : ''}${x}`) }),
+    muretto: (danno) => (danno ? ['1-4', '2-4', '3-3', '4-2'] : ['3-1', '2-1', '4-2', '2-3']).map((x) => `muretto-${danno ? 'danneggiato-' : ''}${x}`),
+    distributore: (danno, h) => { const n = `distributore-${['1-2', '2-3', '3-3', '4-4'][Math.floor(h * 4)]}${danno ? '-danneggiato' : ''}`; return { davanti: n, dietro: n }; }, // vetrina su tutti e due i lati
+    insegna: 'insegna-2-1',
+  },
+  'mercato-dei-canali': {
+    fuori: 'banchina', metallo: uno('m-lato-legno', 4), insegna: 'm-stendardo', laguna: true,
+    varianti: { banchina: [...m4('banchina').slice(0, 3), ['m-banchina-4', 0.25]], 'passerella-legno': m4('legno').slice(0, 2), piazza: m4('piazza').slice(0, 3), pontile: m4('pontile').slice(0, 3), 'ponte-alto': m4('ponte').slice(0, 2), altana: m4('altana').slice(0, 2), acqua: m4('banchina') },
+    macerie: { cassa: m4('macerie-legno'), distributore: m4('macerie-legno'), muretto: m4('macerie-pietra') },
+    // l: livello del pezzo di parete, dal 3 in giù. Sotto il ponte alto c'è l'arco, sotto pontili e altana il legno
+    lato: (ter, l, giu, h) => (ter === 'ponte-alto' ? `m-arco-${l === 2 ? 1 : 2}` : (ter === 'pontile' || ter === 'altana') && l > 0 ? uno('m-lato-legno', 4)(h) : uno('m-lato-pietra', 4)(h)),
+    cassa: (danno) => ({ lati: [1, 2, 3, 4].map((i) => `m-cassa-lato-${danno ? 'danneggiato-' : ''}${i}`), sopra: [1, 2, 3].map((i) => `m-cassa-coperchio-${danno ? 'danneggiato-' : ''}${i}`) }),
+    muretto: (danno) => [1, 2, 3, 4].map((i) => `m-parapetto-${danno ? 'danneggiato-' : ''}${i}`),
+    distributore: (danno, h) => { const n = `${uno('m-bancarella', 4)(h)}${danno ? '-danneggiata' : ''}`; return { davanti: n, dietro: n, sopra: 'm-bancarella-tetto' }; },
+  },
+};
+export const aspetto = (mappa) => ASPETTI[mappa.luogo] || ASPETTI['studio-zenit'];
 
 class Maglia {
-  constructor(facce) { this.f = facce; this.p = []; this.n = []; this.u = []; this.a = []; this.i = []; this.celle = []; }
+  constructor(facce, aspetto) { this.aspetto = aspetto; this.f = facce; this.p = []; this.n = []; this.u = []; this.a = []; this.i = []; this.celle = []; }
   // quadrilatero: o = angolo in alto a sinistra, dx = verso destra, giu = verso il basso; uv in pixel della faccia
   quad(o, dx, giu, nome, uv, { fattore = NESSUNO, tono = 1, led = 0.6, cella = -1 } = {}) {
     const [strato, w, h] = this.f[nome]; uv = uv || [0, 0, w, h];
@@ -64,7 +88,7 @@ class Maglia {
     for (let y = 0, k = 0; y < h - 0.01; y += 32) for (let x = 0; x < w - 0.01; x += 32, k++) {
       const ww = Math.min(32, w - x), hh = Math.min(32, h - y);
       this.quad(o.clone().addScaledVector(ux, x).addScaledVector(ug, y), ux.clone().multiplyScalar(ww), ug.clone().multiplyScalar(hh),
-        `lato-1-${1 + Math.floor(caso(seme, k) * 4)}`, [0, 0, ww, hh], opz);
+        this.aspetto.metallo(caso(seme, k)), [0, 0, ww, hh], opz);
     }
   }
   // scatola appoggiata in (x, y, z), larga w lungo l'asse a, profonda d lungo la perpendicolare
@@ -95,24 +119,33 @@ class Maglia {
 
 // facce di una cassa in un esagono: sempre le stesse, anche mentre cala dal drone
 function cassa(m, S, r, c, x, y, z, danno) {
-  const lati = danno ? ['2-4', '5-3', '8-2', '12-2'] : ['1-2', '2-3', '5-1', '11-3'], cop = danno ? ['2-2', '6-2', '7-4', '12-1'] : ['1-2', '3-1', '3-2'], h = (k) => caso(S, r, c, k), cella = r * N + c;
-  const g = Math.floor(h(1) * 4), l = (k) => `cassa-lato-${danno ? 'danneggiato-' : ''}${lati[(g + k) % 4]}`;
-  m.scatola(x, y, z, 36, 32, 36, 0, { davanti: l(0), destra: l(1), dietro: l(2), sinistra: l(3), sopra: `cassa-coperchio-${danno ? 'danneggiato-' : ''}${cop[Math.floor(h(2) * cop.length)]}` }, cella + 300, { cella });
+  const { lati, sopra: cop } = m.aspetto.cassa(danno), h = (k) => caso(S, r, c, k), cella = r * N + c;
+  const g = Math.floor(h(1) * 4), l = (k) => lati[(g + k) % 4];
+  m.scatola(x, y, z, 36, 32, 36, 0, { davanti: l(0), destra: l(1), dietro: l(2), sinistra: l(3), sopra: cop[Math.floor(h(2) * cop.length)] }, cella + 300, { cella });
 }
-export function cassaSola(pianta, facce, k) { const m = new Maglia(facce); cassa(m, pianta.seme, Math.floor(k / N), k % N, 0, 0, 0, false); return m.geometria(); }
+export function cassaSola(pianta, facce, k) { const m = new Maglia(facce, aspetto(pianta.mappa)); cassa(m, pianta.seme, Math.floor(k / N), k % N, 0, 0, 0, false); return m.geometria(); }
 // ---------- arena completa ----------
 export function costruisci(pianta, facce) {
-  const m = new Maglia(facce), S = pianta.seme, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const A = aspetto(pianta.mappa), m = new Maglia(facce, A), S = pianta.seme, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const fuori = { vetrate: [], schermi: [], nodus: [], insegne: [], bordo: [] };
   const inAnello = (r, c) => r >= -1 && r <= N && c >= -1 && c <= N;
+  // acqua anche nell'anello fuori dal campo, dove il canale esce: così arriva alla laguna
+  const bagnato = (r, c) => pianta.acqua(r, c) || (A.laguna && !dentro(r, c) && (!inAnello(r, c) || (dentro(r, c + 1) && pianta.acqua(r, c + 1)) || (dentro(r, c - 1) && pianta.acqua(r, c - 1))));
   const vertice = (i) => [Math.cos(Math.PI / 6 + i * Math.PI / 3) * RAGGIO, -Math.sin(Math.PI / 6 + i * Math.PI / 3) * RAGGIO];
 
   for (let r = -1; r <= N; r++) for (let c = -1; c <= N; c++) {
     const gioco = dentro(r, c), liv = pianta.base(r, c), [x, z] = centro(r, c), y = liv * ALTO, cella = gioco ? r * N + c : -1;
-    let ter = gioco ? pianta.mappa.terreno[r][c] : 'tetto';
+    const ter = gioco ? pianta.mappa.terreno[r][c] : A.fuori;
     const cop = gioco && pianta.coperturaFissa(r, c);
-    let lista = VARIANTI[ter];
-    if (cop && !pianta.restaFissa(r, c) && MACERIE[cop]) lista = MACERIE[cop];
+    let lista = A.varianti[ter];
+    if (cop && !pianta.restaFissa(r, c) && A.macerie[cop]) lista = A.macerie[cop];
+    if (bagnato(r, c)) { // acqua: 6 triangoli intorno al centro, un po' sotto la riva. Al posto delle coordinate del disegno c'è il punto del mondo, e quanto si è vicini al bordo dell'esagono (0 al centro, 1 sul bordo)
+      DIREZIONI.forEach((d, i) => {
+        const b = m.p.length / 3, [rr, cc] = vicino(r, c, d), riva = inAnello(rr, cc) && !bagnato(rr, cc) ? 1 : 0; // da quel lato c'è terra: ombra e schiuma
+        [[0, 0], vertice((i + 5) % 6), vertice(i)].forEach(([vx, vz], j) => { m.p.push(x + vx, y - PELO, z + vz); m.n.push(0, 1, 0); m.u.push((x + vx) / 64, (z + vz) / 96, j ? 1 : 0); m.a.push(ACQUA, gioco ? 1 : 0.62, riva); });
+        m.i.push(b, b + 1, b + 2); m.celle.push(cella);
+      }); continue;
+    }
     // faccia superiore: il tassello 64 x 64 stirato in altezza fino all'esagono regolare
     const [strato] = facce[pesca(lista, caso(S, r, c))], b = m.p.length / 3;
     for (let i = 0; i < 6; i++) {
@@ -124,27 +157,28 @@ export function costruisci(pianta, facce) {
     for (let i = 1; i < 5; i++) { m.i.push(b, b + i, b + i + 1); m.celle.push(cella); }
     // lati: solo dove il vicino è più basso
     DIREZIONI.forEach((d, i) => {
-      const [rr, cc] = vicino(r, c, d), orlo = !inAnello(rr, cc), sotto = orlo ? -5 : pianta.base(rr, cc);
+      const [rr, cc] = vicino(r, c, d), orlo = !inAnello(rr, cc), sotto = A.laguna && orlo ? 0 : orlo ? -5 : pianta.base(rr, cc), riva = bagnato(rr, cc);
       const [ax, az] = vertice((i + 5) % 6), [bx, bz] = vertice(i);
       for (let l = liv; l > sotto; l--) {
-        const h = caso(S, r, c, i, l), nome = ter === 'palco' ? `lato-3-${1 + Math.floor(h * 4)}` : `lato-${h < 0.62 ? 1 : 2}-${1 + Math.floor(caso(S, r, c, i, l, 9) * 4)}`;
+        const h = caso(S, r, c, i, l), nome = A.lato(ter, l, sotto, h, caso(S, r, c, i, l, 9));
         m.quad(V(x + ax, l * ALTO, z + az), V(bx - ax, 0, bz - az), V(0, -ALTO, 0), nome, null, { cella, tono: orlo ? 0.6 * 0.62 ** (liv - l) : 1 });
       }
+      // la riva: il pezzo di parete tra il pavimento e l'acqua
+      if (riva) { const alto = PELO + 3; m.quad(V(x + ax, 0, z + az), V(bx - ax, 0, bz - az), V(0, -alto, 0), ter === 'passerella-legno' ? 'm-lato-legno-1' : `m-lato-pietra-${1 + Math.floor(caso(S, r, c, i, 77) * 4)}`, [0, liv ? 24 : 0, 32, alto], { cella, tono: gioco ? 0.9 : 0.6 }); }
     });
   }
 
   for (const o of pianta.oggetti) {
-    const [x, z] = centro(o.r, o.c), y = pianta.base(o.r, o.c) * ALTO, h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.rovinata(o.r, o.c);
+    const [x, z] = centro(o.r, o.c), y = pianta.base(o.r, o.c) * ALTO - (pianta.acqua(o.r, o.c) ? PELO : 0), h = (k) => caso(S, o.r, o.c, k), cella = o.r * N + o.c, danno = pianta.rovinata(o.r, o.c);
     if (BLOCCA[o.tipo] && !pianta.restaFissa(o.r, o.c)) continue;
     const s = cella + 300;
     if (o.tipo === 'cassa') {
       cassa(m, S, o.r, o.c, x, y, z, danno);
     } else if (o.tipo === 'muretto') {
-      const v = danno ? ['1-4', '2-4', '3-3', '4-2'] : ['3-1', '2-1', '4-2', '2-3'], g = Math.floor(h(1) * 4), n = (k) => `muretto-${danno ? 'danneggiato-' : ''}${v[(g + k) % 4]}`;
+      const v = A.muretto(danno), g = Math.floor(h(1) * 4), n = (k) => v[(g + k) % 4];
       m.scatola(x, y, z, 64, 40, 20, pianta.angolo(o), { davanti: n(0), dietro: n(1) }, s, { cella });
     } else if (o.tipo === 'distributore') {
-      const n = `distributore-${['1-2', '2-3', '3-3', '4-4'][Math.floor(h(1) * 4)]}${danno ? '-danneggiato' : ''}`;
-      m.scatola(x, y, z, 40, 60, 24, 0, { davanti: n, dietro: n }, s, { cella, led: 1.3 }); // vetrina su tutti e due i lati
+      m.scatola(x, y, z, 40, 60, 24, 0, A.distributore(danno, h(1)), s, { cella, led: 1.3 });
     } else if (o.tipo === 'maxischermo') {
       const n = `maxischermo-${h(1) < 0.5 ? '2-1' : '1-3'}`, ang = pianta.angolo(o);
       m.scatola(x, y, z, 60, 80, 16, ang, { davanti: n, dietro: n }, s, { cella, led: 1 });
@@ -174,7 +208,7 @@ export function costruisci(pianta, facce) {
     const terna = terne[0].length >= terne[1].length ? terne[0] : terne[1];
     for (const [d, p] of terna) {
       const [x, z] = centro(...p), [dx, dz] = VETTORE[d], k = LARGO / 2 + 2;
-      m.scatola(x + dx * k, 2, z + dz * k, 36, 93, 4, Math.atan2(dx, dz), { davanti: 'insegna-2-1' }, r * 31 + c, { cella: p[0] * N + p[1], led: 10 });
+      m.scatola(x + dx * k, 2, z + dz * k, 36, 93, 4, Math.atan2(dx, dz), { davanti: A.insegna }, r * 31 + c, { cella: p[0] * N + p[1], led: 10 });
       fuori.insegne.push({ x: x + dx * (k + 14), y: 50, z: z + dz * (k + 14), dx, dz });
     }
   }

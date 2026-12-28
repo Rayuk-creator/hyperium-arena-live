@@ -47,7 +47,7 @@ export function salottoOnline(G) {
       comincia: () => { $('rete').hidden = true; salva(); sveglio(); G.entra(nuovo); }, mosse: () => G.mosse(), libera: (t) => G.libera(t), cambia: () => { if (nuovo.uscito) scrivi(null); G.cambia(); guarda(); },
       ferma: (t) => { chiudi(); G.menu(); pannello(false); $('rRiprendi').hidden = !leggi(); $('rete').hidden = false; stato(t); } } });
     const gioca = nuovo.gioca.bind(nuovo), prossima = nuovo.prossima.bind(nuovo); nuovo.gioca = (l) => { const r = gioca(l); salva(); return r; }; nuovo.prossima = () => { const r = prossima(); if (r) salva(); return r; };
-    nuovo.opzioni = { arena: $('gArena').value === 'caso' ? 'caso' : 0, aCaso: $('gSquadre').value === 'caso' };
+    nuovo.opzioni = { arena: ['caso', 'mercato'].includes($('gArena').value) ? $('gArena').value : 0, aCaso: $('gSquadre').value === 'caso' };
     filo = mio.filo = new Filo({ ospite: lato === 'A', codice, segno, altro, tieni: !!partita, su: {
       codice: io((c) => { if (nuovo.inizio) return; $('rCodice').textContent = c; $('rAttesa').hidden = false; stato(T`Aspetto il tuo amico…`); }), amico: io(salva),
       stato: io((si) => { if (si && !nuovo.inizio) stato(T`Collegato!`); nuovo.filo(si); }), messaggio: io((m) => nuovo.arrivato(m)),

@@ -1,6 +1,7 @@
 // L'arena vista dalle regole: griglia, livelli, oggetti, percorsi. Niente grafica: gira anche in Node.
 export const N = 16;
 export const ALTO = 32; // un livello, in pixel
+export const PELO = 5; // il pelo dell'acqua, in pixel sotto la riva
 export const DIREZIONI = ['E', 'NE', 'NO', 'O', 'SO', 'SE'];
 const VICINI = [
   { E: [0, 1], O: [0, -1], NE: [-1, 0], NO: [-1, -1], SE: [1, 0], SO: [1, -1] },
@@ -30,7 +31,7 @@ export class Pianta {
     }
   }
   livello(r, c) { return dentro(r, c) ? this.lv[r][c] : 0; }
-  y(r, c) { return this.livello(r, c) * ALTO; }
+  y(r, c) { return this.livello(r, c) * ALTO - (this.acqua(r, c) ? PELO : 0); }
   tipi(r, c) { return (this.per.get(r * N + c) || []).map((o) => o.tipo); }
   coperturaFissa(r, c) { return this.tipi(r, c).find((t) => BLOCCA[t]); }
   copertura(r, c) { return this.aggiunte.get(r * N + c)?.tipo ?? this.coperturaFissa(r, c); }
@@ -41,6 +42,9 @@ export class Pianta {
   restaFissa(r, c) { const t = this.coperturaFissa(r, c); if (!t) return 0; if (t === 'maxischermo') return Infinity; return this.stato === 'macerie' ? 0 : Math.max(0, RESISTENZA[t] - (this.colpi.get(r * N + c) || 0)); }
   rovinata(r, c) { const t = this.coperturaFissa(r, c), x = this.restaFissa(r, c); return x > 0 && (this.stato === 'danneggiate' || x < RESISTENZA[t]); }
   bloccato(r, c) { return this.resta(r, c) > 0 && this.copertura(r, c) !== 'schiuma'; } // sul blocco di schiuma si sale
+  // canale del Mercato dei Canali: si guada, ma 1 di movimento in più. Un blocco di schiuma indurita galleggia e fa da passerella
+  acqua(r, c) { return this.mappa.terreno?.[r]?.[c] === 'acqua' && this.aggiunte.get(r * N + c)?.tipo !== 'schiuma'; }
+  fatica(r, c) { return this.macerie(r, c) || this.acqua(r, c) ? 1 : 0; } // movimento in più per entrarci: macerie o acqua, mai tutte e due
   macerie(r, c) { const t = this.copertura(r, c); return !!t && t !== 'vetrata' && this.resta(r, c) === 0; } // terreno difficile: 1 di movimento in più
   colpisci(k, n = 1) {
     const a = this.aggiunte.get(k); if (a) { a.colpi += n; if (a.colpi < RESISTENZA[a.tipo]) return RESISTENZA[a.tipo] - a.colpi; this.togli(k); return 0; }
@@ -85,7 +89,7 @@ export class Pianta {
         if (!dentro(rr, cc) || this.bloccato(rr, cc)) continue;
         const su = this.lv[rr][cc] - this.lv[r][c];
         if (su >= 2 && this.scale.get(k) !== dir) continue;
-        const kk = rr * N + cc, nd = d + 1 + Math.max(su, 0) + (this.macerie(rr, cc) ? 1 : 0);
+        const kk = rr * N + cc, nd = d + 1 + Math.max(su, 0) + this.fatica(rr, cc);
         if (nd < (costo.get(kk) ?? 1e9)) { costo.set(kk, nd); da.set(kk, k); coda.push([nd, rr, cc]); }
       }
     }

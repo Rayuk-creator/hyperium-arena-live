@@ -16,6 +16,9 @@ import { T, D, lingua } from './lingua.js';
 
 const NOME = { A: T`blu`, B: T`rossa` }, FERMA = Symbol('partita chiusa'), MIRA = 0x3ee0d0, GIALLO = 0xffe27a;
 const COPERTURE = { cassa: T`la cassa`, muretto: T`il muretto`, distributore: T`il distributore`, vetrata: T`la vetrata`, siepe: T`la siepe di neon`, schiuma: T`il blocco di schiuma`, guscio: T`il guscio vuoto` };
+const COPERTURE_MERCATO = { cassa: T`la cassa di merce`, muretto: T`il parapetto`, distributore: T`la bancarella` }; // al Mercato dei Canali le stesse coperture hanno un altro aspetto
+// il numero dell'arena dal menu: 0 «Prima serata», fino a 99999 Studio Zenit, da 100001 Mercato dei Canali
+export const numeroArena = (scelta, caso = Math.random) => (scelta === 'caso' || scelta === 'mercato' ? (scelta === 'mercato' ? 100000 : 0) + 1 + Math.floor(caso() * 99999) : 0);
 // cosa fa ogni abilità, in breve
 const TESTI = {
   muro: T`gli alleati accanto hanno 1 dado di difesa in più contro i colpi da lontano, fino alla sua prossima attivazione`, balzo: T`salta fino a 3 esagoni, anche 1 livello in su o in giù, senza Reazioni`,
@@ -51,9 +54,10 @@ export function avviaGioco(E) {
   const festa = (sq) => { E.esulta(sq); suona('boato', { ogni: 1 }); }; // il pubblico della squadra
   // musica: quieta fino allo schieramento, poi cresce coi round; al massimo nell'ultimo o quando a una squadra mancano 3 punti. La lezione resta tranquilla
   const colonna = () => { const f = p.fase; if (f === 'fine') return tema(p.vince && p.vince !== computer ? 'vittoria' : 'calma'); tema('partita', ['scelta', 'sponsor', 'schieramento'].includes(f) ? 0 : lez ? 1 : round === ROUND || Math.max(punti.A, punti.B) >= TRAGUARDO - 3 ? 3 : round >= 3 ? 2 : 1); };
+  const cosa = (t) => (p?.pianta.mappa.luogo === 'mercato-dei-canali' && COPERTURE_MERCATO[t]) || COPERTURE[t];
   const arena = (seme) => (seme ? globalThis.HyperiumArene.generaArena(seme) : E.serata);
   function nuova(contro) {
-    const mappa = arena($('gArena').value === 'caso' ? 1 + Math.floor(Math.random() * 99999) : 0); rete = lez = null; livello = $('gLivello').value;
+    const mappa = arena(numeroArena($('gArena').value)); rete = lez = null; livello = $('gLivello').value;
     return entra(contro ? 'B' : null, new Partita(new Pianta(mappa), $('gSquadre').value === 'caso' ? squadreACaso() : null));
   }
   // si apre una partita, nuova o già cominciata (online, quando si riprende)
@@ -238,7 +242,7 @@ export function avviaGioco(E) {
       }
       await mostraOpere(); await attesa(200);
     },
-    riparata: async (e) => { const c = E.centro(e.k); if (!p.pianta.aggiunte.has(e.k)) E.rovina(e.k, e.resta); E.sincronizza(p); E.fx.scintille(c.setY(c.y + 24), IMPATTO['lanterna-palude'], 18, 60); E.avviso(T`Riparata: ${COPERTURE[e.cosa]}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`); await attesa(450); },
+    riparata: async (e) => { const c = E.centro(e.k); if (!p.pianta.aggiunte.has(e.k)) E.rovina(e.k, e.resta); E.sincronizza(p); E.fx.scintille(c.setY(c.y + 24), IMPATTO['lanterna-palude'], 18, 60); E.avviso(T`Riparata: ${cosa(e.cosa)}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`); await attesa(450); },
     curato: async (e, k, x) => { vita[e.i] = Math.min(x.massimo, vita[e.i] + e.n); scritta(k, `+${e.n}`, 'verde cura'); E.lampo(k, 0x7dffc4, 0.55, 0.45); E.fx.scintille(petto(k, -20), IMPATTO['lanterna-palude'], 14, 45, 3, -40); await attesa(400); },
     liberato: async (e, k) => { scritta(k, T`Libero`, 'verde'); await attesa(350); },
     spento: async (e, k) => { E.sincronizza(p); if (k.s.gruppo.visible) scritta(k, DIVIETI[e.cosa]); await attesa(400); },
@@ -266,7 +270,7 @@ export function avviaGioco(E) {
   const bersaglio = (e) => (e.k === undefined ? petto(ped[e.j]) : E.centro(e.k).setY(E.centro(e.k).y + 20));
   // i dadi rotolano e si annullano; il colpo parte dopo, quando nessuno ritira più
   async function dadi(e) {
-    const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), segno = bersaglio(e), nome = b ? q(e.j).nome : COPERTURE[E.pianta.copertura(...rc(e.k))];
+    const a = ped[e.i], b = e.k === undefined ? ped[e.j] : null, x = q(e.i), segno = bersaglio(e), nome = b ? q(e.j).nome : cosa(E.pianta.copertura(...rc(e.k)));
     const verso = piega && e.arma.nome === 'Rifrazione' ? piega.p : segno; inTiro = true; E.volta(a, verso.x, verso.z); if (b) E.volta(b, a.pos.x, a.pos.z); if (x.sq === computer) guarda((a.pos.x + segno.x) / 2, (a.pos.z + segno.z) / 2);
     $('cosa').textContent = T`${x.nome} attacca ${nome}`; $('cosa').className = x.sq; disegna(); E.evidenzia('mira', [b ? b.r * N + b.c : e.k], MIRA, { fondo: 0.2 });
     await tiro.lancia(e, x.sq, attesa, b ? T`Guardia ${q(e.j).guardia}` : '');
@@ -289,8 +293,8 @@ export function avviaGioco(E) {
   }
   async function copertura(e) {
     const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = ['siepe', 'schiuma', 'guscio'].includes(e.cosa), mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
-    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${COPERTURE[e.cosa]}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `Danneggiata ${COPERTURE[e.cosa].replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco|guscio)/, 'Danneggiato $1')); }
-    else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); E.scossa(2.5); mostra(); const n = COPERTURE[e.cosa]; E.avviso(T`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : T`: restano macerie`}`); }
+    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${cosa(e.cosa)}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `Danneggiata ${cosa(e.cosa).replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco|guscio)/, 'Danneggiato $1')); }
+    else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); E.scossa(2.5); mostra(); const n = cosa(e.cosa); E.avviso(T`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : T`: restano macerie`}`); }
     await attesa(e.sfondata ? 90 : 650);
   }
   async function sfarfalla(k, si) { for (const v of [!si, si, !si, si]) { E.mostraPedina(k, v); await attesa(90); } }
@@ -368,8 +372,8 @@ export function avviaGioco(E) {
     const { scelte } = abil, x = { ...abil.x, nome: D(abil.x.nome) }, y = q(scelto), v = meta !== null ? scelte.get(meta) : null; if (!v) return T`${x.nome}: ${TESTI[x.id]}. Tocca un esagono illuminato`;
     if (v.colpi?.length > 1) return T`${x.nome} contro ${v.colpi.map((c) => `${q(c.j).nome} (${Math.round(c.t.prev.colpisce * 100)}%)`).join(T` e `)}: un tiro ciascuno`;
     if (v.piega !== undefined) return v.t.scambio ? T`${y.nome} contro ${q(v.j).nome}: ha un doppione, l'attacco andrà a vuoto` : T`${x.nome} contro ${q(v.j).nome}: il raggio piega nell'esagono chiaro`;
-    if (v.t) return T`${x.nome} contro ${q(v.j).nome}${v.sfonda?.length ? T`, sfondando ${v.sfonda.map((c) => COPERTURE[c]).join(T` e `)}` : ''}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? T`recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? T` e ` : ''}${q(v.j).radicato ? T`non è più Radicato` : ''}`;
-    if (v.ripara) return T`${x.nome}: ripara ${COPERTURE[v.cosa]} di ${v.ripara}`; if (v.j !== undefined) return T`${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return T`${x.nome}: ${y.nome} arriva qui${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}` + avvisoNodus(meta); return `${x.nome}: ${TESTI[x.id]}`;
+    if (v.t) return T`${x.nome} contro ${q(v.j).nome}${v.sfonda?.length ? T`, sfondando ${v.sfonda.map((c) => cosa(c)).join(T` e `)}` : ''}${v.celle ? avvisoReazioni(v.celle) : ''}`; if (v.cura !== undefined) return `${x.nome}: ${q(v.j).nome} ${v.cura ? T`recupera ${v.cura} Integrità` : ''}${v.cura && q(v.j).radicato ? T` e ` : ''}${q(v.j).radicato ? T`non è più Radicato` : ''}`;
+    if (v.ripara) return T`${x.nome}: ripara ${cosa(v.cosa)} di ${v.ripara}`; if (v.j !== undefined) return T`${x.nome}: ${q(v.j).nome} viene registrato`; if (v.celle) return T`${x.nome}: ${y.nome} arriva qui${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}` + avvisoNodus(meta); return `${x.nome}: ${TESTI[x.id]}`;
   }
   const puoTirare = () => umano() && scelto >= 0 && p.fase === 'attivazioni' && !gratis() && (p.attiva !== scelto || (p.azioni > 0 && p.attacchi < ATTACCHI));
   // quello che si può colpire sotto il dito: prima il nemico disegnato lì, poi la copertura dell'esagono
@@ -434,7 +438,7 @@ export function avviaGioco(E) {
     else if (!x) t = T`${nome}: scegli chi attivare`;
     else if (spon) t = testoSponsor();
     else if (abil) t = testoAbilita();
-    else if (mira) t = mira.t.scambio ? T`${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : T`${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : COPERTURE[p.pianta.copertura(...rc(mira.k))]}: ${D(mira.t.arma.nome)}${ultimo ? T`. Con il secondo attacco non può più usare ${D(x.tecno.nome)}` : ''}`;
+    else if (mira) t = mira.t.scambio ? T`${x.nome} contro ${q(mira.j).nome}: ha un doppione, l'attacco andrà a vuoto` : T`${x.nome} contro ${mira.k === undefined ? q(mira.j).nome : cosa(p.pianta.copertura(...rc(mira.k)))}: ${D(mira.t.arma.nome)}${ultimo ? T`. Con il secondo attacco non può più usare ${D(x.tecno.nome)}` : ''}`;
     else if (gratis()) t = T`${x.nome} può spostarsi gratis di 1 esagono`;
     else if (p.attiva >= 0 && !p.azioni) t = T`${x.nome} ha finito le azioni. ${[p.puoLibera() && T`Può ancora usare ${D(x.tecno.nome)}`, p.puoAzione() && T`Con ${COSTO.azione} Hype può farne un'altra`, !p.colpo().no && T`Puoi ancora chiamare lo sponsor`].filter(Boolean).join('. ')}`;
     else { const a = p.attiva >= 0 ? p.azioni : p.azioniDi(scelto); t = v ? T`${x.nome} si muove di ${v.celle.length - 1} (costo ${v.passi} su ${p.passo(scelto)})${v.danno ? T`, cadendo perde ${v.danno} Integrità` : ''}${avvisoReazioni(v.celle)}` + avvisoNodus(meta) : T`${x.nome}: ${a === 1 ? T`resta 1 azione` : T`restano ${a} azioni`}. Tocca dove andare${bersagli.size ? T` o chi colpire` : ''}${x.ruolo === 'Bastione' && !x.inGuardia && Object.values(p.zone).some((z) => z.includes(p.cella(scelto))) ? T`. In Guardia conta come 2 nella zona` : ''}`; }

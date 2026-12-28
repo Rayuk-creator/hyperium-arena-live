@@ -67,7 +67,7 @@ export class Partita {
   trattenuto(k, sq) { const lv = this.pianta.lv, l = lv[Math.floor(k / N)][k % N]; return this.pedine.some((q) => q.zampe && q.sq !== sq && q.r >= 0 && distanza(this.#k(q), k) === 1 && Math.abs(lv[q.r][q.c] - l) < 2) ? 1 : 0; }
 
   // Dove può arrivare la pedina i con `mosse` azioni Muovi. Per ogni esagono: mosse usate, passi, danno da caduta, percorso.
-  // Un passo costa 1, più 1 per ogni livello salito e 1 se si entra nelle macerie; 2 o più livelli in su solo con la scala. Saltare giù da 2 o più livelli
+  // Un passo costa 1, più 1 per ogni livello salito e 1 se si entra nelle macerie o nell'acqua; 2 o più livelli in su solo con la scala. Saltare giù da 2 o più livelli
   // fa 1 danno per ogni livello oltre il primo, scendere dalla scala no. Si passa attraverso gli alleati, non attraverso i nemici.
   // A parità di azioni si preferisce il percorso con meno danno, poi quello senza Reazioni, poi il più corto. I salti che manderebbero K.O. non si propongono.
   arrivi(i, mosse = 1) {
@@ -83,7 +83,7 @@ export class Partita {
         const [rr, cc] = vicino(r, c, dir); if (!dentro(rr, cc) || P.bloccato(rr, cc)) continue;
         const kk = chiave(rr, cc), su = P.lv[rr][cc] - P.lv[r][c]; if (this.sbarrato(kk, p.sq)) continue;
         if (su >= 2 && P.scale.get(e.k) !== dir) continue;
-        const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, solo = 1 + Math.max(0, su) + (P.macerie(rr, cc) ? 1 : 0), costo = solo > passo ? solo : Math.min(passo, solo + preso); // con un Muovi intero un esagono si fa sempre
+        const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, solo = 1 + Math.max(0, su) + P.fatica(rr, cc), costo = solo > passo ? solo : Math.min(passo, solo + preso); // con un Muovi intero un esagono si fa sempre
         if (danno >= p.integrita || costo > passo) continue;
         if (e.u + costo <= passo) metti({ k: kk, m: e.m, u: e.u + costo, d: danno, x, da: e });
         else if (e.m < mosse && (e.k === inizio.k || this.libero(e.k))) metti({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });

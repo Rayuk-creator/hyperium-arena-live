@@ -80,7 +80,7 @@ def main(percorso):
                 errori.append(f"scala in ({r},{c}) porta su una copertura")
             scale[(r, c)] = o["verso"]
 
-    # movimento: costo 1 per esagono, +1 per ogni livello salito;
+    # movimento: costo 1 per esagono, +1 per ogni livello salito, +1 per entrare in acqua;
     # salire 2+ livelli solo con una scala; scendere sempre possibile
     def mosse(r, c):
         for d in VICINI[r & 1]:
@@ -90,7 +90,7 @@ def main(percorso):
             su = lv[rr][cc] - lv[r][c]
             if su >= 2 and scale.get((r, c)) != d:
                 continue
-            yield (rr, cc), 1 + max(su, 0), max(0, -su - 1)
+            yield (rr, cc), 1 + max(su, 0) + (ter[rr][cc] == "acqua"), max(0, -su - 1)
 
     def costi(partenze):
         dist = {p: 0 for p in partenze}

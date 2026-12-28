@@ -34,7 +34,7 @@ export class Incontro {
 
   // ---------- chi ospita ----------
   crea({ arena = 0, aCaso = false }) {
-    this.opzioni = { arena, aCaso }; const seme = arena === 'caso' ? 1 + Math.floor(this.caso() * 99999) : 0;
+    this.opzioni = { arena, aCaso }; const seme = arena === 'caso' || arena === 'mercato' ? (arena === 'mercato' ? 100000 : 0) + 1 + Math.floor(this.caso() * 99999) : 0; // da 100001 in su: Mercato dei Canali
     this.inizio = { id: Math.floor(this.caso() * 2 ** 40).toString(36), arena: seme, squadre: aCaso ? squadreACaso(this.caso) : null, casi: [] }; this.registro = []; this.coda = [];
     this.numeri = []; this.#monta(); this.inizio.casi = this.numeri; this.#invia({ t: 'inizio', inizio: this.inizio, l: [] }); this.su.comincia();
   }

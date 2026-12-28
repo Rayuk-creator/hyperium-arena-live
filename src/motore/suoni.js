@@ -62,6 +62,7 @@ export const SUONI = {
   tocca: [0.24, (k) => { k.scala([587, 880], 0.11, { d: 0.32, tipo: 'triangle' }); }], // tocca a te
   // ---------- movimento ----------
   passo: [0.47, (k) => { k.rumore(700, { a: 260, d: 0.07, q: 0.8 }); k.tono(130, { a: 70, d: 0.06, v: 0.5 }); }],
+  guado: [0.22, (k) => { k.rumore(900, { a: 2300, d: 0.12, v: 0.55, q: 0.9, att: 0.02 }); k.tono(310, { a: 620, d: 0.07, t: 0.05, v: 0.3 }); k.tono(420, { a: 820, d: 0.05, t: 0.11, v: 0.18 }); }], // un passo nell'acqua
   passoPesante: [0.17, (k) => { k.tono(95, { a: 42, d: 0.16, v: 0.9 }); k.rumore(320, { a: 140, d: 0.12, v: 0.5, q: 0.7 }); }],
   passoRobot: [0.26, (k) => { k.tono(210, { a: 120, d: 0.06, tipo: 'square', v: 0.3, taglio: 900 }); k.metallo(900, { d: 0.05, v: 0.18 }); }],
   atterra: [0.41, (k) => { k.tono(120, { a: 45, d: 0.18, v: 0.9 }); k.rumore(500, { a: 160, d: 0.14, v: 0.5, q: 0.7 }); }],
@@ -153,7 +154,7 @@ export const SUONI = {
   sconfitta: [0.41, (k) => { k.scala([440, 415, 392], 0.24, { d: 0.3, tipo: 'triangle', v: 0.45 }); k.tono(349, { t: 0.72, d: 0.95, tipo: 'triangle', v: 0.45, trema: 0.015, fr: 5 }); k.tono(87, { t: 0.72, d: 0.9, v: 0.4 }); }],
 };
 export const VOLUMI = { alti: ['Alti', 1.8], medi: ['Medi', 1], bassi: ['Bassi', 0.4], spenti: ['Spenti', 0] };
-const ASCIUTTI = new Set(['tasto', 'dado', 'dadiFermi', 'passo', 'passoPesante', 'passoRobot']); // senza eco
+const ASCIUTTI = new Set(['tasto', 'dado', 'dadiFermi', 'passo', 'guado', 'passoPesante', 'passoRobot']); // senza eco
 
 // uscita: volume, poi un limitatore che evita distorsioni quando si sommano tanti suoni
 export function uscita(c, volume) {

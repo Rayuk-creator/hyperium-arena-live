@@ -4,7 +4,7 @@ Il set dello show sul tetto del grattacielo Zenit, nel cuore della città: pista
 
 Decisioni del 21 dicembre 2026:
 
-- **Ambientazione:** Studio Zenit (set televisivo su un tetto), scelta tra Studio Zenit, Mercato dei Canali, Fonderia Thermacore e Svincolo Neon. Le altre tre restano idee per le arene successive.
+- **Ambientazione:** Studio Zenit (set televisivo su un tetto), scelta tra Studio Zenit, Mercato dei Canali, Fonderia Thermacore e Svincolo Neon. Il Mercato dei Canali è la seconda arena ([`mercato-dei-canali.md`](mercato-dei-canali.md)); le altre due restano idee.
 - **Strutture in 3D:** esagoni, muretti, casse, vetrate, maxischermi, console e portali sono forme 3D semplici rivestite di texture pixel fatte con PixelLab, così restano solide quando la telecamera ruota di 60°. Restano sprite 2D solo i campioni, il Nucleo, i Nodus, i droni e gli effetti.
 - **Ordine di lavoro:** prima la pianta (fatta, vedi sotto), poi gli asset PixelLab, una famiglia alla volta.
 - **Arene casuali:** la disposizione di blocchi e oggetti è casuale ma simmetrica tra le squadre; la pianta fatta a mano di «Prima serata» resta fissa solo per il tutorial (vedi Arene casuali).
