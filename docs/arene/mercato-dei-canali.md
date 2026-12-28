@@ -2,7 +2,7 @@
 
 Un mercato notturno sull'acqua dove lo show Vis-à-Vis va in trasferta: una piazza su un'isola, canali che la circondano, passerelle di legno, due ponti alti, bancarelle con la tenda a righe e la laguna tutto intorno.
 
-**Stato (28 dicembre 2026):** giocabile con grafica **provvisoria** fatta dal codice, sul ramo `seconda-arena` (NON unito a `main`: cambia l'impronta delle regole, quindi va pubblicata insieme allo zip di itch.io). Provata dall'utente sulla pagina privata: ruba bandiera, mercato e acqua vanno bene. Per ora non si pubblica: l'utente continua a provarla (deciso il 28 dicembre 2026). Resta da provare la fluidità sul Lenovo.
+**Stato:** PUBBLICATA il 28 dicembre 2026 su richiesta dell'utente («pubblica tutto, anche la mappa nuova»), con grafica ancora **provvisoria** fatta dal codice. Ruba bandiera, mercato e acqua provati da lui: vanno bene. Resta da provare la fluidità sul Lenovo.
 
 Decisioni dell'utente (28 dicembre 2026):
 
@@ -17,7 +17,7 @@ Decisioni dell'utente (28 dicembre 2026):
 Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 
 - La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
-- **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
+- **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla dalla piazza e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
 - Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
 - **Consegna: 3 punti**, appena chi la porta si trova nel proprio schieramento, senza spendere azioni. La bandiera ricompare in piazza al round dopo.
 - **Passarla costa 1 azione**: a un alleato in vista entro 3 esagoni, senza tiri.
@@ -150,8 +150,7 @@ Seamless tileable water texture, top-down view straight from above, dark night c
 
 Controllo: messa 3 × 3 non si devono vedere giunture né macchie che si ripetono; luminosità media bassa, sotto quella della banchina.
 
-## Cosa manca per pubblicarla
+## Cosa manca
 
-1. Fluidità sul Lenovo, da provare. Ruba bandiera, mercato e acqua: provati dall'utente il 28 dicembre 2026, vanno bene.
-2. Il sì dell'utente, che per ora aspetta e la prova; poi i disegni PixelLab.
-3. Unire `seconda-arena` a `main`, controllare il sito, rifare lo zip per itch.io (e, se si vuole, un'immagine e una riga nella descrizione).
+1. Fluidità sul Lenovo, da provare.
+2. I disegni PixelLab al posto della grafica provvisoria, nell'ordine di «Disegni PixelLab», dal 14 gennaio 2027.

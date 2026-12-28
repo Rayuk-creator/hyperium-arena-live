@@ -90,6 +90,11 @@ SCENE = {
       const i=idx('riavvolgitore'),j=idx('lupo-rovente'); G_().seleziona(i); await F.passi(.3); const t=P_().tiro(i,j); if(t.no) throw Error(t.no); G_().indicaTiro({j,t}); avvisoVia(); await punta(6,7,1.2,.52,.34); await F.passi(1.2)}""", 0),
     "5-draft": (r"""async()=>{ await scelta(['riavvolgitore','lupo-rovente','mastodonte','campana-di-schiuma']); taglia(7,7,1.0); avvisoVia();
       const b=[...document.querySelectorAll('#scelta .griglia button')].find(x=>x.textContent.startsWith('Ren')); b.click(); await F.passi(1.5)}""", 0),
+    "6-canal-market": (r"""async()=>{ document.querySelector('#gArena').value='mercato'; await allestisci({ordine:['scia-dolce','lupo-rovente','cicala','mastodonte','lanterna-palude','controcorrente','vedova-di-seta'],sponsor:['noctelia','frizzalume'],
+      posti:{'scia-dolce':[7,7,7,3,[7,8]],'cicala':[8,4,8,3,[7,6]],'lanterna-palude':[6,6,8,3,[7,7]],'vedova-di-seta':[9,5,9,2,[8,7]],
+             'lupo-rovente':[7,8,7,3,[7,7]],'mastodonte':[7,11,11,3,[7,8]],'controcorrente':[8,9,6,2,[8,8]],'riavvolgitore':[10,11,7,2,[8,8]]},
+      stato:{p:{round:3,turno:'A'},A:{punti:7,hype:1},B:{punti:5,hype:1},dopo:(p)=>{Object.assign(p.bandiere[0],{k:8*16+8,chi:-1})}}});
+      const i=idx('scia-dolce'),j=idx('lupo-rovente'); G_().seleziona(i); await F.passi(.3); dadi([6,6,5,2,4,6]); G_().agisci(i,{tipo:'attacca',j}); await punta(7,8,1.55,.5,.36); await F.finche(()=>[...document.querySelectorAll('.scritta')].some(x=>/^−/.test(x.textContent)),20); avvisoVia(); await F.passi(1/60,1/60)}""", 3),
     "riserva-studio-blackout": (r"""async()=>{ await allestisci({ordine:['lupo-rovente','mastodonte','serra-viva','riavvolgitore','lanterna-palude','vedova-di-seta','controcorrente'],sponsor:['noctelia','frizzalume'],
       posti:{'lupo-rovente':[7,7,7,3,[7,8]],'serra-viva':[5,6,9,4,[7,7]],'lanterna-palude':[5,9,8,3,[7,8]],'controcorrente':[8,4,6,2,[8,6]],
              'mastodonte':[7,8,11,3,[7,7]],'riavvolgitore':[11,9,6,2,[7,7]],'vedova-di-seta':[9,9,9,3,[7,7]],'campana-di-schiuma':[8,13,8,2,[7,9]]},

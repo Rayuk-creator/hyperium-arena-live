@@ -12,6 +12,7 @@ Approvata dall'utente il 23 dicembre 2026: copertina 1 («Lo scontro»), le cinq
 | `3-live-bloom.png` | Screenshot 3 |
 | `4-odds-before-you-attack.png` | Screenshot 4 |
 | `5-draft.png` | Screenshot 5 |
+| `6-canal-market.png` | Screenshot 6 (proposta il 28 dicembre 2026, con la seconda arena) |
 | `riserva-studio-blackout.png` | Di riserva, non si carica |
 | `alternative/` | Le altre due copertine proposte: il cast e il duello |
 
@@ -36,13 +37,14 @@ I titoli delle parti vanno in Header 2. Per incollarlo già pronto: `descrizione
 
 ---
 
-**Welcome to Vis-à-Vis, live from Studio Zenit!**
+**Welcome to Vis-à-Vis, live from Studio Zenit and the Canal Market!**
 
-Hyperium: Arena Live is a turn-based team tactics game in HD-2D pixel art. Two teams of four champions fight on a rooftop TV set made of hexes, high ground and breakable cover. Hold the zones, knock out your rivals and give the crowd a show.
+Hyperium: Arena Live is a turn-based team tactics game in HD-2D pixel art. Two teams of four champions fight on TV sets made of hexes, high ground and breakable cover. Hold the zones or steal the flag, knock out your rivals and give the crowd a show.
 
 ## How it plays
 
 - **Draft your team.** Pick champions in turns from a cast of 12, each with their own weapon and two abilities.
+- **Pick your arena.** Hold the zones on the Studio Zenit rooftop, or steal the flag at the Canal Market, a night market on the water where canals slow you down.
 - **Know your odds.** See your chance to hit, average damage and K.O. chance before you attack.
 - **Use the arena.** Climb for extra dice, hide behind cover, or smash the cover your rival is hiding behind.
 - **Win the crowd.** Criticals, K.O.s and attacks from high above earn Hype. Spend it on rerolls, an extra action or your sponsor's twist.
@@ -67,7 +69,7 @@ Playable in English and Italian, on desktop, tablet and phone.
 
 ## Good to know
 
-The game is still growing: there is one arena theme, with a fixed layout or random symmetrical ones. Some school or office networks may block online matches.
+The game is still growing: there are two arenas, with random symmetrical layouts, and the Canal Market still uses temporary art. Some school or office networks may block online matches.
 
 ## Made with AI tools
 

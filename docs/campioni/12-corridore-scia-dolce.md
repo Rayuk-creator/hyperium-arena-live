@@ -1,6 +1,6 @@
 # Dulcie Marr, «la Scia Dolce»
 
-> Nome, frase e abilità confermati dall'utente il 28 dicembre 2026 («Va tutto benissimo»). Regole, computer e prove fatti: in `NUOVI`, src/regole/campioni.js, quindi nel gioco non si vede ancora. Aspetto: 8 direzioni fatte dall'utente in PixelLab il 28 dicembre 2026 con la seconda descrizione, gli stivali gli piacciono così come sono; ritocco di Claude sulla schiena.
+> Nome, frase e abilità confermati dall'utente il 28 dicembre 2026 («Va tutto benissimo»). Animazioni fatte da lui in PixelLab lo stesso giorno, ritoccate da Claude. PUBBLICATA il 28 dicembre 2026 su sua richiesta («pubblica tutto»).
 
 - **Ruolo:** Corridore (il secondo, con Ren Kasuda)
 - **Concept di riferimento:** una ragazza in tuta imbottita a tema dolciumi, con stivali enormi e tubi di scarico che sbuffano, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Restano solo le idee generali: dolci, stivali fuori misura, vapore. Il disegno del gioco sarà originale.
@@ -64,13 +64,18 @@ Nessun altro campione sposta un alleato: con lei Okoro o Tibor possono arrivare 
 | Studio Zenit, squadre a caso | 350 | 49% | 68,1 / 68,5 | 6,11 / 6,18 | 17,3 / 17,3 |
 | Mercato, squadre a caso | 350 | 51% | 69,4 / 67,4 | 6,43 / 6,11 | 13,4 / 13,2 |
 
-Niente ritocchi: è in mezzo agli altri, e allo Studio Zenit danni, K.O. e punti non salgono. Al Mercato salgono di poco (danni +1–3%, punti +2–4%): da rimisurare con più partite prima di pubblicarla. Il computer usa poco la Consegna espressa: 0,1 volte a partita allo Studio Zenit, 0,3 al Mercato.
+Niente ritocchi: è in mezzo agli altri, e allo Studio Zenit danni, K.O. e punti non salgono. Al Mercato in queste prime partite salivano di poco, perciò è stato rimisurato con arene nuove:
 
-## Nel gioco (pronto, si vede quando passa in `CAMPIONI`)
+| Mercato, seconda misura (4000 partite) | Partite con lei | Dulcie vince | Danni con / senza | K.O. con / senza | Punti con / senza |
+|---|---|---|---|---|---|
+| Scelta a turno | 1000 | 54% | 73,3 / 72,9 | 6,88 / 6,83 | 14,2 / 14,1 |
+| Squadre a caso | 1000 | 48% | 69,2 / 69,0 | 6,39 / 6,34 | 13,6 / 13,4 |
 
-Vapore a terra e sbuffi, movimento, 5 suoni (da ascoltare), testi in italiano e inglese, online. Per la Consegna si tocca l'alleato da portare o il suo pulsante, poi l'esagono d'arrivo; in giallo si vede dove finisce lui. Provata nel gioco vero in una copia, con gli sprite fermi: 3 partite intere senza errori, una per arena.
+Differenze sotto l'1–2%: niente power creep. In media vince circa il 50%. Il computer usa poco la Consegna espressa: 0,1–0,3 volte a partita.
 
-**Per pubblicarla:** animazioni, `CAMPIONI` in tools/motore/prepara_dati.py (le regole per riconoscere le cartelle ci sono già), da `NUOVI` a `CAMPIONI`, `FORZA` in computer.js (circa 49), griglia di scelta con 12 campioni, guida PDF (Dulcie c’è già, segnata «in arrivo»: basta rifarla), testo «11 campioni» del menu, lezione e zip per itch.io.
+## Nel gioco
+
+Dal 28 dicembre 2026 è uno dei 12 campioni. Vapore a terra e sbuffi, movimento, 5 suoni, testi in italiano e inglese, online. Per la Consegna si tocca l'alleato da portare o il suo pulsante, poi l'esagono d'arrivo; in giallo si vede dove finisce lui. Provata nel gioco vero: 18 partite intere nelle tre arene senza errori. Il computer la sceglie con il voto 49 (`FORZA`).
 
 ## Aspetto
 
@@ -92,7 +97,7 @@ tall slim adult woman pilot with very long legs, gigantic rounded glossy pink ar
 
 Fatta dall'utente al primo colpo: sprite in [`assets/sprites/scia-dolce/`](../../assets/sprites/scia-dolce/), controllo in [`STATO.md`](../../assets/sprites/scia-dolce/STATO.md). Le animazioni si fanno sullo stesso personaggio di PixelLab, senza importarlo di nuovo: la macchia sulla schiena la toglie Claude da ogni zip. Il vapore lo disegna il motore: non nominarlo nei prompt.
 
-### Animazioni (una alla volta)
+### Animazioni (fatte)
 
 Date all'utente il 28 dicembre 2026, tutte insieme, con il consiglio di cominciare da Attesa e Corsa.
 
