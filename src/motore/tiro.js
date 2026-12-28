@@ -18,6 +18,12 @@ export function pannelloTiro(casa) {
     const voci = [[cento(t.prev.colpisce), T`a segno`], [virgola(t.prev.media.toFixed(1)), T`danni medi`], [cento(t.ko), bersaglio ? 'K.O.' : T`si rompe`]]; if (bersaglio && ['spinta', 'trazione'].includes(t.arma.effetto)) voci.push([cento(t.arma.effetto === 'spinta' ? t.prev.critico : t.prev.colpisce), t.arma.effetto === 'spinta' ? T`spinta` : T`trazione`]);
     for (const [v, s] of voci) { const c = el('span'); c.append(el('b', '', v), s); n.append(c); } casa.replaceChildren(a, b, n);
   }
+  // sganciarsi con la bandiera: un tiro solo, senza difesa
+  const rigaSgancio = (dadi, serve, sq) => riga(T`Sgancio`, dadi, sq, T`Passo ${dadi}, servono ${serve} successi: 4, 5 o 6`);
+  function anteprimaSgancio(t, sq) { const [a] = rigaSgancio(t.dadi, t.serve, sq), n = el('div', 'numeri'), c = el('span'); c.append(el('b', '', cento(t.riesce)), T`si sgancia`); n.append(c); casa.replaceChildren(a, n); }
+  async function sgancia(e, sq, attesa) {
+    const [a, l] = rigaSgancio(e.dadi.length, e.serve, sq); att = l; dif = []; fondo = el('p', 'esito', ' '); casa.replaceChildren(a, fondo); await rotola(l, e.dadi, attesa); casa.setAttribute('aria-label', T`Sgancio: ${e.dadi.join(', ')}`); await attesa(400); l.forEach((x, i) => { x.className = e.dadi[i] > 3 ? 'buono' : 'niente'; });
+  }
   // quali dadi contano e quali si annullano: i 6 in difesa fermano prima i critici, poi i successi
   function segna(e) {
     for (const x of [...att, ...dif]) x.className = '';
@@ -44,5 +50,5 @@ export function pannelloTiro(casa) {
     lascia(); const l = e.lato === 'A' ? att : dif, x = e.dadi.map((i) => l[i]); x.forEach((d) => { d.className = 'rifatto'; }); await rotola(x, e.valori, attesa); await attesa(350); const r = confronta(e.A, e.D, e.critico); segna({ ...e, ...r }); if (r.critici) suona('critico'); await attesa(450); return r.danno;
   }
   function esito(testo, danno) { if (fondo) { fondo.textContent = testo; fondo.classList.toggle('si', danno > 0); } }
-  return { anteprima, lancia, esito, scegli, lascia, ritira };
+  return { anteprima, anteprimaSgancio, sgancia, lancia, esito, scegli, lascia, ritira };
 }

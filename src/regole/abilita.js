@@ -1,4 +1,5 @@
 // Le abilità dei campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
+// scatto: muove il campione, quindi chi ha la bandiera ed è circondato deve prima sganciarsi (_sgancia in partita.js)
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 import { BUIO } from './sponsor.js';
@@ -51,14 +52,14 @@ export const ABILITA = {
   // ---------- base ----------
   muro: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].muro = true; ev.push({ tipo: 'muro', i }); } },
   // al massimo 1 livello di differenza a ogni passo e tra partenza e arrivo
-  balzo: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (Math.abs(su) > 1 ? null : 1 + fatica(p, k)), arriva: (k) => Math.abs(livello(p, k) - l) < 2 }); }, fai: muovi('balzo') },
+  balzo: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (Math.abs(su) > 1 ? null : 1 + fatica(p, k)), arriva: (k) => Math.abs(livello(p, k) - l) < 2 }); }, fai: muovi('balzo') },
   zampe: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].zampe = true; ev.push({ tipo: 'zampe', i }); } },
   registrazione: {
     vuoto: 'nessun nemico in vista entro 8 esagoni', scelte: (p, i) => { const a = p.cella(i), m = new Map(); p.pedine.forEach((q, j) => { if (q.sq !== p.pedine[i].sq && q.r >= 0 && !q.registrato && distanza(a, p.cella(j)) <= 8 && p.pianta.vista(a, p.cella(j)).libera) m.set(p.cella(j), { j }); }); return m; },
     fai(p, i, k, v, ev) { p.pedine[v.j].registrato = true; ev.push({ tipo: 'registrato', i: v.j }); },
   },
   // si sale fino a 2 livelli rispetto alla partenza; scendere non fa mai danni
-  filo: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (su > 2 || livello(p, k) - l > 2 ? null : 1 + fatica(p, k)) }); }, fai: muovi('filo') },
+  filo: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (su > 2 || livello(p, k) - l > 2 ? null : 1 + fatica(p, k)) }); }, fai: muovi('filo') },
   siepe: crea('siepe'), schiuma: crea('schiuma'),
   gel: {
     vuoto: 'nessuno da curare e niente da riparare qui accanto',
@@ -69,10 +70,10 @@ export const ABILITA = {
     fai(p, i, k, v, ev) { if (v.j === undefined) { ev.push({ tipo: 'riparata', k, cosa: v.cosa, resta: p.pianta.ripara(k, 2) }); return; } p._cura(v.j, 2, ev); if (p.pedine[v.j].radicato) { p.pedine[v.j].radicato = 0; ev.push({ tipo: 'liberato', i: v.j }); } },
   },
   // attraversa tutti e ignora macerie e acqua, ma non sale; le cadute valgono come al solito
-  scivolata: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.passiAbilita(i, 4), { nemici: true, cade: true, passa: (su) => (su > 0 ? null : 1) }), fai: muovi('scivolata', true) },
+  scivolata: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.passiAbilita(i, 4), { nemici: true, cade: true, passa: (su) => (su > 0 ? null : 1) }), fai: muovi('scivolata', true) },
 
   // un Muovi più corto, con le stesse regole (Reazioni comprese): negli esagoni che lascia resta il vapore, fino alla sua prossima attivazione
-  scia: { vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => p.arrivi(i, 1, p.passiAbilita(i, 3)), fai(p, i, k, v, ev) { p._cammina(i, v.celle, { reazioni: true, cade: true, scia: true, modo: 'scia' }, ev); } },
+  scia: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => p.arrivi(i, 1, p.passiAbilita(i, 3)), fai(p, i, k, v, ev) { p._cammina(i, v.celle, { reazioni: true, cade: true, scia: true, modo: 'scia' }, ev); } },
 
   // il raggio piega una volta, in un esagono libero in vista: vista e coperture si contano da lì. Sempre 3 dadi: niente A fuoco né altezza. Prende di sorpresa: 1 dado di difesa in meno. Il gioco propone la piega con meno dadi di difesa, poi la strada più corta
   rifrazione: {
@@ -91,7 +92,7 @@ export const ABILITA = {
   // ---------- tecnomagiche ----------
   // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Fucile ottico, di sorpresa: 1 dado di difesa in meno (_vigila in partita.js)
   occhio: { vuoto: '', scelte: occhio.scelte, fai: occhio.metti },
-  carica: {
+  carica: { scatto: true,
     attacco: true, vuoto: 'nessun nemico raggiungibile in linea retta entro 3 esagoni', armi: (q) => [{ ...q.armi[0], dadi: q.armi[0].dadi + 1 }], // la rincorsa: 1 dado in più
     scelte(p, i) { // per ogni nemico, il punto d'arrivo con più dadi, poi il più vicino. Sfonda le coperture sulla linea, tranne muretti e maxischermi
       const P = p.pianta, q = p.pedine[i], k0 = p.cella(i), m = new Map(), max = p.passiAbilita(i, 3), alto = (k) => (k === k0 ? livello(p, k) : P.base(...rc(k)));
@@ -134,7 +135,7 @@ export const ABILITA = {
     },
   },
   // porta con sé un alleato accanto: lui finisce nell'ultimo esagono attraversato da lei. Sale 1 livello per volta come con Muovi; con la bandiera, sua o di lui, 1 esagono in meno
-  espressa: {
+  espressa: { scatto: true,
     vuoto: 'nessun alleato accanto, o nessun posto dove portarlo',
     scelte(p, i) {
       const a = p.cella(i), sq = p.pedine[i].sq, m = new Map(), passa = (su, k) => (su > 1 ? null : 1 + Math.max(0, su) + fatica(p, k));
@@ -152,8 +153,8 @@ export const ABILITA = {
     },
   },
   // si libera, si sposta senza salire e lascia il guscio dov'era: uno alla volta, non su Nodus e scale né dove c'è già un blocco di schiuma
-  muta: {
-    vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, 2, { cade: true, passa: (su, k) => (su > 0 ? null : 1 + fatica(p, k)) }),
+  muta: { scatto: true,
+    vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.stretto(i) || p.sganciato(i) ? 1 : 2, { cade: true, passa: (su, k) => (su > 0 ? null : 1 + fatica(p, k)) }),
     fai(p, i, k, v, ev) {
       const q = p.pedine[i], da = p.cella(i), P = p.pianta; if (q.radicato || q.registrato) { Object.assign(q, { radicato: 0, registrato: false }); ev.push({ tipo: 'liberato', i }); }
       p._cammina(i, v.celle, { reazioni: false, cade: true, modo: 'muta' }, ev); if (oggetto(p, da) || P.aggiunte.has(da)) return;
@@ -176,7 +177,7 @@ export const ABILITA = {
     },
     fai(p, i, k, v, ev) { p.attacchi++; p._serie(i, { armi: this.armi, lista: v.colpi.map((x) => x.j) }, ev); },
   },
-  salto: { // sopra coperture e campioni, non attraverso i maxischermi
+  salto: { scatto: true, // sopra coperture e campioni, non attraverso i maxischermi
     vuoto: 'nessun esagono libero abbastanza vicino',
     scelte: (p, i) => { const a = p.cella(i), n = p.passiAbilita(i, 2), muro = (k) => p.pianta.copertura(...rc(k)) === 'maxischermo'; return new Map(tutte.filter((k) => { const d = distanza(a, k); return d > 0 && d <= n && libero(p, i, k) && (d < 2 || vicini(a).some((x) => distanza(x, k) === 1 && !muro(x))); }).map((k) => [k, {}])); },
     fai(p, i, k, v, ev) { salta(p, i, k, 'salto', ev); },

@@ -10,8 +10,8 @@ import { BUIO, CASSE, SPONSOR, casseValide } from './sponsor.js';
 
 const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5, rischio: 4, reazione: 1.3, vis: 0.6, guardia: 1, hype: 0.8, effetto: 2, ritiro: 3, azione: 5, risuona: 1.5 }; // ritiro e azione: quanto deve rendere almeno una spesa di Hype
 // Ruba bandiera. consegna: quanto vale portarla a casa; resta: la parte di quel valore che rimane per ogni attivazione che manca; vicino: ogni passo di distanza da una bandiera a terra;
-// caccia: ogni esagono dal nemico che la porta; scorta: ogni esagono da un alleato che la porta; sopra: starci sopra; strappa: mandare K.O. chi la porta; folla: ogni alleato di troppo intorno; taglia: stare sulla strada di chi scappa
-export const RUBA = { consegna: 30, resta: 0.6, vicino: 0.5, caccia: 0.6, scorta: 0.25, sopra: 3, strappa: 12, folla: 1.5, taglia: 1.5, rischio: 1 };
+// caccia: ogni esagono dal nemico che la porta; scorta: ogni esagono da un alleato che la porta; sopra: starci sopra; strappa: mandare K.O. chi la porta; folla: ogni alleato di troppo intorno; taglia: stare sulla strada di chi scappa; chiudi: circondare chi la porta, in parti di quello che perde
+export const RUBA = { consegna: 30, resta: 0.6, vicino: 0.5, caccia: 0.6, scorta: 0.25, sopra: 3, strappa: 12, folla: 1.5, taglia: 1.5, rischio: 1, chiudi: 0.5 };
 // quante partite su 100 vince ogni campione: media di 5000 partite tra computer del 26 dicembre 2026, con 11 campioni, scelti a turno (con voti diversi) e a caso; Dulcie dalle 1700 del 28 dicembre 2026. La percentuale di chi viene scelto quasi sempre per primo inganna: conta la media. Differenze un po' ristrette, così anche a Difficile si vedono tutti. Da rifare se cambia l'equilibrio
 const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, 'scia-dolce': 49, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 45 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
@@ -42,8 +42,9 @@ function strada(p, nome, mete) {
 }
 const casa = (p, sq) => strada(p, 'casa' + sq, p.posti[sq]);
 // quanto vale per la sua squadra che i porti la bandiera e si trovi in k: la consegna, scontata per le attivazioni che mancano. ancora: deve ancora giocare in questo round
-function prospettiva(p, i, k, ancora) {
-  const q = p.pedine[i], d = casa(p, q.sq)[k]; if (!d) return RUBA.consegna; const passo = Math.max(1, q.passo - BANDIERA.passo), n = Math.ceil(d / passo / 3), restano = ROUND - p.round + (ancora ? 1 : 0); return (n > restano ? 0.1 : 0.9 * RUBA.resta ** (ancora ? n - 0.6 : n)) * RUBA.consegna - d * 0.25;
+// chiuso: in k sarebbe circondato, e l'attivazione dopo servirebbe quasi tutta per sganciarsi
+function prospettiva(p, i, k, ancora, chiuso = p.accanto(i, k) >= BANDIERA.intorno) {
+  const q = p.pedine[i], d = casa(p, q.sq)[k]; if (!d) return RUBA.consegna; const passo = Math.max(1, q.passo - BANDIERA.passo), n = chiuso ? 1 + Math.ceil(Math.max(0, d - 2) / passo / 3) : Math.ceil(d / passo / 3), restano = ROUND - p.round + (ancora ? 1 : 0); return (n > restano ? 0.1 : 0.9 * RUBA.resta ** (ancora ? n - 0.6 : n)) * RUBA.consegna - d * 0.25;
 }
 const dovE = (p, b) => (b.chi >= 0 ? p.cella(b.chi) : b.k >= 0 ? b.k : b.nasce[0]);
 // gli esagoni che contano, zona per zona; con la bandiera: il suo esagono e i 6 intorno
@@ -141,12 +142,14 @@ function piano(p, i, az, att, mosso, da = -1) {
   const colpo = VALE.reazione * (p.porta(i) ? 2.5 : 1); // una Reazione può far cadere la bandiera
   // la Guardia di un Bastione in una zona può cambiarne il controllo
   const scudi = new Map(), scudoIn = (k) => { if (q.inGuardia) return 0; if (q.ruolo !== 'Bastione') return VALE.guardia; let v = scudi.get(k); if (v === undefined) scudi.set(k, v = VALE.guardia + guardiaInZona(p, i, k) * VALE.zona); return v; };
+  // circondato con la bandiera: per muoversi deve prima riuscire a sganciarsi, se no resta dov'è
+  const P = p.stretto(i) ? p.tiroSgancio(i).riesce : 1, tenta = (v, val) => (P < 1 && v.mosse ? P * val + (1 - P) * sta(p, i, k0, M) : val);
   const cerca = (az, att, senza = false) => {
     let m = null;
     for (const [k, v] of mete) {
       if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
-      for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
-      if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = s + (x < att ? via : 0) + qui.v[x] + (resto > x ? scudo : 0); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
+      for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = tenta(v, s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0)); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
+      if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = qui.v[x] + tenta(v, s + (x < att ? via : 0) + (resto > x ? scudo : 0)); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
     }
     return m;
   };
@@ -161,18 +164,18 @@ function piano(p, i, az, att, mosso, da = -1) {
   const mia = p.porta(i); if (mia) for (const [k, v] of mete) {
     if (v.mosse >= az || v.danno >= q.integrita || (v.a && v.a.tipo !== 'muovi')) continue; const { r, c } = q; Object.assign(q, rc(k)); const o = sua || p.attiva < 0 ? alleatiVicini(p, i, k) : []; let g = null;
     for (const j of o) { const x = prospettiva(p, j, p.cella(j), !p.pedine[j].fatto) * (1 - rischioDi(p, j)); if (!g || x > g.x) g = { x, j }; }
-    if (g) { mia.chi = g.j; const val = posto(p, i, k) + g.x - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0) - 1; mia.chi = i; if (val > m.v + 0.05) { m.v = val; m.a = v.a || { tipo: 'passa', j: g.j }; } }
+    if (g) { mia.chi = g.j; const val = tenta(v, posto(p, i, k) + g.x - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0) - 1); mia.chi = i; if (val > m.v + 0.05) { m.v = val; m.a = v.a || { tipo: 'passa', j: g.j }; } }
     Object.assign(q, { r, c });
   }
   // passare da un Nodus acceso: ci si ferma, si assorbe e si continua da lì con le azioni rimaste
   if (da < 0 && (!q.risuona || p.visNodus(i)) && siRicorda(i, CRISTALLO, L.abilita)) for (const [k, v] of mete) {
     if (!v.a || v.mosse > az || !p.acceso(k) || v.danno >= q.integrita) continue;
-    const { vis, dopo } = conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, true, inizio)), val = dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
+    const { vis, dopo } = conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, true, inizio)), val = tenta(v, dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0)); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
   }
   // Acuto: spostarsi prima, dove la linea prende più nemici
   if (q.tecno.id === 'acuto' && usaTecno && att && az > 1 && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo) for (const [k, v] of mete) {
     if (!v.a || v.mosse >= az || v.danno >= q.integrita) continue; const { r, c } = q; Object.assign(q, rc(k)); const x = daAcuto(p, i); Object.assign(q, { r, c }); if (!x) continue;
-    const poi = az - v.mosse > 1 && att > 1 ? tiri(p, i, k, true, M)?.v[1] || 0 : 0, val = sta(p, i, k, M) + x + poi - spesa(q, q.tecno.costo - 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
+    const poi = az - v.mosse > 1 && att > 1 ? tiri(p, i, k, true, M)?.v[1] || 0 : 0, val = tenta(v, sta(p, i, k, M) + x + poi - spesa(q, q.tecno.costo - 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0)); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
   }
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
@@ -282,7 +285,7 @@ function bandiera(p, i, k) {
     const qui = dovE(p, b), d = distanza(k, qui), folla = () => RUBA.folla * Math.max(0, p.pedine.filter((x) => x.sq === sq && x !== q && x.r >= 0 && distanza(x.r * N + x.c, qui) < 3).length - 1);
     if (b.chi >= 0) {
       const e = p.pedine[b.chi]; if (e.sq === sq) { s -= RUBA.scorta * Math.min(10, Math.max(0, d - 2)); if (d < 3) s -= folla(); continue; }
-      s -= RUBA.caccia * Math.min(12, Math.max(0, d - 1)); const via = casa(p, e.sq); if (d < 5 && via[k] < via[qui]) s += RUBA.taglia; if (d < 3) s -= folla() * 0.5; continue;
+      s -= RUBA.caccia * Math.min(12, Math.max(0, d - 1)); const via = casa(p, e.sq); if (d < 5 && via[k] < via[qui]) s += RUBA.taglia; if (p.circondato(b.chi)) s += RUBA.chiudi * (prospettiva(p, b.chi, qui, !e.fatto, false) - prospettiva(p, b.chi, qui, !e.fatto, true)); if (d < 3) s -= folla() * 0.5; continue;
     }
     if (b.sq === sq && b.nasce.includes(qui)) { if (d < 4) s += 1.5; continue; } // solo prova «due bandiere»: guardia alla propria
     s -= RUBA.vicino * Math.min(14, strada(p, 'bandiera', [qui])[k]) * (b.k < 0 ? 0.8 : 1); if (!d) s += RUBA.sopra; if (d < 3) s -= folla();

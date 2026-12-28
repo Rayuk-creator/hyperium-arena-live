@@ -19,7 +19,13 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 - La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
 - **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla dalla piazza e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
 - Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
-- **Circondato** (idea dell'utente, 28 dicembre 2026): se chi la porta ha **almeno 2 avversari accanto**, a 1 livello di differenza al massimo, ha **1 dado di difesa in meno** contro tutti gli attacchi, anche da lontano, finché resta circondato. Mai sotto 0 dadi. Si somma all'Accerchiamento in mischia, che dà 1 dado in più a chi attacca.
+- **Circondato: deve sganciarsi** (regola dell'utente, 28 dicembre 2026). Chi porta la bandiera e ha **almeno 2 avversari accanto**, a 1 livello di differenza al massimo, per muoversi deve prima riuscire in un tiro:
+  - tira **un dado per ogni punto di Passo del campione** (quello della scheda, senza malus) e gli serve **un successo (4, 5 o 6) per ogni avversario accanto**;
+  - se **fallisce** resta lì e perde l'azione; può riprovare con le azioni che restano, oppure colpire, mettersi in Guardia o passare la bandiera;
+  - se **riesce** si muove con la stessa azione, ma ha **Passo −4** fino a fine attivazione, oltre al −1 della bandiera: per tutti **1 esagono per azione**. Un solo tiro riuscito basta per tutta l'attivazione;
+  - quell'esagono si fa sempre, anche se è acqua, macerie o 1 livello più in alto (non da Radicato): senza, 6 volte su 100 chi era circondato non aveva dove andare;
+  - vale anche per le abilità che muovono (Balzo, Filo d'ascesa, Scivolata, Scia di vapore, Carica, Salto, Muta, Consegna espressa): 1 esagono e lo stesso tiro. Se fallisce, Vis e abilità restano. Il passo gratis di Ren non si può usare prima di essersi sganciati;
+  - **senza tiro** se ne esce passando la bandiera, mandando K.O. o spingendo via un avversario, facendosi portare via da Dulcie, o con Riavvolgi e il doppione, che però lasciano a terra la bandiera.
 - **Consegna: 3 punti**, appena chi la porta si trova nel proprio schieramento, senza spendere azioni. La bandiera ricompare in piazza al round dopo.
 - **Passarla costa 1 azione**: a un alleato in vista entro 3 esagoni, senza tiri.
 - Se chi la porta va **K.O.** cade lì, e la può raccogliere chiunque. Se non la prende nessuno resta dov'è.
@@ -53,21 +59,31 @@ Strumento: `tools/regole/misura_bandiera.mjs`. «Mischione» = attivazioni che f
 - **Livelli:** Difficile batte Normale 79 volte su 100, Normale batte Facile 74.
 - **Il ponte alto** il computer quasi non lo usa (0,1% dei passi, con le zone 0,6%): passa da passerelle e acqua. Da guardare giocando.
 
-### Circondato: varianti misurate (28 dicembre 2026)
+### Sganciarsi: probabilità e misure (28 dicembre 2026)
 
-L'utente ha chiesto un malus per chi ha la bandiera ed è circondato da almeno due avversari; quale malus l'ha scelto Claude con queste misure. Partite tra computer Difficile, stessi semi:
+| Passo | Campioni | 2 avversari | 3 avversari |
+|---|---|---|---|
+| 3 | Okoro, Tibor, Ysolde | 50% | 13% |
+| 4 | Reel-9, Vesna, Nerine, Ilka, Thessa | 69% | 31% |
+| 5 | Varek, Leander, Dulcie | 81% | 50% |
+| 6 | Ren | 89% | 66% |
 
-| A partita | Senza malus (2100) | **Difesa −1 (2100)** | Passo −1 (500) | Passo −2 (500) | Non può passarla (500) |
-|---|---|---|---|---|---|
-| Bandiere perse | 1,31 | **1,42** | 1,29 | 1,31 | 1,30 |
-| Danni | 74,3 | **74,6** | 74,0 | 73,9 | 73,8 |
-| K.O. | 7,01 | **7,05** | 6,99 | 6,97 | 6,98 |
-| Punti | 14,3 | **14,3** | 14,3 | 14,3 | 14,3 |
+Partite tra computer Difficile, stessi semi, 1100 per colonna:
 
-- **Difesa −1** è l'unica che si sente: chi è circondato perde la bandiera più spesso (+9%), senza power creep. Con 4 dadi contro Guardia 1 il colpo va a segno 94 volte su 100 invece di 84.
-- Rallentarlo o vietargli il passaggio non cambia quasi niente: circondato all'inizio della sua attivazione lo è una volta su 12.
-- Difesa −1 insieme a Passo −1 dà gli stessi numeri di Difesa −1 da sola.
-- Chi schiera per primo vince il 60% invece del 58%: differenza dentro l'incertezza, da tenere d'occhio.
+| A partita | Senza la regola | **Con la regola** |
+|---|---|---|
+| Bandiere perse | 1,29 | **1,42** |
+| Consegne | 2,36 | **2,20** |
+| Danni | 74,3 | **75,4** |
+| K.O. | 7,03 | **7,11** |
+| Punti | 14,3 | **13,9** |
+| Mischione | 12% | **14%** |
+| Partite senza consegne | 0,6% | **2%** |
+
+- I punti scendono; danni e K.O. salgono dell'1%, al limite dell'incertezza: niente power creep.
+- Il computer conosce la regola: circonda chi porta la bandiera (`RUBA.chiudi`), evita di farsi circondare e conta la probabilità del tiro. Lo circonda più del doppio di prima, ma non ne vince di più: 52% contro quello che non ci prova, differenza dentro l'incertezza.
+- Scartato: 1 dado di difesa in meno a chi è circondato, prima idea di Claude. L'utente voleva un malus al movimento.
+- Scartato: malus che cambia con la distanza da casa. La bandiera nasce sempre a 6–7 esagoni dallo schieramento (1000 arene su 1000) e con −4 tutti sono già al minimo.
 
 **Errore corretto insieme:** al Mercato, quando la bandiera non era in mano a nessuno, le abilità di movimento di tutti (Balzo, Filo d'ascesa, Scivolata, Scia di vapore, Carica, Salto, Consegna espressa) facevano 1 esagono in meno del dovuto. C'era dalla pubblicazione di Dulcie. Le misure delle altre tabelle sono con l'errore: rifatte senza, i totali non cambiano (danni 73,8 e 73,5, K.O. 6,98 e 6,92).
 
