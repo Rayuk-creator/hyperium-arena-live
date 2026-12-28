@@ -2,7 +2,7 @@
 
 Un mercato notturno sull'acqua dove lo show Vis-à-Vis va in trasferta: una piazza su un'isola, canali che la circondano, passerelle di legno, due ponti alti, bancarelle con la tenda a righe e la laguna tutto intorno.
 
-**Stato (28 dicembre 2026):** giocabile con grafica **provvisoria** fatta dal codice, sul ramo `seconda-arena` (NON unito a `main`: cambia l'impronta delle regole, quindi va pubblicata insieme allo zip di itch.io). Da provare dall'utente sulla pagina privata.
+**Stato (28 dicembre 2026):** giocabile con grafica **provvisoria** fatta dal codice, sul ramo `seconda-arena` (NON unito a `main`: cambia l'impronta delle regole, quindi va pubblicata insieme allo zip di itch.io). Provata dall'utente sulla pagina privata: ruba bandiera, mercato e acqua vanno bene. Restano la fluidità sul Lenovo e la scelta di quando pubblicarla.
 
 Decisioni dell'utente (28 dicembre 2026):
 
@@ -152,6 +152,6 @@ Controllo: messa 3 × 3 non si devono vedere giunture né macchie che si ripeton
 
 ## Cosa manca per pubblicarla
 
-1. Prova dell'utente sulla pagina privata: ruba bandiera, regola dell'acqua, leggibilità, fluidità sul Lenovo.
+1. Fluidità sul Lenovo, da provare. Ruba bandiera, mercato e acqua: provati dall'utente il 28 dicembre 2026, vanno bene.
 2. Disegni PixelLab, oppure la scelta di pubblicarla con quelli provvisori.
 3. Unire `seconda-arena` a `main`, controllare il sito, rifare lo zip per itch.io (e, se si vuole, un'immagine e una riga nella descrizione).

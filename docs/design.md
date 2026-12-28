@@ -383,6 +383,21 @@ Percentuali su 300 partite tra computer per coppia; il resto fino a 100 sono par
 
 **Come il computer sceglie i campioni (23 dicembre 2026, deciso dall'utente):** ogni campione ha un voto (`FORZA`, quante partite su 100 vince tra computer), 5 punti in meno se in squadra c'è già quel ruolo, più un numero a caso (fino a 60 a Facile, 35 a Normale, 8 a Difficile). Voti rifatti su 2400 partite e caso a Normale da 20 a 35, perché le scelte erano troppo prevedibili. Se comincia il computer, a Normale prende per primo Varek nel 32% dei casi (prima 58%), Okoro 24%, Reel-9 7%; a Difficile Varek 71%, Okoro 28%. Contro la versione di prima, scegliendo le squadre: Normale vince 47% e perde 53% (1200 partite, pareggi esclusi), Difficile 51% e 49% (1120 partite).
 
+### Che cosa costa le partite (28 dicembre 2026)
+
+L'utente ha detto, ridendo, di perdere sempre. Misurato con il computer Normale contro se stesso, cambiando una sola abitudine: 400 partite per riga e per arena, pareggi esclusi, incertezza ±5 punti (`tools/regole/misura_abitudini.mjs`). È una prova tra computer: indica le abitudini che pesano, non come gioca una persona.
+
+| Abitudine | Studio Zenit | Mercato dei Canali |
+|---|---|---|
+| Uguale (controllo) | 50% | 50% |
+| Non spende mai Hype né colpo di scena | 36% | 38% |
+| Non usa mai le abilità | 39% | 42% |
+| Posti e bersagli scelti male | 29% | 23% |
+| Non guarda mai il pericolo | 50% | 54% |
+| Sempre prudente | 51% | 49% |
+
+Al Mercato chi fa più consegne vince il 91–97% delle volte, chi fa la prima il 73–82%, chi fa più K.O. solo il 63–69%. Allo Studio Zenit chi fa più K.O. vince l'84–91%. La difficoltà non è stata toccata.
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
