@@ -128,11 +128,12 @@ const soglia = (p, sq, x) => x * (p.squadre[sq].hype >= HYPE_MASSIMO - 1 ? 0.5 :
 function piano(p, i, az, att, mosso, da = -1) {
   const q = p.pedine[i], k0 = p.cella(i); if (da < 0 && p.attiva !== i && p.acceso(k0)) { const { dopo } = conNodus(p, i, k0, () => piano(p, i, az, att, mosso, k0)); return dopo; } // comincia già su un Nodus acceso
   const M = { posti: new Map(), tiri: new Map() }, qui = tiri(p, i, k0, mosso, M);
-  const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi', 'muta'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
+  const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi', 'muta', 'scia'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
   const premioGuscio = () => (q.radicato && !q.fatto ? 0.5 : 0) + (riparo(p, i, new Map([[k0, {}]]))?.v || 0) * VALE.effetto; // la Muta libera e lascia una copertura
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
-  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : 0), a: usa(quale, k) }]);
+  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : x.id === 'scia' ? nebbia(p, i, v.celle) * VALE.effetto : 0), reazioni: x.id === 'scia' ? v.reazioni : 0, abile: true, a: usa(quale, k) }]);
+  if (tecno && q.tecno.id === 'espressa') for (const x of passaggi(p, i, tecno)) mete.push([x.k, { mosse: 1, danno: x.danno, extra: spesa(q, q.tecno.costo - 0.5) - x.v, abile: true, a: { ...usa('tecno', x.k), j: x.j } }]);
   // passare sotto un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
   for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq) { const e = p.pedine[a.i], w = e.armi[0], male = L.pericolo * valore(previsione(w.dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; for (const [, v] of mete) if (v.a?.tipo === 'muovi' && v.celle.slice(1).some((x) => a.celle.includes(x))) v.extra = (v.extra || 0) + male; }
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
@@ -143,7 +144,7 @@ function piano(p, i, az, att, mosso, da = -1) {
   const cerca = (az, att, senza = false) => {
     let m = null;
     for (const [k, v] of mete) {
-      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, true, M) : qui) : null;
+      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
       for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
       if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = s + (x < att ? via : 0) + qui.v[x] + (resto > x ? scudo : 0); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
     }
@@ -197,6 +198,26 @@ function guardiaInZona(p, i, k) {
 const spesa = (q, n) => VALE.vis * n * (q.energia >= q.vis ? 0.3 : 1); // con la Vis al massimo conviene usarla: se no si perde quella nuova
 const sta = (p, i, k, M) => { let v = M.posti.get(k); if (v === undefined) M.posti.set(k, v = posto(p, i, k) + (L.errore ? sorte(i, POSTO, k) * L.errore : 0)); return v; };
 const tiri = (p, i, k, mosso, M) => { const n = k * 2 + (mosso ? 1 : 0); if (!M.tiri.has(n)) M.tiri.set(n, attacchi(p, i, k, mosso)); return M.tiri.get(n); };
+
+// Scia di vapore: quanti colpi da lontano disturba lungo la strada, i nostri contano al contrario. Dulcie si conta dove arriva
+function nebbia(p, i, celle) {
+  const q = p.pedine[i], { r, c } = q, n = new Set(celle.slice(0, -1)); let s = 0; Object.assign(q, rc(celle.at(-1)));
+  for (const j of amici(p, q.sq)) {
+    const a = p.cella(j); for (const e of nemici(p, q.sq)) {
+      const x = p.pedine[e], b = p.cella(e), d = distanza(a, b); if (d < 2) continue; const w = x.armi[0].gittata, m = p.pedine[j].armi[0].gittata, loro = w > 1 && d <= w + 2, noi = m > 1 && d <= m && !p.pedine[j].fatto; if ((!loro && !noi) || !p.pianta.tocca(a, b, n)) continue;
+      s += (loro ? 0.22 * (x.fatto ? 0.5 : 1) : 0) - (noi ? 0.22 : 0);
+    }
+  }
+  Object.assign(q, { r, c }); return Math.min(1.5, s);
+}
+// Consegna espressa: per ogni arrivo e ogni alleato, quanto migliora il posto di lui. Chi deve ancora giocare potrebbe andarci da solo: conta meno
+function passaggi(p, i, scelte) {
+  const q = p.pedine[i], { r, c } = q, l = [];
+  for (const [k, v] of scelte) for (const [j, x] of v.con) {
+    const z = p.pedine[j]; Object.assign(q, rc(k)); const da = { r: z.r, c: z.c }, prima = posto(p, j, p.cella(j)), dopo = posto(p, j, x.dove); Object.assign(z, da); Object.assign(q, { r, c }); const g = (dopo - prima) * (z.fatto ? 1 : 0.5); if (g > 0.5) l.push({ k, j, danno: x.danno, v: g });
+  }
+  return l;
+}
 
 // ---------- quanto vale un effetto adesso ----------
 const nemici = (p, sq) => p.pedine.map((q, j) => j).filter((j) => p.pedine[j].sq !== sq && p.pedine[j].r >= 0), amici = (p, sq) => p.pedine.map((q, j) => j).filter((j) => p.pedine[j].sq === sq && p.pedine[j].r >= 0);

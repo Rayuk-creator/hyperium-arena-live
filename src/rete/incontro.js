@@ -8,7 +8,7 @@ import { VERSIONE } from './versione.js';
 
 const intero = (x) => Number.isInteger(x) && x >= -1 && x < 256;
 // campi ammessi per ogni azione: quello che arriva dalla rete si ricopia solo se è a posto
-const CAMPI = { prendi: ['id'], sponsor: ['id'], colpo: ['celle', 'j'], schiera: ['i', 'r', 'c'], attiva: ['i'], muovi: ['r', 'c'], abilita: ['quale', 'k'], reagisci: ['si'], ritira: ['dadi'], azione: [], guardia: [], attacca: ['j', 'k'], passo: ['r', 'c'], rientra: ['i', 'r', 'c'], raccogli: [], passa: ['j'], fine: [] };
+const CAMPI = { prendi: ['id'], sponsor: ['id'], colpo: ['celle', 'j'], schiera: ['i', 'r', 'c'], attiva: ['i'], muovi: ['r', 'c'], abilita: ['quale', 'k', 'j'], reagisci: ['si'], ritira: ['dadi'], azione: [], guardia: [], attacca: ['j', 'k'], passo: ['r', 'c'], rientra: ['i', 'r', 'c'], raccogli: [], passa: ['j'], fine: [] };
 const GIUSTO = { id: (x) => typeof x === 'string' && x.length < 40, quale: (x) => x === 'base' || x === 'tecno', si: (x) => typeof x === 'boolean', celle: (x) => Array.isArray(x) && x.length < 9 && x.every(intero), dadi: (x) => Array.isArray(x) && x.length < 9 && x.every(intero) };
 export function pulita(a) {
   if (!a || typeof a !== 'object' || !Object.hasOwn(CAMPI, a.tipo)) return null; const b = { tipo: a.tipo };

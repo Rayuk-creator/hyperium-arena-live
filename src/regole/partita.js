@@ -26,7 +26,7 @@ export class Partita {
     Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], spenti: new Set(), buio: false, premi: { A: -1, B: -1 } });
     // buio: il blackout di Noctelia, fino a fine round; premi: per squadra, l'avversario che vale 2 punti (Tutelior)
     // spenti: esagoni dei Nodus già assorbiti in questo round
-    // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga', i, k: centro, celle }; reazione: movimento in sospeso mentre l'altra squadra decide
+    // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga' | 'occhio' | 'vapore', i, k: centro (per il vapore, da dove è partita), celle }; reazione: movimento in sospeso mentre l'altra squadra decide
     // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
     this.squadre = { A: { punti: 0, hype: 0, sponsor: null, usato: false }, B: { punti: 0, hype: 0, sponsor: null, usato: false } };
     this.scelti = squadre || { A: [], B: [] }; this.pedine = []; if (squadre) this._pedine();
@@ -51,7 +51,8 @@ export class Partita {
   sbarrato(k, sq) { return this.pedine.some((p) => p.sq !== sq && ((p.r >= 0 && this.#k(p) === k) || p.doppione === k)); }
   #k(p) { return p.r * N + p.c; }
   // passi di un'abilità di movimento: da Radicato 2 in meno, con la bandiera 1 in meno, minimo 1
-  passiAbilita(i, n) { return Math.max(1, n - (this.pedine[i].radicato ? 2 : 0) - (this.porta(i) ? BANDIERA.passo : 0)); }
+  // con: l'alleato che porta con sé (Consegna espressa): conta anche la sua bandiera
+  passiAbilita(i, n, con = -1) { return Math.max(1, n - (this.pedine[i].radicato ? 2 : 0) - (this.porta(i) || this.porta(con) ? BANDIERA.passo : 0)); }
   // la bandiera che porta i, e quella a terra nell'esagono k
   porta(i) { return this.bandiere.find((b) => b.chi === i); }
   aTerra(k) { return this.bandiere.find((b) => b.k === k); }
@@ -80,8 +81,9 @@ export class Partita {
   // Un passo costa 1, più 1 per ogni livello salito e 1 se si entra nelle macerie o nell'acqua; 2 o più livelli in su solo con la scala. Saltare giù da 2 o più livelli
   // fa 1 danno per ogni livello oltre il primo, scendere dalla scala no. Si passa attraverso gli alleati, non attraverso i nemici.
   // A parità di azioni si preferisce il percorso con meno danno, poi quello senza Reazioni, poi il più corto. I salti che manderebbero K.O. non si propongono.
-  arrivi(i, mosse = 1) {
-    const p = this.pedine[i], P = this.pianta, passo = this.passo(i), inizio = { k: chiave(p.r, p.c), m: 1, u: 0, d: 0, x: 0, da: null }, caldi = this.#caldi(i);
+  // passo: quanti esagoni fa ogni mossa; un'abilità che vale come un Muovi più corto (Scia di vapore) dà il suo
+  arrivi(i, mosse = 1, passo = this.passo(i)) {
+    const p = this.pedine[i], P = this.pianta, inizio = { k: chiave(p.r, p.c), m: 1, u: 0, d: 0, x: 0, da: null }, caldi = this.#caldi(i);
     const prima = (a, b) => a.m - b.m || a.d - b.d || a.x - b.x || a.u - b.u, coda = [inizio], trovati = new Map(); // coda: in ordine, la prossima è l'ultima; trovati: per esagono, le etichette non peggiori di altre
     const metti = (e) => { let a = 0, b = coda.length; while (a < b) { const m = (a + b) >> 1; if (prima(coda[m], e) > 0) a = m + 1; else b = m; } coda.splice(a, 0, e); };
     while (coda.length) {
@@ -130,10 +132,14 @@ export class Partita {
     if (reazione && !arma.reazione) piu.push(['Reazione', -1]);
     if (d > arma.gittata) piu.push(['Gittata lunga', -1]);
     if (arma.fermo && !mosso) piu.push(['Mira ferma', 1]);
+    if (arma.rincorsa && mosso && !reazione) piu.push(['Rincorsa', 1]);
+    if (d > 1 && this.nelVapore(a, b)) piu.push(['Vapore', -1]);
     if (arma.fuoco && d >= arma.fuoco) piu.push(['A fuoco', 1]);
     if (p.risuona && !piano) piu.push(['Risonanza', NODUS.dadi]);
     return { arma, d, lb, v, piu };
   }
+  // il vapore di Dulcie sulla linea di tiro da a a b: vale per tutti, e più nuvole non si sommano
+  nelVapore(a, b) { return this.aree.some((x) => x.tipo === 'vapore' && this.pianta.tocca(a, b, new Set(x.celle))); }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
   // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale), sorpresa (1 dado di difesa in meno) e piano (senza la Risonanza, che vale per un attacco solo)
@@ -215,7 +221,7 @@ export class Partita {
         this.azioni--; this.mosso = true; this.gratis = false; this._cammina(this.attiva, v.celle, { reazioni: true, cade: true, modo: 'muovi' }, ev); break;
       }
       case 'abilita': {
-        if (this.attiva < 0) no('Prima attiva un campione'); const o = this.opzioni(this.attiva, a.quale); if (o.no) no(o.no); const v = o.scelte.get(a.k); if (!v) no('Qui non si può usare');
+        if (this.attiva < 0) no('Prima attiva un campione'); const o = this.opzioni(this.attiva, a.quale); if (o.no) no(o.no); let v = o.scelte.get(a.k); if (!v) no('Qui non si può usare'); if (v.con && a.j !== undefined) { v = v.con.get(a.j); if (!v) no('Qui non può portare questo alleato'); } // con: gli alleati che si possono portare lì
         const x = p[a.quale]; if (!x.libera) this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
       }
       case 'reagisci': {
@@ -326,7 +332,7 @@ export class Partita {
   tiroReazione(i, j) { return this.tiro(i, j, true, { armi: this.pedine[i].armi.filter((w) => w.gittata === 1), reazione: true }); }
   // Cammina lungo esagoni vicini. A ogni passo: cadute, Fioritura nemica, Reazioni (se reazioni è vero la partita si ferma e decide l'altra squadra)
   _cammina(i, celle, opz, ev, rinuncia = []) {
-    const p = this.pedine[i]; let fatte = [celle[0]], danno = 0, preso = false; const scrivi = () => { if (fatte.length > 1) ev.push({ tipo: 'mosso', i, celle: [...fatte], danno, modo: opz.modo }); if (preso) ev.push({ tipo: 'radicato', i }); };
+    const p = this.pedine[i]; let fatte = [celle[0]], danno = 0, preso = false; const scrivi = () => { if (fatte.length > 1) { ev.push({ tipo: 'mosso', i, celle: [...fatte], danno, modo: opz.modo }); if (opz.scia) this._fumo(i, fatte.slice(0, -1), ev); } if (preso) ev.push({ tipo: 'radicato', i }); };
     for (let n = 1; n < celle.length; n++) {
       const k = celle[n], [r, c] = [Math.floor(k / N), k % N];
       if (opz.sfonda && this.pianta.resta(r, c) > 0) { scrivi(); fatte = [celle[n - 1]]; danno = 0; preso = false; const cosa = this.pianta.copertura(r, c); this.pianta.colpisci(k, this.pianta.resta(r, c)); ev.push({ tipo: 'copertura', k, cosa, resta: 0, sfondata: true }); if (this._dietro(celle[n - 1], k, p.sq)) this._hype(p.sq, 'copertura', 1, ev); }
@@ -339,6 +345,8 @@ export class Partita {
     }
     scrivi(); if (opz.poi) this._poi(i, opz.poi, ev);
   }
+  // Scia di vapore: gli esagoni che i si è lasciata dietro
+  _fumo(i, celle, ev) { let a = this.aree.find((x) => x.tipo === 'vapore' && x.i === i); if (!a) this.aree.push(a = { tipo: 'vapore', i, k: celle[0], celle: [] }); a.celle = [...new Set([...a.celle, ...celle])]; ev.push({ tipo: 'area', cosa: 'vapore', i, k: a.k, celle: [...a.celle] }); }
   // Occhio vigile: l'area nemica che i ha appena toccato in k, se chi la sorveglia da lì può colpirlo. Spara una volta sola, poi l'area sparisce e il movimento riprende
   _vigila(i, k) { for (const a of this.aree) if (a.tipo === 'occhio' && this.pedine[a.i].sq !== this.pedine[i].sq && a.celle.includes(k)) { const t = this.tiro(a.i, i, true, { sorpresa: true }); if (!t.no) return { a, t }; } return null; }
   _chiedi(ev) { const i = this.reazione.chi[0]; this.fase = 'reazione'; this.turno = this.pedine[i].sq; ev.push({ tipo: 'chiede', i, j: this.attiva }); }

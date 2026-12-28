@@ -18,6 +18,8 @@ export function cubo(k) { const r = Math.floor(k / N), x = (k % N) - (r - (r & 1
 const DISTANZE = new Uint8Array(N ** 4); for (let a = 0; a < N * N; a++) for (let b = 0; b < N * N; b++) { const p = cubo(a), q = cubo(b); DISTANZE[a * N * N + b] = Math.max(...p.map((v, i) => Math.abs(v - q[i]))); }
 export const distanza = (a, b) => DISTANZE[a * N * N + b]; // già calcolate: il computer le chiede di continuo
 export const BLOCCA = { cassa: 1, muretto: 1, distributore: 1, vetrata: 1, maxischermo: 1 };
+// un punto in coordinate cubiche, nell'esagono che lo contiene
+const arrotonda = (v) => { const z = v.map(Math.round), d = z.map((x, j) => Math.abs(x - v[j])); if (d[0] > d[1] && d[0] > d[2]) z[0] = -z[1] - z[2]; else if (d[1] > d[2]) z[1] = -z[0] - z[2]; return z; };
 
 export class Pianta {
   constructor(mappa, stato = 'intatte') {
@@ -64,8 +66,7 @@ export class Pianta {
     for (const s of [1, -1]) {
       const e = [1e-4 * s, 2e-4 * s, -3e-4 * s]; let ultimo = -1, ferma = null, fuori = false;
       for (let i = 1; i < n && ferma === null; i++) {
-        const v = p.map((x, j) => x + (q[j] - x) * i / n + e[j]), z = v.map(Math.round), d = z.map((x, j) => Math.abs(x - v[j]));
-        if (d[0] > d[1] && d[0] > d[2]) z[0] = -z[1] - z[2]; else if (d[1] > d[2]) z[1] = -z[0] - z[2];
+        const z = arrotonda(p.map((x, j) => x + (q[j] - x) * i / n + e[j]));
         const r = z[1], c = z[0] + (r - (r & 1)) / 2; if (!dentro(r, c)) { fuori = true; break; }
         if (this.copertura(r, c) === 'maxischermo' || this.base(r, c) > la + (lb - la) * i / n + PETTO + 1e-9) ferma = r * N + c;
         ultimo = r * N + c;
@@ -74,6 +75,11 @@ export class Pianta {
       if (ferma === null) { libera = true; lati.add(ultimo); } else muro ??= ferma;
     }
     return { libera, lati: [...lati], muro: libera ? null : muro };
+  }
+  // la linea da a a b tocca uno di questi esagoni, compresi i due estremi? Se corre sul bordo tra due esagoni si conta solo se li tocca da tutti e due i lati, come per la vista
+  tocca(a, b, celle) {
+    if (celle.has(a) || celle.has(b)) return true; const n = distanza(a, b), p = cubo(a), q = cubo(b);
+    return [1, -1].every((s) => { for (let i = 1; i < n; i++) { const z = arrotonda(p.map((x, j) => x + (q[j] - x) * i / n + [1e-4, 2e-4, -3e-4][j] * s)), r = z[1], c = z[0] + (r - (r & 1)) / 2; if (dentro(r, c) && celle.has(r * N + c)) return true; } return false; });
   }
   // una cassa calata dai droni di Zefirax: da qui in poi è una cassa come le altre
   consegna(k) { const o = { tipo: 'cassa', r: Math.floor(k / N), c: k % N }; this.oggetti.push(o); if (!this.per.has(k)) this.per.set(k, []); this.per.get(k).push(o); this.memoria.clear(); }

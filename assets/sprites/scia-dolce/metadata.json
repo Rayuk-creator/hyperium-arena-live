@@ -1,0 +1,36 @@
+{
+  "group_id": "d5b22300-cfc4-4f83-b0e7-9cfb4022863d",
+  "states": [
+    {
+      "character": {
+        "id": "ecd80dc8-ef36-4f03-a3a9-f959d0a5eb0c",
+        "name": "Idle",
+        "prompt": "tall slim adult woman pilot with very long legs, gigantic rounded glossy pink armored boots from the knees to the floor, each boot wider than her waist, round glass tank full of pink candy pearls on the outer side of each boot, big rounded glossy pink forearm gauntlets with cream gloves, tight dark brown bodysuit on thin arms and thighs, short rounded glossy pink chest armor with a high wide collar, rounded retro pilot helmet with a wide clear curved visor showing her face, chocolate-brown bob hair, two thick curved exhaust pipes with cream and chocolate stripes on her back, empty hands, confident stance",
+        "size": {
+          "width": 80,
+          "height": 80
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-28T14:02:15.866367+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-28T14:07:08.625920"
+}
