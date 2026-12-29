@@ -315,7 +315,7 @@ Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Confermati 
 - **Registrazione:** toglie il dado anche al campione in mezzo che fa da copertura leggera.
 - **Siepi e blocchi di schiuma:** non si creano su Nodus e scale; sulle macerie sì. Il blocco è sia gradino sia copertura e non ferma mai la vista.
 - **Doppione:** gli alleati ci passano attraverso ma non si fermano; i nemici no. Lo scambio è automatico al primo attacco (confermato), anche se è una Reazione.
-- **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono. Se finisce su un Nodus acceso lo assorbe alla fine dell'azione, dopo il colpo: la Risonanza vale per l'attacco dopo.
+- **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono. Se finisce su un Nodus acceso lo assorbe alla fine dell'azione, dopo il colpo: la Risonanza vale per l'attacco dopo (deciso dall'utente il 29 dicembre 2026).
 - **Carica e Fendente (deciso dall'utente il 22 dicembre 2026):** in mischia non c'è mai una copertura in mezzo, quindi le vecchie frasi non avevano effetto. Ora la Carica sfonda le coperture sulla linea, tranne muretti e maxischermi, e il Fendente ignora il dado in più dell'azione Guardia.
 
 ### K.O. e rientro
@@ -479,7 +479,7 @@ L'utente ha dato a un'altra IA il codice del gioco e ha portato i due elenchi di
 - **Testi fissi al caricamento (`NOME`, `TESTI`…):** cambiare lingua ricarica sempre la pagina.
 - **«Riprendi» che resta spento dopo un salvataggio rovinato:** `segnaMenu()` lo riaccende.
 - **Consegna espressa su un alleato circondato con la bandiera:** è voluto, sta scritto nelle regole del Mercato tra i modi per uscirne senza tiro.
-- **Carica che finisce su un Nodus:** lasciata com'è, DA CONFERMARE dall'utente: il cristallo si assorbe a fine azione e il dado in più vale per l'attacco dopo. Contarlo subito darebbe un dado in più a Okoro, già tra i più forti.
+- **Carica che finisce su un Nodus:** lasciata com'è, DECISO dall'utente il 29 dicembre 2026 («Lascia così»): il cristallo si assorbe a fine azione e il dado in più vale per l'attacco dopo. Contarlo subito darebbe un dado in più a Okoro, già tra i più forti.
 
 ### Equilibrio
 
