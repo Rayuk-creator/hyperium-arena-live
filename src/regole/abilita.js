@@ -61,13 +61,14 @@ export const ABILITA = {
   // si sale fino a 2 livelli rispetto alla partenza; scendere non fa mai danni
   filo: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => { const l = livello(p, p.cella(i)); return mete(p, i, p.passiAbilita(i, 3), { passa: (su, k) => (su > 2 || livello(p, k) - l > 2 ? null : 1 + fatica(p, k)) }); }, fai: muovi('filo') },
   siepe: crea('siepe'), schiuma: crea('schiuma'),
+  // cura e ripara a 1 livello di differenza al massimo; per il blocco di schiuma conta il piano su cui poggia, come quando lo si colpisce
   gel: {
     vuoto: 'nessuno da curare e niente da riparare qui accanto',
     scelte(p, i) {
-      const m = new Map(), a = p.cella(i); p.pedine.forEach((q, j) => { if (q.sq === p.pedine[i].sq && q.r >= 0 && distanza(a, p.cella(j)) < 2 && (q.integrita < q.massimo || q.radicato)) m.set(p.cella(j), { j, cura: Math.min(2, q.massimo - q.integrita) }); });
-      for (const k of vicini(a)) { const x = p.pianta.resta(...rc(k)), t = p.pianta.copertura(...rc(k)); if (!m.has(k) && x > 0 && x < RESISTENZA[t]) m.set(k, { ripara: Math.min(2, RESISTENZA[t] - x), resta: x, cosa: t }); } return m;
+      const m = new Map(), a = p.cella(i); p.pedine.forEach((q, j) => { if (q.sq === p.pedine[i].sq && q.r >= 0 && (j === i || p.pianta.aPortata(a, p.cella(j))) && (q.integrita < q.massimo || q.radicato)) m.set(p.cella(j), { j, cura: Math.min(2, q.massimo - q.integrita) }); });
+      for (const k of vicini(a)) { const x = p.pianta.resta(...rc(k)), t = p.pianta.copertura(...rc(k)); if (!m.has(k) && x > 0 && x < RESISTENZA[t] && Math.abs(p.pianta.base(...rc(k)) - livello(p, a)) < 2) m.set(k, { ripara: Math.min(2, RESISTENZA[t] - x), resta: x, cosa: t }); } return m;
     },
-    fai(p, i, k, v, ev) { if (v.j === undefined) { ev.push({ tipo: 'riparata', k, cosa: v.cosa, resta: p.pianta.ripara(k, 2) }); return; } p._cura(v.j, 2, ev); if (p.pedine[v.j].radicato) { p.pedine[v.j].radicato = 0; ev.push({ tipo: 'liberato', i: v.j }); } },
+    fai(p, i, k, v, ev) { if (v.j === undefined) { ev.push({ tipo: 'riparata', k, cosa: v.cosa, resta: p.pianta.ripara(k, 2) }); return; } p._cura(v.j, 2, ev, i); if (p.pedine[v.j].radicato) { p.pedine[v.j].radicato = 0; ev.push({ tipo: 'liberato', i: v.j }); } },
   },
   // attraversa tutti e ignora macerie e acqua, ma non sale; le cadute valgono come al solito
   scivolata: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.passiAbilita(i, 4), { nemici: true, cade: true, passa: (su) => (su > 0 ? null : 1) }), fai: muovi('scivolata', true) },
@@ -75,14 +76,14 @@ export const ABILITA = {
   // un Muovi più corto, con le stesse regole (Reazioni comprese): negli esagoni che lascia resta il vapore, fino alla sua prossima attivazione
   scia: { scatto: true, vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => p.arrivi(i, 1, p.passiAbilita(i, 3)), fai(p, i, k, v, ev) { p._cammina(i, v.celle, { reazioni: true, cade: true, scia: true, modo: 'scia' }, ev); } },
 
-  // il raggio piega una volta, in un esagono libero in vista: vista e coperture si contano da lì. Sempre 3 dadi: niente A fuoco né altezza. Prende di sorpresa: 1 dado di difesa in meno. Il gioco propone la piega con meno dadi di difesa, poi la strada più corta
+  // il raggio piega una volta, in un esagono libero in vista: vista e coperture si contano da lì, il vapore su tutta la strada. Sempre 3 dadi: niente A fuoco né altezza. Prende di sorpresa: 1 dado di difesa in meno. Il gioco propone la piega che fa più danni in media, poi la strada più corta
   rifrazione: {
     attacco: true, vuoto: 'nessun nemico raggiungibile piegando il raggio', armi: [{ nome: 'Rifrazione', dadi: 3, gittata: STRADA }],
     scelte(p, i) {
       const q = p.pedine[i], a = p.cella(i), { r, c } = q, m = new Map(), max = p.buio ? BUIO : STRADA, bersagli = p.pedine.map((x, j) => j).filter((j) => p.pedine[j].sq !== q.sq && p.pedine[j].r >= 0 && distanza(a, p.cella(j)) <= max).map((j) => ({ j, b: p.cella(j) }));
       if (bersagli.length) for (const k of tutte) {
         const prima = distanza(a, k), l = prima && prima < max ? bersagli.filter((x) => x.b !== k && prima + distanza(k, x.b) <= max) : []; if (!l.length || p.chi(...rc(k)) >= 0 || p.pianta.bloccato(...rc(k)) || !p.pianta.vista(a, k).libera) continue; [q.r, q.c] = rc(k);
-        for (const { j, b } of l) { const via = prima + distanza(k, b), w = m.get(b), t = p.tiro(i, j, true, { armi: this.armi, piatto: true, sorpresa: true }); if (!t.no && (!w || t.difesa < w.t.difesa || (t.difesa === w.t.difesa && via < w.via))) m.set(b, { j, t, piega: k, via }); }
+        for (const { j, b } of l) { const via = prima + distanza(k, b), w = m.get(b), t = p.tiro(i, j, true, { armi: this.armi, piatto: true, sorpresa: true, da: a }); if (!t.no && (!w || t.prev.media > w.t.prev.media || (t.prev.media === w.t.prev.media && via < w.via))) m.set(b, { j, t, piega: k, via }); }
         q.r = r; q.c = c;
       } return m;
     },
@@ -122,13 +123,13 @@ export const ABILITA = {
   },
   doppione: { vuoto: 'nessun esagono libero entro 4 esagoni in vista', scelte: (p, i) => new Map(inVista(p, i, 4).filter((k) => libero(p, i, k)).map((k) => [k, {}])), fai(p, i, k, v, ev) { p.pedine[i].doppione = k; ev.push({ tipo: 'doppione', i, k }); } },
   fioritura: { vuoto: '', scelte: fioritura.scelte, fai(p, i, k, v, ev) { fioritura.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq !== p.pedine[i].sq)) p._radica(j, ev); } },
-  lanterna: { vuoto: '', scelte: lanterna.scelte, fai(p, i, k, v, ev) { lanterna.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq === p.pedine[i].sq)) p._cura(j, 1, ev); } },
+  lanterna: { vuoto: '', scelte: lanterna.scelte, fai(p, i, k, v, ev) { lanterna.metti(p, i, k, v, ev); for (const j of dentroArea(p, v.area, (q) => q.sq === p.pedine[i].sq)) p._cura(j, 1, ev, i); } },
   ignifuga: {
     vuoto: '', scelte: ignifuga.scelte,
     fai(p, i, k, v, ev) {
       ignifuga.metti(p, i, k, v, ev); const sq = p.pedine[i].sq;
       for (const j of dentroArea(p, v.area, (q) => q.sq === sq && (q.radicato || q.registrato))) { Object.assign(p.pedine[j], { radicato: 0, registrato: false }); ev.push({ tipo: 'liberato', i: j }); }
-      for (const j of dentroArea(p, v.area, (q) => q.sq !== sq && q.muro)) { p.pedine[j].muro = false; ev.push({ tipo: 'spento', i: j, cosa: 'muro' }); }
+      for (const cosa of ['muro', 'zampe', 'contrappunto']) for (const j of dentroArea(p, v.area, (q) => q.sq !== sq && q[cosa])) { p.pedine[j][cosa] = false; ev.push({ tipo: 'spento', i: j, cosa }); } // del Contrappunto si spegne la risposta: la Guardia resta, come quella dell'azione
       p.pedine.forEach((q, j) => { if (q.sq !== sq && v.area.includes(q.doppione)) { ev.push({ tipo: 'spento', i: j, cosa: 'doppione', k: q.doppione }); q.doppione = -1; } });
       for (const a of p.aree) if (a.tipo === 'vapore' && p.pedine[a.i].sq !== sq) { const via = a.celle.filter((x) => v.area.includes(x)); if (via.length) { a.celle = a.celle.filter((x) => !via.includes(x)); ev.push({ tipo: 'spento', i: a.i, cosa: 'vapore', k: via[0], celle: via }); } } // il vapore sparisce solo dove arriva la schiuma
       p.aree = p.aree.filter((a) => { if (a.tipo === 'vapore') return a.celle.length > 0; const via = a.tipo !== 'ignifuga' && p.pedine[a.i].sq !== sq && v.area.includes(a.k); if (via) ev.push({ tipo: 'spento', i: a.i, cosa: a.tipo, k: a.k }); return !via; });

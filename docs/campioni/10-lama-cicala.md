@@ -20,7 +20,7 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
 
 - **Dadi:** 3
 - **Gittata:** 1 (mischia)
-- **Effetto, Solista:** 1 dado in più se accanto al bersaglio non c'è nessun altro campione, né amico né nemico. Vale anche in Reazione.
+- **Effetto, Solista:** 1 dado in più se accanto al bersaglio non c'è nessun altro campione, né amico né nemico, a 1 livello di differenza al massimo. Vale anche in Reazione.
 - **Conseguenza:** da solo contro uno tira 4 dadi. Con un alleato accanto al bersaglio perde il Solista ma prende l'Accerchiato: restano 4. Contro chi ha un compagno vicino ne tira 3.
 
 ## Abilità base: Contrappunto
@@ -31,7 +31,8 @@ Un dado di Guardia in più di Varek: è uno schermidore, para. In cambio fa meno
   - risponde dopo il colpo, anche se è stato ferito, ma non se è andato K.O. o se il colpo lo ha spinto via: in quel caso la risposta resta pronta;
   - risponde anche se si è già attivato, e non perde l'azione come con la Reazione;
   - i colpi da lontano non la fanno scattare; la Carica e il Fendente sì;
-  - non si somma all'azione Guardia.
+  - non si somma all'azione Guardia;
+  - la Schiuma ignifuga di Thessa spegne la risposta, non la Guardia (dal 29 dicembre 2026).
 
 ## Abilità tecnomagica: Acuto
 

@@ -41,7 +41,8 @@ Lenta ma riparata: è una sentinella. Reel-9 è il contrario: esce, spara e torn
 - **Effetto:** il raggio piega una volta, in un esagono libero in vista. Attacca con 3 dadi un nemico raggiungibile così, anche se è dietro un riparo o un maxischermo. Lo prende **di sorpresa**: 1 dado di difesa in meno.
 - **Precisazioni (Claude, da rivedere giocando):**
   - la strada intera, prima e dopo la piega, è al massimo di 8 esagoni;
-  - vista e coperture si contano dal punto della piega;
+  - vista e coperture si contano dal punto della piega; il vapore di Dulcie conta su tutta la strada, prima e dopo la piega (corretto il 29 dicembre 2026);
+  - è sempre un colpo da lontano: il Muro di zanne di Okoro vale anche se il raggio piega accanto al bersaglio (corretto il 29 dicembre 2026);
   - sempre 3 dadi: niente A fuoco e niente dado per l'altezza. La Risonanza vale;
   - si tocca il nemico e il gioco sceglie la piega migliore, come già fa con la Carica di Okoro;
   - durante il Blackout la strada è al massimo di 3 esagoni.

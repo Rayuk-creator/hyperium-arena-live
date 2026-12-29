@@ -32,9 +32,10 @@ export function creaEffetti(scena) {
   const scia = (p, colore) => { for (let i = 0; i < 2; i++) pezzo(p.clone().add(v3((Math.random() - 0.5) * 16, 10 + Math.random() * 46, (Math.random() - 0.5) * 16)), v3(0, 4, 0), 0.35, 4, i ? colore : 0xffffff, 0); };
   // anello di scintille che si allarga a terra
   const onda = (p, colori, n = 26, forza = 120) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; pezzo(p.clone(), v3(Math.cos(a) * forza, 8, Math.sin(a) * forza), 0.4, 4, colori[i % colori.length], 0); } };
-  const barra = (colore, spesso, extra = {}) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: colore, transparent: true, depthWrite: false, ...extra })); b.userData.spesso = spesso; b.renderOrder = 6; scena.add(b); return b; };
+  const PEZZO = new THREE.BoxGeometry(1, 1, 1); // uno per tutti: raggi e linea di mira ne usano decine, e la mira si rifà a ogni esagono indicato
+  const barra = (colore, spesso, extra = {}) => { const b = new THREE.Mesh(PEZZO, new THREE.MeshBasicMaterial({ color: colore, transparent: true, depthWrite: false, ...extra })); b.userData.spesso = spesso; b.renderOrder = 6; scena.add(b); return b; };
   function stendi(b, da, a) { const l = da.distanceTo(a); b.position.copy(da).lerp(a, 0.5); b.lookAt(a); b.scale.set(b.userData.spesso, b.userData.spesso, Math.max(0.1, l)); }
-  const via = (b) => { scena.remove(b); b.geometry.dispose(); b.material.dispose(); };
+  const via = (b) => { scena.remove(b); b.material.dispose(); };
   // il colpo parte da `da` e arriva in `a`: la promessa si chiude all'impatto. alza: di quanto si alza per scavalcare gli ostacoli
   function colpo(id, da, a, alza = 0) {
     const c = COLPI[id]; if (!c) return Promise.resolve();

@@ -26,6 +26,7 @@ Il profilo è quello del Tecnico nel documento di design. Come ogni Tecnico, qua
 - **Costo:** 1 azione, una volta per attivazione
 - **Effetto:** sceglie una di queste due cose:
   - **Cura:** un alleato adiacente, o lei stessa, recupera 2 Integrità (non oltre il massimo) e perde lo stato Radicato, se ce l'ha.
+  - Vale a 1 livello di differenza al massimo, come la mischia (corretto il 29 dicembre 2026): da una torre non si cura chi sta a terra.
   - **Riparazione:** una copertura adiacente recupera 2 punti di resistenza (non oltre la resistenza di partenza). Vale anche per le Siepi di neon della Serra Viva. Le macerie non si riparano: una copertura rotta resta rotta.
 
 ## Abilità tecnomagica: Lanterna di vapore

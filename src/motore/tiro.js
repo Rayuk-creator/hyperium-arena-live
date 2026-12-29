@@ -1,12 +1,12 @@
 // Il pannello del tiro: anteprima con probabilità, poi i dadi che rotolano, si annullano e danno il risultato.
 import { confronta } from '../regole/dadi.js';
 import { suona } from './suoni.js';
-import { T, D, virgola } from './lingua.js';
+import { T, D, motivo, virgola } from './lingua.js';
 const PUNTI = { 1: [[50, 50]], 2: [[27, 27], [73, 73]], 3: [[24, 24], [50, 50], [76, 76]], 4: [[27, 27], [73, 27], [27, 73], [73, 73]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], 6: [[27, 22], [73, 22], [27, 50], [73, 50], [27, 78], [73, 78]] };
 const faccia = (n) => PUNTI[n].map(([x, y]) => `radial-gradient(circle at ${x}% ${y}%,currentColor 0 10%,transparent 12.5%)`).join(',');
 const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; };
 const cento = (v) => (v > 0 && v < 0.005 ? '<1%' : v < 1 && v > 0.995 ? '>99%' : Math.round(v * 100) + '%'), altra = (sq) => (sq === 'A' ? 'B' : 'A');
-const motivi = (base, l) => `${base}${l.map(([m, n]) => `, ${D(m.toLowerCase())} ${n > 0 ? '+' : '−'}${Math.abs(n)}`).join('')}`;
+const motivi = (base, l) => `${base}${l.map(([m, n]) => `, ${motivo(m)} ${n > 0 ? '+' : '−'}${Math.abs(n)}`).join('')}`;
 
 export function pannelloTiro(casa) {
   let att = [], dif = [], fondo;

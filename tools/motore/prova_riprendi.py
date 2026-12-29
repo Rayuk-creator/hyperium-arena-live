@@ -135,6 +135,7 @@ with sync_playwright() as p:
     pg.click("#gComputer")
     pg.evaluate(PASSO, False)
     pg.evaluate(MUOVI)
+    pg.evaluate("prova.gioco.menu()")  # se no una mossa del computer può riscrivere il salvataggio prima della ricarica
     pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('hyperium-partita')); s.v='vecchia'; localStorage.setItem('hyperium-partita',JSON.stringify(s))})()")
     apri()
     controlla(pg.locator("#gRiprendi").is_disabled() and "aggiornato" in pg.locator("#gRiprendi").inner_text() and pg.locator("#gComputer.si").count() == 1, "partita di un'altra versione")

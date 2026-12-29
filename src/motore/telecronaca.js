@@ -56,7 +56,7 @@ const FRASI = {
 export const VOCI_CRONACA = FRASI;
 
 export function creaCronista(caso = Math.random) {
-  const mazzi = {}, stato = { chi: '' };
+  const mazzi = {}, stato = { attivo: undefined, ko: false }; // chi sta giocando, e se nella sua attivazione ha già messo K.O. qualcuno
   const pesca = (v, ...dati) => { let m = mazzi[v]; if (!m?.length) { m = mazzi[v] = FRASI[v].map((_, i) => i); for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } } return FRASI[v][m.pop()](...dati); };
   // La frase per l'evento n della lista, o null. punti: il tabellone prima dell'evento; squadra(sq): il nome da mostrare
   function racconta(ev, n, p, { punti, squadra }) {
@@ -64,8 +64,10 @@ export function creaCronista(caso = Math.random) {
     // il tabellone cambia: sorpasso o pareggio contano più del resto
     const cambia = (sq, x) => { const io = punti[sq], lui = punti[altra(sq)]; return io < lui && io + x > lui ? 'sorpasso' : io < lui && io + x === lui && p.round > 1 ? 'pareggio' : null; };
     switch (e.tipo) {
+      case 'attivato': stato.attivo = e.i; stato.ko = false; return null;
       case 'ko': {
-        const a = ev.slice(0, n).reverse().find((x) => (x.tipo === 'attacco' && x.j === e.i) || (x.tipo === 'mosso' && x.i === e.i && x.danno)), k = a?.tipo === 'attacco' ? a.i : -1, giro = `${p.round}/${k}`, doppio = k >= 0 && stato.chi === giro; stato.chi = k >= 0 ? giro : stato.chi; const s = squadra(e.sq);
+        const a = ev.slice(0, n).reverse().find((x) => (x.tipo === 'attacco' && x.j === e.i) || (x.tipo === 'mosso' && x.i === e.i && x.danno)), k = a?.tipo === 'attacco' ? a.i : -1, suo = k >= 0 && k === (stato.attivo ?? p.attiva), doppio = suo && stato.ko; if (suo) stato.ko = true; // due nella stessa attivazione: conta solo chi sta giocando, non chi risponde, reagisce o sorveglia
+        const s = squadra(e.sq);
         if (k < 0) return pesca('ko', '', nome(e.i), s); if (doppio && poco(0.8)) return pesca('doppio', nome(k)); const c = cambia(e.sq, e.punti); if (c) return pesca(c, nome(k), nome(e.i), s); if (p.round < ROUND && p.fase !== 'fine' && poco(0.1)) return pesca('torna', nome(k), nome(e.i));
         return pesca(poco(0.5) ? `ko-${p.pedine[k].id}` : 'ko', nome(k), nome(e.i), s);
       }

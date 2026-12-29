@@ -18,7 +18,7 @@
 - **Dadi:** 4
 - **Gittata:** 8
 - **Mira ferma:** se in questa attivazione non ha ancora usato l'azione Muovi, tira 1 dado in più.
-- **Limite:** non si può usare se c'è un nemico in un esagono adiacente.
+- **Limite:** non si può usare se c'è un nemico in un esagono adiacente, a 1 livello di differenza al massimo. Chi sta ai piedi della torre non può colpirlo in mischia e non gli impedisce di sparare (corretto il 29 dicembre 2026).
 
 ## Attacco 2: Calcio del fucile
 

@@ -134,11 +134,11 @@ export class Partita {
   reazioniSu(i, celle) { return [...new Set(celle.slice(1).flatMap((k) => this.reagenti(i, k)))]; }
 
   // Arma, distanza, vista e dadi d'attacco di i verso l'esagono b (un nemico, o una copertura se cosa è vero: allora conta il piano su cui poggia). Se non si può, { no: motivo }
-  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false, piano = false, piatto = false } = {}) {
+  _mira(i, b, mosso, { armi = this.pedine[i].armi, reazione = false, cosa = false, piano = false, piatto = false, da } = {}) {
     const p = this.pedine[i], P = this.pianta, a = this.cella(i), d = distanza(a, b), la = P.lv[p.r][p.c], lb = cosa ? P.base(Math.floor(b / N), b % N) : P.lv[Math.floor(b / N)][b % N], lunga = armi[0].gittata > 1 ? armi[0].gittata * 2 : 1;
     if (d > lunga) return { no: `Fuori gittata: è a ${d} esagoni, ${armi[0].nome} arriva a ${lunga}` };
     if (this.buio && d > BUIO) return { no: `Blackout: fino a fine round si colpisce entro ${BUIO} esagoni` };
-    const attaccato = armi.some((w) => w.lontano) && this.pedine.some((x) => x.sq !== p.sq && x.r >= 0 && distanza(a, chiave(x.r, x.c)) === 1);
+    const attaccato = armi.some((w) => w.lontano) && this.pedine.some((x) => x.sq !== p.sq && x.r >= 0 && P.aPortata(a, chiave(x.r, x.c)));
     const arma = armi.find((w) => d <= (w.gittata > 1 ? w.gittata * 2 : 1) && !(w.lontano && attaccato));
     if (!arma) return { no: `${armi[0].nome} non si usa con un nemico accanto` };
     if (arma.gittata === 1 && Math.abs(la - lb) > 1) return { no: 'In mischia si arriva a 1 livello di differenza' };
@@ -149,7 +149,7 @@ export class Partita {
     if (d > arma.gittata) piu.push(['Gittata lunga', -1]);
     if (arma.fermo && !mosso) piu.push(['Mira ferma', 1]);
     if (arma.rincorsa && mosso && !reazione) piu.push(['Rincorsa', 1]);
-    if (d > 1 && this.nelVapore(a, b)) piu.push(['Vapore', -1]);
+    if ((d > 1 && this.nelVapore(a, b)) || (da !== undefined && (this.nelVapore(da, a) || this.nelVapore(a, b)))) piu.push(['Vapore', -1]);
     if (arma.fuoco && d >= arma.fuoco) piu.push(['A fuoco', 1]);
     if (p.risuona && !piano) piu.push(['Risonanza', NODUS.dadi]);
     return { arma, d, lb, v, piu };
@@ -158,12 +158,12 @@ export class Partita {
   nelVapore(a, b) { return this.aree.some((x) => x.tipo === 'vapore' && this.pianta.tocca(a, b, new Set(x.celle))); }
   // L'attacco di i contro il nemico j, prima di tirare: arma, dadi con i motivi, copertura, probabilità
   // opzioni: armi (un'arma diversa da quelle solite), reazione (1 dado in meno)
-  // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale), sorpresa (1 dado di difesa in meno) e piano (senza la Risonanza, che vale per un attacco solo)
+  // piatto (niente dado per l'altezza), ignoraGuardia (il dado in più dell'azione Guardia non vale), sorpresa (1 dado di difesa in meno), da (la Rifrazione: l'esagono da cui parte il raggio, che piega dove si trova i adesso) e piano (senza la Risonanza, che vale per un attacco solo)
   tiro(i, j, mosso = this.attiva === i && this.mosso, opz) {
     const p = this.pedine[i], q = this.pedine[j], P = this.pianta; if (p.r < 0 || q.r < 0 || p.sq === q.sq) return { no: 'Non è un bersaglio' };
     const b = this.cella(j), t = this._mira(i, b, mosso, opz); if (t.no) return t; const { arma, d, lb, v, piu } = t, meno = [];
-    if (arma.gittata === 1) { const n = this.pedine.filter((x) => x.sq === p.sq && x !== p && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1).length; if (n) piu.push(['Accerchiato', Math.min(2, n)]); }
-    if (arma.solista && !this.pedine.some((x) => x !== p && x !== q && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) piu.push(['Solista', 1]); // uno contro uno: nessun altro accanto al bersaglio, né amico né nemico
+    if (arma.gittata === 1) { const n = this.pedine.filter((x) => x.sq === p.sq && x !== p && x.r >= 0 && P.aPortata(b, chiave(x.r, x.c))).length; if (n) piu.push(['Accerchiato', Math.min(2, n)]); }
+    if (arma.solista && !this.pedine.some((x) => x !== p && x !== q && x.r >= 0 && P.aPortata(b, chiave(x.r, x.c)))) piu.push(['Solista', 1]); // uno contro uno: nessun altro accanto al bersaglio, né amico né nemico
     // copertura: l'esagono subito prima del bersaglio, se il piano su cui poggia non è più in basso di lui (vale anche per la schiuma); vale solo la migliore. Un campione in mezzo conta come copertura leggera
     let copertura = null, riparo = 0, chi = -1;
     for (const k of v.lati) {
@@ -173,7 +173,7 @@ export class Partita {
     }
     if (riparo) meno.push([copertura !== null ? 'Copertura' : `Dietro ${this.pedine[chi].nome}`, riparo]);
     if (riparo && q.registrato) meno.push(['Registrato', -1]);
-    if (d > 1 && this.pedine.some((x) => x.muro && x !== q && x.sq === q.sq && x.r >= 0 && distanza(b, chiave(x.r, x.c)) === 1)) meno.push(['Muro di zanne', 1]);
+    if ((d > 1 || opz?.da !== undefined) && this.pedine.some((x) => x.muro && x !== q && x.sq === q.sq && x.r >= 0 && P.aPortata(b, chiave(x.r, x.c)))) meno.push(['Muro di zanne', 1]);
     if (opz?.sorpresa) meno.push(['Di sorpresa', -1]);
     if (q.inGuardia && !opz?.ignoraGuardia) meno.push(['In guardia', 1]);
     const attacco = Math.max(1, arma.dadi + somma(piu)), difesa = Math.max(0, q.guardia + somma(meno)), prev = previsione(attacco, difesa, arma.critico || 1);
@@ -378,7 +378,8 @@ export class Partita {
   _radica(i, ev) { const p = this.pedine[i]; p.radicato = this.attiva === i ? 2 : 1; ev.push({ tipo: 'radicato', i }); }
   // finiscono gli effetti che durano fino alla prossima attivazione di i
   _spegni(i) { const p = this.pedine[i]; p.muro = p.zampe = p.contrappunto = false; p.doppione = -1; this.aree = this.aree.filter((a) => a.i !== i); }
-  _cura(i, n, ev) { const p = this.pedine[i], x = Math.min(n, p.massimo - p.integrita); if (x > 0) { p.integrita += x; ev.push({ tipo: 'curato', i, n: x }); } return x; }
+  // da: il campione che cura, -1 lo sponsor. Serve alla pagella
+  _cura(i, n, ev, da) { const p = this.pedine[i], x = Math.min(n, p.massimo - p.integrita); if (x > 0) { p.integrita += x; ev.push({ tipo: 'curato', i, n: x, da }); } return x; }
 
   // più bersagli con lo stesso attacco (Acuto): un tiro alla volta, ricalcolato perché il colpo di prima può aver cambiato la situazione
   _serie(i, coda, ev) {
@@ -476,7 +477,7 @@ export class Partita {
     const p = this.pedine[this.attiva]; p.fatto = true; p.radicato = Math.max(0, p.radicato - 1);
     if (!p.ko) {
       if (this._fiorito(this.attiva)) { if (!p.radicato) ev.push({ tipo: 'radicato', i: this.attiva }); p.radicato = 1; }
-      if (this.aree.some((a) => a.tipo === 'lanterna' && this.pedine[a.i].sq === p.sq && a.celle.includes(this.cella(this.attiva)))) this._cura(this.attiva, 1, ev);
+      const luce = this.aree.find((a) => a.tipo === 'lanterna' && this.pedine[a.i].sq === p.sq && a.celle.includes(this.cella(this.attiva))); if (luce) this._cura(this.attiva, 1, ev, luce.i);
     }
     this.attiva = -1; const dopo = altra(p.sq);
     if (this.daFare(dopo).length) this.turno = dopo;

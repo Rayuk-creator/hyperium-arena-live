@@ -108,7 +108,7 @@ export function sequencer(c, verso, nome, S, t0) {
     for (const [k, r] of Object.entries(ora.ritmo || {})) { const x = r[i]; if (x === '-') continue; if (k === 'tom') colpo(k, S[k], t, 0.9, 2 ** ((+x * 4 - 4) / 12)); else colpo(k, S[k], t, (x === 'x' ? 1 : 0.45) * umano, 1); }
     passo++; return s16;
   }
-  return { bus, avanti: (fino, chiesta) => { while (quando < fino) quando += sedicesimo(quando, chiesta); }, spegni: (d = 0.8) => { const t = c.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + d); setTimeout(() => bus.disconnect(), d * 1000 + 300); }, get stato() { return { battuta: Math.floor(passo / 16), bpm, forza, suonati, quando }; } };
+  return { bus, avanti: (fino, chiesta) => { while (quando < fino) quando += sedicesimo(quando, chiesta); }, spegni: (d = 0.8) => { const t = c.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + d); setTimeout(() => { for (const n of [bus, eco, scuro, giro]) n.disconnect(); }, d * 1000 + 300); /* l'eco gira in tondo: va aperto, se no resta vivo */ }, get stato() { return { battuta: Math.floor(passo / 16), bpm, forza, suonati, quando }; } };
 }
 export const preparaTema = prepara; // per tools/motore/misura_musica.mjs
 

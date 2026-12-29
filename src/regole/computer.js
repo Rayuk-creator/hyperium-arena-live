@@ -113,7 +113,8 @@ function scena(p, sq) {
   }
   if (id === 'tutelior') { // quando sta per colpire qualcuno che ha buone probabilità di andare K.O. entro fine round
     if (finito) return null; const { a } = piano(p, i, p.azioni, ATTACCHI - p.attacchi, p.mosso), v = a.tipo === 'abilita' ? p.opzioni(i, a.quale).scelte?.get(a.k) : null, j = a.tipo === 'attacca' ? a.j : v?.t ? v.j : -1; if (j < 0 || p.pedine[j].doppione >= 0) return null;
-    const t = v?.t || p.tiro(i, j); let d = t.prev.danni; const dopo = p.tiro(i, j, true); if (!v?.celle && Math.min(p.azioni, ATTACCHI - p.attacchi) > 1 && !dopo.no) d = somma(d, dopo.prev.danni);
+    const t = v?.t || p.tiro(i, j); let d = t.prev.danni; const dopo = p.tiro(i, j, true, { piano: true }); // la Risonanza vale solo per il primo colpo
+     if (!v?.celle && Math.min(p.azioni, ATTACCHI - p.attacchi) > 1 && !dopo.no) d = somma(d, dopo.prev.danni);
     let manca = 1 - almeno(d, p.pedine[j].integrita); for (const e of noi) if (e !== i && !p.pedine[e].fatto) { const x = p.tiro(e, j, true); if (!x.no) manca = Math.min(manca, 1 - almeno(somma(d, x.prev.danni), p.pedine[j].integrita) * 0.8); }
     return basta((1 - manca) * VALE.zona, SCENA.tutelior) ? { tipo: 'colpo', j } : null;
   }
@@ -129,18 +130,18 @@ function scena(p, sq) {
 const soglia = (p, sq, x) => x * (p.squadre[sq].hype >= HYPE_MASSIMO - 1 ? 0.5 : p.round === ROUND ? 0.6 : 1);
 
 // La migliore sequenza di mosse, attacchi e abilità con le azioni rimaste, e la sua prima azione
-// da: se è una prova «dopo il Nodus», l'esagono da cui è partito
-function piano(p, i, az, att, mosso, da = -1) {
+// da: se è una prova «dopo il Nodus» o «dopo aver preso la bandiera», l'esagono da cui è partito; fatte: le abilità che in quella prova ha già usato
+function piano(p, i, az, att, mosso, da = -1, fatte = {}) {
   const q = p.pedine[i], k0 = p.cella(i); if (da < 0 && p.attiva !== i && p.acceso(k0)) { const { dopo } = conNodus(p, i, k0, () => piano(p, i, az, att, mosso, k0)); return dopo; } // comincia già su un Nodus acceso
   const M = { posti: new Map(), tiri: new Map() }, qui = tiri(p, i, k0, mosso, M);
-  const usaTecno = siRicorda(i, TECNO, L.abilita), base = siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi', 'muta', 'scia'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
+  const usaTecno = !fatte.tecno && siRicorda(i, TECNO, L.abilita), base = !fatte.base && siRicorda(i, BASE, L.abilita) ? p.opzioni(i, 'base').scelte : undefined, tecno = usaTecno ? p.opzioni(i, 'tecno').scelte : undefined, scatti = ['balzo', 'filo', 'scivolata', 'salto', 'riavvolgi', 'muta', 'scia'], usa = (quale, k) => ({ tipo: 'abilita', quale, k });
   const premioGuscio = () => (q.radicato && !q.fatto ? 0.5 : 0) + (riparo(p, i, new Map([[k0, {}]]))?.v || 0) * VALE.effetto; // la Muta libera e lascia una copertura
   // dove può finire: fermo, con Muovi, con un'abilità di movimento (che costa anche Vis)
   const mete = [[k0, { mosse: 0, danno: 0 }], ...[...p.arrivi(i, az)].map(([k, v]) => [k, { ...v, a: { tipo: 'muovi', ...rc(v.tappe[0]) } }])];
-  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : x.id === 'scia' ? nebbia(p, i, v.celle) * VALE.effetto : 0), reazioni: x.id === 'scia' ? v.reazioni : 0, abile: true, a: usa(quale, k) }]);
+  for (const [l, x, quale] of [[base, q.base, 'base'], [tecno, q.tecno, 'tecno']]) if (l && !x.libera && scatti.includes(x.id)) for (const [k, v] of l) mete.push([k, { mosse: 1, danno: v.danno || 0, extra: (x.costo ? spesa(q, x.costo - 0.5) : 0.1) - (x.id === 'muta' ? premioGuscio() : x.id === 'scia' ? nebbia(p, i, v.celle) * VALE.effetto : 0), reazioni: x.id === 'scia' ? v.reazioni : 0, celle: x.id === 'scia' ? v.celle : null, abile: true, a: usa(quale, k) }]);
   if (tecno && q.tecno.id === 'espressa') for (const x of passaggi(p, i, tecno)) mete.push([x.k, { mosse: 1, danno: x.danno, extra: spesa(q, q.tecno.costo - 0.5) - x.v, abile: true, a: { ...usa('tecno', x.k), j: x.j } }]);
-  // passare sotto un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
-  for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq) { const e = p.pedine[a.i], w = e.armi[0], male = L.pericolo * valore(previsione(w.dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; for (const [, v] of mete) if (v.a?.tipo === 'muovi' && v.celle.slice(1).some((x) => a.celle.includes(x))) v.extra = (v.extra || 0) + male; }
+  // passare sotto un Occhio vigile nemico con Muovi o con la Scia di vapore (per la Carica, in EFFETTI); le altre abilità di movimento non lo fanno scattare
+  for (const [, v] of mete) if (v.celle && v.mosse) { const male = sorvegliato(p, i, v.celle); if (male) v.extra = (v.extra || 0) + male; }
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
   const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   const colpo = VALE.reazione * (p.porta(i) ? 2.5 : 1); // una Reazione può far cadere la bandiera
@@ -160,9 +161,11 @@ function piano(p, i, az, att, mosso, da = -1) {
   const m = cerca(az, att);
   if (tecno && q.tecno.libera && az && inizio !== k0) { const n = Math.min(att - 1, az), t = n > 0 ? tiri(p, i, inizio, true, M) : null, v = torna + (t ? t.v[n] : 0); if (v > m.v + 0.05) { m.v = v; m.a = usa('tecno', inizio); } } // torna subito e continua da lì
   m.fermo = sta(p, i, k0, M); if (!az) return m;
+  // da dove arriva con v può continuare senza rifare la stessa abilità, con la Vis che gli resta; e solo Muovi conta per Mira ferma e Rincorsa
+  const cammina = (v) => (v.mosse && !v.abile ? true : mosso), gia = (v) => (v.abile ? { ...fatte, [v.a.quale]: true } : fatte);
   // la bandiera a terra: ci va, la raccoglie e continua da lì con le azioni rimaste; se la porta, può passarla a chi è messo meglio
   if (p.bandiere.length && !p.porta(i)) for (const [k, v] of mete) {
-    const b = p.aTerra(k); if (!b || b.sq === q.sq || v.mosse >= az || v.danno >= q.integrita) continue; const { r, c } = q; Object.assign(q, rc(k)); b.k = -1; b.chi = i; const dopo = piano(p, i, az - v.mosse - 1, att, true, inizio); b.k = k; b.chi = -1; Object.assign(q, { r, c });
+    const b = p.aTerra(k); if (!b || b.sq === q.sq || v.mosse >= az || v.danno >= q.integrita) continue; const { r, c } = q; Object.assign(q, rc(k)); b.k = -1; b.chi = i; const dopo = conVisSpesa(p, i, v, () => piano(p, i, az - v.mosse - 1, att, cammina(v), inizio, gia(v))); b.k = k; b.chi = -1; Object.assign(q, { r, c });
     const val = dopo.v - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0); if (val > m.v + 0.05) { m.v = val; m.a = v.a || { tipo: 'raccogli' }; }
   }
   const mia = p.porta(i); if (mia) for (const [k, v] of mete) {
@@ -174,7 +177,7 @@ function piano(p, i, az, att, mosso, da = -1) {
   // passare da un Nodus acceso: ci si ferma, si assorbe e si continua da lì con le azioni rimaste
   if (da < 0 && (!q.risuona || p.visNodus(i)) && siRicorda(i, CRISTALLO, L.abilita)) for (const [k, v] of mete) {
     if (!v.a || v.mosse > az || !p.acceso(k) || v.danno >= q.integrita) continue;
-    const { vis, dopo } = conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, true, inizio)), val = tenta(v, dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0)); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
+    const { vis, dopo } = conVisSpesa(p, i, v, () => conNodus(p, i, k, () => piano(p, i, az - v.mosse, att, cammina(v), inizio, gia(v)))), val = tenta(v, dopo.v + spesa(q, vis) * (q.energia < q.tecno.costo ? 2 : 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0)); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
   }
   // Acuto: spostarsi prima, dove la linea prende più nemici
   if (q.tecno.id === 'acuto' && usaTecno && att && az > 1 && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo) for (const [k, v] of mete) {
@@ -196,6 +199,14 @@ const daAcuto = (p, i) => EFFETTI.acuto(p, i, ABILITA.acuto.scelte(p, i))?.v || 
 // che cosa farebbe i dopo aver assorbito il Nodus in k
 function conNodus(p, i, k, f) {
   const q = p.pedine[i], { r, c, energia, risuona } = q, vis = p.visNodus(i); Object.assign(q, rc(k), { energia: energia + vis, risuona: true }); p.spenti.add(k); const dopo = f(); p.spenti.delete(k); Object.assign(q, { r, c, energia, risuona }); return { vis, dopo };
+}
+// f con la Vis che resta a i dopo aver usato l'abilità di v. Chi non è ancora attivo ne prende 1 quando si attiva: si toglie prima, così i conti di dopo tornano
+function conVisSpesa(p, i, v, f) {
+  const q = p.pedine[i], costo = (v.abile && q[v.a.quale].costo) || 0; if (!costo) return f(); const { energia } = q; q.energia = p.attiva === i ? energia - costo : Math.min(q.vis, energia + 1) - costo - 1; try { return f(); } finally { q.energia = energia; }
+}
+// quanto fa male a i attraversare queste celle se c'è un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
+function sorvegliato(p, i, celle) {
+  const q = p.pedine[i]; let s = 0; for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq && celle.some((x, n) => n && a.celle.includes(x))) s += L.pericolo * valore(previsione(p.pedine[a.i].armi[0].dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; return s;
 }
 // quanto cambia il controllo della zona in k se i ci sta in Guardia: 0, 1 o 2
 function guardiaInZona(p, i, k) {
@@ -239,17 +250,17 @@ function riparo(p, i, scelte) {
 }
 const dentroA = (p, celle, j) => celle.includes(p.cella(j));
 const EFFETTI = {
-  muro: (p, i, l) => { const v = amici(p, p.pedine[i].sq).filter((j) => j !== i && distanza(p.cella(i), p.cella(j)) === 1).reduce((s, j) => s + Math.min(1.2, mirano(p, j).length * 0.5), 0); return { v, k: p.cella(i) }; },
+  muro: (p, i, l) => { const v = amici(p, p.pedine[i].sq).filter((j) => j !== i && p.pianta.aPortata(p.cella(i), p.cella(j))).reduce((s, j) => s + Math.min(1.2, mirano(p, j).length * 0.5), 0); return { v, k: p.cella(i) }; },
   // trattiene chi deve ancora muoversi, di più se è fuori dalle zone; in una zona serve contro chi spinge o tira
   zampe: (p, i) => {
     const q = p.pedine[i], k = p.cella(i), z = calde(p), inZona = z.some((x) => x.includes(k)); let v = 0;
-    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)), f = x.armi[0].effetto; if (d === 1) v += (x.fatto ? 0.3 : 0.6) + (z.some((y) => y.includes(p.cella(e))) ? 0 : 0.3); if (inZona && !x.fatto && (f === 'spinta' || f === 'trazione') && d <= x.armi[0].gittata + p.passo(e)) v += 0.4; }
+    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)), f = x.armi[0].effetto; if (p.pianta.aPortata(k, p.cella(e))) v += (x.fatto ? 0.3 : 0.6) + (z.some((y) => y.includes(p.cella(e))) ? 0 : 0.3); if (inZona && !x.fatto && (f === 'spinta' || f === 'trazione') && d <= x.armi[0].gittata + p.passo(e)) v += 0.4; }
     return { v, k };
   },
   // vale una Guardia più la risposta, se qualcuno in mischia può ancora arrivargli addosso
   contrappunto: (p, i) => {
     const q = p.pedine[i], k = p.cella(i); let v = 0;
-    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)); if (!x.armi.some((w) => w.gittata === 1) || x.armi[0].lontano || d > p.passo(e) + 1) continue; v = Math.max(v, valore(previsione(q.armi[0].dadi + (q.armi[0].solista ? 1 : 0), x.guardia, q.armi[0].critico || 1).danni, x.integrita) * (x.fatto ? 0.15 : d === 1 ? 0.45 : 0.3) / VALE.effetto); } return { v: v + (q.inGuardia ? 0 : VALE.guardia / VALE.effetto), k };
+    for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)); if (!x.armi.some((w) => w.gittata === 1) || x.armi[0].lontano || d > p.passo(e) + 1) continue; v = Math.max(v, valore(previsione(q.armi[0].dadi + (q.armi[0].solista ? 1 : 0), x.guardia, q.armi[0].critico || 1).danni, x.integrita) * (x.fatto ? 0.15 : p.pianta.aPortata(k, p.cella(e)) ? 0.45 : 0.3) / VALE.effetto); } return { v: v + (q.inGuardia ? 0 : VALE.guardia / VALE.effetto), k };
   },
   acuto: (p, i, l) => { const x = meglioDi(l, (k, v) => v.colpi.reduce((s, c) => s + valore(c.t.prev.danni, p.pedine[c.j].integrita), 0)); return x && { ...x, attacchi: 1 }; },
   rifrazione: (p, i, l) => { const x = meglioDi(l, (k, v) => (v.t.scambio ? 0.7 : valore(v.t.prev.danni, p.pedine[v.j].integrita))); return x && { ...x, attacchi: 1 }; },
@@ -261,14 +272,15 @@ const EFFETTI = {
   registrazione: (p, i, l, spara) => meglioDi(l, (k, { j }) => { const t = p.tiro(i, j, p.mosso && p.attiva === i); return !t.no && spara && t.meno.some(([m]) => /^(Copertura|Dietro)/.test(m)) ? 1.1 : 0; }),
   siepe: riparo, schiuma: riparo,
   gel: (p, i, l) => meglioDi(l, (k, v) => (v.j === undefined ? 0.2 : v.cura * 1.15 + (p.pedine[v.j].integrita <= 3 ? 1 : 0) + (p.pedine[v.j].radicato && !p.pedine[v.j].fatto ? 1 : 0))),
-  carica: (p, i, l) => { const x = meglioDi(l, (k, v) => valore(v.t.prev.danni, p.pedine[v.j].integrita) + v.t.prev.critico + posto(p, i, v.celle.at(-1)) - posto(p, i, p.cella(i)) - v.danno * VALE.caduta); return x && { ...x, attacchi: 1 }; },
+  carica: (p, i, l) => { const x = meglioDi(l, (k, v) => valore(v.t.prev.danni, p.pedine[v.j].integrita) + v.t.prev.critico + posto(p, i, v.celle.at(-1)) - posto(p, i, p.cella(i)) - v.danno * VALE.caduta - sorvegliato(p, i, v.celle)); return x && { ...x, attacchi: 1 }; },
   fendente: (p, i, l) => { const x = meglioDi(l, (k, v) => valore(v.t.prev.danni, p.pedine[v.j].integrita)); return x && { ...x, attacchi: 1 }; },
   doppione: (p, i, l) => { const q = p.pedine[i], minaccia = nemici(p, q.sq).filter((e) => distanza(p.cella(e), p.cella(i)) <= (p.pedine[e].armi[0].gittata > 1 ? p.pedine[e].armi[0].gittata : p.passo(e) + 1)).length; if (!minaccia) return null; const qui = posto(p, i, p.cella(i)); return meglioDi([...l].filter(([k]) => distanza(k, p.cella(i)) > 1 || l.size < 7), (k) => Math.min(2.8, 1.2 + minaccia * 0.5) + Math.max(-1.2, Math.min(0.6, (posto(p, i, k) - qui) * 0.15))); },
   fioritura: (p, i, l) => { const z = new Set(calde(p).flat()), n = nemici(p, p.pedine[i].sq); return meglioDi(l, (k, v) => { const presi = n.filter((j) => dentroA(p, v.area, j) && !p.pedine[j].radicato); return presi.length ? presi.reduce((s, j) => s + (p.pedine[j].fatto ? 0.9 : 1.6), 0) + v.area.filter((x) => z.has(x)).length * 0.12 : 0; }); },
   lanterna: (p, i, l) => { const n = amici(p, p.pedine[i].sq).filter((j) => p.pedine[j].integrita < p.pedine[j].massimo); return meglioDi(l, (k, v) => n.filter((j) => dentroA(p, v.area, j)).reduce((s, j) => s + 1.1 + (!p.pedine[j].fatto && p.pedine[j].massimo - p.pedine[j].integrita > 1 ? 0.5 : 0), 0)); },
   ignifuga: (p, i, l) => {
     const sq = p.pedine[i].sq, A = amici(p, sq).filter((j) => p.pedine[j].radicato || p.pedine[j].registrato), B = nemici(p, sq), E = p.aree.filter((a) => a.tipo !== 'ignifuga' && p.pedine[a.i].sq !== sq);
-    return meglioDi(l, (k, v) => A.filter((j) => dentroA(p, v.area, j)).length * 0.9 + E.filter((a) => v.area.includes(a.k)).length * 2 + B.reduce((s, j) => { const q = p.pedine[j]; return s + (v.area.includes(q.doppione) ? 2 : 0) + (dentroA(p, v.area, j) ? (q.muro ? 0.6 : 0) + (!q.fatto && q.energia + 1 >= q.tecno.costo ? 0.7 : 0) : 0); }, 0));
+    return meglioDi(l, (k, v) => A.filter((j) => dentroA(p, v.area, j)).length * 0.9 + E.reduce((s, a) => s + (a.tipo === 'vapore' ? a.celle.filter((x) => v.area.includes(x)).length * 0.3 : v.area.includes(a.k) ? 2 : 0), 0) + // il vapore si toglie solo dove arriva la schiuma
+      B.reduce((s, j) => { const q = p.pedine[j]; return s + (v.area.includes(q.doppione) ? 2 : 0) + (dentroA(p, v.area, j) ? (q.muro || q.zampe || q.contrappunto ? 0.6 : 0) + (!q.fatto && q.energia + 1 >= q.tecno.costo ? 0.7 : 0) : 0); }, 0));
   },
 };
 
@@ -303,7 +315,7 @@ function posto(p, i, k) {
   if (inZona) s -= Math.max(0, p.pedine.filter((x) => x.sq === sq && x !== q && x.r >= 0 && p.zone[inZona].includes(x.r * N + x.c)).length - 1) * 2; // non tutti nella stessa zona
   else { const m = nomi.filter((z) => p.controllo(z) !== sq).flatMap((z) => p.zone[z]); if (m.length) s -= Math.min(12, ...m.map((x) => distanza(k, x))) * 0.5; }
   if (q.ruolo === 'Cecchino') s += p.pianta.lv[q.r][q.c] * 1.6;
-  if (q.base.id === 'gel' || q.base.id === 'muro') for (const d of DIREZIONI) { const [r, c] = vicino(q.r, q.c, d), j = dentro(r, c) ? p.chi(r, c) : -1; if (j >= 0 && p.pedine[j].sq === sq) s += q.base.id === 'muro' ? 0.25 : Math.min(2, p.pedine[j].massimo - p.pedine[j].integrita) * 0.4; } // vicino a chi può aiutare
+  if (q.base.id === 'gel' || q.base.id === 'muro') for (const d of DIREZIONI) { const [r, c] = vicino(q.r, q.c, d), j = dentro(r, c) ? p.chi(r, c) : -1; if (j >= 0 && p.pedine[j].sq === sq && p.pianta.aPortata(k, r * N + c)) s += q.base.id === 'muro' ? 0.25 : Math.min(2, p.pedine[j].massimo - p.pedine[j].integrita) * 0.4; } // vicino a chi può aiutare
   for (const a of p.aree) if (a.celle.includes(k)) s += a.tipo === 'fioritura' && p.pedine[a.i].sq !== sq ? -1.2 : a.tipo === 'lanterna' && p.pedine[a.i].sq === sq && q.integrita < q.massimo ? 1.1 : 0;
   s += bandiera(p, i, k); const male = minaccia(p, i, k), ladro = p.porta(i);
   q.r = r0; q.c = c0; const rischio = Math.max(0, Math.min(1, male / q.integrita - 0.4)); if (ladro) s -= Math.max(0, prospettiva(p, i, k, false)) * Math.min(0.9, rischio * RUBA.rischio) * (casa(p, sq)[k] ? 1 : 0); return s - Math.min(male, q.integrita) * VALE.pericolo * L.pericolo - rischio * VALE.rischio * L.pericolo * (q.ruolo === 'Bastione' ? 0.6 : q.ruolo === 'Corridore' ? 2.5 : 1);

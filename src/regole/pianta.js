@@ -59,6 +59,8 @@ export class Pianta {
   }
   livello(r, c) { return dentro(r, c) ? this.lv[r][c] : 0; }
   y(r, c) { return this.livello(r, c) * ALTO - (this.acqua(r, c) ? PELO : 0); }
+  // due esagoni accanto, a 1 livello di differenza al massimo: da uno si arriva all'altro con un'arma da mischia, una cura, uno scudo. Chi sta in cima a una torre non è «accanto» a chi le sta ai piedi
+  aPortata(a, b) { return distanza(a, b) === 1 && Math.abs(this.lv[Math.floor(a / N)][a % N] - this.lv[Math.floor(b / N)][b % N]) < 2; }
   tipi(r, c) { return (this.per.get(r * N + c) || []).map((o) => o.tipo); }
   coperturaFissa(r, c) { return this.tipi(r, c).find((t) => BLOCCA[t]); }
   copertura(r, c) { return this.aggiunte.get(r * N + c)?.tipo ?? this.coperturaFissa(r, c); }

@@ -6,7 +6,7 @@ import { CAMPIONI } from '../regole/campioni.js';
 import { confronta } from '../regole/dadi.js';
 import { BUIO, SPONSOR } from '../regole/sponsor.js';
 import { forza, pianifica, scegli } from '../regole/computer.js';
-import { T, D, virgola } from './lingua.js';
+import { T, D, motivo, virgola } from './lingua.js';
 
 const rc = (k) => [Math.floor(k / N), k % N], cento = (v) => `${Math.round(v * 100)}%`, su100 = (v) => Math.max(1, Math.min(99, Math.round(v * 100))), nomi = (l) => l.join(', ');
 // mentre si pensa i numeri a caso sono sempre gli stessi: chiedere due volte dà la stessa risposta, e i dadi veri non avanzano
@@ -22,7 +22,7 @@ const lontano = (p, k, mete) => Math.min(...mete.map((x) => distanza(k, x)));
 function perColpo(p, t, j) {
   const q = p.pedine[j], l = []; if (t.scambio) return [T`il colpo va a vuoto, ma fa sparire il doppione`];
   l.push(t.ko >= 0.15 ? T`va a segno ${su100(t.prev.colpisce)} volte su 100, K.O. ${su100(t.ko)} su 100` : T`va a segno ${su100(t.prev.colpisce)} volte su 100, ${virgola(t.prev.media.toFixed(1))} danni in media`);
-  if (p.porta(j)) l.push(T`ha la bandiera: se va K.O. la perde`); else { const piu = t.piu.filter(([, n]) => n > 0).map(([m]) => D(m.toLowerCase())); if (piu.length) l.push(T`dadi in più: ${nomi(piu)}`); } return l;
+  if (p.porta(j)) l.push(T`ha la bandiera: se va K.O. la perde`); else { const piu = t.piu.filter(([, n]) => n > 0).map(([m]) => motivo(m)); if (piu.length) l.push(T`dadi in più: ${nomi(piu)}`); } return l;
 }
 // perché conviene spostare i nell'esagono k; resta: azioni che avanzano dopo
 // lascia: la bandiera che porta resta dov'è (Riavvolgi)
@@ -47,14 +47,15 @@ function perPosto(p, i, k, resta, { attacchi = p.attiva === i ? p.attacchi : 0, 
   if (!l.length && Object.values(p.zone).some((z) => z.includes(k))) l.push(T`resta dentro una zona`);
   return l.length ? l : [T`per il computer Difficile è il posto migliore che può raggiungere`];
 }
-// perché conviene un'abilità
+// perché conviene un'abilità. Esportata per tools/regole/prova_specchio.mjs
+export { perAbilita as perche };
 function perAbilita(p, i, a) {
   const q = p.pedine[i], x = q[a.quale], o = p.opzioni(i, a.quale), g = o.scelte.get(a.k), v = a.j !== undefined && g.con ? g.con.get(a.j) : g, dentro = (l) => l.filter((j) => v.area?.includes(p.cella(j))), resta = (p.attiva === i ? p.azioni : p.azioniDi(i)) - (x.libera ? 0 : 1), nome = (j) => p.pedine[j].nome, l = [];
   if (v.colpi?.length > 1) return [T`colpisce ${v.colpi.length} nemici sulla stessa linea`, ...perColpo(p, v.t, v.j).slice(0, 1)];
   if (v.t) return perColpo(p, v.t, v.j);
   switch (x.id) {
-    case 'muro': { const n = amici(p, i).filter((j) => distanza(p.cella(i), p.cella(j)) === 1); return [n.length ? T`protegge dai colpi da lontano ${nomi(n.map(nome))}` : T`protegge chi gli starà accanto`]; }
-    case 'zampe': { const n = nemici(p, i).filter((j) => distanza(p.cella(i), p.cella(j)) === 1); return [T`nessuno potrà spostarlo`, ...(n.length ? [T`e per ${nomi(n.map(nome))} allontanarsi costa di più`] : [])]; }
+    case 'muro': { const n = amici(p, i).filter((j) => p.pianta.aPortata(p.cella(i), p.cella(j))); return [n.length ? T`protegge dai colpi da lontano ${nomi(n.map(nome))}` : T`protegge chi gli starà accanto`]; }
+    case 'zampe': { const n = nemici(p, i).filter((j) => p.pianta.aPortata(p.cella(i), p.cella(j))); return [T`nessuno potrà spostarlo`, ...(n.length ? [T`e per ${nomi(n.map(nome))} allontanarsi costa di più`] : [])]; }
     case 'contrappunto': return [T`va in Guardia`, T`il primo che lo attacca in mischia riceve subito un colpo`];
     case 'registrazione': return [T`${nome(v.j)} è al riparo: fino a fine round la sua copertura vale 1 dado in meno`];
     case 'siepe': case 'schiuma': return [T`mette un riparo tra i tuoi e chi mira da lontano`];
@@ -62,7 +63,7 @@ function perAbilita(p, i, a) {
     case 'doppione': return [T`il prossimo attacco contro di lei andrà a vuoto`];
     case 'fioritura': { const n = dentro(nemici(p, i)).filter((j) => !p.pedine[j].radicato); return [n.length ? T`restano Radicati: ${nomi(n.map(nome))}` : T`chi entra lì resta Radicato`]; }
     case 'lanterna': { const n = dentro(amici(p, i).concat(i)).filter((j) => p.pedine[j].integrita < p.pedine[j].massimo); return [n.length ? T`1 Integrità subito a ${nomi(n.map(nome))}` : T`cura chi finisce lì l'attivazione`]; }
-    case 'ignifuga': { const n = dentro(amici(p, i).concat(i)).filter((j) => p.pedine[j].radicato || p.pedine[j].registrato), m = dentro(nemici(p, i)); if (n.length) l.push(T`libera ${nomi(n.map(nome))}`); if (p.aree.some((y) => p.pedine[y.i].sq !== q.sq && v.area.includes(y.k))) l.push(T`spegne un'area degli avversari`); if (m.length) l.push(T`lì dentro ${nomi(m.map(nome))} non può usare le abilità con la Vis`); return l.length ? l.slice(0, 2) : [T`spegne gli effetti degli avversari`]; }
+    case 'ignifuga': { const n = dentro(amici(p, i).concat(i)).filter((j) => p.pedine[j].radicato || p.pedine[j].registrato), m = dentro(nemici(p, i)); if (n.length) l.push(T`libera ${nomi(n.map(nome))}`); if (p.aree.some((y) => y.tipo !== 'ignifuga' && p.pedine[y.i].sq !== q.sq && (y.tipo === 'vapore' ? y.celle.some((c) => v.area.includes(c)) : v.area.includes(y.k)))) l.push(T`spegne un'area degli avversari`); const e = nemici(p, i).filter((j) => { const z = p.pedine[j]; return v.area.includes(z.doppione) || (v.area.includes(p.cella(j)) && (z.muro || z.zampe || z.contrappunto)); }); if (e.length) l.push(T`spegne gli effetti di ${nomi(e.map(nome))}`); if (m.length) l.push(T`lì dentro ${nomi(m.map(nome))} non può usare le abilità con la Vis`); return l.length ? l.slice(0, 2) : [T`spegne gli effetti degli avversari`]; }
     case 'occhio': return [T`il primo nemico che si muove lì riceve un colpo di fucile`];
     case 'riavvolgi': return [T`torna dove ha cominciato senza spendere azioni`, ...perPosto(p, i, a.k, resta, { lascia: true }).slice(0, 1)];
     case 'espressa': return [T`porta con sé ${nome(v.porta)}`, ...perPosto(p, i, a.k, resta).slice(0, 1)];
@@ -97,7 +98,7 @@ export function consiglia(p) {
     return { a, i: S.i, testo: l.length === 1 ? T`ritira 1 dado, quello segnato` : T`ritira i ${l.length} dadi segnati`, motivi: [S.k === undefined ? T`i danni passano da ${ora} a ${virgola(mediaRitiro(p, sq, l).toFixed(1))} in media` : T`la resistenza tolta passa da ${ora} a ${virgola(mediaRitiro(p, sq, l).toFixed(1))} in media`] };
   }
   if (p.fase === 'schieramento' || p.fase === 'rientro') {
-    const x = p.pedine[a.i], alto = p.fase === 'schieramento' && x.ruolo === 'Cecchino'; return { a, i: a.i, testo: p.fase === 'rientro' ? T`fai rientrare ${x.nome} da qui` : T`schiera ${x.nome} qui`, motivi: [alto ? T`da qui arriva prima in cima a un'insegna, dove tira meglio` : p.bandiere.length ? T`da qui arriva prima alla bandiera` : p.fase === 'schieramento' && x.ruolo === 'Bastione' ? T`da qui arriva prima alla zona centrale` : T`da qui arriva prima a una zona da prendere`] };
+    const x = p.pedine[a.i], alto = p.fase === 'schieramento' && x.ruolo === 'Cecchino'; return { a, i: a.i, testo: p.fase === 'rientro' ? T`fai rientrare ${x.nome} da qui` : T`schiera ${x.nome} qui`, motivi: [alto ? (p.pianta.mappa.luogo === 'mercato-dei-canali' ? T`da qui arriva prima in cima a un'altana, dove tira meglio` : T`da qui arriva prima in cima a un'insegna, dove tira meglio`) : p.bandiere.length ? T`da qui arriva prima alla bandiera` : p.fase === 'schieramento' && x.ruolo === 'Bastione' ? T`da qui arriva prima alla zona centrale` : T`da qui arriva prima a una zona da prendere`] };
   }
   const i = a.tipo === 'attiva' ? a.i : p.attiva, b = a.tipo === 'attiva' ? pensa(p, () => pianifica(p, i)) : a, x = p.pedine[i], azioni = p.attiva === i ? p.azioni : p.azioniDi(i), dai = (testo, motivi) => ({ a: b, i, testo, motivi: motivi.slice(0, 2) }), k = b.k ?? b.r * N + b.c;
   // è fermo su un Nodus acceso: la Vis per l'abilità gli arriva solo quando si attiva

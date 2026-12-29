@@ -26,7 +26,8 @@ Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Come tut
 - **Costo:** 1 azione, una volta per attivazione
 - **Effetto:** fino alla sua prossima attivazione le zampe della corazza si piantano nel pavimento:
   - non può essere spinto né tirato;
-  - per i nemici, uscire da un esagono adiacente a lui costa 1 di movimento in più.
+  - per i nemici, uscire da un esagono adiacente a lui costa 1 di movimento in più;
+  - la Schiuma ignifuga di Thessa la spegne (dal 29 dicembre 2026).
 - **Precisazioni (Claude, da rivedere giocando):** il costo vale per Muovi e per la Carica del Mastodonte, non per le altre abilità di movimento (come per le Reazioni); solo a 1 livello di differenza al massimo; più esagoni accanto si pagano uno per uno; con un Muovi intero un esagono si fa sempre, anche da Radicato.
 
 ## Abilità tecnomagica: Muta

@@ -223,7 +223,7 @@ export function contorno(pianta, celle, spesso = 3, dentroDi = 3) {
     DIREZIONI.forEach((d, k) => {
       const [a, b] = vicino(r, c, d);
       if (dentro(a, b) && su.has(a * N + b)) return;
-      const n = p.length / 3, t = [(k + 5) % 6, k].map((j) => Math.PI / 6 + j * Math.PI / 3);
+      const n = p.length / 3;
       // se il lato accanto è interno al gruppo, la riga arriva fino al bordo dell'esagono
       const apre = [(k + 5) % 6, (k + 1) % 6].map((j) => { const [e, f] = vicino(r, c, DIREZIONI[j]); return dentro(e, f) && su.has(e * N + f); });
       const [nx, nz] = VETTORE[d], ln = LARGO / 2;

@@ -23,6 +23,8 @@ export function D(s) {
   for (const [re, v, n] of modelli ||= prepara()) { const m = re.exec(s); if (m) { const l = []; n.forEach((x, i) => { l[x] = D(m[i + 1]); }); return riempi(v, l); } }
   const i = s.indexOf(': '); return i > 0 ? `${D(s.slice(0, i))}: ${D(s.slice(i + 2))}` : s;
 }
+// il motivo di un dado in più o in meno, dentro una frase: iniziale minuscola, i nomi dei campioni restano com'erano («dietro Okoro Varr»)
+export function motivo(m) { if (m.startsWith('Dietro ')) return T`dietro ${m.slice(7)}`; const giu = (s) => s[0].toLowerCase() + s.slice(1), b = giu(m), s = D(b); return s === b ? giu(D(m)) : s; }
 // i testi scritti in index.html
 export function traduciPagina() {
   document.documentElement.lang = lingua; if (!inglese) return;

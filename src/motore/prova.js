@@ -36,7 +36,7 @@ const VERSO_SOLE = new THREE.Vector3(-0.5, 0.78, 0.42).normalize();
 // ---------- avvio ----------
 function haWebGL() { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
 async function avvia() {
-  const passo = (() => { let n = 0; return (p) => p.then((v) => { $('barra').style.width = (++n / 26 * 100) + '%'; return v; }); })();
+  const passo = (() => { let n = 0, tutti = 0; return (p) => { tutti++; return p.then((v) => { $('barra').style.width = (++n / tutti * 100) + '%'; return v; }); }; })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
   const [mappa, tj, cj, ti, no, ban, si, sr, sch, scr, gu, gur, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img('dati/bandiera.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'), img('assets/sprites/crisalide/guscio/guscio.png'), img('assets/sprites/crisalide/guscio/guscio-rovinato.png'),
@@ -284,7 +284,12 @@ async function creaPedina(id, colore = BLU) {
   const anello = new THREE.Mesh(new THREE.RingGeometry(20, 23, 6, 1, Math.PI / 6), M.materialeLuce(colore, 0.95)); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
   const k = { info, colore, s, m, ombra, anello, r: 10, c: 5, pos: v3(0, 0, 0), dir: [0, 1], via: [], luce: 1, ultimo: -1, tp: 0, lucePos: null, foglio: { t, W, H } }; pedine.push(k); render.shadowMap.needsUpdate = true; return k;
 }
-function togliPedina(k) { scena.remove(k.s.gruppo, k.ombra, k.anello); sprite = sprite.filter((s) => s !== k.s); pedine = pedine.filter((p) => p !== k); k.s.geo.dispose(); render.shadowMap.needsUpdate = true; }
+// di chi esce si libera la memoria video, ma con calma: gli ultimi 8 restano finché non ne escono altri. Se si liberassero subito, a ogni partita la scheda grafica rifarebbe da capo i programmi dei campioni e il gioco si fermerebbe un attimo
+const usciti = [];
+function togliPedina(k) {
+  scena.remove(k.s.gruppo, k.ombra, k.anello); sprite = sprite.filter((s) => s !== k.s); pedine = pedine.filter((p) => p !== k); k.s.geo.dispose(); k.anello.geometry.dispose(); render.shadowMap.needsUpdate = true; if (usciti.includes(k)) return;
+  usciti.push(k); while (usciti.length > 8) { const v = usciti.shift(); for (const m of [v.m, ...v.s.gruppo.children.map((x) => x.material), v.ombra.material, v.ombra.customDepthMaterial, v.anello.material]) m.dispose(); }
+}
 function mostraPedina(k, si) { k.s.gruppo.visible = k.ombra.visible = k.anello.visible = si; render.shadowMap.needsUpdate = true; }
 function posa(k, r, c) { const [x, z] = G.centro(r, c); Object.assign(k, { r, c, via: [], lucePos: null, azione: null }); k.pos.set(x, pianta.y(r, c), z); k.luce = luceIn(k.pos); mostraPedina(k, true); }
 async function cambiaCampione(id) {
@@ -430,16 +435,15 @@ function creaPost() {
   p.sfoca = mk('uniform sampler2D t; uniform vec2 d; void main(){ vec4 c=texture2D(t,vUv)*.227; c+=(texture2D(t,vUv+d*1.385)+texture2D(t,vUv-d*1.385))*.316; c+=(texture2D(t,vUv+d*3.231)+texture2D(t,vUv-d*3.231))*.0703; gl_FragColor=c; }', { t: { value: null }, d: { value: new THREE.Vector2() } });
   p.unisci = mk(`uniform sampler2D a,m,q,o; uniform float bag,sfo; void main(){ float y=abs(vUv.y-.5)*2.; float s=smoothstep(.55,1.05,y)*sfo; vec3 c=mix(texture2D(a,vUv).rgb,texture2D(m,vUv).rgb,min(1.,s*1.6));
     c+=(texture2D(q,vUv).rgb*.75+texture2D(o,vUv).rgb*.9)*bag; vec2 v=vUv-.5; c*=1.-dot(v,v)*.45; gl_FragColor=vec4(c,1.); #include <colorspace_fragment>
-    }`.replace('#include', '\n#include'), { a: { value: p.a.texture }, m: { value: p.m2.texture }, q: { value: p.q2.texture }, o: { value: p.o2.texture }, bag: { value: 1 }, sfo: { value: 1 } });
+    }`.replace('#include', '\n#include'), { a: { value: p.a.texture }, m: { value: p.m2.texture }, q: { value: p.q1.texture }, o: { value: p.o2.texture }, bag: { value: 1 }, sfo: { value: 1 } });
   p.mesh = new THREE.Mesh(tri, p.luci); p.mesh.frustumCulled = false; p.sc = new THREE.Scene().add(p.mesh); p.cam = new THREE.Camera();
   p.misura = (w, h) => { p.a.setSize(w, h); for (const [k, d] of [['m', 2], ['q', 4], ['o', 12]]) for (const n of [1, 2]) p[k + n].setSize(Math.max(1, w / d | 0), Math.max(1, h / d | 0)); p.w = w; p.h = h; };
   const giro = (materiale, da, verso, dx, dy) => { p.mesh.material = materiale; if (da) { materiale.uniforms.t.value = da.texture; materiale.uniforms.d.value.set(dx, dy); } render.setRenderTarget(verso); render.render(p.sc, p.cam); };
   p.fai = () => {
     render.setRenderTarget(p.a); render.render(scena, cam);
     if (val.sfocatura > 0) { const k = Math.max(1, p.h / 1100); giro(p.sfoca, p.a, p.m1, 1.3 * k / p.m1.width, 0); giro(p.sfoca, p.m1, p.m2, 0, 1.3 * k / p.m1.height); }
-    giro(p.luci, p.a, p.q1, 2 / p.w, 2 / p.h); giro(p.sfoca, p.q1, p.q2, 1 / p.q1.width, 0); giro(p.sfoca, p.q2, p.q1, 0, 1 / p.q1.height);
+    giro(p.luci, p.a, p.q1, 2 / p.w, 2 / p.h); giro(p.sfoca, p.q1, p.q2, 1.34 / p.q1.width, 0); giro(p.sfoca, p.q2, p.q1, 0, 1.34 / p.q1.height); // 1,34 nei due versi: un alone tondo, grande in tutto come prima
     giro(p.sfoca, p.q1, p.o1, 1 / p.o1.width, 0); giro(p.sfoca, p.o1, p.o2, 0, 1 / p.o1.height); giro(p.sfoca, p.o2, p.o1, 2 / p.o1.width, 0); giro(p.sfoca, p.o1, p.o2, 0, 2 / p.o1.height);
-    giro(p.sfoca, p.q1, p.q2, 1.5 / p.q1.width, 0);
     p.unisci.uniforms.bag.value = val.bagliore; p.unisci.uniforms.sfo.value = val.sfocatura; giro(p.unisci, null, null);
   };
   return p;

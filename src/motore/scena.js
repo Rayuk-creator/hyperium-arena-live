@@ -30,7 +30,7 @@ const disegnaMira = (centro) => tela(64, 74, (g, q) => {
 const tramaBolle = (img) => tela(64, 64, (g) => g.drawImage(img, 0, 0));
 
 export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaSprite, togliSprite, fotogramma, foglio, info, colori, drone
-  const cose = new Map(), t = { fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), vapore: [1, 2, 3].map(disegnaVapore), bolle: tramaBolle(E.schiuma), bolleRotte: tramaBolle(E.schiumaRotta) };
+  const cose = new Map(), ologrammi = new Map(), t = { fiori: [1, 2, 3].map(disegnaFiori), schiuma: [1, 2, 3].map(disegnaSchiumaTerra), vapore: [1, 2, 3].map(disegnaVapore), bolle: tramaBolle(E.schiuma), bolleRotte: tramaBolle(E.schiumaRotta) };
   for (const x of [t.bolle, t.bolleRotte]) x.wrapS = x.wrapT = THREE.RepeatWrapping;
   const mSiepe = { si: M.materialeSprite(E.siepe, 64, 64), rotta: M.materialeSprite(E.siepeRotta, 64, 64) }, mGuscio = { si: M.materialeSprite(E.guscio, 64, 64), rotta: M.materialeSprite(E.guscioRotto, 64, 64) }; for (const x of [mSiepe.si, mSiepe.rotta, mGuscio.si, mGuscio.rotta]) x.uniforms.luce.value.setScalar(1.1);
   const bolle = (x) => { const m = new THREE.MeshLambertMaterial({ map: x, emissive: 0xffffff, emissiveMap: x, emissiveIntensity: 0.1 }); m.color.setScalar(0.74); return m; }; // più scura del vero: con le luci dell'arena il bianco si brucia e le bolle spariscono
@@ -41,12 +41,13 @@ export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaS
   const mDrone = M.materialeSprite(E.drone, 32, 32), rc = (k) => [Math.floor(k / 16), k % 16];
   const punto = (k, su = 0) => { const [r, c] = rc(k), [x, z] = G.centro(r, c); return new THREE.Vector3(x, E.pianta().y(r, c) + su, z); };
 
+  const quota = (d) => (OPERE.has(d.tipo) ? '' : (d.celle || [d.k]).map((k) => E.pianta().y(...rc(k))).join()); // l'altezza del pavimento sotto un'area o un doppione
   function crea(nome, d) {
     const o = { d, pezzi: [], sprite: [], nasce: 0 };
     if (d.tipo === 'siepe') { const s = E.creaSprite(mSiepe.si, 64, 64, 54, 2); s.gruppo.position.copy(punto(d.k)); o.sprite.push(s); o.corpo = s.m; }
     else if (d.tipo === 'guscio') { const s = E.creaSprite(mGuscio.si, 64, 64, 60, 2); s.gruppo.position.copy(punto(d.k)); o.sprite.push(s); o.corpo = s.m; }
     else if (d.tipo === 'schiuma') { const m = new THREE.Mesh(blocco, mBolle.si), p = punto(d.k); m.position.set(p.x, p.y - G.ALTO / 2, p.z); m.castShadow = m.receiveShadow = true; m.userData.cella = d.k; m.userData.condiviso = true; o.y = m.position.y; o.pezzi.push(m); o.corpo = m; }
-    else if (d.tipo === 'doppione') { const f = E.info(d.id), s = E.creaSprite(M.materialeOlogramma(f.t, f.W, f.H, { uTempo: E.uni.uTempo }), f.L, f.L, f.piede); s.gruppo.position.copy(punto(d.k)); s.m.renderOrder = 4; o.sprite.push(s); o.foglio = f; anello(o, d.k, d.sq); }
+    else if (d.tipo === 'doppione') { const f = E.info(d.id); if (!ologrammi.has(d.id)) ologrammi.set(d.id, M.materialeOlogramma(f.t, f.W, f.H, { uTempo: E.uni.uTempo })); const s = E.creaSprite(ologrammi.get(d.id), f.L, f.L, f.piede); s.gruppo.position.copy(punto(d.k)); s.m.renderOrder = 4; o.sprite.push(s); o.foglio = f; anello(o, d.k, d.sq); }
     else { // aree
       const l = d.celle.map(rc), col = E.colori[d.sq], c = new THREE.Mesh(G.contorno(E.pianta(), l, 3, 2), M.materialeLuce(col, 0.95)), f = new THREE.Mesh(G.riempimento(E.pianta(), l, 2), M.materialeLuce(d.tipo === 'lanterna' ? 0x7dffc4 : d.tipo === 'fioritura' ? 0x7ed28a : d.tipo === 'vapore' ? 0xffd9e6 : 0xd3f1ff, 0.13));
       for (const m of [c, f]) { m.renderOrder = 2; m.position.y = 0.5; o.pezzi.push(m); }
@@ -58,7 +59,7 @@ export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaS
       }
       if (d.tipo === 'lanterna') { const s = E.creaSprite(mDrone, 32, 32, 16, 0); o.base = punto(d.k, 96); s.gruppo.position.copy(o.base); o.sprite.push(s); }
     }
-    o.pezzi.forEach((m) => E.scena.add(m)); cose.set(nome, o); return o;
+    o.quota = quota(d); o.pezzi.forEach((m) => E.scena.add(m)); cose.set(nome, o); return o;
   }
   function anello(o, k, sq) { const a = new THREE.Mesh(new THREE.RingGeometry(20, 22, 6, 1, Math.PI / 6), M.materialeLuce(E.colori[sq], 0.6)); a.rotation.x = -Math.PI / 2; a.position.copy(punto(k, 1)); a.renderOrder = 2; o.pezzi.push(a); }
   function togli(nome) { const o = cose.get(nome); cose.delete(nome); o.sprite.forEach(E.togliSprite); o.pezzi.forEach((m) => { E.scena.remove(m); if (!m.userData.condiviso) { m.geometry.dispose(); m.material.dispose(); } }); }
@@ -77,6 +78,8 @@ export function creaScena(E) { // E: scena, uni, fx(), pianta(), pedine(), creaS
       let o = cose.get(n); if (!o) { if (OPERE.has(d.tipo)) P.aggiungi(d.k, d.tipo, p.pianta.aggiunte.get(d.k).i); o = crea(n, d); for (const k of d.celle || [d.k]) E.fx().scintille(punto(k, 8), SCINTILLE[d.tipo], d.celle ? 6 : 18, 60, 3); cambia = true; }
       if (o.corpo) { P.aggiunte.get(d.k).colpi = p.pianta.aggiunte.get(d.k).colpi; const m = ({ siepe: mSiepe, guscio: mGuscio }[d.tipo] || mBolle)[d.rotta ? 'rotta' : 'si']; if (o.corpo.material !== m) { o.corpo.material = m; cambia = true; } }
     }
+    // il pavimento sotto è cambiato (un blocco di schiuma nato o rotto): area e doppione lo seguono, senza ricominciare da capo
+    for (const [n, o] of [...cose]) if (o.quota !== quota(o.d)) { const { vive } = o, d = o.d; togli(n); Object.assign(crea(n, d), { vive, nasce: 1 }); cambia = true; }
     return cambia;
   }
   const SGUARDI = [0, 0, 1, 1, 0, 3, 2, 2, 0, 4, 5, 4]; // dove guarda l'occhio, mezzo secondo alla volta; poi batte la palpebra

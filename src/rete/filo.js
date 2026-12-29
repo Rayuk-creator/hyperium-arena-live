@@ -43,7 +43,7 @@ export class Filo {
     c.on('open', su); c.on('close', () => { if (mio()) this.#giu(); }); c.on('error', () => { if (mio()) this.#giu(); });
     c.on('data', (d) => {
       if (!mio()) return; this.sentito = Date.now(); if (d === QUI || d === FUORI) { this.fuori = d === FUORI; return; } if (d === CHIUDO) return this.#giu(); if (!this.aperto) su();
-      try { const [i, n, t] = JSON.parse(d); if (i !== pezzi.length || typeof t !== 'string' || n > 200) { pezzi = []; if (i) return; } pezzi.push(t); if (pezzi.length < n) return; const m = JSON.parse(pezzi.join('')); pezzi = [];
+      try { const [i, n, t] = JSON.parse(d); if (typeof t !== 'string' || t.length > PEZZO || !Number.isInteger(n) || n < 1 || n > 200) { pezzi = []; return; } if (i !== pezzi.length) { pezzi = []; if (i !== 0) return; } pezzi.push(t); if (pezzi.length < n) return; const m = JSON.parse(pezzi.join('')); pezzi = [];
         if (m === 'pieno') { this.su.errore('Questa partita ha già due giocatori.', true); this.chiudi(); return; } queueMicrotask(() => { if (mio()) this.su.messaggio(m); }); } catch { pezzi = []; }
     });
   }

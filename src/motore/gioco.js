@@ -39,7 +39,7 @@ const TESTI = {
   rifrazione: T`il raggio piega una volta e colpisce di sorpresa anche dietro un riparo, entro 8 esagoni: 3 dadi, difesa −1`, occhio: T`sorveglia 7 esagoni fino alla prossima attivazione: il primo nemico che ci si muove riceve un colpo di fucile, difesa −1`,
   scia: T`fino a 3 esagoni, e dove passa resta il vapore: i colpi da lontano che lo attraversano hanno 1 dado in meno, per tutti`, espressa: T`fino a 4 esagoni, senza Reazioni, portando con sé un alleato accanto`,
 };
-const DIVIETI = { muro: T`Muro spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento`, vapore: T`Vapore spento` };
+const DIVIETI = { muro: T`Muro spento`, zampe: T`Zampe spente`, contrappunto: T`Contrappunto spento`, doppione: T`Doppione spento`, fioritura: T`Fioritura spenta`, lanterna: T`Lanterna spenta`, occhio: T`Occhio spento`, vapore: T`Vapore spento` };
 const PLAUSO = { critico: [T`critico`, T`critici`], alto: [T`attacco dall'alto`], ko: ['K.O.'], copertura: [T`copertura rotta`] };
 // marchi degli sponsor, di PixelLab: 32 × 32, sempre a grandezza vera (regole in assets/sponsor/STATO.md)
 export const MARCHI_PNG = { zefirax: 'assets/sponsor/zefirax.png', noctelia: 'assets/sponsor/noctelia.png', frizzalume: 'assets/sponsor/frizzalume.png', tutelior: 'assets/sponsor/tutelior.png' };
@@ -97,9 +97,9 @@ export function avviaGioco(E) {
   }
   // le squadre sono fatte: si creano i campioni in arena, ancora nascosti. Falso se intanto la partita è stata chiusa
   async function mettiPedine() {
-    const mio = giro; vita = p.pedine.map((x) => x.integrita);
+    const mio = giro, mie = []; vita = p.pedine.map((x) => x.integrita);
     etichette = p.pedine.map((x) => { const d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'), s = document.createElement('span'); d.className = 'vita ' + x.sq; d.hidden = true; b.append(i, document.createElement('u')); d.append(b, s); $('segni').append(d); return d; });
-    for (const [i, x] of p.pedine.entries()) { const k = await E.creaPedina(x.id, E.COLORI[x.sq]); if (mio !== giro) { E.togliPedina(k); return false; } k.i = i; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.mostraPedina(k, false); ped.push(k); } return true;
+    for (const [i, x] of p.pedine.entries()) { const k = await E.creaPedina(x.id, E.COLORI[x.sq]); mie.push(k); if (mio !== giro) { mie.forEach(E.togliPedina); return false; } k.i = i; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.mostraPedina(k, false); ped.push(k); } return true;
   }
   // ---------- lezione guidata: i passi sono in lezione.js, qui il testo, la freccia e i pulsanti permessi ----------
   async function lezione() { rete = reg = modo = gara = null; livello = 'normale'; lez = creaLezione(E.serata); segnato = -1; await entra('B', lez.partita); E.gira(Math.PI * 5 / 3); E.vista.zoomA = Math.max(0.85, E.vista.zoomA); } // da questo lato si vedono tutti gli esagoni della lezione
@@ -345,7 +345,7 @@ export function avviaGioco(E) {
   }
   async function copertura(e) {
     const k = E.centro(e.k), su = k.clone().setY(k.y + 24), colori = SCHEGGE[e.cosa], creata = ['siepe', 'schiuma', 'guscio'].includes(e.cosa), mostra = () => (creata ? E.sincronizza(p) : E.rovina(e.k, e.resta));
-    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${cosa(e.cosa)}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `Danneggiata ${cosa(e.cosa).replace(/^il /, '').replace(/^la /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`.replace(/^Danneggiata (muretto|distributore|blocco|guscio)/, 'Danneggiato $1')); }
+    if (e.resta > 0) { suona('crepa' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 14, 70, 3.5); mostra(); E.avviso(lingua === 'en' ? T`Danneggiata: ${cosa(e.cosa)}, resistenza ${e.resta} su ${RESISTENZA[e.cosa]}` : `${/^il /.test(cosa(e.cosa)) ? 'Danneggiato' : 'Danneggiata'} ${cosa(e.cosa).replace(/^(il|la) /, '')}: resistenza ${e.resta} su ${RESISTENZA[e.cosa]}`); }
     else { if (e.cosa === 'vetrata' && !e.sfondata) { suona('crepaVetro'); E.incrina(e.k); await attesa(300); } suona('rompe' + MATERIA[e.cosa]); E.fx.scintille(su, colori, 46, 150, 5, 420); E.scossa(2.5); mostra(); const n = cosa(e.cosa); E.avviso(T`Si rompe ${n}${creata || e.cosa === 'vetrata' ? '' : T`: restano macerie`}`); }
     await attesa(e.sfondata ? 90 : 650);
   }
@@ -552,7 +552,7 @@ export function avviaGioco(E) {
     }
     dritta = c; disegna();
   }
-  function inquadraConsiglio(i, k, a) { const l = [i >= 0 && ped[i]?.r >= 0 ? ped[i].pos : null, k >= 0 ? E.centro(k) : a.j >= 0 ? ped[a.j].pos : null].filter(Boolean); if (l.length) guarda(l.reduce((s, x) => s + x.x, 0) / l.length, l.reduce((s, x) => s + x.z, 0) / l.length); }
+  function inquadraConsiglio(i, k, a) { const l = [i >= 0 && ped[i] && q(i).r >= 0 ? ped[i].pos : null, k >= 0 ? E.centro(k) : a.j >= 0 ? ped[a.j].pos : null].filter(Boolean); if (l.length) guarda(l.reduce((s, x) => s + x.x, 0) / l.length, l.reduce((s, x) => s + x.z, 0) / l.length); }
   // ---------- pagella di fine puntata ----------
   function mostraConti() {
     const casa = $('pagella'), si = p.fase === 'fine' && !lez && !occupato; casa.hidden = !si || !conti; if (!si || conti !== null) return;

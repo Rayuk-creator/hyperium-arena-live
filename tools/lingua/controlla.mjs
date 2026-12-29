@@ -11,5 +11,9 @@ for (const c of Object.values(CAMPIONI)) for (const t of [c.ruolo, ...c.armi.map
 for (const a of Object.values(ABILITA)) if (a.vuoto) serve(a.vuoto, 'abilita.js'); for (const x of Object.values(SPONSOR)) { serve(x.colpo, 'sponsor.js'); serve(x.testo, 'sponsor.js'); } for (const x of Object.values(LIVELLI)) { serve(x.nome, 'computer.js'); serve(x.testo, 'computer.js'); }
 for (const R of Object.values(RIVALI)) for (const t of [R.nome, R.motto, R.vince, R.perde]) serve(t, 'stagione.js');
 const p = leggi('src/regole/partita.js'); for (const m of p.matchAll(/(?:\bno\(|no: )(['"])((?:(?!\1).)+)\1/g)) if (!m[2].endsWith(': ')) serve(m[2], 'partita.js');
+// i motivi dei dadi in più o in meno si leggono con l'iniziale minuscola (motivo in lingua.js): basta una delle due forme
+const motivi = [...p.matchAll(/(?:piu|meno)\.push\(\[(?:[^'`]*\? )?'([^']+)'/g)].map((m) => m[1]); if (motivi.length < 14) manca.push(`trovati solo ${motivi.length} motivi dei dadi in partita.js: controllare questa riga`); for (const m of motivi) { const giu = m[0].toLowerCase() + m.slice(1); serve(Object.hasOwn(EN, giu) ? giu : m, 'motivi dei dadi'); }
+// gli errori che possono fermare una partita online: «errore: la partita online non può continuare»
+for (const [, , t] of leggi('src/rete/incontro.js').matchAll(/new Error\((['"])((?:(?!\1).)+)\1\)/g)) serve(t, 'incontro.js'); serve('la partita online non può continuare', 'incontro.js');
 for (const [k, v] of Object.entries(EN)) { const a = [...k.matchAll(/\{\d\}/g)].map(String).sort().join(), b = [...new Set([...v.matchAll(/\{\d\}/g)].map(String))].sort().join(); if (a !== b) manca.push(`valori diversi: ${k} → ${v}`); }
 if (manca.length) { console.log(manca.join('\n')); console.log(`Mancano ${manca.length} traduzioni`); process.exit(1); } console.log(`Inglese completo: ${usati.size} testi controllati.`);

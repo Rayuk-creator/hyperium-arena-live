@@ -40,7 +40,7 @@ Il profilo è quello del Tecnico nel documento di design, con 1 Integrità in pi
 
 - **Costo:** 1 azione + 2 Vis, una volta per attivazione
 - **Effetto:** copre di schiuma un esagono entro 4 esagoni, in linea di vista, e i 6 intorno (7 in tutto, sullo stesso livello), fino all'inizio della sua prossima attivazione.
-  - **Subito**, dentro l'area si spengono gli effetti delle abilità nemiche: gli alleati perdono lo stato Radicato e non sono più «registrati» dal Riavvolgitore; i nemici perdono il bonus del Muro di zanne; spariscono i doppioni olografici e i droni-lanterna nemici. Una Fioritura in diretta o una Lanterna di vapore nemica sparisce del tutto se il suo esagono centrale è dentro la schiuma.
+  - **Subito**, dentro l'area si spengono gli effetti delle abilità nemiche: gli alleati perdono lo stato Radicato e non sono più «registrati» dal Riavvolgitore; i nemici perdono il bonus del Muro di zanne, le Zampe a terra e la risposta del Contrappunto (la Guardia presa con il Contrappunto resta, come quella dell'azione Guardia); spariscono i doppioni olografici e i droni-lanterna nemici. Una Fioritura in diretta o una Lanterna di vapore nemica sparisce del tutto se il suo esagono centrale è dentro la schiuma.
   - **Finché la schiuma resta:** un nemico non può usare abilità tecnomagiche mentre si trova dentro l'area (può prima uscire con un'azione Muovi). La Vis non si perde.
   - Gli alleati non sono toccati in negativo. Le coperture (siepi, blocchi di schiuma, casse) non si spengono.
 - La schiuma sparisce anche se Thessa va K.O.

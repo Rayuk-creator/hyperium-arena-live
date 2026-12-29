@@ -18,7 +18,7 @@ export function pulita(a) {
 // un numero che riassume lo stato: se le due pagine ne hanno uno diverso, le partite si sono separate
 export function impronta(p) {
   const s = JSON.stringify([p.fase, p.round, p.turno, p.attiva, p.azioni, p.attacchi, p.mosso, p.gratis, p.usate, p.squadre, p.scelti, p.premi, p.buio, p.vince, p.sospeso && [p.sospeso.A, p.sospeso.D, p.sospeso.chi], p.reazione && p.reazione.chi,
-    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.zampe, q.contrappunto, q.doppione, q.reagito, q.ridotto, q.ko]), p.aree.map((a) => [a.tipo, a.i, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length, p.bandiere.map((b) => [b.k, b.chi])]);
+    p.pedine.map((q) => [q.id, q.r, q.c, q.integrita, q.energia, q.fatto, q.inGuardia, q.radicato, q.registrato, q.muro, q.zampe, q.contrappunto, q.doppione, q.reagito, q.ridotto, q.risuona, q.ko]), p.inizio, [...p.spenti], p.aree.map((a) => [a.tipo, a.i, a.k, a.celle]), [...p.pianta.colpi], [...p.pianta.aggiunte], p.pianta.oggetti.length, p.bandiere.map((b) => [b.k, b.chi])]);
   let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0;
 }
 
@@ -27,7 +27,7 @@ export class Incontro {
   // su: comincia() c'è una partita nuova o ripresa; mosse() ne sono arrivate; libera(motivo) la mossa chiesta non vale; cambia() collegamento, rivincita, uscita; ferma(motivo)
   constructor({ lato, invia, mappa, su, caso = Math.random }) { Object.assign(this, { lato, invia, mappa, su, caso, inizio: null, registro: [], partita: null, coda: [], collegato: false, uscito: false, fermo: '', pronti: { A: false, B: false }, chiesta: false, riprove: 0 }); this.numeri = null; }
   // la Partita prende i numeri da qui: chi ospita li tira e li annota, l'altro (o chi rifà il registro) usa quelli annotati
-  #caso = () => { if (this.leggi) { if (!this.leggi.length) throw new Error('Mancano i dadi'); return this.leggi.shift(); } const x = this.caso(); this.numeri.push(x); return x; };
+  #caso = () => { if (this.leggi) { if (!this.leggi.length) throw new Error('Mancano i dadi'); return this.leggi.shift(); } const x = this.caso(); this.numeri?.push(x); return x; };
   #monta() { const { arena, squadre } = this.inizio; this.partita = new Partita(new Pianta(this.mappa(arena)), squadre && { A: [...squadre.A], B: [...squadre.B] }, this.#caso); this.pronti = { A: false, B: false }; this.chiesta = false; }
   #rifai({ a, c, h }) { this.leggi = [...c]; let ev; try { ev = this.partita.fai(a); if (this.leggi.length) throw new Error('Dadi in più'); } finally { this.leggi = null; } if (impronta(this.partita) !== h) throw new Error('Le due partite non coincidono'); return ev; }
   #carica(inizio, registro) { this.inizio = inizio; this.registro = []; this.coda = []; this.leggi = [...inizio.casi]; try { this.#monta(); } finally { this.leggi = null; } for (const x of registro) { this.#rifai(x); this.registro.push(x); } }
@@ -36,7 +36,7 @@ export class Incontro {
   crea({ arena = 0, aCaso = false }) {
     this.opzioni = { arena, aCaso }; const seme = arena === 'caso' || arena === 'mercato' ? (arena === 'mercato' ? 100000 : 0) + 1 + Math.floor(this.caso() * 99999) : 0; // da 100001 in su: Mercato dei Canali
     this.inizio = { id: Math.floor(this.caso() * 2 ** 40).toString(36), arena: seme, squadre: aCaso ? squadreACaso(this.caso) : null, casi: [] }; this.registro = []; this.coda = [];
-    this.numeri = []; this.#monta(); this.inizio.casi = this.numeri; this.#invia({ t: 'inizio', inizio: this.inizio, l: [] }); this.su.comincia();
+    this.numeri = []; this.#monta(); this.inizio.casi = this.numeri; this.numeri = null; this.#invia({ t: 'inizio', inizio: this.inizio, l: [] }); this.su.comincia();
   }
   salvata() { return { inizio: this.inizio, registro: this.registro, opzioni: this.opzioni }; }
   riprendi(s) { this.opzioni = s.opzioni; this.#carica(s.inizio, s.registro); this.su.comincia(); }
@@ -44,7 +44,7 @@ export class Incontro {
   esegui(l) {
     const da = this.registro.length, ev = []; let errore = null;
     for (const a of l) { this.numeri = []; try { ev.push(...this.partita.fai(a)); } catch (e) { errore = e; break; } this.registro.push({ a, c: this.numeri, h: impronta(this.partita) }); }
-    if (this.registro.length > da) this.#invia({ t: 'mosse', id: this.inizio.id, n: da, l: this.registro.slice(da) }); return { ev, errore };
+    this.numeri = null; if (this.registro.length > da) this.#invia({ t: 'mosse', id: this.inizio.id, n: da, l: this.registro.slice(da) }); return { ev, errore };
   }
 
   // ---------- tutti e due ----------

@@ -26,7 +26,7 @@ Equilibrio (25 dicembre 2026): Mazza d'urto da 4 a 3 dadi, e la Carica ne tira 1
 ## Abilità base: Muro di zanne
 
 - **Costo:** 1 azione, una volta per attivazione
-- **Effetto:** fino alla sua prossima attivazione, gli alleati adiacenti hanno +1 dado di difesa contro gli attacchi a distanza.
+- **Effetto:** fino alla sua prossima attivazione, gli alleati adiacenti, a 1 livello di differenza al massimo, hanno +1 dado di difesa contro gli attacchi a distanza. Vale anche contro la Rifrazione di Ysolde, comunque pieghi il raggio.
 
 ## Abilità tecnomagica: Carica del Mastodonte
 

@@ -29,7 +29,7 @@ Un po' più lenta di Ren, ma l'imbottitura la protegge meglio.
 - **Precisazioni (Claude, da rivedere giocando):**
   - vale come un Muovi più corto: stesse regole per salire, cadere, acqua, Zampe a terra di Tibor e Occhio vigile di Ysolde;
   - il vapore conta anche se ci sta dentro chi tira o chi è il bersaglio, e anche contro le coperture; in mischia no; più nuvole non si sommano;
-  - se la linea corre sul bordo tra due esagoni, conta solo se tutti e due hanno il vapore;
+  - se la linea corre sul bordo tra due esagoni, conta solo se tutti e due hanno il vapore; per la Rifrazione di Ysolde contano tutti e due i tratti del raggio;
   - non ferma la vista; sparisce se Dulcie va K.O.; la Schiuma ignifuga di Thessa lo toglie dagli esagoni che copre.
 
 ## Abilità tecnomagica: Consegna espressa
@@ -40,6 +40,7 @@ Un po' più lenta di Ren, ma l'imbottitura la protegge meglio.
 - **Precisazioni (Claude, da rivedere giocando):**
   - con più alleati accanto si sceglie chi; a 1 livello di differenza al massimo; vale anche per chi ha già giocato;
   - lui non spende niente e può ancora attivarsi; se è Radicato resta Radicato;
+  - un alleato che porta la bandiera ed è circondato si porta via senza tirare per sganciarsi: è voluto, è uno dei modi di uscirne (`docs/arene/mercato-dei-canali.md`);
   - si sale 1 livello per volta, come con Muovi; se lei salta giù valgono le normali regole di caduta, lui non si fa male;
   - se porta la bandiera e finisce nel suo schieramento, la consegna; in una Fioritura nemica diventa Radicato.
 

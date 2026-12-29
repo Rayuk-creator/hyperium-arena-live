@@ -34,11 +34,11 @@ export function salottoOnline(G) {
   function daParte(t) { salva(); chiudi(); G.menu(); apri(); stato(t); } // resta salvata: tutti e due la riprendono con lo stesso codice
   $('aParte').onclick = () => daParte(T`Partita messa da parte. Si riprende con il pulsante qui sopra, entro 24 ore.`);
   $('aChiudi').onclick = () => { if (Date.now() < sicuro) { sicuro = 0; return G.menu(); } sicuro = Date.now() + 4000; $('aChiudi').textContent = T`Sicuro? Finisce per tutti e due`; };
-  function chiudi(ultimo) { filo?.chiudi(ultimo); filo = inc = null; luce?.release().catch(() => {}); }
+  function chiudi(ultimo) { filo?.chiudi(ultimo); filo = inc = null; $('assente').hidden = true; manca = ''; luce?.release().catch(() => {}); }
   function apri() {
     pannello(false); const qui = /claude/.test(location.hostname); $('rCrea').disabled = qui; $('rForma').lastElementChild.disabled = qui; // le pagine di Claude non permettono collegamenti verso l'esterno
     stato(qui ? T`Da questa pagina l'online non può funzionare: apri il gioco dal suo sito.` : ''); $('rete').hidden = false; const s = leggi(); $('rRiprendi').hidden = !s; if (s) $('rRiprendi').textContent = T`Riprendi la partita ${s.codice}`;
-    const c = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (valido(c)) $('rScrivi').value = c; ($('rRiprendi').hidden ? $('rCrea') : $('rRiprendi')).focus();
+    const c = location.hash.slice(1).toUpperCase(); if (valido(c)) $('rScrivi').value = c; ($('rRiprendi').hidden ? $('rCrea') : $('rRiprendi')).focus();
   }
   function comincia(lato, { codice = nuovoCodice(), segno = nuovoSegno(), altro = null, partita = null } = {}) {
     chiudi(); pannello(true); stato(lato === 'A' ? T`Preparo la partita…` : T`Mi collego…`); const mio = {};

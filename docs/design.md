@@ -79,6 +79,7 @@ Un critico si annulla solo con un 6 in difesa. I 6 in difesa annullano prima i c
 - Altezza: +1 dado d'attacco a chi è più in alto di almeno 1 livello.
 - Copertura: +1 o +2 dadi di difesa (vedi L'arena).
 - Accerchiamento in mischia: +1 dado d'attacco per ogni altro alleato adiacente al bersaglio, massimo +2.
+- «Adiacente» o «accanto», in tutte le regole: nell'esagono vicino e a 1 livello di differenza al massimo (`aPortata` in `src/regole/pianta.js`).
 - Gittata lunga (oltre la gittata dell'arma, fino al doppio): −1 dado d'attacco.
 - Guardia: +1 dado di difesa fino alla prossima attivazione del personaggio.
 - Di sorpresa (Rifrazione e Occhio vigile di Ysolde): −1 dado di difesa.
@@ -253,7 +254,7 @@ Gli sponsor sono megacorporazioni del mondo di gioco, tutte inventate. Confermat
 
 #### Sponsor: precisazioni (provate dall'utente il 22 dicembre 2026: li userebbe tutti e quattro)
 
-- **Casse:** se ne possono calare anche 1 o 2. Mai su campioni, Nodus, scale, coperture o macerie; sulle zone sì. Non possono chiudere un passaggio se non resta un'altra strada. Rotte, diventano macerie.
+- **Casse:** se ne possono calare anche 1 o 2. Mai su campioni, Nodus, scale, coperture o macerie; sulle zone sì. Non possono chiudere un passaggio se non resta un'altra strada, contando anche l'arena senza siepi, gusci e blocchi di schiuma, che prima o poi spariscono. Rotte, diventano macerie.
 - **Blackout:** vale anche per i colpi alle coperture; non tocca le abilità che non attaccano. La mischia e la Carica restano possibili.
 - **Premio:** vale comunque l'avversario vada K.O., anche per una caduta. I 2 Hype del K.O. restano 2.
 - **Equilibrio:** in 720 partite tra computer, con tutte le coppie di sponsor, vincono Fizzalume 53%, Tutelior 52%, Noctelia 48%, Zefirax 48% (incertezza ±5 punti). Il computer usa le casse solo per ripararsi, non per sbarrare la strada.
@@ -314,7 +315,7 @@ Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Confermati 
 - **Registrazione:** toglie il dado anche al campione in mezzo che fa da copertura leggera.
 - **Siepi e blocchi di schiuma:** non si creano su Nodus e scale; sulle macerie sì. Il blocco è sia gradino sia copertura e non ferma mai la vista.
 - **Doppione:** gli alleati ci passano attraverso ma non si fermano; i nemici no. Lo scambio è automatico al primo attacco (confermato), anche se è una Reazione.
-- **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono.
+- **Carica:** si sceglie il nemico; il gioco propone l'arrivo con più dadi, poi il più vicino. Muove almeno di 1 esagono. Se finisce su un Nodus acceso lo assorbe alla fine dell'azione, dopo il colpo: la Risonanza vale per l'attacco dopo.
 - **Carica e Fendente (deciso dall'utente il 22 dicembre 2026):** in mischia non c'è mai una copertura in mezzo, quindi le vecchie frasi non avevano effetto. Ora la Carica sfonda le coperture sulla linea, tranne muretti e maxischermi, e il Fendente ignora il dado in più dell'azione Guardia.
 
 ### K.O. e rientro
@@ -419,7 +420,7 @@ Chiesti dall'utente («Fai tutti i punti… Non voglio powercreep ma neanche dow
 - **Forma:** 6 squadre, 5 giornate (tutti contro tutti, una volta), semifinali (prima contro quarta, seconda contro terza) e finale: al massimo 7 puntate. Studio Zenit e Mercato dei Canali si alternano, la finale è allo Studio Zenit. Vittoria 3 punti, pareggio 1; a pari punti contano differenza punti, punti fatti, scontro diretto. Se in semifinale o in finale è pari passa chi era più in alto in classifica.
 - **Niente potenziamenti** tra una puntata e l'altra, per nessuno. Il livello del computer si sceglie all'inizio e vale per tutta la stagione.
 - **Rivali** (`RIVALI` in `src/regole/stagione.js`; nomi e motti proposti da Claude, l'utente può cambiarli): Fonderia Ovest, Nastro Rotto, Giardino d'Inverno, Zucchero e Ruggine, Alta Marea. Ognuna ha 4 campioni preferiti e uno sponsor: li prende se sono liberi, quindi glieli si può soffiare. Per il resto gioca come il computer di sempre.
-- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie: Fonderia 58%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%. Da rifare se cambiano regole o campioni.
+- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie: Fonderia 57%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%. Da rifare se cambiano regole o campioni.
 - **Salvata sul dispositivo,** con l'albo delle ultime 20 stagioni. Il risultato si scrive appena la partita finisce, una volta sola.
 
 ### Riprendere la partita
@@ -444,6 +445,53 @@ Campione della puntata, conti delle due squadre, al massimo due appunti per la p
 - **Finestra ridotta** su richiesta dell'utente: sul tablet da 560 × 433 a 520 × 358, con tutte le informazioni; più bassa anche sul telefono in verticale.
 
 **Prove:** `node tools/regole/prova_registro.mjs`, `prova_consiglio.mjs`, `prova_pagella.mjs`, `prova_stagione.mjs`, `prova_telecronaca.mjs`; nel gioco vero `python3 tools/motore/prova_riprendi.py`.
+
+## Controllo a specchio (29 dicembre 2026, pomeriggio)
+
+L'utente ha dato a un'altra IA il codice del gioco e ha portato i due elenchi di errori trovati: ogni segnalazione è stata controllata sul codice vero e riprodotta prima di correggere. Prove: `node tools/regole/prova_specchio.mjs` (16 casi: fallivano tutti sulla versione prima) e `python3 tools/motore/prova_specchio_schermo.py` (12 controlli nel gioco vero, 10 fallivano). Tutti e due accettano la cartella di un'altra copia del gioco, per confronto.
+
+### Regole corrette (cambia l'impronta: b518dda286)
+
+- **«Accanto» vuol dire a 1 livello di differenza al massimo, dappertutto.** Mischia, Reazioni, Zampe a terra, Consegna espressa e bandiera lo facevano già; mancava nel Fucile a bobina di Reel-9 (un nemico ai piedi della torre gli impediva di sparare), in Accerchiato, Solista, Muro di zanne e Gel curativo.
+- **Schiuma ignifuga:** spegne anche Zampe a terra e la risposta del Contrappunto. La Guardia presa con il Contrappunto resta (scelta di Claude: è uguale a quella dell'azione, che la schiuma non tocca).
+- **Rifrazione:** il vapore di Dulcie conta anche tra Ysolde e la piega. Trovato insieme, non segnalato: piegando accanto al bersaglio il raggio saltava sempre il Muro di zanne, come se fosse un colpo da vicino.
+- **Casse di Zefirax:** si controlla anche l'arena senza siepi, gusci e schiuma. Prima una cassa poteva chiudere per sempre la scala di una torre, se in quel momento un blocco di schiuma faceva da seconda salita (o se la scala era già chiusa da una siepe: caso non segnalato).
+
+### Computer, Consiglio, pagella, telecronaca
+
+- **Computer:** dopo un'abilità di movimento non conta più di rifarla né la Vis già spesa (Nodus e bandiera); tiene conto dell'Occhio vigile anche con Scia e Carica; con Tutelior conta la Risonanza una volta sola; per l'Ignifuga guarda dove sta davvero il vapore. Non segnalato: in quelle stesse prove dava per usato Muovi anche dopo un'abilità, o stando fermo (Mira ferma, Rincorsa).
+- **Consiglio:** l'Ignifuga avversaria non è più «un'area da spegnere»; al Mercato dice «altana» e non «insegna»; nello schieramento e nel rientro inquadra l'esagono giusto.
+- **Pagella:** ogni cura dice chi l'ha fatta (`da` nell'evento `curato`): la Lanterna va sempre a Ilka.
+- **Telecronaca:** «due K.O. nella stessa attivazione» solo per chi sta giocando. La correzione proposta (guardare `p.attiva`) non bastava: se il secondo K.O. chiude l'attivazione, è già vuota.
+
+### Schermo, rete, memoria
+
+- **Inglese:** tradotti «rincorsa», «vapore», «dietro …» (non segnalato: in italiano scriveva anche il nome minuscolo, «dietro okoro varr») e l'errore che ferma una partita online. `controlla.mjs` ora guarda anche questi. «Danneggiato parapetto».
+- **Senza rete:** la scelta «uso la copia» resta scritta nella copia, perché il browser spegne `sw.js` dopo poco e la dimenticava: con la rete bloccata un file aspettava più di 12 secondi, ora meno di 1.
+- **Online:** l'impronta comprende Risonanza, Nodus spenti, punto di ritorno di Riavvolgi e centro delle aree; i numeri a caso chiesti fuori da una mossa non sporcano il registro; pacchetti rovinati scartati; l'avviso «avversario assente» sparisce subito; un indirizzo rovinato dopo `#` non blocca il salotto.
+- **Memoria video:** campioni usciti, ologrammi, linea di mira ed eco della musica si liberano. Gli ultimi 8 campioni usciti restano apposta (`usciti` in `prova.js`): liberandoli subito la scheda grafica rifarebbe i programmi a ogni partita.
+- **Bagliore:** l'alone stretto era 1,8 volte più largo che alto; ora è tondo, grande in tutto come prima, con un passaggio in meno per fotogramma.
+- **Schiuma rotta:** doppione e aree a terra scendono con il pavimento. Barra di caricamento: conta da sola i file.
+
+### Segnalazioni che non erano errori
+
+- **`waitUntil` dopo un'attesa in `sw.js`:** nei browser di oggi è permesso finché la risposta è in corso; provato, il file finisce nella copia. Messa lo stesso una protezione per quelli vecchi.
+- **Testi fissi al caricamento (`NOME`, `TESTI`…):** cambiare lingua ricarica sempre la pagina.
+- **«Riprendi» che resta spento dopo un salvataggio rovinato:** `segnaMenu()` lo riaccende.
+- **Consegna espressa su un alleato circondato con la bandiera:** è voluto, sta scritto nelle regole del Mercato tra i modi per uscirne senza tiro.
+- **Carica che finisce su un Nodus:** lasciata com'è, DA CONFERMARE dall'utente: il cristallo si assorbe a fine azione e il dado in più vale per l'attacco dopo. Contarlo subito darebbe un dado in più a Okoro, già tra i più forti.
+
+### Equilibrio
+
+2000 partite per arena prima e 2000 dopo, stessi semi, squadre scelte a turno, computer Difficile. Niente power creep né downcreep:
+
+| A partita | Studio Zenit, prima | dopo | Mercato, prima | dopo |
+|---|---|---|---|---|
+| Danni | 74,2 | 74,3 | 74,2 | 74,3 |
+| K.O. | 6,93 | 6,93 | 7,02 | 7,03 |
+| Punti | 17,8 | 17,8 | 14,0 | 14,0 |
+
+Nessun campione si sposta di più di 2 punti di vittorie (Tibor allo Studio Zenit, da 36% a 34%; tutti gli altri al massimo 1), dentro l'incertezza. Rifatte le 800 partite delle rivali della Stagione: Fonderia 57%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%.
 
 ## Tecnica
 
