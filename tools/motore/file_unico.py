@@ -17,9 +17,14 @@ os.chdir(R)
 js = subprocess.run(["npx", "--yes", "esbuild@0.25.0", "src/motore/prova.js", "--bundle", "--format=iife", "--minify-whitespace", "--charset=utf8",
                      "--legal-comments=inline", "--alias:three=./lib/three/three.module.js"], check=True, capture_output=True, text=True).stdout
 dati = {f: json.load(open(f, encoding="utf-8")) for f in [Z + "prima-serata.json", "dati/texture.json", "dati/campioni.json"]}
-png = [*glob.glob("assets/sponsor/*.png"), "dati/texture.png", "dati/nodus.png", "dati/bandiera.png", *glob.glob("dati/campioni/*.png"), *glob.glob("dati/ritratti/*.png"), Z + "siepe/siepe.png", Z + "siepe/siepe-rovinata.png", Z + "schiuma/schiuma.png", Z + "schiuma/schiuma-rovinata.png", Z + "decorazioni/riflettore/riflettore.png",
+png = [*glob.glob("assets/sponsor/*.png"), *glob.glob("assets/sprites/crisalide/guscio/guscio*.png"), "dati/texture.png", "dati/nodus.png", "dati/bandiera.png", *glob.glob("dati/campioni/*.png"), *glob.glob("dati/ritratti/*.png"), Z + "siepe/siepe.png", Z + "siepe/siepe-rovinata.png", Z + "schiuma/schiuma.png", Z + "schiuma/schiuma-rovinata.png", Z + "decorazioni/riflettore/riflettore.png",
        Z + "decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png", "assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png", *glob.glob(Z + "decorazioni/tribune/tribuna-*.png"),
        *glob.glob(Z + "coperture/vetrata/vetrata-*.png")]
+# tutte le immagini e i dati che il gioco usa, secondo lo strumento dello zip: se qui ne manca una il file non parte
+elenco = subprocess.run([sys.executable, "tools/itch/fai_zip.py", "--elenco"], check=True, capture_output=True, text=True).stdout
+servono = {m[1] for m in re.finditer(r"kB  (\S+\.(?:png|json))", elenco)}
+mancano = servono - set(png) - set(dati)
+assert not mancano, f"mancano nel file unico: {sorted(mancano)}"
 for f in png:
     dati[f] = "data:image/png;base64," + base64.b64encode(open(f, "rb").read()).decode()
 chiudi = lambda s: s.replace("</script", "<\\/script")
