@@ -439,6 +439,17 @@ Campione della puntata, conti delle due squadre, al massimo due appunti per la p
 
 98 frasi del presentatore, in italiano e inglese, legate a quello che succede (K.O. con frasi proprie per ogni campione, sorpassi, bandiera, dadi andati male…): circa 28 a partita, senza ripetersi finché non sono uscite tutte. Stanno sotto l'avviso in alto, non allungano i tempi e si spengono da «Regola». Nella lezione non c'è.
 
+**Quantità giusta, riquadro ridotto** (utente, 29 dicembre 2026, pomeriggio: «al momento è giusta», ma «sullo smartphone riempie la parte in alto»). Le frasi non cambiano. Avviso e telecronaca insieme, nel caso più lungo:
+
+| Schermo | Prima | Ora |
+|---|---|---|
+| Telefono in verticale, 360 × 740 | alto 119, finiva a 241 pixel dall'alto | alto 76, finisce a 174 |
+| Telefono in verticale, 393 × 851 | 99, a 221 | 76, a 174 |
+| Telefono in orizzontale, 851 × 393 | 72 | 62 |
+| Tablet e PC | 80 | 70 |
+
+In verticale il riquadro sta subito sotto il tabellone, e la scritta dell'applauso («+1 Hype, critico») è passata a destra, sotto «Regola», dove non c'era niente. Sugli schermi larghi 320 i pulsanti della vista uscivano dal bordo e spostavano il riquadro in basso: corretto.
+
 ### Scelta dei campioni più leggera e più piccola
 
 - **Ritratti a parte** (`dati/ritratti/`, 0,1 MB): prima ogni riquadro da 40 pixel apriva il foglio intero del campione, circa 180 MB in tutto. Stessi pixel di prima (80 confronti su 80).
@@ -583,7 +594,7 @@ L'utente: «non mi piacciono i palazzi intorno, sono troppo finti». Erano paral
 - **Studio Zenit:** l'arena ora sta davvero in cima al suo grattacielo, con cornicione, facciata e una terrazza più in basso. Intorno, palazzi di vetro, cemento, balconi e lamelle, a gradoni o a due torri con il ponte; sui tetti condizionatori, serbatoi, antenne, lucernari, giardini, eliporti e insegne degli sponsor. La strada è 150 metri più giù, con lampioni, strisce e auto che passano; qualche aeromobile vola tra i palazzi.
 - **Mercato dei Canali:** isole di case con finestre ad arco, tetti di tegole, comignoli e altane, banchine con lampioni che si riflettono verso chi guarda, pali, barche ormeggiate e un campanile.
 - **Colori:** luci fredde, verde acqua o avorio spento; restano riservati giallo, viola, rosso e arancione. Il blackout di Noctelia abbassa anche le luci della città.
-- **Peso:** facce dipinte una volta sola all'avvio (50 millesimi di secondo sul computer di prova). Senza scheda grafica un fotogramma dello Studio Zenit costa circa il 30% in più di prima, il Mercato come prima. Provato dall'utente sul Lenovo (29 dicembre 2026, qualità Bassa): fluido, tranne qualche scatto nella scelta dei campioni, causa più probabile i ritratti, non i palazzi (vedi RIPARTENZA.md). I palazzi dello Studio Zenit gli piacciono «moltissimo».
+- **Peso:** facce dipinte una volta sola all'avvio (50 millesimi di secondo sul computer di prova). Senza scheda grafica un fotogramma dello Studio Zenit costa circa il 30% in più di prima, il Mercato come prima. Provato dall'utente sul Lenovo (29 dicembre 2026, qualità Bassa): fluido, tranne qualche scatto nella scelta dei campioni, causa più probabile i ritratti, non i palazzi (vedi RIPARTENZA.md). I palazzi gli piacciono «moltissimo», quelli dello Studio Zenit e quelli del Mercato.
 
 ### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)
 

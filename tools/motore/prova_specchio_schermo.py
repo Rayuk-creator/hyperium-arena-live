@@ -94,7 +94,8 @@ with sync_playwright() as p:
     esito("Il Consiglio, nello schieramento, inquadra l'esagono consigliato", r["fase"] == "schieramento" and all(abs(x - y) < 1 for x, y in zip(r["atteso"], r["guarda"])), str(r))
 
     # ---------- uscire mentre si caricano i campioni ----------
-    n = g.evaluate("""async()=>{ const g=prova.gioco, E=prova.motore; g.menu(); await prova.motore.provaLibera(); const base=E.pedine.length; const via=(ms)=>new Promise(r=>setTimeout(r,ms)); document.querySelector('#gSquadre').value='caso'; g.nuova(false); for(let i=0;i<4000&&E.pedine.length<3;i++) await via(0); const dentro=E.pedine.length; g.menu(); await via(700); return [dentro,E.pedine.length]; }""")
+    # si esce esattamente al terzo campione: contando i millesimi, su un computer lento erano già arrivati tutti e la prova falliva senza un errore vero
+    n = g.evaluate("""async()=>{ const g=prova.gioco, E=prova.motore; g.menu(); await prova.motore.provaLibera(); const via=(ms)=>new Promise(r=>setTimeout(r,ms)); document.querySelector('#gSquadre').value='caso'; let dentro=0; const vera=E.creaPedina; E.creaPedina=async(...a)=>{ const k=await vera(...a); if(!dentro&&E.pedine.length>=3){ dentro=E.pedine.length; g.menu(); } return k; }; g.nuova(false); for(let i=0;i<600&&!dentro;i++) await via(50); await via(700); E.creaPedina=vera; return [dentro,E.pedine.length]; }""")
     esito("Tornando al menu durante il caricamento non restano campioni in arena", n[0] >= 1 and n[0] < 8 and n[1] == 0, f"caricati {n[0]}, rimasti {n[1]}")
 
     # ---------- memoria video dopo tante partite ----------

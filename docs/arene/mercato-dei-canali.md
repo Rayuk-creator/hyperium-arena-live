@@ -177,6 +177,16 @@ Ogni disegno approvato si salva in `assets/arene/mercato-dei-canali/pezzi/` **co
 
 Se i crediti non bastano si può fermarsi dopo i primi 4: il resto regge anche provvisorio.
 
+### Palazzi intorno al Mercato (idea dell'utente, 29 dicembre 2026)
+
+I palazzi disegnati dal codice gli piacciono «moltissimo»; si è chiesto se rifarli con PixelLab («magari»). **Da decidere con lui**, non cominciato. Consiglio di Claude: farli dopo i primi 4 pezzi della tabella, che stanno sotto i campioni e si vedono da vicino.
+
+- **Cosa cambiare:** solo le facce, non le forme. In `src/motore/citta.js` ogni faccia è 128 × 128, un piano è alto 64 pixel e un modulo con una finestra è largo 32; deve ripetersi da sinistra a destra senza giunture.
+- **Quante:** bastano 4 immagini. Facciata dei piani alti, facciata del piano terra con porta sull'acqua, tegole, pietra della banchina. Le 4 tinte dell'intonaco le fa il codice.
+- **Finestre spente nel disegno:** le accende il codice, come oggi, ognuna a caso. Se la luce fosse nel disegno, le stesse finestre accese si ripeterebbero in fila e il blackout di Noctelia non le spegnerebbe.
+- **Prima una sola prova:** la facciata dei piani alti, messa nel gioco accanto a quella di oggi. Se non è meglio, ci si ferma lì.
+- **Colori:** freddi; niente giallo, viola, rosso o arancione.
+
 ### Acqua: prompt (prova facoltativa)
 
 Una sola texture **quadrata che si ripete**, non tasselli esagonali: quelli sarebbero fermi, con le ripetizioni in vista. Il motore la farebbe scorrere in due direzioni e terrebbe riflessi, ombra e schiuma. Non è ancora collegata: si collega quando il disegno è approvato.
