@@ -99,6 +99,10 @@ export function scegli(p, livello = 'difficile') {
   return { tipo: 'attiva', i: meglio.i };
 }
 
+// Per il «Consiglio» al giocatore: la prima mossa che farebbe il computer Difficile con i, con az azioni e att attacchi ancora da fare. Non cambia la partita
+export function pianifica(p, i, az = p.attiva === i ? p.azioni : p.azioniDi(i), att = p.attiva === i ? ATTACCHI - p.attacchi : ATTACCHI) { L = LIVELLI.difficile; return piano(p, i, az, att, p.attiva === i && p.mosso).a; }
+export const forza = (id) => FORZA[id] ?? 50;
+
 // Il colpo di scena dello sponsor, se adesso rende abbastanza; se no null
 function scena(p, sq) {
   const i = p.attiva, id = p.squadre[sq].sponsor, basta = (v, x) => v > soglia(p, sq, x), finito = !p.azioni || p.attacchi >= ATTACCHI, noi = amici(p, sq), loro = nemici(p, sq);

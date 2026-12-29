@@ -410,6 +410,41 @@ A Normale l'utente perde ancora sempre. Misurati due livelli possibili tra Facil
 
 A sta quasi esattamente a metà. Valori per `LIVELLI`: A `errore: 15, mira: 0.75, pericolo: 0.3, abilita: 0.5, hype: 0.4, sponsor: 0.5, schiera: 6, scelta: 45`; B `errore: 12, mira: 0.7, pericolo: 0.4, abilita: 0.5, hype: 0.4, sponsor: 0.5, schiera: 5, scelta: 45`. È una prova tra computer: non dice quante partite vincerà una persona.
 
+## Stagione, consiglio, pagella e telecronaca (29 dicembre 2026)
+
+Chiesti dall'utente («Fai tutti i punti… Non voglio powercreep ma neanche downcreep»). **Nessuna regola, statistica o probabilità è cambiata:** i file di `src/regole/` che decidono la partita sono gli stessi, l'impronta delle regole (`src/rete/versione.js`) anche, e le partite tra computer con gli stessi semi danno numeri identici a prima.
+
+### Stagione di Vis-à-Vis
+
+- **Forma:** 6 squadre, 5 giornate (tutti contro tutti, una volta), semifinali (prima contro quarta, seconda contro terza) e finale: al massimo 7 puntate. Studio Zenit e Mercato dei Canali si alternano, la finale è allo Studio Zenit. Vittoria 3 punti, pareggio 1; a pari punti contano differenza punti, punti fatti, scontro diretto. Se in semifinale o in finale è pari passa chi era più in alto in classifica.
+- **Niente potenziamenti** tra una puntata e l'altra, per nessuno. Il livello del computer si sceglie all'inizio e vale per tutta la stagione.
+- **Rivali** (`RIVALI` in `src/regole/stagione.js`; nomi e motti proposti da Claude, l'utente può cambiarli): Fonderia Ovest, Nastro Rotto, Giardino d'Inverno, Zucchero e Ruggine, Alta Marea. Ognuna ha 4 campioni preferiti e uno sponsor: li prende se sono liberi, quindi glieli si può soffiare. Per il resto gioca come il computer di sempre.
+- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie: Fonderia 58%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%. Da rifare se cambiano regole o campioni.
+- **Salvata sul dispositivo,** con l'albo delle ultime 20 stagioni. Il risultato si scrive appena la partita finisce, una volta sola.
+
+### Riprendere la partita
+
+Ogni partita sullo stesso schermo (contro il computer, in due, Stagione) si salva dopo ogni azione, dadi compresi (`src/regole/registro.js`, `src/motore/salvataggio.js`): chiudere e riaprire non serve a ritirare un dado. Nel menu compare «Riprendi la partita»; una partita libera nuova prende il posto di quella salvata, la puntata della Stagione è a parte. Se cambiano le regole la partita vecchia non si può rifare, e il menu lo dice. Pesa al massimo 20 kB. Corretto insieme un difetto dell'online: riprendendo mentre si decideva un ritiro i dadi non si vedevano.
+
+### Consiglio
+
+Solo contro il computer, a ogni decisione (`src/motore/consiglio.js`): la mossa che farebbe il computer Difficile, già indicata sull'arena, con uno o due motivi. I motivi sono fatti controllati (zona presa, chi si può colpire e quante volte su 100, quanti avversari lo hanno sotto tiro…), non frasi generiche. Si gioca con il solito pulsante. Non consuma dadi e non cambia niente. In 40 partite tra computer, chi lo segue sempre batte il Normale 24 volte e perde 15.
+
+### Pagella di fine puntata
+
+Campione della puntata, conti delle due squadre, al massimo due appunti per la prossima volta, colpo più forte, tutti i campioni (`src/regole/pagella.js`, `src/motore/fine.js`). Il voto sono i punti portati alla squadra (K.O., bandiere, parte delle zone tenute) più danni e cure divisi per 9, cioè l'Integrità media di un campione. In 120 partite il migliore viene da tutti i ruoli, tra 11 e 29 volte.
+
+### Telecronaca
+
+98 frasi del presentatore, in italiano e inglese, legate a quello che succede (K.O. con frasi proprie per ogni campione, sorpassi, bandiera, dadi andati male…): circa 28 a partita, senza ripetersi finché non sono uscite tutte. Stanno sotto l'avviso in alto, non allungano i tempi e si spengono da «Regola». Nella lezione non c'è.
+
+### Scelta dei campioni più leggera e più piccola
+
+- **Ritratti a parte** (`dati/ritratti/`, 0,1 MB): prima ogni riquadro da 40 pixel apriva il foglio intero del campione, circa 180 MB in tutto. Stessi pixel di prima (80 confronti su 80).
+- **Finestra ridotta** su richiesta dell'utente: sul tablet da 560 × 433 a 520 × 358, con tutte le informazioni; più bassa anche sul telefono in verticale.
+
+**Prove:** `node tools/regole/prova_registro.mjs`, `prova_consiglio.mjs`, `prova_pagella.mjs`, `prova_stagione.mjs`, `prova_telecronaca.mjs`; nel gioco vero `python3 tools/motore/prova_riprendi.py`.
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.

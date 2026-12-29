@@ -54,7 +54,8 @@ Most points after 5 rounds wins. Reach 15 and you win on the spot.
 
 ## Ways to play
 
-- Against the computer, with three difficulty levels
+- **A season of Vis-à-Vis:** name your team and face five rival squads, each with its own favorite champions, then semifinals and a final. Same rules for everyone, no power-ups
+- Against the computer, with three difficulty levels, and an Advice button that suggests a move and tells you why
 - Two players on the same screen
 - Online with a friend, using a 5-letter code and no account
 - A guided lesson that teaches you the rules step by step
@@ -65,7 +66,7 @@ Most points after 5 rounds wins. Reach 15 and you win on the spot.
 - **Keyboard:** WASD or arrows to pan, Q/E to rotate, Enter to confirm, F for full screen, M to mute
 - **Touch:** tap to choose, drag to pan, pinch to zoom
 
-Playable in English and Italian, on desktop, tablet and phone.
+Playable in English and Italian, on desktop, tablet and phone. Matches on one device are saved after every move: close the game and pick up where you left off.
 
 ## Good to know
 

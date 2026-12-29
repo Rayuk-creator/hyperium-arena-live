@@ -8,6 +8,7 @@ import { creaScena } from './scena.js';
 import { creaDintorni } from './citta.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
 import { preparaApp } from './app.js';
+import { telecronaca, cambiaTelecronaca } from './telecronaca.js';
 import { suona, volume, cambiaVolume, VOLUMI } from './suoni.js';
 import { volumeMusica, cambiaMusica, VOLUMI_MUSICA, statoMusica, velo } from './musica.js';
 
@@ -70,7 +71,7 @@ async function avvia() {
   addEventListener('resize', misura); $('carica').remove(); document.body.classList.add('pronto');
   gioco = avviaGioco(motore);
   window.prova = { musica: statoMusica, gioco, motore, tocca, cellaIn, st, val, vista, uni, scena, cam, render, pianta: () => pianta, campione: () => campione, disegna, vai, quota, cima, mappa: () => pianta.mappa, proietta, THREE, ferma: () => { fermo = true; } };
-  requestAnimationFrame(ciclo); preparaApp($, elencoCampioni.map((c) => `dati/campioni/${c.id}.png`));
+  requestAnimationFrame(ciclo); preparaApp($, elencoCampioni.flatMap((c) => [`dati/campioni/${c.id}.png`, `dati/ritratti/${c.id}.png`]));
 }
 
 const mat = {};
@@ -561,7 +562,11 @@ function diretta(t) { // la telecamera del drone riprende il campione
 const NOMI = { cassa: T`cassa`, muretto: T`muretto blindato`, distributore: T`distributore`, vetrata: T`vetrata olografica`, maxischermo: T`maxischermo`, scala: T`scala`, nodus: 'Nodus Resonans', bandiera: T`posto della bandiera`, zona: T`zona`, schieramento: T`schieramento` };
 const NOMI_MERCATO = { cassa: T`cassa di merce`, muretto: T`parapetto di pietra`, distributore: T`bancarella` }, nomeDi = (k) => (pianta.mappa.luogo === 'mercato-dei-canali' && NOMI_MERCATO[k]) || NOMI[k];
 const TERRENI = { banchina: T`banchina`, acqua: T`acqua, 1 di movimento in più`, 'passerella-legno': T`passerella di legno`, piazza: T`piazza`, pontile: T`pontile`, 'ponte-alto': T`ponte alto`, altana: T`altana`, 'pista-led': T`pista LED`, tetto: T`tetto`, palco: T`palco`, pedana: T`pedana`, passerella: T`passerella`, 'tetto-insegna': T`tetto dell'insegna` };
-let tAvviso; function avviso(s) { $('avviso').textContent = s; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => $('avviso').classList.remove('su'), 3200); }
+// il riquadro in alto: sopra l'avviso, sotto la frase della telecronaca. La frase aspetta l'avviso dello stesso momento ed esce con lui; se non c'è, esce da sola
+let tAvviso, attesaVoce = '', voceFino = 0;
+function avviso(s) { const v = $('avVoce'); $('avTesto').textContent = s; $('avTesto').hidden = !s; if (attesaVoce) { v.textContent = T`«${attesaVoce}»`; voceFino = performance.now() + 2600; } else if (performance.now() > voceFino) v.textContent = ''; attesaVoce = ''; $('avviso').classList.add('su'); clearTimeout(tAvviso); tAvviso = setTimeout(() => { $('avviso').classList.remove('su'); voceFino = 0; }, v.textContent ? 4400 : 3200); }
+const zitto = () => { clearTimeout(tAvviso); $('avviso').classList.remove('su'); }; // il riquadro in alto lascia il posto al consiglio
+const voce = Object.assign((s) => { attesaVoce = s; }, { fine: () => { if (attesaVoce) avviso(''); } });
 function applica() {
   uni.uFattori.value = [1, +val.l1, +val.l2, +val.l3, 1, +val.coperchio]; uni.uLed.value = val.led;
   // calibrazione: un pavimento di livello 0 in piena luce ha esattamente il colore del disegno
@@ -573,7 +578,7 @@ function applica() {
   for (const k of ['bagliore', 'sfocatura']) { const e = $('v-' + k); if (!e) continue; e.disabled = !alta; $('o-' + k).textContent = alta ? virgola(val[k]) : T`solo in qualità alta`; }
 }
 function interfaccia() {
-  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${D(c.ruolo)}" aria-label="${c.nome}, ${D(c.ruolo)}"><i style="background-image:url(${M.dato(`dati/campioni/${c.id}.png`)})"></i></button>`).join('');
+  $('campioni').innerHTML = elencoCampioni.map((c) => `<button data-id="${c.id}" title="${c.nome}, ${D(c.ruolo)}" aria-label="${c.nome}, ${D(c.ruolo)}"><i style="background-image:url(${M.dato(`dati/ritratti/${c.id}.png`)})"></i></button>`).join('');
   const segna = () => { document.querySelectorAll('#campioni button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.campione)); $('chi').textContent = `${campione.info.nome}, ${D(campione.info.ruolo)}`; };
   const scegli = async (id) => { await cambiaCampione(id); mettiCampione(); segna(); salva(); };
   $('campioni').onclick = (e) => { const b = e.target.closest('button'); if (b) scegli(b.dataset.id); }; segna();
@@ -596,6 +601,7 @@ function interfaccia() {
   dischi.forEach((s) => { s.innerHTML = Object.entries(VOLUMI_MUSICA).map(([k, [n]]) => `<option value="${k}">${D(n)}</option>`).join(''); s.onchange = () => musica(s.value); }); mostraMusica();
   const muto = () => { const zitto = volume() === 'spenti' && volumeMusica() === 'spenta'; if (zitto) { suoni(prima); musica(primaMusica); } else { primaMusica = volumeMusica(); const era = volume(); suoni('spenti'); prima = era; musica('spenta'); } avviso(zitto ? T`Suoni e musica come prima` : T`Suoni e musica spenti`); };
   document.addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (b && !b.disabled) suona('tasto'); }, true);
+  $('voce').value = telecronaca() ? 'accesa' : 'spenta'; $('voce').onchange = (e) => { cambiaTelecronaca(e.target.value === 'accesa'); if (!telecronaca()) $('avVoce').textContent = ''; };
   $('stato').onchange = (e) => /* solo in prova libera */ { st.stato = e.target.value; monta(pianta.mappa); };
   $('qualita').onchange = (e) => { st.qualita = e.target.value; st.scelta = true; applica(); misura(); };
   $('caso').onclick = () => { st.seme = 1 + Math.floor(Math.random() * 99999); monta(globalThis.HyperiumArene.generaArena(st.seme)); $('quale').textContent = T`Arena casuale, seme ${st.seme}`; };
@@ -637,7 +643,7 @@ function interfaccia() {
   const TASTI = { q: () => gira(1), e: () => gira(-1), '+': () => ingrandisci(1.3), '=': () => ingrandisci(1.3), '-': () => ingrandisci(1 / 1.3), 1: () => { vista.zoomA = 1; }, 2: () => { vista.zoomA = 2; }, 3: () => { vista.zoomA = 3; },
     c: () => $('centra').click(), r: () => pannello(), m: muto, n: () => altro(1), b: () => altro(-1), h: () => document.body.classList.toggle('pulito'), f: schermoIntero, escape: () => { pannello(false); document.body.classList.remove('pulito'); } };
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden) return; const k = e.key.toLowerCase();
+    if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|TEXTAREA/.test(e.target.tagName) || e.target.type === 'text' || !$('rete').hidden || !$('stagione').hidden) return; const k = e.key.toLowerCase();
     if (/^arrow/.test(k) && e.target.tagName === 'INPUT') return; // le frecce muovono il cursore della regolazione
     if (/^(arrow(left|right|up|down)|[wasd])$/.test(k)) { premuti.add(k); e.preventDefault(); } else if (TASTI[k] && !e.repeat) { TASTI[k](); e.preventDefault(); }
   });
@@ -720,8 +726,8 @@ function facciata(k, da) {
   return v3(x + dx / l * fuori, pianta.y(r, c) + (h ? h * 0.7 : -10), z + dz / l * fuori);
 }
 // quello che la partita può usare
-const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/campioni/${id}.png`),
-  scossa, lampo, spegniNodi, mettiBandiera, daBandiera: (n) => dovEBandiera(bandiere[n]).clone(), monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, uscita, ARCO_MASSIMO, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
+const motore = { $, st, vista, COLORI: { A: BLU, B: ROSSO }, get pianta() { return pianta; }, get serata() { return dati.mappa; }, get campioni() { return elencoCampioni; }, get pedine() { return pedine; }, foto: (id) => M.dato(`dati/ritratti/${id}.png`),
+  scossa, lampo, spegniNodi, mettiBandiera, daBandiera: (n) => dovEBandiera(bandiere[n]).clone(), monta: (m) => { st.stato = 'intatte'; $('stato').value = 'intatte'; monta(m); }, creaPedina, togliPedina, mostraPedina, anima, canna, spingi, volta, rovina, incrina, consegna, buio: (si) => { buioMeta = si ? 1 : 0; velo(!!si); }, centro: (k) => { const r = Math.floor(k / 16), c = k % 16, [x, z] = G.centro(r, c); return v3(x, pianta.y(r, c), z); }, get fx() { return fx; }, arco, uscita, ARCO_MASSIMO, facciata, posa, percorri, salta, sincronizza: (p) => { if (opere.aggiorna(p)) { assesta(); pedine.forEach((k) => { k.lucePos = null; }); render.shadowMap.needsUpdate = true; } }, haAbilita: (k) => !!k.info.abilita, get opere() { return opere; }, evidenzia, coloraZona, inquadra, voce, zitto, gira: (az) => { vista.azA = az; vista.girando = 1; }, avviso, descrivi, proietta, velocita: 1,
   primoPiano: (k) => { campione = k; }, esulta: (sq) => { uni.uSquadra.value.set(sq === 'A' ? BLU : ROSSO); festa = 3; },
   async provaLibera() { st.gioco = false; pedine.slice().forEach(togliPedina); campione = null; monta(dati.mappa); await cambiaCampione(st.campione); mettiCampione(); } };
 

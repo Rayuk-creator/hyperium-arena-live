@@ -1,6 +1,6 @@
 // Controlla l'inglese: ogni testo T`…` del codice, ogni testo di index.html e ogni nome o messaggio delle regole deve avere la sua traduzione in src/motore/inglese.js.
 // Uso, dopo aver aggiunto o cambiato un testo: node tools/lingua/controlla.mjs
-import fs from 'node:fs'; import { EN } from '../../src/motore/inglese.js'; import { CAMPIONI } from '../../src/regole/campioni.js'; import { ABILITA } from '../../src/regole/abilita.js'; import { SPONSOR } from '../../src/regole/sponsor.js'; import { LIVELLI } from '../../src/regole/computer.js';
+import fs from 'node:fs'; import { EN } from '../../src/motore/inglese.js'; import { CAMPIONI } from '../../src/regole/campioni.js'; import { ABILITA } from '../../src/regole/abilita.js'; import { SPONSOR } from '../../src/regole/sponsor.js'; import { LIVELLI } from '../../src/regole/computer.js'; import { RIVALI } from '../../src/regole/stagione.js';
 const R = new URL('../../', import.meta.url), leggi = (f) => fs.readFileSync(new URL(f, R), 'utf8'), manca = [], usati = new Set(), serve = (s, dove) => { usati.add(s); if (!Object.hasOwn(EN, s)) manca.push(`${dove}: ${s}`); };
 // un testo tra apici inversi, da i: restituisce la chiave con {0}, {1}… e dove finisce
 function modello(s, i) { let k = '', n = 0; while (s[i] !== '`') { if (s[i] === '\\') { k += s[i + 1]; i += 2; } else if (s[i] === '$' && s[i + 1] === '{') { k += `{${n++}}`; i += 2; for (let g = 1; g; i++) { if (s[i] === '`') i = modello(s, i + 1)[1]; else if (s[i] === "'" || s[i] === '"') { const q = s[i++]; while (s[i] !== q) i += s[i] === '\\' ? 2 : 1; } else if (s[i] === '{') g++; else if (s[i] === '}') g--; } } else k += s[i++]; } return [k, i]; }
@@ -9,6 +9,7 @@ const html = leggi('index.html').replace(/^[\s\S]*?<body/, '<body').replace(/<(s
 for (const m of [...html.matchAll(/>([^<]+)</g), ...html.matchAll(/(?:title|aria-label)="([^"]+)"/g)]) { const t = pulisci(m[1]); if (t && !UGUALI.test(t)) serve(t, 'index.html'); }
 for (const c of Object.values(CAMPIONI)) for (const t of [c.ruolo, ...c.armi.map((a) => a.nome), c.base.nome, c.tecno.nome]) serve(t, 'campioni.js');
 for (const a of Object.values(ABILITA)) if (a.vuoto) serve(a.vuoto, 'abilita.js'); for (const x of Object.values(SPONSOR)) { serve(x.colpo, 'sponsor.js'); serve(x.testo, 'sponsor.js'); } for (const x of Object.values(LIVELLI)) { serve(x.nome, 'computer.js'); serve(x.testo, 'computer.js'); }
+for (const R of Object.values(RIVALI)) for (const t of [R.nome, R.motto, R.vince, R.perde]) serve(t, 'stagione.js');
 const p = leggi('src/regole/partita.js'); for (const m of p.matchAll(/(?:\bno\(|no: )(['"])((?:(?!\1).)+)\1/g)) if (!m[2].endsWith(': ')) serve(m[2], 'partita.js');
 for (const [k, v] of Object.entries(EN)) { const a = [...k.matchAll(/\{\d\}/g)].map(String).sort().join(), b = [...new Set([...v.matchAll(/\{\d\}/g)].map(String))].sort().join(); if (a !== b) manca.push(`valori diversi: ${k} → ${v}`); }
 if (manca.length) { console.log(manca.join('\n')); console.log(`Mancano ${manca.length} traduzioni`); process.exit(1); } console.log(`Inglese completo: ${usati.size} testi controllati.`);

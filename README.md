@@ -10,7 +10,7 @@ Turn-based team tactics in HD-2D pixel art, playable in English and Italian: pic
 
 ## Stato
 
-Due arene in 3D, lo Studio Zenit (zone da tenere) e il Mercato dei Canali (ruba bandiera, con grafica ancora provvisoria), e 12 campioni. Da `index.html` si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due o online con un amico; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
+Due arene in 3D, lo Studio Zenit (zone da tenere) e il Mercato dei Canali (ruba bandiera, con grafica ancora provvisoria), e 12 campioni. Da `index.html` si gioca una partita intera (scelta della squadra, sponsor, schieramento, movimento, dadi, Reazioni, abilità, zone) contro il computer, in due, online con un amico o in una Stagione contro 5 squadre rivali; codice in `src/motore/` (grafica), `src/regole/` (regole) e `src/rete/` (online), dati preparati in `dati/`, Three.js in `lib/three/`, PeerJS in `lib/peerjs/`.
 
 - [Documento di design](docs/design.md)
 - Schede dei campioni: [docs/campioni/](docs/campioni/)

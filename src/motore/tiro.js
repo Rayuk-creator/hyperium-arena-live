@@ -35,6 +35,10 @@ export function pannelloTiro(casa) {
     await rotola([...att, ...dif], [...e.A, ...e.D], attesa); casa.setAttribute('aria-label', T`Attacco: ${e.A.join(', ')}. Difesa: ${e.D.join(', ') || T`nessun dado`}.`);
     await attesa(450); segna(e); if (e.critici) suona('critico'); await attesa(500);
   }
+  // i dadi già tirati, senza farli rotolare: quando si riprende una partita ferma su un ritiro
+  function fermi(e, sq, guardia) {
+    const [a, la] = riga(T`Attacco`, e.A.length, sq, motivi(T`${e.arma.dadi} base`, e.piu)), [b, lb] = riga(T`Difesa`, e.D.length, altra(sq), motivi(guardia, e.meno)); att = la; dif = lb; fondo = el('p', 'esito', ' '); casa.replaceChildren(a, b, fondo); [...att, ...dif].forEach((x, i) => { x.style.backgroundImage = faccia([...e.A, ...e.D][i]); }); segna({ ...e, ...confronta(e.A, e.D, e.arma.critico) });
+  }
   async function rotola(tutti, valori, attesa) {
     let ultimo = tutti.map(() => 0);
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (let g = 0; g < 9; g++) { tutti.forEach((x, i) => { let n; do n = 1 + Math.floor(Math.random() * 6); while (n === ultimo[i]); ultimo[i] = n; x.style.backgroundImage = faccia(n); x.style.transform = `rotate(${(Math.random() - 0.5) * 50}deg) translateY(${-Math.random() * 7}px)`; }); suona('dado'); await attesa(65); }
@@ -50,5 +54,5 @@ export function pannelloTiro(casa) {
     lascia(); const l = e.lato === 'A' ? att : dif, x = e.dadi.map((i) => l[i]); x.forEach((d) => { d.className = 'rifatto'; }); await rotola(x, e.valori, attesa); await attesa(350); const r = confronta(e.A, e.D, e.critico); segna({ ...e, ...r }); if (r.critici) suona('critico'); await attesa(450); return r.danno;
   }
   function esito(testo, danno) { if (fondo) { fondo.textContent = testo; fondo.classList.toggle('si', danno > 0); } }
-  return { anteprima, anteprimaSgancio, sgancia, lancia, esito, scegli, lascia, ritira };
+  return { anteprima, anteprimaSgancio, sgancia, lancia, fermi, esito, scegli, lascia, ritira };
 }

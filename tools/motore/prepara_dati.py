@@ -1,12 +1,14 @@
 """Prepara i dati per il motore 3D a partire dagli asset approvati.
 
-Uso: python3 tools/motore/prepara_dati.py [texture]   (con «texture» rifa solo texture.png e texture.json)
+Uso: python3 tools/motore/prepara_dati.py [texture | ritratti]   (con «texture» rifa solo texture.png e texture.json, con «ritratti» solo i ritratti)
 Scrive in dati/:
   texture.png + texture.json   tutte le facce opache in celle 64 x 96 (una cella = uno strato del motore)
   nodus.png                    i 7 frame di attesa in fila
   bandiera.png                 i 9 frame del telo in fila
   campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco, colpo subito e abilita' in 8 direzioni (righe 0-7),
                                K.O. e vittoria solo verso sud (riga 8)
+  ritratti/NOME.png            la prima cella del foglio (fermo, verso sud), 112 x 112: per i riquadri di scelta e squadra.
+                               Il foglio intero pesa circa 15 MB una volta aperto: con 12 campioni la scelta scattava sul tablet
   campioni.json                frame da usare per ogni direzione e punto d'appoggio
 
 I pixel approvati non vengono cambiati: si riempie solo la parte di cella fuori
@@ -218,10 +220,25 @@ def campioni():
         json.dump({"cella": L, "colonne": COLONNE_C, "righe": RIGHE_C, "direzioni": DIR, "campioni": elenco}, h, ensure_ascii=False)
 
 
+def ritratti():
+    dove = os.path.join(FUORI, "ritratti")
+    os.makedirs(dove, exist_ok=True)
+    with open(os.path.join(FUORI, "campioni.json"), encoding="utf-8") as h:
+        dati = json.load(h)
+    L = dati["cella"]
+    for c in dati["campioni"]:
+        Image.open(os.path.join(FUORI, "campioni", c["id"] + ".png")).convert("RGBA").crop((0, 0, L, L)).save(os.path.join(dove, c["id"] + ".png"), optimize=True)
+    print("ritratti", len(dati["campioni"]))
+
+
 if __name__ == "__main__":
     os.makedirs(FUORI, exist_ok=True)
+    if sys.argv[1:] == ["ritratti"]:
+        ritratti()
+        sys.exit()
     texture()
     if sys.argv[1:] != ["texture"]:
         nodus()
         bandiera()
         campioni()
+        ritratti()

@@ -31,7 +31,7 @@ GIOCA = r"""async ([n, chi]) => {
   const { Partita } = await import('/src/regole/partita.js'), { scegli } = await import('/src/regole/computer.js'), g = prova.gioco, $ = (x) => document.getElementById(x), dorme = (ms) => new Promise((f) => setTimeout(f, ms));
   const R = window.__R = { regole: [], schermo: [], vitaDiversa: 0, controlli: 0, partite: 0, finito: false }, vero = Partita.prototype.fai;
   prova.render.render = () => {}; prova.motore.velocita = 0.02;
-  Partita.prototype.fai = function (a) { const ev = vero.call(this, a); for (const e of ev) if (e.tipo === 'attacco') R.regole.push({ chi: this.pedine[e.i].id, arma: e.arma.nome, A: [...e.A], D: [...e.D], danno: e.danno }); return ev; };
+  Partita.prototype.fai = function (a) { const ev = vero.call(this, a); if (this !== g.partita) return ev; /* la pagella rifà la partita dal registro: quei tiri non sono sullo schermo */ for (const e of ev) if (e.tipo === 'attacco') R.regole.push({ chi: this.pedine[e.i].id, arma: e.arma.nome, A: [...e.A], D: [...e.D], danno: e.danno }); return ev; };
   const punti = (r) => [...(r?.querySelectorAll('.dadi b') || [])].map((b) => (b.style.backgroundImage.match(/radial-gradient/g) || []).length);
   new MutationObserver(() => { const f = $('tiro').querySelector('.esito'); if (!f || f.dataset.letto || !f.textContent.trim()) return; f.dataset.letto = 1; const [a, d] = $('tiro').querySelectorAll('.riga'); R.schermo.push({ A: punti(a), D: punti(d), testo: f.textContent }); }).observe($('tiro'), { subtree: true, childList: true, characterData: true });
   setInterval(() => { const b = $('azioni').querySelector('button'); if (/has reached|arrivat|davanti/i.test($('cosa').innerText) && b) b.click(); }, 60); // la Carica si ferma davanti al nemico e aspetta «Attacca»
@@ -42,7 +42,7 @@ GIOCA = r"""async ([n, chi]) => {
       const p = g.partita; if (g.occupato || p.turno !== 'A') { await dorme(8); continue; }
       if (p.fase === 'attivazioni') { R.controlli++; p.pedine.forEach((x, i) => { if (!x.ko && g.vita[i] !== x.integrita) R.vitaDiversa++; }); }
       await g.fai(p.fase === 'scelta' && p.liberi().includes(chi) ? { tipo: 'prendi', id: chi } : scegli(p, 'normale'));
-    } R.partite++;
+    } while (g.occupato) await dorme(8); R.partite++; // l'ultimo attacco può chiudere la partita: si aspetta di averlo visto
   }
   await dorme(1500); R.finito = true;
 }"""

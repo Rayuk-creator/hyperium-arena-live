@@ -1,7 +1,7 @@
 // La partita sullo schermo: collega le regole (src/regole/) al motore 3D. Qui solo comandi e presentazione.
-import { Pianta, N, RESISTENZA } from '../regole/pianta.js';
+import { N, RESISTENZA } from '../regole/pianta.js';
 import { CAMPIONI } from '../regole/campioni.js';
-import { Partita, squadreACaso, altra, ROUND, TRAGUARDO, ATTACCHI, BANDIERA, COSTO, NODUS, RITIRA } from '../regole/partita.js';
+import { squadreACaso, altra, ROUND, TRAGUARDO, ATTACCHI, BANDIERA, COSTO, NODUS, RITIRA } from '../regole/partita.js';
 import { LIVELLI, scegli } from '../regole/computer.js';
 import { almeno, previsione } from '../regole/dadi.js';
 import { CASSE, SPONSOR, postiCasse } from '../regole/sponsor.js';
@@ -9,6 +9,14 @@ import { dato } from './materiali.js';
 import { IMPATTO, SCHEGGE, VIS } from './effetti.js';
 import { pannelloTiro } from './tiro.js';
 import { creaLezione } from './lezione.js';
+import { Registro, rifai } from '../regole/registro.js';
+import { pagella } from '../regole/pagella.js';
+import { RIVALI, sceltaRivale } from '../regole/stagione.js';
+import { leggiPartita, salvaPartita, togliPartita } from './salvataggio.js';
+import { consiglia } from './consiglio.js';
+import { creaCronista, telecronaca } from './telecronaca.js';
+import { riempiPagella } from './fine.js';
+import { salottoStagione } from './stagione.js';
 import { salottoOnline } from './online.js';
 import { suona } from './suoni.js';
 import { tema } from './musica.js';
@@ -46,10 +54,11 @@ const danni = (n) => (n === 1 ? T`1 danno` : T`${n} danni`);
 export function avviaGioco(E) {
   const $ = E.$, tiro = pannelloTiro($('tiro'));
   // computer: la squadra che non si gioca da questa pagina (il computer, oppure l'avversario online); rete: l'Incontro della partita online; invio: mossa inviata, si aspetta chi ospita
-  let diChi = null, p = null, ped = [], computer = null, rete = null, invio = false, livello = 'normale', round = 0, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null, lez = null, segnato = -1, spenti = new Set(), piega = null; // piega: { p, lente } dove il raggio della Rifrazione sta per piegare; spenti: i Nodus già assorbiti, come si vedono adesso; lez: la lezione guidata, segnato: il passo già indicato con la freccia; guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
+  let diChi = null, p = null, ped = [], computer = null, rete = null, invio = false, livello = 'normale', round = 0, scelto = -1, meta = null, mira = null, arrivi = new Map(), bersagli = new Map(), occupato = false, giro = 0, esito = null, puntata = '', abil = null, inquadrata = null, inTiro = false, saltato = false, fissa = false, carica = false, punti = { A: 0, B: 0 }, hype = { A: 0, B: 0 }, vita = [], etichette = [], tPlauso, spon = null, indicato = null, guardato = null, lez = null, segnato = -1, spenti = new Set(), piega = null, reg = null, modo = null, gara = null, dritta = null, cron = null, conti = null; // reg: il registro della partita sullo stesso schermo; modo: 'libera' o 'stagione', dove si salva; gara: la puntata della Stagione { rivale, giornata, n }; dritta: il consiglio mostrato; cron: la telecronaca; conti: la pagella; piega: { p, lente } dove il raggio della Rifrazione sta per piegare; spenti: i Nodus già assorbiti, come si vedono adesso; lez: la lezione guidata, segnato: il passo già indicato con la freccia; guardato: campione toccato durante la scelta della squadra; spon: colpo di scena da confermare { id, celle, j }; indicato: sponsor toccato prima della partita
   const attesa = (ms) => { const mio = giro; return new Promise((f, no) => setTimeout(() => (mio === giro ? f() : no(FERMA)), ms * E.velocita)); };
   const guarda = (x, z) => E.inquadra(x * 0.85, z * 0.72); // un po' verso il centro, per vedere più arena che bordo
-  const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && !lez?.passo().leggi && !lez?.passo().fine && p.turno !== computer && !occupato && p.fase !== 'fine' && (!rete || rete.collegato), LUI = () => (rete ? T`L'avversario` : T`Il computer`), lui = () => (rete ? T`l'avversario` : T`il computer`);
+  const rc = (k) => [Math.floor(k / N), k % N], q = (i) => p.pedine[i], umano = () => p && !lez?.passo().leggi && !lez?.passo().fine && p.turno !== computer && !occupato && p.fase !== 'fine' && (!rete || rete.collegato), rivale = () => (gara ? D(RIVALI[gara.rivale].nome) : ''), LUI = () => (rete ? T`L'avversario` : rivale() || T`Il computer`), lui = () => (rete ? T`l'avversario` : rivale() || T`il computer`);
+  const pensa = () => (gara ? sceltaRivale(p, gara.rivale, livello) : scegli(p, livello)); // la mossa del computer
   const piazza = () => p.fase === 'schieramento' || p.fase === 'rientro', posti = () => (p.fase === 'rientro' ? p.postiRientro(p.turno) : p.posti[p.turno].filter((k) => p.libero(k))), gratis = () => p.gratis && p.attiva === scelto && !saltato;
 
   const festa = (sq) => { E.esulta(sq); suona('boato', { ogni: 1 }); }; // il pubblico della squadra
@@ -60,19 +69,31 @@ export function avviaGioco(E) {
   const cosa = (t) => (p?.pianta.mappa.luogo === 'mercato-dei-canali' && COPERTURE_MERCATO[t]) || COPERTURE[t];
   const arena = (seme) => (seme ? globalThis.HyperiumArene.generaArena(seme) : E.serata);
   function nuova(contro) {
-    const mappa = arena(numeroArena($('gArena').value)); rete = lez = null; livello = $('gLivello').value;
-    return entra(contro ? 'B' : null, new Partita(new Pianta(mappa), $('gSquadre').value === 'caso' ? squadreACaso() : null));
+    const numero = numeroArena($('gArena').value); livello = $('gLivello').value; return comincia('libera', contro ? 'B' : null, { arena: numero, squadre: $('gSquadre').value === 'caso' ? squadreACaso() : null });
+  }
+  function comincia(tipo, contro, inizio, puntata_ = null) { rete = lez = null; modo = tipo; gara = puntata_; reg = new Registro({ ...inizio, mappa: arena }); return entra(contro, reg.partita); }
+  // la partita lasciata a metà: si rifà dal registro e si continua. Se non si può più rifare si toglie, e si resta nel menu
+  function riprendi(tipo) {
+    const x = leggiPartita(tipo); let r = null; try { if (x && !x.vecchia) r = rifai(x, arena); } catch (e) { console.warn(e); } if (!r) { togliPartita(tipo); segnaMenu(); if (tipo === 'stagione') stagione.apri(); else { const b = $('gRiprendi'); b.hidden = false; b.disabled = true; b.lastElementChild.textContent = T`Questa partita è rovinata e non si può riprendere`; } return false; }
+    rete = lez = null; modo = tipo; gara = x.dati.rivale ? { rivale: x.dati.rivale, giornata: x.dati.giornata, n: x.dati.n } : null; livello = x.dati.livello; reg = r; return entra(x.dati.contro, r.partita);
+  }
+  // ogni azione passa da qui: si annota e si salva subito, con i dadi usciti; a partita finita si toglie il salvataggio
+  function esegui(a) {
+    if (!reg || reg.partita !== p) return p.fai(a); const ev = reg.fai(a);
+    if (p.fase !== 'fine') salvaPartita(modo, reg, { contro: computer, livello, round: p.round, A: p.squadre.A.punti, B: p.squadre.B.punti, ...gara }); else { if (gara) stagione.finita(p, gara); togliPartita(modo); } return ev;
   }
   // si apre una partita, nuova o già cominciata (online, quando si riprende)
   async function entra(altrui, partita) {
-    const mio = ++giro; diChi = null; occupato = true; invio = false; computer = altrui; abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = carica = false; togliPiega(); E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su'); $('annuncio').classList.remove('su');
+    const mio = ++giro; diChi = null; occupato = true; invio = false; computer = altrui; if (reg?.partita !== partita) reg = modo = gara = null; dritta = conti = null; cron = lez ? null : creaCronista(); abil = spon = indicato = guardato = null; scelto = -1; meta = mira = null; arrivi = new Map(); esito = null; inTiro = carica = false; togliPiega(); E.st.gioco = true; punti = { A: 0, B: 0 }; hype = { A: 0, B: 0 }; $('plauso').classList.remove('su'); $('annuncio').classList.remove('su');
     document.body.classList.remove('menu'); document.body.classList.add('partita'); $('svelto').textContent = rete ? T`Animazioni veloci` : T`Computer veloce`; $('esci').textContent = rete ? T`Lascia la partita` : T`Torna al menu`;
     E.pedine.slice().forEach(E.togliPedina); E.primoPiano(null); E.monta({ ...partita.pianta.mappa, oggetti: partita.pianta.oggetti }); pulisci(); $('segni').replaceChildren();
     p = partita; ped = []; vita = []; etichette = []; if (p.pedine.length && !(await mettiPedine())) return;
     for (const [k] of p.pianta.colpi) E.rovina(k, p.pianta.restaFissa(...rc(k))); esito = p.vince || null;
     p.pedine.forEach((x, i) => { if (x.r >= 0) { E.posa(ped[i], x.r, x.c); Object.assign(ped[i], { r: x.r, c: x.c }); } });
     E.gira(altrui === 'A' ? 0 : Math.PI); inquadrata = null; // si guarda dal lato della propria squadra
-    occupato = false; E.vista.zoomA = Math.max(0.6, Math.min(1.3, innerWidth / 640, innerHeight <= 480 && innerWidth >= 600 ? innerHeight / 520 : 1.3)); prossimo();
+    occupato = false; E.vista.zoomA = Math.max(0.6, Math.min(1.3, innerWidth / 640, innerHeight <= 480 && innerWidth >= 600 ? innerHeight / 520 : 1.3));
+    if (p.fase === 'ritiro') { const S = p.sospeso; hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; round = p.round; E.sincronizza(p); bandiere(); E.buio(p.buio); inTiro = true; disegna(); tiro.fermi({ arma: S.t.arma, A: S.A, D: S.D, piu: S.t.piu, meno: S.t.meno }, q(S.i).sq, S.k === undefined ? T`Guardia ${q(S.j).guardia}` : ''); } // ripresa mentre si decide un ritiro: i dadi già tirati tornano nel pannello
+    prossimo();
   }
   // le squadre sono fatte: si creano i campioni in arena, ancora nascosti. Falso se intanto la partita è stata chiusa
   async function mettiPedine() {
@@ -81,7 +102,7 @@ export function avviaGioco(E) {
     for (const [i, x] of p.pedine.entries()) { const k = await E.creaPedina(x.id, E.COLORI[x.sq]); if (mio !== giro) { E.togliPedina(k); return false; } k.i = i; k.dir = [0, x.sq === 'A' ? 1 : -1]; E.mostraPedina(k, false); ped.push(k); } return true;
   }
   // ---------- lezione guidata: i passi sono in lezione.js, qui il testo, la freccia e i pulsanti permessi ----------
-  async function lezione() { rete = null; livello = 'normale'; lez = creaLezione(E.serata); segnato = -1; await entra('B', lez.partita); E.gira(Math.PI * 5 / 3); E.vista.zoomA = Math.max(0.85, E.vista.zoomA); } // da questo lato si vedono tutti gli esagoni della lezione
+  async function lezione() { rete = reg = modo = gara = null; livello = 'normale'; lez = creaLezione(E.serata); segnato = -1; await entra('B', lez.partita); E.gira(Math.PI * 5 / 3); E.vista.zoomA = Math.max(0.85, E.vista.zoomA); } // da questo lato si vedono tutti gli esagoni della lezione
   function daSola() { const s = lez.passo(); if (!s.auto) return false; occupato = true; if (p.fase !== 'ritiro') disegna(); maestro(true); attesa(s.ms + 500).then(() => { occupato = false; return fai(s.auto, true); }).catch((e) => { if (e !== FERMA) throw e; }); return true; }
   const lecita = (a) => { if (!lez || lez.lecita(a)) return true; E.avviso(T`Per ora segui la lezione: fai quello che c'è scritto qui sotto`); return false; };
   function maestro(ora) {
@@ -97,41 +118,41 @@ export function avviaGioco(E) {
   function togliFreccia() { E.evidenzia('lezione', null); for (const d of $('segni').querySelectorAll('.freccia')) d.remove(); }
   function pulisci() { for (const n of ['arrivi', 'danno', 'meta', 'strada', 'posti', 'nemici', 'mira', 'riparo', 'abil', 'area', 'casa']) E.evidenzia(n, null); E.fx?.linea(null); }
   function togliPiega() { piega?.lente.togli(); piega = null; }
-  function menu() { tema('menu'); giro++; p = null; togliPiega(); lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaLezione(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
+  function menu() { tema('menu'); giro++; p = null; reg = modo = gara = dritta = conti = null; togliPiega(); lez = null; togliFreccia(); maestro(); $('cosa').hidden = false; segnaMenu(); if (rete) { rete = null; online.esci(); } occupato = inTiro = invio = false; E.st.gioco = false; pulisci(); $('segni').replaceChildren(); document.body.classList.remove('partita'); document.body.classList.add('menu'); $('chiudi').click(); }
 
   // ---------- turno ----------
   function prossimo() {
-    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = null; E.sincronizza(p); bandiere(); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); const mirava = ped.filter((k) => k.vigile); ped.forEach((k) => { k.vigile = false; }); for (const a of p.aree) if (a.tipo === 'occhio') { const k = ped[a.i], c = E.centro(a.k); k.vigile = true; if (Math.hypot(c.x - k.pos.x, c.z - k.pos.z) > 4) E.volta(k, c.x, c.z); } for (const k of mirava) if (!k.vigile && !k.azione && k.s.gruppo.visible && k.info.alzati) E.anima(k, 'alzati', { fps: 11 }); colonna(); // Ysolde torna a guardare l'area che sorveglia; se non sorveglia più, si rialza
+    const mio = giro; if (!p) return; if (rete?.coda.length) return pompa(); if (p.fase === 'ritiro') return lez && daSola() ? undefined : chiediRitiro(); hype = { A: p.squadre.A.hype, B: p.squadre.B.hype }; round = p.round; scelto = -1; meta = mira = abil = spon = dritta = null; E.sincronizza(p); bandiere(); E.buio(p.buio); E.spegniNodi(spenti = new Set(p.spenti)); arrivi = new Map(); bersagli = new Map(); inTiro = false; pulisci(); punti = { A: p.squadre.A.punti, B: p.squadre.B.punti }; p.pedine.forEach((x, i) => { vita[i] = x.integrita; }); const mirava = ped.filter((k) => k.vigile); ped.forEach((k) => { k.vigile = false; }); for (const a of p.aree) if (a.tipo === 'occhio') { const k = ped[a.i], c = E.centro(a.k); k.vigile = true; if (Math.hypot(c.x - k.pos.x, c.z - k.pos.z) > 4) E.volta(k, c.x, c.z); } for (const k of mirava) if (!k.vigile && !k.azione && k.s.gruppo.visible && k.info.alzati) E.anima(k, 'alzati', { fps: 11 }); colonna(); // Ysolde torna a guardare l'area che sorveglia; se non sorveglia più, si rialza
     if (computer !== null && p.fase !== 'fine') { if (p.turno !== computer && diChi === computer) suona('tocca'); diChi = p.turno; } // tocca di nuovo a te
     if (p.fase === 'reazione') return chiediReazione(); carica = false; // se è stato spinto via, il colpo non c'è più
     if (p.attiva >= 0) scelto = p.attiva; else if (lez && lez.passo().fa?.tipo !== 'seleziona' && p.turno === 'A') scelto = lez.passo().fa?.i ?? -1; if (!p.gratis) saltato = false;
     if (piazza()) { const s = p.posti[p.turno], [r, c] = rc(s[Math.floor(s.length / 2)]); if (inquadrata !== p.fase + p.turno) { inquadrata = p.fase + p.turno; centraCella(r, c); } }
     else if (p.fase === 'attivazioni' && scelto < 0 && inquadrata !== 'gioco') { inquadrata = 'gioco'; E.inquadra(0, 0); }
     if (p.turno !== computer && p.fase === 'rientro') seleziona(p.daFare(p.turno)[0]); else if (p.turno !== computer && scelto >= 0) seleziona(scelto); else disegna();
-    if (lez) daSola(); else if (p.fase !== 'fine' && p.turno === computer && !rete) { occupato = true; disegna(); attesa(p.attiva >= 0 ? 250 : 650).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); }
+    if (lez) daSola(); else if (p.fase !== 'fine' && p.turno === computer && !rete) { occupato = true; disegna(); attesa(p.attiva >= 0 ? 250 : 650).then(() => { occupato = false; return fai(pensa()); }).catch((e) => { if (e !== FERMA) throw e; }); }
   }
   // dadi già tirati: chi ha abbastanza Hype può ritirarne, prima di vedere il colpo
-  function chiediRitiro() {
+  function chiediRitiro(segnati = []) {
     const S = p.sospeso, sq = p.turno, attacca = sq === q(S.i).sq, d = p.danniOra(), ora = S.k === undefined ? (d ? danni(d) : T`nessun danno`) : T`resistenza −${d}`;
-    if (sq === computer) { $('cosa').textContent = T`${LUI()} guarda i dadi: per ora ${ora}`; $('cosa').className = sq; if (rete) return; occupato = true; attesa(700).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
-    $('cosa').textContent = T`Squadra ${NOME[sq]}, per ora ${ora}. ${COSTO.ritiro} Hype per ritirare fino a ${RITIRA} dadi ${attacca ? T`d'attacco` : T`di difesa`}: tocca quali`; $('cosa').className = sq; let scelti = []; $('azioni').replaceChildren();
-    const si = bottone('', () => { if (scelti.length) fai({ tipo: 'ritira', dadi: scelti }); }, true); bottone(T`Tieni i dadi`, () => { tiro.lascia(); fai({ tipo: 'ritira', dadi: [] }); });
-    tiro.scegli(attacca ? 'A' : 'D', p.ritiro(sq).dadi, RITIRA, (l) => { scelti = l; si.disabled = !l.length; si.textContent = l.length === 1 ? T`Ritira 1 dado · ${COSTO.ritiro} Hype` : T`Ritira ${l.length || ''} dadi · ${COSTO.ritiro} Hype`.replace('  ', ' '); }); maestro();
+    if (sq === computer) { $('cosa').textContent = T`${LUI()} guarda i dadi: per ora ${ora}`; $('cosa').className = sq; if (rete) return; occupato = true; attesa(700).then(() => { occupato = false; return fai(pensa()); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
+    $('cosa').textContent = T`Squadra ${NOME[sq]}, per ora ${ora}. ${COSTO.ritiro} Hype per ritirare fino a ${RITIRA} dadi ${attacca ? T`d'attacco` : T`di difesa`}: tocca quali`; $('cosa').className = sq; mostraDritta(); let scelti = []; $('azioni').replaceChildren();
+    const si = bottone('', () => { if (scelti.length) fai({ tipo: 'ritira', dadi: scelti }); }, true); const no = bottone(T`Tieni i dadi`, () => { tiro.lascia(); fai({ tipo: 'ritira', dadi: [] }); }); if (chiede() && !dritta) tastoConsiglio(); if (dritta) (segnati.length ? si : no).classList.add('guida');
+    tiro.scegli(attacca ? 'A' : 'D', dritta ? segnati : p.ritiro(sq).dadi, RITIRA, (l) => { scelti = l; si.disabled = !l.length; si.textContent = l.length === 1 ? T`Ritira 1 dado · ${COSTO.ritiro} Hype` : T`Ritira ${l.length || ''} dadi · ${COSTO.ritiro} Hype`.replace('  ', ' '); }); maestro();
   }
   // una Reazione possibile: decide la squadra di chi può reagire, il movimento aspetta
   function chiediReazione() {
     const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); E.volta(ped[i], ped[j].pos.x, ped[j].pos.z); disegna();
-    if (p.turno === computer) { if (rete) return; occupato = true; attesa(350).then(() => { occupato = false; return fai(scegli(p, livello)); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
+    if (p.turno === computer) { if (rete) return; occupato = true; attesa(350).then(() => { occupato = false; return fai(pensa()); }).catch((e) => { if (e !== FERMA) throw e; }); return; }
     guarda(ped[j].pos.x, ped[j].pos.z); tiro.anteprima(t, p.turno, { base: q(i), bersaglio: q(j) }); E.evidenzia('mira', [p.cella(j)], MIRA, { fondo: 0.42, spesso: 4 }); E.evidenzia('posti', [p.cella(i)], 0xffffff, { fondo: 0.2 }); disegna();
   }
   function centraCella(r, c) { const k = ped.find((x) => x.r === r && x.c === c && x.s.gruppo.visible); if (k) guarda(k.pos.x, k.pos.z); else guarda((c + (r & 1) / 2 - 7.75) * 64, (r - 7.5) * 55.4); }
   async function fai(a, ok) {
     if (lez && !ok && !lecita(a)) return; lez?.prepara();
-    if (rete) return mandaMossa([a]); let ev; try { ev = p.fai(a); } catch (e) { E.avviso(D(e.message)); return; } if (lez) { lez.avanza(); segnato = -1; togliFreccia(); if (!ok || ok === 'tua') $('maestro').classList.add('dopo'); } await presenta(ev, a);
+    if (rete) return mandaMossa([a]); let ev; try { ev = esegui(a); } catch (e) { E.avviso(D(e.message)); return; } if (lez) { lez.avanza(); segnato = -1; togliFreccia(); if (!ok || ok === 'tua') $('maestro').classList.add('dopo'); } await presenta(ev, a);
   }
   async function presenta(ev, a) {
-    const mio = giro; occupato = true; invio = false; pulisci(); meta = mira = abil = spon = null; if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
-    try { for (const e of ev) { if (carica && e.i === carica.i && ['attacco', 'tirato', 'scambio'].includes(e.tipo)) await colpisciOra(e); await mostra(e); if (mio !== giro) return; } } catch (e) { if (e === FERMA) return; throw e; }
+    const mio = giro; occupato = true; invio = false; pulisci(); meta = mira = abil = spon = dritta = null; mostraDritta(); if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
+    try { for (const [n, e] of ev.entries()) { const voce = cron && telecronaca() ? cron.racconta(ev, n, p, { punti, squadra: (x) => NOME[x] }) : null; if (voce) E.voce(voce); if (carica && e.i === carica.i && ['attacco', 'tirato', 'scambio'].includes(e.tipo)) await colpisciOra(e); await mostra(e); if (mio !== giro) return; if (voce) E.voce.fine(); } } catch (e) { if (e === FERMA) return; throw e; }
     occupato = false; prossimo();
   }
   // ---------- online: chi ospita esegue e invia, l'invitato chiede e aspetta la risposta ----------
@@ -348,7 +369,7 @@ export function avviaGioco(E) {
   // ---------- scelte del giocatore ----------
   function seleziona(i) {
     if (lez && p.attiva < 0 && p.turno === 'A' && lez.passo().fa?.i !== i) return; if (lez?.passo().fa?.tipo === 'seleziona') lez.avanza();
-    scelto = i; meta = mira = abil = spon = null; puntata = ''; pulisci(); const k = ped[i]; arrivi = new Map(); bersagli = new Map();
+    scelto = i; meta = mira = abil = spon = dritta = null; puntata = ''; pulisci(); const k = ped[i]; arrivi = new Map(); bersagli = new Map();
     if (piazza()) E.evidenzia('posti', posti(), 0xffffff, { fondo: 0.2 });
     else {
       E.primoPiano(k); if (gratis()) p.passiGratis(i).forEach((x) => arrivi.set(x, { mosse: 0, passi: 0, danno: 0, celle: [p.cella(i), x] })); else if (p.attiva !== i || p.azioni) { arrivi = p.arrivi(i, 1); bersagli = p.bersagli(i); }
@@ -359,7 +380,7 @@ export function avviaGioco(E) {
   }
   const segnaNemici = () => E.evidenzia('nemici', [...bersagli.keys()].map((j) => p.cella(j)), MIRA, { fondo: 0.22, dentro: 5 });
   const possibile = (k) => scelto >= 0 && (piazza() ? posti().includes(k) : arrivi.has(k));
-  function togliMeta() { fissa = false; if (meta === null && !mira) return; meta = mira = null; for (const n of ['meta', 'strada', 'mira', 'riparo', 'area']) E.evidenzia(n, null); E.fx.linea(null); disegna(); }
+  function togliMeta() { fissa = false; if (meta === null && !mira) return; meta = mira = dritta = null; for (const n of ['meta', 'strada', 'mira', 'riparo', 'area']) E.evidenzia(n, null); E.fx.linea(null); disegna(); }
   function indica(k) {
     togliMeta(); meta = k; const v = piazza() ? null : arrivi.get(k);
     E.evidenzia('strada', v ? v.celle.slice(1, -1) : null, 0xffffff, { riga: 0, fondo: 0.34 }); E.evidenzia('meta', [k], v?.danno ? 0xffb0b8 : 0xffffff, { fondo: 0.4, dentro: 5 }); segnaSgancio(); disegna();
@@ -438,7 +459,7 @@ export function avviaGioco(E) {
   async function agisci(i, a) {
     if (!lecita({ ...a, i })) return;
     if (rete) return mandaMossa(p.attiva < 0 ? [{ tipo: 'attiva', i }, a] : [a]);
-    if (p.attiva < 0) { try { p.fai({ tipo: 'attiva', i }); } catch (e) { E.avviso(D(e.message)); return; } }
+    if (p.attiva < 0) { try { esegui({ tipo: 'attiva', i }); } catch (e) { E.avviso(D(e.message)); return; } }
     await fai(a, 'tua');
   }
   function tocca(cella, pedina, mouse) {
@@ -454,7 +475,7 @@ export function avviaGioco(E) {
     if (cella) { const no = puoTirare() && p.pianta.resta(...cella) > 0 && p.pianta.resta(...cella) < 9 ? p.tiroCopertura(scelto, k).no : ''; E.avviso(E.descrivi(...cella) + (no ? `. ${D(no)}` : umano() && scelto >= 0 ? T`. Fuori portata` : '')); } togliMeta();
   }
   function punta(cella, pedina) { // mouse sopra un esagono o un campione
-    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata || (lez && !lez.toccabile(k, pedina?.i))) return; puntata = chiave; if (k < 0 || !umano() || spon || p.fase === 'reazione' || p.fase === 'ritiro' || (fissa && (mira || (abil && meta !== null)))) return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
+    const k = cella ? cella[0] * N + cella[1] : -1, chiave = `${k}/${pedina?.i}`; if (chiave === puntata || (lez && !lez.toccabile(k, pedina?.i))) return; puntata = chiave; if (k < 0 || !umano() || spon || p.fase === 'reazione' || p.fase === 'ritiro' || (fissa && (mira || dritta || (abil && meta !== null)))) return; if (abil) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; if (abil.scelte.has(kk) && meta !== kk) indicaAbilita(kk); return; } // uscendo dall'arena la mossa indicata resta, per premere il pulsante
     const m = colpibile(k, pedina); if (m) { if (!stesso(m, mira)) indicaTiro(m); } else if (possibile(k)) indica(k); else togliMeta();
   }
   const scheda = (x, i) => T`${x.nome}, ${D(x.ruolo)}: Integrità ${x.integrita} su ${x.massimo}, Passo ${p.passo(i)}, Guardia ${x.guardia}${x.inGuardia ? ' +1' : ''}, Vis ${x.energia} su ${x.vis}. ${x.armi.map((w) => T`${D(w.nome)}: ${w.dadi} dadi, ${w.gittata > 1 ? T`gittata ${w.gittata}` : T`mischia`}`).join('; ')}. Abilità: ${D(x.base.nome)}; ${D(x.tecno.nome)} (${x.tecno.costo} Vis)`;
@@ -464,18 +485,18 @@ export function avviaGioco(E) {
   function tabellone() { $('pA').textContent = punti.A; $('pB').textContent = punti.B; for (const s of 'AB') { const h = $('h' + s); h.style.setProperty('--n', hype[s]); h.lastChild.textContent = `Hype ${hype[s]}`; const S = p.squadre[s], d = $('s' + s); d.hidden = !p.squadre.A.sponsor && !p.squadre.B.sponsor; d.textContent = S.sponsor ? SPONSOR[S.sponsor].nome : ''; d.classList.toggle('usato', S.usato); d.title = S.sponsor ? `${D(SPONSOR[S.sponsor].colpo)}: ${D(SPONSOR[S.sponsor].testo)}${S.usato ? T`. Già usato` : ''}` : ''; } $('quando').textContent = p.fase === 'scelta' ? T`Squadre` : p.fase === 'sponsor' ? T`Sponsor` : p.fase === 'schieramento' ? T`Schieramento` : p.fase === 'fine' ? T`Finita` : T`Round ${Math.max(1, round)} di ${ROUND}${p.buio ? T`, al buio` : ''}`; }
   // il pubblico applaude: perché la squadra guadagna Hype
   function plauso(e) { const d = $('plauso'), [uno, tanti] = PLAUSO[e.perche]; d.textContent = `+${e.n} Hype, ${e.n > 1 && tanti ? tanti : uno}`; d.className = `hud insala su ${e.sq}`; clearTimeout(tPlauso); tPlauso = setTimeout(() => d.classList.remove('su'), 2200); }
-  function finale() { const t = verdetto(); return rete && esito ? `${esito === computer ? T`Hai perso` : T`Hai vinto`}! ${t}` : t; }
+  function finale() { const t = verdetto(); return (rete || gara) && esito ? `${esito === computer ? T`Hai perso` : T`Hai vinto`}! ${t}` : t; }
   function verdetto() { const { A, B } = p.squadre, [a, b] = [Math.max(A.punti, B.punti), Math.min(A.punti, B.punti)]; return !esito ? T`Pareggio, ${a} pari` : a === b ? T`${a} pari: vince la squadra ${NOME[esito]} per Hype, ${Math.max(A.hype, B.hype)} a ${Math.min(A.hype, B.hype)}` : T`Vince la squadra ${NOME[esito]}, ${a} a ${b}`; }
   function disegna() {
     if (!p) return; const sq = p.turno, mia = umano(); tabellone(); const conDadi = !!mira || daSganciare() || (abil && meta !== null && !!abil.scelte.get(meta)?.t) || (p.fase === 'reazione' && mia); $('tiro').hidden = !inTiro && !conDadi; $('squadra').hidden = inTiro || conDadi || !!abil || !!spon; $('sponsor').hidden = p.fase !== 'sponsor' || !mia; $('scelta').hidden = p.fase !== 'scelta'; if (p.fase === 'scelta') carteCampioni(mia);
-    if (inTiro) { $('azioni').replaceChildren(); return; }
+    mostraDritta(); mostraConti(); if (inTiro) { $('azioni').replaceChildren(); return; }
     coloraZone(); queueMicrotask(() => { if (p) maestro(); }); ped.forEach((k, i) => { k.spento = p.fase === 'attivazioni' && q(i).fatto; });
     const nome = computer === sq ? LUI() : rete ? T`Tocca a te` : T`Squadra ${NOME[sq]}`, ultimo = p.attiva === scelto && p.attacchi === ATTACCHI - 1 && p.puoLibera(), x = scelto >= 0 ? q(scelto) : null, v = meta !== null ? arrivi.get(meta) : null; let t;
     if (p.fase === 'fine') t = finale();
     else if (p.fase === 'scelta') t = computer === sq ? T`${LUI()} sceglie un campione` : computer && !p.scelti[sq].length && p.scelti[computer].length ? T`${LUI()} ha cominciato e ha preso ${CAMPIONI[p.scelti[computer][0]].nome}. Ora tocca a te: prendi un campione, ne mancano 4` : T`${nome}: prendi un campione, ne ${p.scelti[sq].length === 3 ? T`manca 1` : T`mancano ${4 - p.scelti[sq].length}`}`;
     else if (p.fase === 'sponsor') t = computer === sq ? T`${LUI()} sceglie il suo sponsor` : T`${nome}: scegli lo sponsor. Il suo colpo di scena costa ${COSTO.colpo} Hype e si usa una volta a partita`;
     else if (p.fase === 'reazione') { const c = q(p.reazione.chi[0]); t = computer === sq ? T`${LUI()} decide se ${c.nome} reagisce` : T`${nome}: ${q(p.attiva).nome} passa accanto a ${c.nome}. Reagire? Poi ${c.nome} avrà 2 azioni invece di 3`; }
-    else if (computer === sq) t = p.fase === 'schieramento' ? T`${LUI()} schiera un campione` : p.fase === 'rientro' ? T`${LUI()} rimette in arena un campione` : p.attiva >= 0 ? T`${LUI()} gioca con ${q(p.attiva).nome}` : rete ? T`Tocca all'avversario` : T`Tocca al computer`;
+    else if (computer === sq) t = p.fase === 'schieramento' ? T`${LUI()} schiera un campione` : p.fase === 'rientro' ? T`${LUI()} rimette in arena un campione` : p.attiva >= 0 ? T`${LUI()} gioca con ${q(p.attiva).nome}` : rete ? T`Tocca all'avversario` : gara ? T`Tocca a ${rivale()}` : T`Tocca al computer`;
     else if (piazza()) t = x ? meta !== null ? p.fase === 'rientro' ? T`${x.nome} rientra da qui?` : T`${x.nome} parte da qui?` : p.fase === 'rientro' ? T`${nome}: tocca un esagono per far rientrare ${x.nome}` : T`${nome}: tocca un esagono per ${x.nome}` : T`${nome}: scegli chi schierare`;
     else if (!x) t = T`${nome}: scegli chi attivare`;
     else if (spon) t = testoSponsor();
@@ -493,12 +514,16 @@ export function avviaGioco(E) {
       if (y.r >= 0) { const g = document.createElement('em'); g.title = g.ariaLabel = T`Vis ${y.energia} su ${y.vis}`; for (let z = 0; z < y.vis; z++) g.append(Object.assign(document.createElement('s'), { className: z < y.energia ? 'piena' : '' })); b.append(g); }
       b.onclick = () => { if (!umano()) return; if (p.fase === 'sponsor') return E.avviso(scheda(y, i)); if (ped[i].s.gruppo.visible) guarda(ped[i].pos.x, ped[i].pos.z); seleziona(i); }; return b;
     })));
-    $('azioni').replaceChildren();
-    if (p.fase === 'fine') { if (!rete) bottone(T`Rigioca`, () => nuova(computer !== null), true); else if (!rete.uscito) { const io = rete.pronti[rete.lato]; bottone(io ? T`Aspetto l'avversario…` : rete.pronti[computer] ? T`Accetta la rivincita` : T`Rivincita`, () => rete.ancora(), true).disabled = io || !rete.collegato; } bottone('Menu', menu); return; }
+    $('azioni').replaceChildren(); tasti(sq, mia, x);
+    if (chiede() && !dritta && meta === null && !mira && !abil && !spon) tastoConsiglio();
+    if (dritta) { const a = dritta.a, fa = a.tipo === 'reagisci' && !a.si ? 'lascia' : a.tipo; if (fa === 'attiva') bottone(T`Attiva ${q(a.i).nome}`, () => fai({ tipo: 'attiva', i: a.i }), true); for (const b of $('azioni').children) b.classList.toggle('guida', b.dataset.fa === fa); }
+  }
+  function tasti(sq, mia, x) {
+    if (p.fase === 'fine') { if (gara) bottone(T`Vai alla Stagione`, () => { menu(); stagione.apri(); }, true); else if (!rete) bottone(T`Rigioca`, () => nuova(computer !== null), true); else if (!rete.uscito) { const io = rete.pronti[rete.lato]; bottone(io ? T`Aspetto l'avversario…` : rete.pronti[computer] ? T`Accetta la rivincita` : T`Rivincita`, () => rete.ancora(), true).disabled = io || !rete.collegato; } bottone('Menu', menu); return; }
     if (rete?.uscito) { bottone('Menu', menu, true); return; } if (!mia) return;
     if (p.fase === 'scelta') { bottone(guardato ? T`Prendi ${CAMPIONI[guardato].nome}` : T`Tocca un campione`, () => { if (guardato) fai({ tipo: 'prendi', id: guardato }); }, true).disabled = !guardato; return; }
     if (p.fase === 'sponsor') { carteSponsor(); bottone(indicato ? T`Scegli ${SPONSOR[indicato].nome}` : T`Tocca uno sponsor`, () => { if (indicato) fai({ tipo: 'sponsor', id: indicato }); }, true).disabled = !indicato; return; }
-    if (p.fase === 'reazione') { bottone(T`Reagisci`, () => fai({ tipo: 'reagisci', si: true }), true); bottone(T`Lascia passare`, () => fai({ tipo: 'reagisci', si: false })); return; }
+    if (p.fase === 'reazione') { bottone(T`Reagisci`, () => fai({ tipo: 'reagisci', si: true }), true).dataset.fa = 'reagisci'; bottone(T`Lascia passare`, () => fai({ tipo: 'reagisci', si: false })).dataset.fa = 'lascia'; return; }
     if (spon) { bottone(spon.id === 'zefirax' && spon.celle.length ? T`Cala ${spon.celle.length === 1 ? T`1 cassa` : T`${spon.celle.length} casse`} · ${COSTO.colpo} Hype` : T`Usa · ${COSTO.colpo} Hype`, conferma, true).disabled = !sponsorPronto(); bottone(T`Annulla`, () => seleziona(scelto)).dataset.via = 'si'; return; }
     if (abil) { const altri = portabili(); if (altri.length > 1) for (const j of altri) if (j !== abil.j) bottone(T`Porta ${q(j).nome}`, () => porta(j)).dataset.porta = j; if (meta !== null) bottone(tastoAbilita(), conferma, true); bottone(T`Annulla`, () => seleziona(scelto)).dataset.via = 'si'; return; }
     if (mira) { bottone(T`Attacca`, conferma, true); bottone(T`Annulla`, togliMeta).dataset.via = 'si'; return; }
@@ -508,15 +533,39 @@ export function avviaGioco(E) {
       if (ruba() && meta === null && !finite) { if (!p.puoRaccogliere(scelto).no) bottone(T`Raccogli la bandiera`, () => agisci(scelto, { tipo: 'raccogli' }), true).dataset.fa = 'raccogli'; if (!p.puoPassare(scelto).no) bottone(T`Passa la bandiera`, apriPassa).dataset.fa = 'passa'; }
       if (meta === null) for (const quale of finite ? (p.puoLibera() ? ['tecno'] : []) : ['base', 'tecno']) { const o = p.opzioni(scelto, quale), y = x[quale], b = bottone(D(y.nome) + (y.costo ? ` · ${y.costo} Vis` : ''), () => apri(quale)); b.classList.add(quale); if (o.no) { b.classList.add('no'); b.title = D(o.no); } }
       if (meta === null && !p.colpo(scelto).no) { const c = bottone(`${D(SPONSOR[p.squadre[sq].sponsor].colpo)} · ${COSTO.colpo} Hype`, apriSponsor); c.classList.add('hype'); c.dataset.fa = 'colpo'; }
-      if (p.puoAzione()) bottone(T`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite).classList.add('hype');
+      if (p.puoAzione()) { const b = bottone(T`Azione in più · ${COSTO.azione} Hype`, () => agisci(scelto, { tipo: 'azione' }), finite); b.classList.add('hype'); b.dataset.fa = 'azione'; }
       if (!finite && (!x.inGuardia || p.attiva < 0)) bottone(T`Guardia`, () => agisci(scelto, { tipo: 'guardia' })).dataset.fa = 'guardia'; bottone(T`Fine attivazione`, () => agisci(scelto, { tipo: 'fine' })).dataset.fa = 'fine'; }
+  }
+  // ---------- consiglio: la mossa del computer Difficile, già indicata sull'arena; si gioca con il solito pulsante ----------
+  const chiede = () => computer !== null && !rete && !lez && umano();
+  const tastoConsiglio = () => { bottone(T`Consiglio`, chiediConsiglio).classList.add('consiglio'); };
+  function mostraDritta() { const d = $('perche'); d.hidden = !dritta; if (!dritta) return; const b = document.createElement('b'); b.textContent = T`Consiglio: ${dritta.testo}.`; d.replaceChildren(b, ` ${T`Perché: ${dritta.motivi.join('; ')}.`}`); }
+  function chiediConsiglio() {
+    if (!chiede()) return; const c = consiglia(p); if (!c) return; E.zitto(); const a = c.a, i = c.i, k = a.k ?? (a.r === undefined ? -1 : a.r * N + a.c); inquadraConsiglio(i, k, a);
+    if (p.fase === 'ritiro') { dritta = c; return chiediRitiro(a.dadi); }
+    if (p.fase === 'scelta') guardato = a.id; else if (p.fase === 'sponsor') indicato = a.id;
+    else if (p.fase !== 'reazione') {
+      if (gratis() && a.tipo !== 'passo') saltato = true; seleziona(i);
+      if (['muovi', 'passo', 'schiera', 'rientra'].includes(a.tipo)) indica(k); else if (a.tipo === 'attacca') indicaTiro({ j: a.j, t: bersagli.get(a.j) });
+      else if (a.tipo === 'abilita') { apri(a.quale); if (a.j !== undefined && abil.j !== a.j) porta(a.j); if (meta !== k) indicaAbilita(k); } else if (a.tipo === 'passa') { apriPassa(); indicaAbilita(p.cella(a.j)); }
+      else if (a.tipo === 'colpo') { apriSponsor(); if (a.celle) spon.celle = [...a.celle]; if (a.j !== undefined) spon.j = a.j; segnaSponsor(); } fissa = true;
+    }
+    dritta = c; disegna();
+  }
+  function inquadraConsiglio(i, k, a) { const l = [i >= 0 && ped[i]?.r >= 0 ? ped[i].pos : null, k >= 0 ? E.centro(k) : a.j >= 0 ? ped[a.j].pos : null].filter(Boolean); if (l.length) guarda(l.reduce((s, x) => s + x.x, 0) / l.length, l.reduce((s, x) => s + x.z, 0) / l.length); }
+  // ---------- pagella di fine puntata ----------
+  function mostraConti() {
+    const casa = $('pagella'), si = p.fase === 'fine' && !lez && !occupato; casa.hidden = !si || !conti; if (!si || conti !== null) return;
+    try { conti = pagella(reg ? reg.salvata() : { inizio: rete.inizio, azioni: rete.registro }, arena) || false; } catch (e) { console.warn(e); conti = false; } if (!conti) return; // senza i conti la partita finisce come prima
+    riempiPagella(casa, conti, { mia: computer === null ? null : altra(computer), foto: E.foto, squadra: (x) => NOME[x] }); casa.scrollTop = 0; casa.hidden = false;
   }
   // i campioni: chi è già preso ha il colore della squadra; quello toccato mostra la sua scheda
   function carteCampioni(mia) {
     const l = p.liberi(), mio = computer ? altra(computer) : p.turno, pieno = (id) => !p.liberi(mio).includes(id), di = (id) => (p.scelti.A.includes(id) ? 'A' : p.scelti.B.includes(id) ? 'B' : ''), el = (tag, t, c) => Object.assign(document.createElement(tag), { textContent: t, className: c || '' });
     const griglia = el('div', '', 'griglia'); griglia.append(...Object.entries(CAMPIONI).map(([id, x]) => { const b = el('button', '', di(id)), f = el('i', ''); f.style.backgroundImage = `url(${E.foto(id)})`; b.disabled = !mia || !l.includes(id); b.setAttribute('aria-pressed', guardato === id); b.append(f, el('strong', x.nome.split(' ')[0]), el('small', di(id) ? NOME[di(id)] : pieno(id) ? T`Massimo 1` : D(x.ruolo))); b.onclick = () => { guardato = id; disegna(); }; return b; }));
     const s = el('div', '', 'dati'), x = CAMPIONI[guardato], riga = (n, t) => { const r = el('p', ''); r.append(el('b', n), ` ${t}`); return r; }, frase = (t) => t[0].toUpperCase() + t.slice(1);
-    if (x) s.append(el('h3', `${x.nome}, ${D(x.ruolo)}`), el('p', T`Passo ${x.passo} · Guardia ${x.guardia} · Integrità ${x.integrita} · Vis ${x.vis}`), ...x.armi.map((w) => riga(D(w.nome), T`${w.dadi} dadi, ${w.gittata > 1 ? T`gittata ${w.gittata}` : T`mischia`}`)), riga(D(x.base.nome), frase(TESTI[x.base.id])), riga(`${D(x.tecno.nome)} · ${x.tecno.costo} Vis`, frase(TESTI[x.tecno.id])));
+    const testa = el('div', '', 'testa'), armi = el('p', ''); if (x) { testa.append(el('h3', `${x.nome}, ${D(x.ruolo)}`), el('p', T`Passo ${x.passo} · Guardia ${x.guardia} · Integrità ${x.integrita} · Vis ${x.vis}`)); x.armi.forEach((w, i) => armi.append(i ? ' · ' : '', el('b', D(w.nome)), ` ${T`${w.dadi} dadi, ${w.gittata > 1 ? T`gittata ${w.gittata}` : T`mischia`}`}`)); }
+    if (x) s.append(testa, armi, riga(D(x.base.nome), frase(TESTI[x.base.id])), riga(`${D(x.tecno.nome)} · ${x.tecno.costo} Vis`, frase(TESTI[x.tecno.id])));
     $('scelta').replaceChildren(griglia, ...(x ? [s] : []));
   }
   function carteSponsor() {
@@ -532,11 +581,16 @@ export function avviaGioco(E) {
   // difficoltà: si ricorda l'ultima scelta, se il browser lo permette
   const spiega = () => { $('dLivello').textContent = D(LIVELLI[$('gLivello').value].testo); $('dArena').textContent = $('gArena').value === 'mercato' ? T`Ruba bandiera: prendila in piazza e portala nel tuo schieramento. Chi la porta e ha ${BANDIERA.intorno} avversari accanto deve sganciarsi con un tiro per muoversi, poi ha Passo −${BANDIERA.sgancio}` : T`Conquista le zone verdi`; }; $('gArena').addEventListener('change', () => spiega()); try { const v = localStorage.getItem('hyperium-livello'); if (v && Object.hasOwn(LIVELLI, v)) $('gLivello').value = v; } catch { /* niente memoria: resta Normale */ } spiega();
   $('gLivello').onchange = () => { spiega(); try { localStorage.setItem('hyperium-livello', $('gLivello').value); } catch { /* come sopra */ } };
-  const fatta = () => { try { return localStorage.getItem('hyperium-lezione') === 'si'; } catch { return false; } }, segnaLezione = () => { $('gLezione').classList.toggle('si', !fatta()); $('gComputer').classList.toggle('si', fatta()); }; segnaLezione(); $('gLezione').onclick = lezione;  $('mEsci').onclick = () => { const b = $('mEsci'), t = b.textContent; if (b.sicuro) { b.sicuro(); return menu(); } b.textContent = T`Tocca ancora per uscire`; const fine = () => { clearTimeout(o); b.sicuro = null; b.textContent = t; }, o = setTimeout(fine, 3000); b.sicuro = fine; }; $('mAvanti').onclick = () => { if (!lez?.passo().leggi) return; lez.avanza(); prossimo(); };
+  const fatta = () => { try { return localStorage.getItem('hyperium-lezione') === 'si'; } catch { return false; } }, segnaMenu = () => {
+    const x = leggiPartita('libera'), d = x?.dati, b = $('gRiprendi'); b.hidden = !x; b.disabled = !!x?.vecchia; if (x) b.lastElementChild.textContent = x.vecchia ? T`Non si può: il gioco è stato aggiornato e le regole sono cambiate` : `${d.contro ? T`Contro il computer, ${D(LIVELLI[d.livello].nome).toLowerCase()}` : T`In due`} · ${stagione.descrivi(d)}`;
+    $('gStagione').lastElementChild.textContent = stagione.stato(); const primo = !fatta() ? 'gLezione' : x && !x.vecchia ? 'gRiprendi' : 'gComputer'; for (const id of ['gLezione', 'gRiprendi', 'gComputer']) $(id).classList.toggle('si', id === primo);
+  };
+  const stagione = salottoStagione({ $, foto: E.foto, gioca: ({ arena: n, livello: l, ...g }) => { livello = l; comincia('stagione', 'B', { arena: n }, g); }, riprendi: () => riprendi('stagione'), cambia: () => segnaMenu() });
+  segnaMenu(); $('gRiprendi').onclick = () => riprendi('libera'); $('gLezione').onclick = lezione;  $('mEsci').onclick = () => { const b = $('mEsci'), t = b.textContent; if (b.sicuro) { b.sicuro(); return menu(); } b.textContent = T`Tocca ancora per uscire`; const fine = () => { clearTimeout(o); b.sicuro = null; b.textContent = t; }, o = setTimeout(fine, 3000); b.sicuro = fine; }; $('mAvanti').onclick = () => { if (!lez?.passo().leggi) return; lez.avanza(); prossimo(); };
   $('gComputer').onclick = () => nuova(true); $('gDue').onclick = () => nuova(false); $('esci').onclick = () => { const b = $('esci'); if (!rete || rete.uscito || p?.fase === 'fine' || b.sicuro) { b.sicuro = false; return menu(); } b.sicuro = true; b.textContent = T`Sicuro? La partita finisce per tutti e due`; setTimeout(() => { b.sicuro = false; if (rete) b.textContent = T`Lascia la partita`; }, 4000); }; $('almenu').onclick = menu;
   $('gLibera').onclick = async () => { tema('partita'); giro++; p = null; document.body.classList.remove('menu', 'partita'); await E.provaLibera(); };
   $('svelto').onclick = () => { E.velocita = E.velocita === 1 ? 0.2 : 1; $('svelto').setAttribute('aria-pressed', E.velocita !== 1); };
   addEventListener('keydown', (e) => { if (e.key === 'Enter' && p && !/^(BUTTON|SUMMARY)$/.test(document.activeElement?.tagName)) conferma(); });
   tema('menu');
-  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, get indicando() { return meta !== null || !!mira || !!abil || !!spon || inTiro || p?.fase === 'reazione' || p?.fase === 'ritiro'; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
+  return { tocca, punta, aggiorna, segni, nuova, menu, get partita() { return p; }, get occupato() { return occupato; }, get registro() { return reg; }, riprendi, stagione, chiediConsiglio, get dritta() { return dritta; }, get conti() { return conti; }, get modo() { return modo; }, get gara() { return gara; }, get indicando() { return meta !== null || !!mira || !!abil || !!spon || inTiro || p?.fase === 'reazione' || p?.fase === 'ritiro'; }, conferma, get rete() { return rete; }, online, agisci, seleziona, apri, indicaAbilita, get abil() { return abil; }, apriSponsor, get spon() { return spon; }, get lezione() { return lez; }, indica, indicaTiro, colpibile, prossimo, fai, get vita() { return vita; }, get hype() { return hype; } };
 }
