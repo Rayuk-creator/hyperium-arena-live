@@ -500,7 +500,7 @@ L'utente: «non mi piacciono i palazzi intorno, sono troppo finti». Erano paral
 - **Studio Zenit:** l'arena ora sta davvero in cima al suo grattacielo, con cornicione, facciata e una terrazza più in basso. Intorno, palazzi di vetro, cemento, balconi e lamelle, a gradoni o a due torri con il ponte; sui tetti condizionatori, serbatoi, antenne, lucernari, giardini, eliporti e insegne degli sponsor. La strada è 150 metri più giù, con lampioni, strisce e auto che passano; qualche aeromobile vola tra i palazzi.
 - **Mercato dei Canali:** isole di case con finestre ad arco, tetti di tegole, comignoli e altane, banchine con lampioni che si riflettono verso chi guarda, pali, barche ormeggiate e un campanile.
 - **Colori:** luci fredde, verde acqua o avorio spento; restano riservati giallo, viola, rosso e arancione. Il blackout di Noctelia abbassa anche le luci della città.
-- **Peso:** facce dipinte una volta sola all'avvio (50 millesimi di secondo sul computer di prova). Senza scheda grafica un fotogramma dello Studio Zenit costa circa il 30% in più di prima, il Mercato come prima. Da provare sul Lenovo.
+- **Peso:** facce dipinte una volta sola all'avvio (50 millesimi di secondo sul computer di prova). Senza scheda grafica un fotogramma dello Studio Zenit costa circa il 30% in più di prima, il Mercato come prima. Provato dall'utente sul Lenovo (29 dicembre 2026, qualità Bassa): fluido, tranne qualche scatto nella scelta dei campioni, causa più probabile i ritratti, non i palazzi (vedi RIPARTENZA.md). I palazzi dello Studio Zenit gli piacciono «moltissimo».
 
 ### Lezione guidata, app e lingua (23 dicembre 2026, da provare insieme)
 
