@@ -1,0 +1,36 @@
+{
+  "group_id": "6402551f-ff2e-4c42-9ca1-957a700322a7",
+  "states": [
+    {
+      "character": {
+        "id": "9f41ca0d-1503-41a1-b275-a2f899971a01",
+        "name": "massive towering bio",
+        "prompt": "massive towering biomechanical creature, living organism grown together with a machine, champion of a cyberpunk arena show, most of the body is exposed pale blue-grey synthetic muscle woven with black cables, sloping bare muscle shoulders, open ribcage of dark steel ribs with soft pale cyan light glowing between the ribs, narrow overlapping blade-shaped dark petrol blue armor plates only on the collar, hips, forearms and shins, small wedge-shaped steel head with one horizontal white visor slit, two tall curved bone antenna spines growing from the shoulder blades, two enormous symmetrical forearms with steel pistons and three thick steel fingers, thick muscular legs with wide metal feet, empty hands",
+        "size": {
+          "width": 84,
+          "height": 84
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-30T10:14:57.351728+00:00"
+      },
+      "folder": "massive_towering_bio",
+      "frames": {
+        "rotations": {
+          "south": "massive_towering_bio/rotations/south.png",
+          "south-east": "massive_towering_bio/rotations/south-east.png",
+          "east": "massive_towering_bio/rotations/east.png",
+          "north-east": "massive_towering_bio/rotations/north-east.png",
+          "north": "massive_towering_bio/rotations/north.png",
+          "north-west": "massive_towering_bio/rotations/north-west.png",
+          "west": "massive_towering_bio/rotations/west.png",
+          "south-west": "massive_towering_bio/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-30T10:16:14.523973"
+}
