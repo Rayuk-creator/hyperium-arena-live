@@ -5,7 +5,7 @@ import * as M from './materiali.js';
 import { avviaGioco, MARCHI_PNG } from './gioco.js';
 import { creaEffetti, curva } from './effetti.js';
 import { creaScena } from './scena.js';
-import { creaDintorni } from './citta.js';
+import { creaDintorni, usaFacciata } from './citta.js';
 import { T, D, virgola, lingua, cambiaLingua, traduciPagina } from './lingua.js';
 import { preparaApp } from './app.js';
 import { telecronaca, cambiaTelecronaca } from './telecronaca.js';
@@ -39,7 +39,7 @@ async function avvia() {
   const passo = (() => { let n = 0, tutti = 0; return (p) => { tutti++; return p.then((v) => { $('barra').style.width = (++n / tutti * 100) + '%'; return v; }); }; })();
   const img = (u) => passo(M.immagine(u)), json = (u) => passo(globalThis.DATI?.[u] ? Promise.resolve(globalThis.DATI[u]) : fetch(u).then((r) => { if (!r.ok) throw new Error('Non trovato: ' + u); return r.json(); }));
   const nomiV = ['2-2', '3-1', '3-3', '4-1', 'incrinata'];
-  const [mappa, tj, cj, ti, no, ban, si, sr, sch, scr, gu, gur, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img('dati/bandiera.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'), img('assets/sprites/crisalide/guscio/guscio.png'), img('assets/sprites/crisalide/guscio/guscio-rovinato.png'),
+  const [mappa, tj, cj, ti, no, ban, fac, si, sr, sch, scr, gu, gur, rif, dr, dl, ts, t1, t2, t3, ...ve] = await Promise.all([json(ZENIT + 'prima-serata.json'), json('dati/texture.json'), json('dati/campioni.json'), img('dati/texture.png'), img('dati/nodus.png'), img('dati/bandiera.png'), img('dati/facciata.png'), img(ZENIT + 'siepe/siepe.png'), img(ZENIT + 'siepe/siepe-rovinata.png'), img(ZENIT + 'schiuma/schiuma.png'), img(ZENIT + 'schiuma/schiuma-rovinata.png'), img('assets/sprites/crisalide/guscio/guscio.png'), img('assets/sprites/crisalide/guscio/guscio-rovinato.png'),
     img(ZENIT + 'decorazioni/riflettore/riflettore.png'), img(ZENIT + 'decorazioni/drone-telecamera/rotations/small_flying_broadcast_camera.png'), img('assets/sprites/lanterna-palude/drone-lanterna/rotations/big_round_glass_globe_on_top_g.png'),
     img(ZENIT + 'decorazioni/tribune/tribuna-struttura.png'), ...[1, 2, 3].map((i) => img(ZENIT + `decorazioni/tribune/tribuna-pubblico-${i}.png`)), ...nomiV.map((v) => img(ZENIT + `coperture/vetrata/vetrata-${v}.png`)), ...Object.values(MARCHI_PNG).map(img)]); // i marchi si caricano subito: pronti nelle schermate e tenuti per il gioco senza rete
   dati = { mappa, facce: tj.facce, tj }; foglioInfo = cj; elencoCampioni = cj.campioni;
@@ -62,7 +62,7 @@ async function avvia() {
   tex.nodus = M.textura(no); tex.bandiera = M.textura(ban); tex.rif = M.textura(rif); tex.drone = M.textura(dr); tex.struttura = M.textura(ts); tex.pubblico = [t1, t2, t3].map(M.textura);
   tex.pubblico.forEach((t) => { t.magFilter = t.minFilter = THREE.NearestFilter; });
   tex.vetrate = Object.fromEntries(nomiV.map((n, i) => ['vetrata-' + n, M.texturaVetrata(ve[i])]));
-  preparaSchermi(); preparaMateriali(); dintorni = creaDintorni(scena, uni.uTempo); creaDecorazioni();
+  preparaSchermi(); preparaMateriali(); usaFacciata(M.pixel(fac)); dintorni = creaDintorni(scena, uni.uTempo); creaDecorazioni();
   fx = creaEffetti(scena); post = creaPost();
   opere = creaScena({ scena, uni, fx: () => fx, pianta: () => pianta, creaSprite: (m, w, h, p, a) => creaSprite(m, w, h, p, a), togliSprite: (s) => { scena.remove(s.gruppo); sprite = sprite.filter((x) => x !== s); s.geo.dispose(); }, fotogramma, colori: { A: BLU, B: ROSSO }, drone: M.textura(dl), siepe: M.textura(si), siepeRotta: M.textura(sr), schiuma: sch, schiumaRotta: scr, guscio: M.textura(gu), guscioRotto: M.textura(gur),
     info: (id) => { const c = elencoCampioni.find((x) => x.id === id), f = pedine.find((k) => k.info.id === id); return { ...f.foglio, L: foglioInfo.cella, piede: c.piede, attesa: c.attesa[0], colonne: foglioInfo.colonne, righe: foglioInfo.righe }; } });
