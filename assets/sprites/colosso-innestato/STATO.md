@@ -1,4 +1,4 @@
-# Colosso Innestato (Ordan-13) – stato degli sprite (30 dicembre 2026: completo, montato nel gioco sul ramo `stratega`)
+# Colosso Innestato (Ordan-13) – stato degli sprite (30 dicembre 2026: completo, nel gioco e pubblicato)
 
 Fatti dall'utente in PixelLab con la terza descrizione della scheda. «Così mi piace un sacco e non cambierei nulla»: il personaggio non si tocca. Rotazioni 84 × 84 (gli altri 12 sono 80 × 80), animazioni da 108 a 120 secondo la direzione: `tools/motore/prepara_dati.py` le centra e le taglia a 112, dopo aver controllato che non si perda niente. Est e ovest giusti: il frame 0 di ogni animazione è identico alla vista ferma. Nessun pixel semitrasparente.
 

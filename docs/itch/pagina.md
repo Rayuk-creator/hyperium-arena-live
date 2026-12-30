@@ -43,7 +43,7 @@ Hyperium: Arena Live is a turn-based team tactics game in HD-2D pixel art. Two t
 
 ## How it plays
 
-- **Draft your team.** Pick champions in turns from a cast of 12, each with their own weapon and two abilities.
+- **Draft your team.** Pick champions in turns from a cast of 13, each with their own weapon and two abilities.
 - **Pick your arena.** Hold the zones on the Studio Zenit rooftop, or steal the flag at the Canal Market, a night market on the water where canals slow you down.
 - **Know your odds.** See your chance to hit, average damage and K.O. chance before you attack.
 - **Use the arena.** Climb for extra dice, hide behind cover, or smash the cover your rival is hiding behind.

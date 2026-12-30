@@ -173,7 +173,7 @@ Secondo: la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Arg
 
 Terza: la **guerriera rossa**, secondo Cecchino, [Ysolde Kray, «l'Occhio Cremisi»](campioni/11-cecchino-occhio-cremisi.md).
 
-**Con Ordan-13 (30 dicembre 2026, ramo `stratega`).** Tredicesimo campione e primo Stratega, [Ordan-13, «il Colosso Innestato»](campioni/13-stratega-colosso-innestato.md): in 1000 partite vince il 52%; danni −2%, K.O. −3%, punti uguali.
+**Con Ordan-13 (30 dicembre 2026).** Tredicesimo campione e primo Stratega, [Ordan-13, «il Colosso Innestato»](campioni/13-stratega-colosso-innestato.md): in 1000 partite vince il 52%; danni −2%, K.O. −3%, punti uguali.
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa** (come Bastione).
 

@@ -1,6 +1,6 @@
 # Ordan-13, «il Colosso Innestato»
 
-> 30 dicembre 2026. ASPETTO APPROVATO dall'utente («mi piace un sacco e non cambierei nulla»). Ruolo nuovo scelto da lui: Stratega, in inglese Strategist («Preferisco Strategist»); alla domanda su nome, frase e abilità non ha chiesto cambi. Animazioni fatte da lui lo stesso giorno. È nel gioco sul ramo `stratega`, da provare: NON pubblicato. La prima, l'ammiraglio-manta Halvar Dunn, è stata SCARTATA dall'utente dopo averla provata in PixelLab: «è un pesce. Io lo volevo come l'immagine, ovvero bio-robotico».
+> 30 dicembre 2026. ASPETTO APPROVATO dall'utente («mi piace un sacco e non cambierei nulla»). Ruolo nuovo scelto da lui: Stratega, in inglese Strategist («Preferisco Strategist»); alla domanda su nome, frase e abilità non ha chiesto cambi. Animazioni fatte da lui lo stesso giorno, gli piacciono anche in partita. PUBBLICATO il 30 dicembre 2026, su richiesta dell'utente. La prima, l'ammiraglio-manta Halvar Dunn, è stata SCARTATA dall'utente dopo averla provata in PixelLab: «è un pesce. Io lo volevo come l'immagine, ovvero bio-robotico».
 
 - **Ruolo:** Stratega, in inglese Strategist. RUOLO NUOVO, chiesto dall'utente; scartati Regista e Conduttore.
   - **Compito:** sposta i compagni. Nessun altro ruolo ha questo compito.
@@ -74,7 +74,7 @@ Partite tra computer Difficile, stessi semi con e senza di lui, 250 per riga. In
 
 ## Nel gioco
 
-Sul ramo `stratega` dal 30 dicembre 2026, NON pubblicato. Regole, computer, Consiglio, effetti, tre suoni, telecronaca, inglese, online e guida. Per l'Impulso si tocca l'alleato o il suo pulsante, poi l'esagono d'arrivo; nel Cambio della guardia si tocca l'alleato. Se qualcuno può reagire decide contro l'alleato che si muove, non contro Ordan. Con 13 campioni la scelta ha 7 riquadri per riga (5 sul telefono in verticale) e sta su due righe (tre).
+Pubblicato il 30 dicembre 2026. Regole, computer, Consiglio, effetti, tre suoni, telecronaca, inglese, online e guida. Per l'Impulso si tocca l'alleato o il suo pulsante, poi l'esagono d'arrivo; nel Cambio della guardia si tocca l'alleato. Se qualcuno può reagire decide contro l'alleato che si muove, non contro Ordan. Con 13 campioni la scelta ha 7 riquadri per riga (5 sul telefono in verticale) e sta su due righe (tre).
 
 ## Sprite PixelLab
 
