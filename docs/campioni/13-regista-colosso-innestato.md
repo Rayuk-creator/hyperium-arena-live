@@ -2,7 +2,11 @@
 
 > SECONDA PROPOSTA di Claude, 30 dicembre 2026, DA CONFERMARE dall'utente: nome, frase, ruolo, abilità e aspetto. Niente è ancora nelle regole né nel gioco. La prima, l'ammiraglio-manta Halvar Dunn, è stata SCARTATA dall'utente dopo averla provata in PixelLab: «è un pesce. Io lo volevo come l'immagine, ovvero bio-robotico».
 
-- **Ruolo:** Bastione (il terzo, con Okoro Varr e Tibor Hask; resta al massimo 1 Bastione per squadra)
+- **Ruolo:** Regista, RUOLO NUOVO proposto da Claude il 30 dicembre 2026, DA CONFERMARE. L'utente non lo vuole Bastione e ha chiesto un ruolo nuovo.
+  - **Compito:** sposta i compagni. È il regista della squadra, e anche quello dello show. In inglese: Director.
+  - **Profilo:** Passo 3, Guardia 2, Integrità 10.
+  - Non conta 2 nelle zone: quello resta solo dei Bastioni.
+  - Al massimo 1 per squadra, se un giorno i Registi saranno più di uno.
 - **Concept di riferimento:** un comandante bio-robotico gigantesco e corazzato, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Resta solo l'idea generale: un colosso metà macchina e metà organismo che guida la squadra. Il disegno del gioco è originale.
 - **Sponsor di provenienza:** Mirobios (inventato), laboratorio che non costruisce le macchine: le coltiva in vasca. Dodici prototipi non si sono mai svegliati. Il tredicesimo ha aperto la vasca da solo e ha cominciato a dare ordini ai tecnici.
 - **Frase di presentazione dello show:** «Non l'hanno costruito: l'hanno coltivato. E adesso comanda lui!»
@@ -11,9 +15,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 3 | 2 | 12 | 3 |
+| 3 | 2 | 10 | 3 |
 
-Come Tibor. Come tutti i Bastioni conta 2 nelle zone solo in Guardia.
+Integrità 10 e non 12: da Regista può stare in squadra con un Bastione, e due Bastioni insieme erano troppo forti (Okoro e Tibor vincevano il 60%).
 
 ## Attacco: Pugno a pistone
 
@@ -41,7 +45,7 @@ Come Tibor. Come tutti i Bastioni conta 2 nelle zone solo in Guardia.
   - un alleato circondato se ne va senza tirare: al suo posto, in mezzo ai nemici, resta Ordan;
   - chi arriva in una Fioritura nemica diventa Radicato; chi era Radicato lo resta.
 
-## Differenze dagli altri Bastioni
+## Differenze dai Bastioni
 
 | | Okoro | Tibor | Ordan |
 |---|---|---|---|
@@ -54,23 +58,26 @@ Anche Dulcie sposta un alleato, ma deve averlo accanto e correre con lui. Ordan 
 ## Da misurare prima di metterlo nel gioco
 
 - Niente power creep e niente downcreep: danni, K.O. e punti a partita come adesso, nelle due arene, con le squadre a turno e a caso.
+- In squadra con Okoro e con Tibor: le coppie non devono diventare troppo forti, come era successo con due Bastioni.
 - Il rischio più grosso è al Mercato: il Cambio della guardia può accorciare la strada della bandiera. Se rende troppo, prima correzione da provare: con la bandiera non si può usare.
-- Se è debole: dopo il Cambio della guardia Ordan arriva in Guardia. Se è troppo forte: Integrità 11.
+- Se è debole: dopo il Cambio della guardia Ordan arriva in Guardia. Se è troppo forte: Integrità 9.
 
 ## Sprite PixelLab
 
 **Impostazioni:** le stesse degli altri campioni: 80 × 80, 8 direzioni, vista dall'alto bassa (low top-down), contorno scuro, ombreggiatura media, dettaglio alto.
 
-**Aspetto:** un colosso bio-robotico, in piedi e dritto. Piastre di ceramica blu cobalto con il bordo crema, e sotto, a collo, vita, gomiti e ginocchia, muscoli sintetici grigio chiaro e cavi neri. Testa piccola da robot con una sola fessura bianca luminosa. Al centro del petto un oblò con dentro un cuore meccanico azzurro chiaro. Avambracci enormi con i pistoni, due antenne alte sulla schiena per mandare gli ordini. Mani vuote. Nessuno dei 12 campioni è blu cobalto.
+**Prova dell'utente con la seconda descrizione (30 dicembre 2026):** «Così mi piace un po' di più». Le 8 direzioni sono pulite, ma il personaggio NON si può usare così: le spalle tonde blu con il bordo crema e la luce rotonda sul petto ricordano corazze famose di altri giochi e film, ed è quasi tutto robot, poco organico. Non salvato nel repository. Parole da non usare più: porthole, ceramic, cream edges, smooth plates, manta, admiral, cape, mantle, tail, staff.
 
-I due lati sono uguali apposta: se PixelLab sbaglia una direzione, si ricava specchiando l'opposta.
+**Aspetto, terza proposta, DA CONFERMARE:** più organismo che robot. Oltre metà del corpo è muscolo sintetico grigio-azzurro intrecciato a cavi neri, spalle comprese. Piastre solo su collo, fianchi, avambracci e stinchi: strette, a lame sovrapposte, blu petrolio scuro. Niente cerchio sul petto: una gabbia di costole d'acciaio con la luce azzurra che filtra in mezzo. Testa piccola a cuneo con una fessura bianca. Le antenne diventano due spine d'osso ricurve che crescono dalle scapole. Mani a tre dita, vuote. I due lati sono uguali apposta: se PixelLab sbaglia una direzione, si ricava specchiando l'opposta.
 
-### Descrizione (seconda, 30 dicembre 2026)
+### Descrizione (terza, 30 dicembre 2026)
 
 ```
-massive towering biomechanical colossus, living machine half robot and half grown organism, champion of a cyberpunk arena show, thick pale grey synthetic muscle fibers and black cables exposed at the neck, waist, elbows and knees, large smooth deep cobalt blue ceramic armor plates with thin cream edges over the rest of the body, small narrow robotic head with one horizontal glowing white visor slit, round glass porthole in the center of the chest with a glowing pale cyan mechanical heart inside, two enormous symmetrical forearms with steel pistons and big robotic fists, two tall thin steel antenna masts rising from the upper back, thick pillar legs with wide flat metal feet, empty hands, upright commanding stance
+massive towering biomechanical creature, living organism grown together with a machine, champion of a cyberpunk arena show, most of the body is exposed pale blue-grey synthetic muscle woven with black cables, sloping bare muscle shoulders, open ribcage of dark steel ribs with soft pale cyan light glowing between the ribs, narrow overlapping blade-shaped dark petrol blue armor plates only on the collar, hips, forearms and shins, small wedge-shaped steel head with one horizontal white visor slit, two tall curved bone antenna spines growing from the shoulder blades, two enormous symmetrical forearms with steel pistons and three thick steel fingers, thick muscular legs with wide metal feet, empty hands, upright commanding stance
 ```
-
-Parole da non usare più: manta, admiral, cape, mantle, tail, staff.
 
 I prompt delle animazioni si scrivono quando l'utente ha approvato il personaggio.
+
+## Quando si aggiunge il ruolo nuovo
+
+Punti del codice da toccare: `quantiRuolo` in `src/regole/campioni.js`, l'ordine di schieramento in `src/regole/computer.js`, i nomi in `src/motore/inglese.js`, `tools/motore/prepara_dati.py`, `tools/guida/guida_campioni.py`, e la tabella «Ruoli» in `docs/design.md`.
