@@ -36,7 +36,7 @@ CONTA = r"""async (arene) => {
     const parti = (a) => { k.r = a >> 4; k.c = a & 15; k.via = []; k.pos.copy(E.centro(a)); };
     for (let a = 0; a < 256; a++) { if (P.bloccato(...rc(a))) continue; for (const d of G.DIREZIONI) {
       const [r, c] = G.vicino(...rc(a), d); if (!G.dentro(r, c) || P.bloccato(r, c)) continue; const b = r * 16 + c, su = P.lv[r][c] - P.lv[a >> 4][a & 15], scala = P.scale.get(a) === d;
-      const modi = [...(su < 2 || scala ? ['muovi', 'scia'] : []), ...(su < 2 ? ['carica', 'espressa', 'portato'] : []), ...(su < 3 ? ['filo'] : []), ...(Math.abs(su) < 2 ? ['balzo'] : []), ...(su < 1 ? ['scivolata', 'muta', 'spinta'] : []), ...(su < 1 && su > -2 ? ['passo'] : [])];
+      const modi = [...(su < 2 || scala ? ['muovi', 'scia', 'impulso'] : []), ...(su < 2 ? ['carica', 'espressa', 'portato'] : []), ...(su < 3 ? ['filo'] : []), ...(Math.abs(su) < 2 ? ['balzo'] : []), ...(su < 1 ? ['scivolata', 'muta', 'spinta'] : []), ...(su < 1 && su > -2 ? ['passo'] : [])];
       for (const m of modi) { parti(a); if (m === 'spinta') E.spingi(k, [a, b]); else E.percorri(k, [a, b], m); guarda(m, `da ${a} a ${b}, ${su} livelli`, 4); }
     }
     for (let b = 0; b < 256; b++) { const d = G.distanza(a, b); if (!d || P.bloccato(...rc(b))) continue; if (d < 3) { parti(a); E.salta(k, b, 'salto'); guarda('salto', `da ${a} a ${b}`, 4); } if (d < 13 && (a * 31 + b * 17) % 11 === 0) { parti(a); E.salta(k, b, 'riavvolgi'); guarda('riavvolgi', `da ${a} a ${b}`, 4); } } }

@@ -66,6 +66,11 @@ function perAbilita(p, i, a) {
     case 'ignifuga': { const n = dentro(amici(p, i).concat(i)).filter((j) => p.pedine[j].radicato || p.pedine[j].registrato), m = dentro(nemici(p, i)); if (n.length) l.push(T`libera ${nomi(n.map(nome))}`); if (p.aree.some((y) => y.tipo !== 'ignifuga' && p.pedine[y.i].sq !== q.sq && (y.tipo === 'vapore' ? y.celle.some((c) => v.area.includes(c)) : v.area.includes(y.k)))) l.push(T`spegne un'area degli avversari`); const e = nemici(p, i).filter((j) => { const z = p.pedine[j]; return v.area.includes(z.doppione) || (v.area.includes(p.cella(j)) && (z.muro || z.zampe || z.contrappunto)); }); if (e.length) l.push(T`spegne gli effetti di ${nomi(e.map(nome))}`); if (m.length) l.push(T`lì dentro ${nomi(m.map(nome))} non può usare le abilità con la Vis`); return l.length ? l.slice(0, 2) : [T`spegne gli effetti degli avversari`]; }
     case 'occhio': return [T`il primo nemico che si muove lì riceve un colpo di fucile`];
     case 'riavvolgi': return [T`torna dove ha cominciato senza spendere azioni`, ...perPosto(p, i, a.k, resta, { lascia: true }).slice(0, 1)];
+    case 'impulso': return [T`fa muovere ${nome(v.j)} senza spendere le sue azioni`, ...perPosto(p, v.j, a.k, 0).slice(0, 1)];
+    case 'cambio': { // i fatti si contano con tutti e due già scambiati
+      const j = v.j, z = p.pedine[j], k0 = p.cella(i), prima = [mirano(p, j), p.stretto(j)], casa = (k) => lontano(p, k, p.posti[q.sq]), gira = () => { [q.r, q.c, z.r, z.c] = [z.r, z.c, q.r, q.c]; }; gira(); const dopo = mirano(p, j); gira();
+      if (p.porta(j) && p.posti[q.sq].includes(k0)) l.push(T`${nome(j)} consegna la bandiera: ${BANDIERA.punti} punti`); else if (prima[1]) l.push(T`${nome(j)} esce dall'accerchiamento senza tirare`); else if (p.porta(j) && casa(k0) < casa(a.k)) l.push(T`porta la bandiera più vicino a casa`); else if (dopo < prima[0]) l.push(dopo ? T`${nome(j)} resta sotto tiro di ${sottoTiro(dopo)} invece di ${prima[0]}` : T`${nome(j)} adesso è fuori tiro da tutti`);
+      return [T`si scambia di posto con ${nome(j)}`, ...l.slice(0, 1)]; }
     case 'espressa': return [T`porta con sé ${nome(v.porta)}`, ...perPosto(p, i, a.k, resta).slice(0, 1)];
     case 'scia': return [...perPosto(p, i, a.k, resta).slice(0, 1), T`il vapore disturba i colpi da lontano`];
     case 'muta': return [q.radicato || q.registrato ? T`si libera dagli effetti nemici` : T`lascia dietro di sé un riparo`, ...perPosto(p, i, a.k, resta).slice(0, 1)];
@@ -90,7 +95,7 @@ export function consiglia(p) {
     return { a: { tipo: 'sponsor', id }, i: -1, testo: T`scegli ${SPONSOR[id].nome}`, motivi: [buio ? T`gli avversari che tirano da lontano sono ${tira(altra(sq))}, i tuoi ${tira(sq)}` : id === 'frizzalume' ? T`cura tutti i tuoi in una volta, senza dover scegliere un bersaglio` : T`un K.O. che vale doppio può decidere la partita`] };
   }
   if (p.fase === 'reazione') {
-    const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j), x = p.pedine[i], y = p.pedine[j]; if (a.si) return { a, i, testo: T`reagisci con ${x.nome}`, motivi: perColpo(p, t, j).slice(0, 1) };
+    const i = p.reazione.chi[0], j = p.reazione.i, t = p.tiroReazione(i, j), x = p.pedine[i], y = p.pedine[j]; if (a.si) return { a, i, testo: T`reagisci con ${x.nome}`, motivi: perColpo(p, t, j).slice(0, 1) };
     return { a, i, testo: T`lascia passare ${y.nome}`, motivi: [t.scambio ? T`ha un doppione: il colpo andrebbe a vuoto` : T`il colpo farebbe ${virgola(t.prev.media.toFixed(1))} danni in media: meglio tenere 3 azioni per ${x.nome}`] };
   }
   if (p.fase === 'ritiro') {
@@ -111,8 +116,7 @@ export function consiglia(p) {
     case 'raccogli': return dai(T`${x.nome} raccoglie la bandiera`, [T`portata nel tuo schieramento vale ${BANDIERA.punti} punti`]);
     case 'passa': return dai(T`${x.nome} passa la bandiera a ${p.pedine[b.j].nome}`, [T`è messo meglio per portarla a casa`]);
     case 'guardia': {
-      const n = mirano(p, i), l = [], z = Object.keys(p.zone).find((y) => p.zone[y].includes(p.cella(i))); if (z && x.ruolo === 'Bastione') { const prima = p.controllo(z); x.inGuardia = true; const dopo = p.controllo(z); x.inGuardia = false; l.push(dopo === x.sq && prima !== dopo ? T`in Guardia conta come 2 e la zona diventa tua` : T`in Guardia nella zona conta come 2`); }
-      l.push(n ? T`è sotto tiro di ${sottoTiro(n)}: tirerà 1 dado di difesa in più` : T`tirerà 1 dado di difesa in più`); return dai(T`metti ${x.nome} in Guardia`, l);
+      const n = mirano(p, i); return dai(T`metti ${x.nome} in Guardia`, [n ? T`è sotto tiro di ${sottoTiro(n)}: tirerà 1 dado di difesa in più` : T`tirerà 1 dado di difesa in più`]);
     }
     case 'azione': {
       const dopo = pensa(p, () => { p.azioni++; try { return pianifica(p, i, 1); } finally { p.azioni--; } }), t = dopo.tipo === 'attacca' ? p.tiro(i, dopo.j) : null;

@@ -23,9 +23,9 @@ function segui(p,prima,ev,a,info){
           const chi=m.pos.findIndex((q,j)=>q===y&&j!==e.i); if(chi>=0&&sq(chi)!==sq(e.i)&&e.modo!=='scivolata')E('attraversa un nemico '+e.modo,D(e));
           m.dop.forEach((q,j)=>{if(q===y&&sq(j)!==sq(e.i)&&e.modo!=='scivolata')E('attraversa un doppione '+e.modo,D(e));});
           const sc=scalaDa(P,x,y), giuSc=scalaDa(P,y,x);
-          const max={muovi:sc?9:1,scia:sc?9:1,carica:1,balzo:1,filo:2,scivolata:0,muta:0,espressa:1,passo:0}[e.modo]; if(max===undefined)E('modo sconosciuto',e.modo); if(su>max)E('sale troppo '+e.modo,D(e)+' su '+su); if(sc&&su>2)E('scala piu corta del dislivello',D(e)+' su '+su);
+          const max={muovi:sc?9:1,impulso:sc?9:1,scia:sc?9:1,carica:1,balzo:1,filo:2,scivolata:0,muta:0,espressa:1,passo:0}[e.modo]; if(max===undefined)E('modo sconosciuto',e.modo); if(su>max)E('sale troppo '+e.modo,D(e)+' su '+su); if(sc&&su>2)E('scala piu corta del dislivello',D(e)+' su '+su);
           if(e.modo==='balzo'&&su<-1)E('balzo scende troppo',D(e)); if(e.modo==='passo'&&su<-1)E('passo scende troppo',D(e));
-          if(['muovi','scia','carica','scivolata','muta','espressa'].includes(e.modo)&&su<=-2&&!giuSc)dan+=-su-1; if(giuSc&&su<-2)E('scala piu corta in discesa',D(e)+' su '+su); }
+          if(['muovi','impulso','scia','carica','scivolata','muta','espressa'].includes(e.modo)&&su<=-2&&!giuSc)dan+=-su-1; if(giuSc&&su<-2)E('scala piu corta in discesa',D(e)+' su '+su); }
         const fine=via.at(-1); if(e.modo==='carica'&&via.length>2){const v=via.slice(1).map((y,n)=>DIREZIONI.find(d=>ch(...vicino(...rc(via[n]),d))===y)); if(new Set(v).size>1)E('carica storta',D(e));}
         if(dan!==e.danno)E('danno da caduta sbagliato '+e.modo,D(e)+' atteso '+dan); m.vita[e.i]-=e.danno; m.pos[e.i]=fine; break; }
       case 'portato': for(let n=1;n<e.celle.length;n++){ if(distanza(e.celle[n-1],e.celle[n])!==1||m.solido.has(e.celle[n])||L(m,e.celle[n])-L(m,e.celle[n-1])>1)E('portato attraverso qualcosa',D(e)); } if(e.celle[0]!==e.da||e.celle.at(-1)!==e.k)E('portato: strada sbagliata',D(e)); m.pos[e.i]=e.k; if(distanza(m.pos[e.chi],e.k)!==1&&p.pedine[e.chi].r>=0)E('portato lontano',D(e)); break;
@@ -33,6 +33,7 @@ function segui(p,prima,ev,a,info){
         if(dan!==e.danno)E('danno spinta',D(e)+dan); m.vita[e.i]-=e.danno; m.pos[e.i]=e.celle.at(-1); break; }
       case 'salta': { if(e.modo==='salto'){ if(distanza(e.da,e.k)>2)E('salto lungo',D(e)); if(distanza(e.da,e.k)===2){ const mezzo=DIREZIONI.map(d=>vicino(...rc(e.da),d)).filter(v=>dentro(...v)).map(v=>ch(...v)).filter(x=>distanza(x,e.k)===1); const h=mezzo.map(x=>(L(m,x))*32+(m.solido.has(x)?{cassa:32,muretto:40,distributore:60,vetrata:48,maxischermo:80,siepe:50,guscio:60}[m.solido.get(x)[0]]:0)); const min=Math.min(...h), base=Math.max(L(m,e.da),L(m,e.k))*32; const alt=min-base; conta['salto scavalca '+(alt>=96?'96+ sopra':alt>64?'65-95':alt>32?'33-64':alt>0?'1-32':'0')]=(conta['salto scavalca '+(alt>=96?'96+ sopra':alt>64?'65-95':alt>32?'33-64':alt>0?'1-32':'0')]||0)+1; } }
         if(m.solido.has(e.k)||m.pos.some((q,j)=>q===e.k&&j!==e.i))E('salta su un posto occupato',D(e)); m.pos[e.i]=e.k; break; }
+      case 'cambio': if(m.pos[e.i]!==e.da||m.pos[e.j]!==e.k||sq(e.i)!==sq(e.j)||distanza(e.da,e.k)>4)E('cambio sbagliato',D(e)); [m.pos[e.i],m.pos[e.j]]=[e.k,e.da]; break;
       case 'scambio': if(m.solido.has(e.k)||m.pos.some((q)=>q===e.k))E('scambio su un posto occupato',D(e)); m.pos[e.j]=e.k; m.dop[e.j]=-1; break;
       case 'doppione': if(m.solido.has(e.k)||m.pos.some((q)=>q===e.k))E('doppione su un posto occupato',D(e)); m.dop[e.i]=e.k; break;
       case 'attacco': if(e.j!==undefined)m.vita[e.j]-=e.danno; break;

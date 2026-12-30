@@ -1,0 +1,12 @@
+// Quanto rende un campione: sta sempre nella squadra A, il resto è a caso, metà partite allo Studio Zenit e metà al Mercato. Stessi semi per ogni variante: si confrontano bene.
+// Uso: MOD='C["colosso-innestato"].passo=4' node tools/regole/misura_campione.mjs colosso-innestato 1 301     (C: campioni, X: abilità; 600 partite, incertezza ±4 punti)
+import { createRequire } from 'node:module';
+import { Pianta } from '../../src/regole/pianta.js'; import { Partita, squadreACaso } from '../../src/regole/partita.js'; import { scegli } from '../../src/regole/computer.js'; import { CAMPIONI as C, NUOVI } from '../../src/regole/campioni.js'; import { ABILITA as X } from '../../src/regole/abilita.js'; import { SPONSOR } from '../../src/regole/sponsor.js';
+const { generaArena, casuale, SALTO } = createRequire(import.meta.url)('../../src/arene/generatore.js'), [, , id, da = 1, a = 101] = process.argv; Object.assign(C, NUOVI); if (process.env.MOD) eval(process.env.MOD);
+const S = Object.keys(SPONSOR), t = [0, 1].map(() => ({ n: 0, v: 0, danni: 0, ko: 0, punti: 0, suoi: 0, giu: 0 })), usi = {};
+for (let s = +da; s < +a; s++) for (const l of [0, 1]) for (const giro of [0, 1]) {
+  const caso = casuale(s * 7 + giro); let q; do q = squadreACaso(caso); while (!q.A.includes(id)); const p = new Partita(new Pianta(generaArena(l * SALTO + s)), q, caso), T = t[l]; p.fai({ tipo: 'sponsor', id: S[s % 4] }); p.fai({ tipo: 'sponsor', id: S[(s + 1 + s % 3) % 4] }); const io = p.pedine.findIndex((x) => x.id === id && x.sq === 'A');
+  while (p.fase !== 'fine') for (const e of p.fai(scegli(p))) { if (e.tipo === 'attacco' && e.j !== undefined) { T.danni += e.danno; if (e.i === io) T.suoi += e.danno; } if (e.tipo === 'ko') { T.ko++; if (e.i === io) T.giu++; } if (e.tipo === 'abilita' && e.i === io) usi[e.nome] = (usi[e.nome] || 0) + 1; }
+  T.n++; T.v += p.vince === 'A' ? 1 : p.vince ? 0 : 0.5; T.punti += p.squadre.A.punti + p.squadre.B.punti;
+}
+const n = t[0].n + t[1].n; console.log(`${id} ${process.env.MOD || ''}: vince ${((t[0].v + t[1].v) / n * 100).toFixed(1)}% di ${n} | ` + t.map((x, l) => `${l ? 'Mercato' : 'Zenit'} ${(x.v / x.n * 100).toFixed(0)}%, danni ${(x.danni / x.n).toFixed(1)}, K.O. ${(x.ko / x.n).toFixed(2)}, punti ${(x.punti / x.n).toFixed(1)}, suoi ${(x.suoi / x.n).toFixed(1)}, va giù ${(x.giu / x.n).toFixed(2)}`).join(' | ') + ' | ' + Object.entries(usi).map(([k, x]) => `${k} ${(x / n).toFixed(2)}`).join(', '));

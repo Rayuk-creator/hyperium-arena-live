@@ -26,7 +26,7 @@ export class Partita {
     Object.assign(this, { pianta, caso, fase: 'sponsor', round: 0, attiva: -1, azioni: 0, attacchi: 0, mosso: false, gratis: false, inizio: -1, usate: {}, reazione: null, sospeso: null, aree: [], spenti: new Set(), buio: false, premi: { A: -1, B: -1 } });
     // buio: il blackout di Noctelia, fino a fine round; premi: per squadra, l'avversario che vale 2 punti (Tutelior)
     // spenti: esagoni dei Nodus già assorbiti in questo round
-    // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga' | 'occhio' | 'vapore', i, k: centro (per il vapore, da dove è partita), celle }; reazione: movimento in sospeso mentre l'altra squadra decide
+    // aree: { tipo: 'fioritura' | 'lanterna' | 'ignifuga' | 'occhio' | 'vapore', i, k: centro (per il vapore, da dove è partita), celle }; reazione: movimento in sospeso mentre l'altra squadra decide; i: chi si sta muovendo, di solito chi gioca, con l'Impulso un suo alleato
     // sospeso: attacco già tirato mentre le squadre decidono se ritirare dei dadi con l'Hype
     this.squadre = { A: { punti: 0, hype: 0, sponsor: null, usato: false }, B: { punti: 0, hype: 0, sponsor: null, usato: false } };
     this.scelti = squadre || { A: [], B: [] }; this.pedine = []; if (squadre) this._pedine();
@@ -197,9 +197,9 @@ export class Partita {
     let min = 99, l = []; for (let k = 0; k < N * N; k++) { if (!this.libero(k)) continue; const d = Math.min(...this.posti[sq].map((x) => distanza(x, k))); if (d < min) { min = d; l = []; } if (d === min) l.push(k); } return l;
   }
 
-  // Chi controlla una zona adesso: più campioni dentro, il Bastione in Guardia vale 2, in parità nessuno
+  // Chi controlla una zona adesso: chi ha più campioni dentro; in parità è contesa e non è di nessuno (deciso dall'utente il 30 dicembre 2026: prima il Bastione in Guardia valeva 2 e in 1 contro 1 prendeva il punto)
   controllo(nome) {
-    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += (p.sq === 'A' ? 1 : -1) * (p.ruolo === 'Bastione' && p.inGuardia ? 2 : 1);
+    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += p.sq === 'A' ? 1 : -1;
     return s > 0 ? 'A' : s < 0 ? 'B' : null;
   }
 
@@ -238,10 +238,10 @@ export class Partita {
       }
       case 'abilita': {
         if (this.attiva < 0) no('Prima attiva un campione'); const o = this.opzioni(this.attiva, a.quale); if (o.no) no(o.no); let v = o.scelte.get(a.k); if (!v) no('Qui non si può usare'); if (v.con && a.j !== undefined) { v = v.con.get(a.j); if (!v) no('Qui non può portare questo alleato'); } // con: gli alleati che si possono portare lì
-        const x = p[a.quale]; if (ABILITA[x.id].scatto && !this._sgancia(ev)) break; if (!x.libera) this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
+        const x = p[a.quale], A = ABILITA[x.id]; if ((A.scatto || A.ordina) && !this._sgancia(ev, A.ordina ? v.j : this.attiva)) break; if (!x.libera) this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
       }
       case 'reagisci': {
-        if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = this.attiva, q = this.pedine[i]; R.qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
+        if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = R.i, q = this.pedine[i]; R.qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
         if (a.si) { q.reagito = q.ridotto = true; ev.push({ tipo: 'reazione', i, j }); this._attacca(i, j, this.tiroReazione(i, j), ev, true); } else { R.rinuncia.push(i); this._riprendi(ev); } break;
       }
       case 'ritira': { // dadi: gli indici dei propri dadi da ritirare; nessuno = li tiene
@@ -298,9 +298,9 @@ export class Partita {
     const vis = this.visNodus(i), k = this.cella(i); p.energia += vis; p.risuona = true; this.spenti.add(k); ev.push({ tipo: 'nodus', i, k, vis });
   }
   // prima di un movimento di chi ha la bandiera ed è circondato: vero se può muoversi. Se il tiro fallisce perde l'azione, ma non la Vis né l'abilità
-  _sgancia(ev) {
-    const i = this.attiva; if (!this.stretto(i)) return true; const { dadi, serve } = this.tiroSgancio(i), valori = lancia(dadi, this.caso), riuscito = valori.filter((d) => d > 3).length >= serve;
-    if (riuscito) this.usate.sgancio = true; else { this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito }); return riuscito;
+  _sgancia(ev, i = this.attiva) {
+    if (!this.stretto(i)) return true; const { dadi, serve } = this.tiroSgancio(i), valori = lancia(dadi, this.caso), riuscito = valori.filter((d) => d > 3).length >= serve;
+    if (riuscito) { if (i === this.attiva) this.usate.sgancio = true; } else { this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito }); return riuscito;
   }
   puoRaccogliere(i = this.attiva) {
     if (i < 0 || this.fase !== 'attivazioni') return { no: 'Prima attiva un campione' }; const b = this.aTerra(this.cella(i)); if (!b || b.sq === this.pedine[i].sq) return { no: "Qui non c'è la bandiera" }; if (this.porta(i)) return { no: 'Ne porta già una' };
@@ -359,10 +359,10 @@ export class Partita {
       if (opz.sfonda && this.pianta.resta(r, c) > 0) { scrivi(); fatte = [celle[n - 1]]; danno = 0; preso = false; const cosa = this.pianta.copertura(r, c); this.pianta.colpisci(k, this.pianta.resta(r, c)); ev.push({ tipo: 'copertura', k, cosa, resta: 0, sfondata: true }); if (this._dietro(celle[n - 1], k, p.sq)) this._hype(p.sq, 'copertura', 1, ev); }
       const giu = opz.cade ? this.caduta(celle[n - 1], k) : 0; [p.r, p.c] = [r, c]; fatte.push(k); danno += giu; p.integrita -= giu;
       if (p.integrita <= 0) { scrivi(); this._ko(i, ev); return; }
-      if (this._fiorito(i)) { preso ||= !p.radicato; p.radicato = 2; }
+      if (this._fiorito(i)) { preso ||= !p.radicato; p.radicato = this.attiva === i ? 2 : 1; }
       const chi = opz.reazioni ? this.reagenti(i, k).filter((j) => !rinuncia.includes(j)) : [], o = opz.reazioni && this._vigila(i, k);
-      if (o) { scrivi(); this.aree = this.aree.filter((a) => a !== o.a); this.reazione = { chi, qui: k, resto: celle.slice(n + 1), opz, rinuncia }; ev.push({ tipo: 'vigile', i: o.a.i, j: i, k: o.a.k }); this._attacca(o.a.i, i, o.t, ev, true); return; }
-      if (chi.length) { scrivi(); this.reazione = { chi, resto: celle.slice(n + 1), opz, rinuncia }; this._chiedi(ev); return; }
+      if (o) { scrivi(); this.aree = this.aree.filter((a) => a !== o.a); this.reazione = { i, chi, qui: k, resto: celle.slice(n + 1), opz, rinuncia }; ev.push({ tipo: 'vigile', i: o.a.i, j: i, k: o.a.k }); this._attacca(o.a.i, i, o.t, ev, true); return; }
+      if (chi.length) { scrivi(); this.reazione = { i, chi, resto: celle.slice(n + 1), opz, rinuncia }; this._chiedi(ev); return; }
     }
     scrivi(); if (opz.poi) this._poi(i, opz.poi, ev);
   }
@@ -370,7 +370,7 @@ export class Partita {
   _fumo(i, celle, ev) { let a = this.aree.find((x) => x.tipo === 'vapore' && x.i === i); if (!a) this.aree.push(a = { tipo: 'vapore', i, k: celle[0], celle: [] }); a.celle = [...new Set([...a.celle, ...celle])]; ev.push({ tipo: 'area', cosa: 'vapore', i, k: a.k, celle: [...a.celle] }); }
   // Occhio vigile: l'area nemica che i ha appena toccato in k, se chi la sorveglia da lì può colpirlo. Spara una volta sola, poi l'area sparisce e il movimento riprende
   _vigila(i, k) { for (const a of this.aree) if (a.tipo === 'occhio' && this.pedine[a.i].sq !== this.pedine[i].sq && a.celle.includes(k)) { const t = this.tiro(a.i, i, true, { sorpresa: true }); if (!t.no) return { a, t }; } return null; }
-  _chiedi(ev) { const i = this.reazione.chi[0]; this.fase = 'reazione'; this.turno = this.pedine[i].sq; ev.push({ tipo: 'chiede', i, j: this.attiva }); }
+  _chiedi(ev) { const i = this.reazione.chi[0]; this.fase = 'reazione'; this.turno = this.pedine[i].sq; ev.push({ tipo: 'chiede', i, j: this.reazione.i }); }
   // la parte di un'abilità che viene dopo il movimento
   _poi(i, poi, ev) { ABILITA[poi.id].dopo(this, i, poi, ev); }
   _fiorito(i) { const p = this.pedine[i], k = this.cella(i); return this.aree.some((a) => a.tipo === 'fioritura' && this.pedine[a.i].sq !== p.sq && a.celle.includes(k)); }
@@ -417,7 +417,7 @@ export class Partita {
   }
   // dopo una Reazione, fatta o no: il movimento finisce o riprende
   _riprendi(ev) {
-    const R = this.reazione, j = this.attiva; if (this.fase === 'fine' || this.pedine[j].ko) { this.reazione = null; return; }
+    const R = this.reazione, j = R.i; if (this.fase === 'fine' || this.pedine[j].ko) { this.reazione = null; return; }
     if (this.cella(j) !== R.qui) { this.reazione = null; if (R.opz.poi) this._poi(j, R.opz.poi, ev); return; } // spostato: il movimento finisce lì
     if (R.chi.length) { this._chiedi(ev); return; }
     this.reazione = null; this._cammina(j, [R.qui, ...R.resto], R.opz, ev, R.rinuncia);

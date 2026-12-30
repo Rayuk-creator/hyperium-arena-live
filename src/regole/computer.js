@@ -12,8 +12,8 @@ const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5
 // Ruba bandiera. consegna: quanto vale portarla a casa; resta: la parte di quel valore che rimane per ogni attivazione che manca; vicino: ogni passo di distanza da una bandiera a terra;
 // caccia: ogni esagono dal nemico che la porta; scorta: ogni esagono da un alleato che la porta; sopra: starci sopra; strappa: mandare K.O. chi la porta; folla: ogni alleato di troppo intorno; taglia: stare sulla strada di chi scappa; chiudi: circondare chi la porta, in parti di quello che perde
 export const RUBA = { consegna: 30, resta: 0.6, vicino: 0.5, caccia: 0.6, scorta: 0.25, sopra: 3, strappa: 12, folla: 1.5, taglia: 1.5, rischio: 1, chiudi: 0.5 };
-// quante partite su 100 vince ogni campione: media di 5000 partite tra computer del 26 dicembre 2026, con 11 campioni, scelti a turno (con voti diversi) e a caso; Dulcie dalle 1700 del 28 dicembre 2026. La percentuale di chi viene scelto quasi sempre per primo inganna: conta la media. Differenze un po' ristrette, così anche a Difficile si vedono tutti. Da rifare se cambia l'equilibrio
-const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, 'scia-dolce': 49, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 45 };
+// quante partite su 100 vince ogni campione: media di 5000 partite tra computer del 26 dicembre 2026, con 11 campioni, scelti a turno (con voti diversi) e a caso; Dulcie dalle 1700 del 28 dicembre 2026, Ordan dalle 1500 del 30. La percentuale di chi viene scelto quasi sempre per primo inganna: conta la media. Differenze un po' ristrette, così anche a Difficile si vedono tutti. Da rifare se cambia l'equilibrio
+const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, 'scia-dolce': 49, 'colosso-innestato': 50, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 45 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni
@@ -71,7 +71,7 @@ export function scegli(p, livello = 'difficile') {
     return { tipo: 'sponsor', id: Object.keys(SPONSOR).filter((x) => x !== preso).map((x) => [p.caso() * 2 + (x === 'noctelia' ? lontani(altra(sq)) - lontani(sq) : 0), x]).sort((a, b) => b[0] - a[0])[0][1] };
   }
   if (p.fase === 'reazione') { if (L.hype < 1 && p.caso() > L.hype) return { tipo: 'reagisci', si: p.caso() < 0.5 }; // vale la pena se il colpo rende più di un'azione persa
-    const i = p.reazione.chi[0], j = p.attiva, t = p.tiroReazione(i, j); return { tipo: 'reagisci', si: !t.scambio && valore(t.prev.danni, p.pedine[j].integrita) + (t.arma.effetto === 'spinta' ? t.prev.critico * 2 : 0) > 3 };
+    const i = p.reazione.chi[0], j = p.reazione.i, t = p.tiroReazione(i, j); return { tipo: 'reagisci', si: !t.scambio && valore(t.prev.danni, p.pedine[j].integrita) + (t.arma.effetto === 'spinta' ? t.prev.critico * 2 : 0) > 3 };
   }
   if (p.fase === 'ritiro') { if (L.hype < 1 && p.caso() > L.hype) return { tipo: 'ritira', dadi: [] }; // spende l'Hype se cambia davvero il colpo: danni, K.O. fatto o evitato
     const S = p.sospeso, mio = sq === p.pedine[S.i].sq ? 1 : -1, vita = S.k === undefined ? p.pedine[S.j].integrita : p.pianta.resta(Math.floor(S.k / N), S.k % N);
@@ -79,7 +79,7 @@ export function scegli(p, livello = 'difficile') {
   }
   if (p.fase === 'schieramento') {
     // prima chi ha compiti fissi, ognuno nel posto più vicino al suo obiettivo
-    const ordine = ['Bastione', 'Cecchino', 'Corridore', 'Lama', 'Arcanista', 'Tecnico'], i = io.sort((a, b) => ordine.indexOf(p.pedine[a].ruolo) - ordine.indexOf(p.pedine[b].ruolo))[0], q = p.pedine[i];
+    const ordine = ['Bastione', 'Cecchino', 'Corridore', 'Lama', 'Stratega', 'Arcanista', 'Tecnico'], i = io.sort((a, b) => ordine.indexOf(p.pedine[a].ruolo) - ordine.indexOf(p.pedine[b].ruolo))[0], q = p.pedine[i];
     const mie = p.pedine.filter((x) => x.sq === sq && x.r >= 0).length, zona = q.ruolo === 'Bastione' ? 'centro' : nomi[mie % nomi.length], bandiera = () => { const b = p.bandiere.filter((x) => x.sq !== sq || mie % 2); return [dovE(p, b[mie % b.length])]; };
     const mete = q.ruolo === 'Cecchino' ? [...Array(N * N).keys()].filter((k) => p.pianta.lv[Math.floor(k / N)][k % N] === 3) : p.bandiere.length ? bandiera() : p.zone[zona];
     return { tipo: 'schiera', i, ...rc(piazza(p, i, p.posti[sq].filter((k) => p.libero(k)), mete)) };
@@ -145,14 +145,13 @@ function piano(p, i, az, att, mosso, da = -1, fatte = {}) {
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
   const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   const colpo = VALE.reazione * (p.porta(i) ? 2.5 : 1); // una Reazione può far cadere la bandiera
-  // la Guardia di un Bastione in una zona può cambiarne il controllo
-  const scudi = new Map(), scudoIn = (k) => { if (q.inGuardia) return 0; if (q.ruolo !== 'Bastione') return VALE.guardia; let v = scudi.get(k); if (v === undefined) scudi.set(k, v = VALE.guardia + guardiaInZona(p, i, k) * VALE.zona); return v; };
+  const scudo = q.inGuardia ? 0 : VALE.guardia;
   // circondato con la bandiera: per muoversi deve prima riuscire a sganciarsi, se no resta dov'è
   const P = p.stretto(i) ? p.tiroSgancio(i).riesce : 1, tenta = (v, val) => (P < 1 && v.mosse ? P * val + (1 - P) * sta(p, i, k0, M) : val);
   const cerca = (az, att, senza = false) => {
     let m = null;
     for (const [k, v] of mete) {
-      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
+      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
       for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = tenta(v, s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0)); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
       if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = qui.v[x] + tenta(v, s + (x < att ? via : 0) + (resto > x ? scudo : 0)); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
     }
@@ -184,10 +183,15 @@ function piano(p, i, az, att, mosso, da = -1, fatte = {}) {
     if (!v.a || v.mosse >= az || v.danno >= q.integrita) continue; const { r, c } = q; Object.assign(q, rc(k)); const x = daAcuto(p, i); Object.assign(q, { r, c }); if (!x) continue;
     const poi = az - v.mosse > 1 && att > 1 ? tiri(p, i, k, true, M)?.v[1] || 0 : 0, val = tenta(v, sta(p, i, k, M) + x + poi - spesa(q, q.tecno.costo - 1) - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0)); if (val > m.v + 0.05) { m.v = val; m.a = v.a; }
   }
+  // Cambio della guardia: per ogni alleato, quanto migliora il posto di lui e che cosa può fare Ordan da là con le azioni rimaste
+  if (da < 0 && tecno && q.tecno.id === 'cambio') for (const [k, { j }] of tecno) {
+    const z = p.pedine[j], prima = posto(p, j, k), scambia = () => { [q.r, q.c, z.r, z.c] = [z.r, z.c, q.r, q.c]; }; scambia(); const g = (posto(p, j, k0) - prima) * (z.fatto ? 1 : 0.5), dopo = conVisSpesa(p, i, { abile: true, a: usa('tecno', k) }, () => piano(p, i, az - 1, att, mosso, inizio, { ...fatte, tecno: true })); scambia();
+    const val = dopo.v + g - spesa(q, q.tecno.costo - 0.5) - VALE.passo; if (val > m.v + 0.05) { m.v = val; m.a = usa('tecno', k); }
+  }
   // abilità con un effetto dove si trova: quello che valgono, più il meglio che si fa con le azioni rimaste
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
-  if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto), x.attacchi || 0, usa('base', x.k)); }
+  if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto), x.attacchi || 0, x.j === undefined ? usa('base', x.k) : { ...usa('base', x.k), j: x.j }); }
   if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
   return m;
 }
@@ -207,11 +211,6 @@ function conVisSpesa(p, i, v, f) {
 // quanto fa male a i attraversare queste celle se c'è un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
 function sorvegliato(p, i, celle) {
   const q = p.pedine[i]; let s = 0; for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq && celle.some((x, n) => n && a.celle.includes(x))) s += L.pericolo * valore(previsione(p.pedine[a.i].armi[0].dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; return s;
-}
-// quanto cambia il controllo della zona in k se i ci sta in Guardia: 0, 1 o 2
-function guardiaInZona(p, i, k) {
-  const q = p.pedine[i], z = Object.keys(p.zone).find((x) => p.zone[x].includes(k)); if (!z) return 0; const { r, c } = q, v = () => { const x = p.controllo(z); return x === q.sq ? 1 : x ? -1 : 0; };
-  Object.assign(q, rc(k)); const prima = v(); q.inGuardia = true; const dopo = v(); Object.assign(q, { r, c, inGuardia: false }); return dopo - prima;
 }
 const spesa = (q, n) => VALE.vis * n * (q.energia >= q.vis ? 0.3 : 1); // con la Vis al massimo conviene usarla: se no si perde quella nuova
 const sta = (p, i, k, M) => { let v = M.posti.get(k); if (v === undefined) M.posti.set(k, v = posto(p, i, k) + (L.errore ? sorte(i, POSTO, k) * L.errore : 0)); return v; };
@@ -261,6 +260,15 @@ const EFFETTI = {
   contrappunto: (p, i) => {
     const q = p.pedine[i], k = p.cella(i); let v = 0;
     for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)); if (!x.armi.some((w) => w.gittata === 1) || x.armi[0].lontano || d > p.passo(e) + 1) continue; v = Math.max(v, valore(previsione(q.armi[0].dadi + (q.armi[0].solista ? 1 : 0), x.guardia, q.armi[0].critico || 1).danni, x.integrita) * (x.fatto ? 0.15 : p.pianta.aPortata(k, p.cella(e)) ? 0.45 : 0.3) / VALE.effetto); } return { v: v + (q.inGuardia ? 0 : VALE.guardia / VALE.effetto), k };
+  },
+  // quanto migliora il posto dell'alleato che si muove; chi deve ancora giocare potrebbe andarci da solo: conta meno
+  impulso: (p, i, l) => {
+    let m = null; const prima = new Map(), riesce = new Map();
+    for (const [k, x] of l) for (const [j, v] of x.con) {
+      const z = p.pedine[j]; if (!prima.has(j)) { prima.set(j, posto(p, j, p.cella(j))); riesce.set(j, p.stretto(j) ? p.tiroSgancio(j).riesce : 1); }
+      const g = ((posto(p, j, k) - prima.get(j)) * (z.fatto ? 1 : 0.5) * riesce.get(j) - v.danno * VALE.caduta - (v.reazioni ? VALE.reazione * (p.porta(j) ? 2.5 : 1) : 0) - sorvegliato(p, j, v.celle)) / VALE.effetto; if (g > 0 && (!m || g > m.v)) m = { v: g, k, j };
+    }
+    return m;
   },
   acuto: (p, i, l) => { const x = meglioDi(l, (k, v) => v.colpi.reduce((s, c) => s + valore(c.t.prev.danni, p.pedine[c.j].integrita), 0)); return x && { ...x, attacchi: 1 }; },
   rifrazione: (p, i, l) => { const x = meglioDi(l, (k, v) => (v.t.scambio ? 0.7 : valore(v.t.prev.danni, p.pedine[v.j].integrita))); return x && { ...x, attacchi: 1 }; },

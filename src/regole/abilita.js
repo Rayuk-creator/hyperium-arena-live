@@ -1,5 +1,6 @@
 // Le abilità dei campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scatto: muove il campione, quindi chi ha la bandiera ed è circondato deve prima sganciarsi (_sgancia in partita.js)
+// ordina: muove un alleato, v.j: se è lui a essere circondato con la bandiera, il tiro lo fa lui
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 import { BUIO } from './sponsor.js';
@@ -90,7 +91,26 @@ export const ABILITA = {
     fai(p, i, k, v, ev) { p.attacchi++; ev.push({ tipo: 'piega', i, k: v.piega, j: v.j }); p._attacca(i, v.j, v.t, ev); },
   },
 
+  // un alleato in vista entro 3 esagoni fa subito un Muovi di 2, con le stesse regole (Reazioni comprese), anche se ha già giocato. con: per ogni arrivo, chi ci può andare
+  impulso: { ordina: true, passi: 2,
+    vuoto: 'nessun alleato in vista entro 3 esagoni che possa muoversi',
+    scelte(p, i) {
+      const a = p.cella(i), m = new Map(); for (const j of dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq)) {
+        const b = p.cella(j); if (j === i || distanza(a, b) > 3 || !p.pianta.vista(a, b).libera) continue;
+        for (const [k, v] of p.arrivi(j, 1, p.passiAbilita(j, this.passi))) { if (!m.has(k)) m.set(k, { con: new Map() }); m.get(k).con.set(j, { ...v, j }); }
+      }
+      for (const v of m.values()) Object.assign(v, [...v.con.values()][0]); return m; // senza indicarne uno, il primo
+    },
+    fai(p, i, k, v, ev) { p._cammina(v.j, v.celle, { reazioni: true, cade: true, modo: 'impulso' }, ev); },
+  },
+
   // ---------- tecnomagiche ----------
+  // si scambia di posto con un alleato in vista entro 4 esagoni, 3 se uno dei due porta la bandiera, che resta a chi ce l'ha. Niente Reazioni, cadute o tiri per sganciarsi
+  cambio: {
+    vuoto: 'nessun alleato in vista abbastanza vicino',
+    scelte: (p, i) => { const a = p.cella(i); return new Map(dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq).filter((j) => { const b = p.cella(j); return j !== i && distanza(a, b) <= 4 - (p.porta(i) || p.porta(j) ? 1 : 0) && p.pianta.vista(a, b).libera; }).map((j) => [p.cella(j), { j }])); },
+    fai(p, i, k, v, ev) { const da = p.cella(i), x = p.pedine[i], y = p.pedine[v.j]; [x.r, x.c] = rc(k); [y.r, y.c] = rc(da); ev.push({ tipo: 'cambio', i, j: v.j, da, k }); for (const j of [i, v.j]) if (p._fiorito(j)) p._radica(j, ev); },
+  },
   // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Fucile ottico, di sorpresa: 1 dado di difesa in meno (_vigila in partita.js)
   occhio: { vuoto: '', scelte: occhio.scelte, fai: occhio.metti },
   carica: { scatto: true,

@@ -13,7 +13,7 @@ TESTI = {
   arma='Se passa almeno un critico, spinge il bersaglio di 1 esagono. Se cade da un bordo si fa male.',
   base='Fino alla sua prossima attivazione, gli alleati accanto a lui hanno <b>1 dado di difesa in più</b> contro i colpi da lontano. Non vale per lui.',
   tecno='Corre fino a <b>3 esagoni in linea retta</b> e colpisce con la mazza a <b>4 dadi</b>. Sfonda casse, vetrate, distributori, siepi e schiuma; muretti e maxischermi lo fermano. Conta come uno dei 2 attacchi.',
-  usa=['Mettilo in una zona e finisci con Guardia: difende con 4 dadi e nella zona conta come 2 campioni.', 'Tieni accanto a lui i campioni fragili quando usi il Muro di zanne.', 'La Carica può far guadagnare Hype due volte: con i critici e rompendo una copertura con un nemico dietro.'],
+  usa=['Mettilo in una zona e finisci con Guardia: difende con 4 dadi ed è difficile mandarlo via.', 'Tieni accanto a lui i campioni fragili quando usi il Muro di zanne.', 'La Carica può far guadagnare Hype due volte: con i critici e rompendo una copertura con un nemico dietro.'],
   occhio='È lento: se ti girano intorno non li raggiunge. Radicato si muove di 1 solo esagono.'),
  'lupo-rovente': dict(sop='il Lupo Rovente', riga='Salta addosso e fa più danni di tutti',
   arma='Ogni critico che passa fa <b>2 danni</b> invece di 1.',
@@ -61,7 +61,7 @@ TESTI = {
   arma='In Reazione <b>non perde il dado</b>: ne tira 3 invece di 2.',
   base='Fino alla sua prossima attivazione non può essere spinto né tirato, e ai nemici accanto a lui <b>andarsene costa 1 di movimento in più</b>.',
   tecno='Si libera di Radicato e Registrato, si sposta fino a <b>2 esagoni</b> senza Reazioni e lascia dov\'era un <b>guscio</b> che ripara come una cassa. Uno alla volta.',
-  usa=['Fallo giocare tardi: finché non si attiva, chi gli entra accanto rischia una Reazione a 3 dadi.', 'In una zona, con la Guardia, conta come 2 campioni.', 'Usa la Muta per lasciare un riparo a un compagno.'],
+  usa=['Fallo giocare tardi: finché non si attiva, chi gli entra accanto rischia una Reazione a 3 dadi.', 'Se nella zona siete uno contro uno nessuno prende il punto: per vincerla porta un compagno.', 'Usa la Muta per lasciare un riparo a un compagno.'],
   occhio='Guardia 2, non 3 come Okoro: da lontano si colpisce meglio.'),
  'cicala': dict(sop='la Cicala d\'Argento', riga='Cerca chi è solo e punisce chi lo attacca',
   arma='<b>Solista:</b> 1 dado in più se accanto al bersaglio non c\'è nessun altro campione, né amico né nemico.',
@@ -81,6 +81,12 @@ TESTI = {
   tecno='Si muove fino a <b>4 esagoni</b> portando con sé <b>un alleato accanto</b>, che arriva accanto a lei. <b>Nessuno dei due provoca Reazioni.</b> Con la bandiera, sua o di lui, 1 esagono in meno.',
   usa=['Porta Okoro o Tibor in una zona: da soli ci mettono di più.', 'Muovi, poi due Stivalate: colpisce a 4 dadi.', 'Al Mercato porta verso casa chi ha la bandiera.', 'Passa davanti ai compagni con la Scia quando i nemici sparano da lontano.'],
   occhio='Il vapore disturba anche i tuoi che sparano. La Consegna serve solo se ha un compagno accanto.'),
+ 'colosso-innestato': dict(sop='il Colosso Innestato', riga='Muove i compagni e prende il loro posto',
+  arma='Nessun effetto in più: la sua forza sono gli ordini.',
+  base='Un <b>alleato in vista entro 3 esagoni</b> si muove subito fino a <b>2 esagoni</b>, senza spendere niente, anche se ha già giocato. Provoca Reazioni come un Muovi. Con la bandiera 1 esagono.',
+  tecno='Si <b>scambia di posto</b> con un alleato in vista entro <b>4 esagoni</b>, 3 se uno dei due ha la bandiera. <b>Nessuno dei due provoca Reazioni</b>, e un alleato circondato se ne va senza tirare.',
+  usa=['Usa l\'Impulso su chi ha già giocato: è un movimento in regalo.', 'Con il Cambio togli dai guai un compagno ferito e metti lui al suo posto.', 'Al Mercato avvicina a casa chi ha la bandiera.'],
+  occhio='Da solo vale poco: gli ordini vogliono compagni vicini e in vista.'),
 }
 manca = [i for i in C if i not in TESTI]
 if manca: sys.exit(f'Mancano i testi di: {manca}')
@@ -90,7 +96,7 @@ def png(i, dove='south', x=6):
 font = lambda p: base64.b64encode(open(f'{QUI}/lib/chakra-petch/chakra-petch-{p}.woff2', 'rb').read()).decode()
 dove = lambda w: 'mischia' if w['gittata'] == 1 else f"gittata {w['gittata']}"
 costo = lambda t: f"{t['costo']} Vis, nessuna azione" if t.get('libera') else f"1 azione e {t['costo']} Vis"
-ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', 'Tecnico', 'Corridore'].index(C[i]['ruolo'])); PRIMA = 5
+ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', 'Tecnico', 'Corridore', 'Stratega'].index(C[i]['ruolo'])); PRIMA = 5
 
 def scheda(n, i):
     c, t = C[i], TESTI[i]; armi = ' '.join(f"<h3>{w['nome']} <em>{w['dadi']} dadi, {dove(w)}</em></h3>" for w in c['armi'])
@@ -131,11 +137,11 @@ dl{{display:grid;grid-template-columns:repeat(4,1fr);background:#e8edf6}}dl div{
 <h4>Come spenderlo</h4><table><tr><td>Ritirare fino a 2 dadi, in attacco o in difesa</td><td class="n"><b>2</b></td></tr><tr><td>Un'azione in più, una volta per attivazione</td><td class="n"><b>3</b></td></tr><tr><td>Il colpo di scena dello sponsor, una volta a partita</td><td class="n"><b>4</b></td></tr></table><p style="margin-top:2mm">Il massimo è 10: quello in più si perde, quindi non tenerlo da parte.</p><footer>3</footer></section>
 <section class="testo"><h2>Tutti a confronto</h2><table class="elenco"><tr><th></th><th>Campione</th><th>Passo</th><th>Guardia</th><th>Integrità</th><th>Dadi</th><th>Gittata</th><th>Pagina</th></tr>{tab}</table><p style="margin-top:2.5mm;font-size:9.5pt">Dadi e gittata sono quelli dell'arma principale; gittata 1 vuol dire mischia.{' «In arrivo»: nel gioco non si può ancora scegliere.' if NUOVI else ''}</p><footer>4</footer></section>
 {''.join(scheda(PRIMA+n, i) for n, i in enumerate(ordine))}
-<section class="testo"><h2>Parole e sponsor</h2>
+<section class="testo fitta"><h2>Parole e sponsor</h2>
 <h4 style="margin-top:0">Che cosa vuol dire</h4><ul><li><b>Accanto:</b> nell'esagono vicino, a 1 livello di differenza al massimo.</li><li><b>Radicato:</b> ogni Muovi e ogni abilità di movimento vale 2 esagoni in meno (almeno 1). Finisce con la prossima attivazione di chi lo subisce.</li><li><b>Registrato:</b> le coperture danno 1 dado in meno, fino a fine round.</li><li><b>Risonanza:</b> 1 dado in più al prossimo attacco, presa da un Nodus.</li><li><b>In vista:</b> nessun maxischermo o piano più alto in mezzo. Le coperture normali non bloccano la vista.</li><li><b>Resistenza:</b> quanti danni regge una copertura prima di rompersi.</li></ul>
 <h4>K.O. e rientro</h4><p>Un K.O. dà 1 punto e 2 Hype all'avversario. A fine round il campione rientra con l'Integrità piena e 1 Vis.</p>
 <h4>I quattro sponsor (4 Hype, una volta a partita)</h4><table><tr><td><b>Zefirax</b></td><td>Cala fino a 3 casse entro 2 esagoni da un punto a scelta.</td></tr><tr><td><b>Noctelia</b></td><td>Fino a fine round nessuno colpisce oltre 3 esagoni, nemmeno tu.</td></tr><tr><td><b>Fizzalume</b></td><td>I tuoi campioni in campo recuperano 1 Integrità e 1 Vis e non sono più Radicati.</td></tr><tr><td><b>Tutelior</b></td><td>Scegli un avversario: se va K.O. entro fine round vale 2 punti.</td></tr></table>
-<h4>Come si fanno punti</h4><ul><li><b>Studio Zenit:</b> 1 punto a fine round per ogni zona in cui hai più campioni. Un Bastione in Guardia conta 2.</li><li><b>Mercato dei Canali:</b> 3 punti se porti la bandiera nel tuo schieramento. Prenderla o passarla costa 1 azione; chi la porta ha Passo 1 in meno. <b>Con 2 o più avversari accanto deve sganciarsi:</b> dadi pari al suo Passo, un 4, 5 o 6 per avversario. Se no perde l'azione, se sì fa 1 esagono per azione.</li><li><b>K.O.:</b> 1 punto. Chi arriva a 15 vince subito.</li></ul><footer>{PRIMA+len(ordine)}</footer></section></body></html>'''
+<h4>Come si fanno punti</h4><ul><li><b>Studio Zenit:</b> 1 punto a fine round per ogni zona in cui hai più campioni degli avversari. In parità non segna nessuno.</li><li><b>Mercato dei Canali:</b> 3 punti se porti la bandiera nel tuo schieramento. Prenderla o passarla costa 1 azione; chi la porta ha Passo 1 in meno. <b>Con 2 o più avversari accanto deve sganciarsi:</b> dadi pari al suo Passo, un 4, 5 o 6 per avversario. Se no perde l'azione, se sì fa 1 esagono per azione.</li><li><b>K.O.:</b> 1 punto. Chi arriva a 15 vince subito.</li></ul><footer>{PRIMA+len(ordine)}</footer></section></body></html>'''
 with tempfile.TemporaryDirectory() as d:
     f = os.path.join(d, 'g.html'); open(f, 'w', encoding='utf8').write(html)
     subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', f'--user-data-dir={d}/c', f'--print-to-pdf={USCITA}', 'file://' + f], check=True, capture_output=True, timeout=120)
