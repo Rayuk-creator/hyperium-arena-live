@@ -179,13 +179,34 @@ Se i crediti non bastano si può fermarsi dopo i primi 4: il resto regge anche p
 
 ### Palazzi intorno al Mercato (idea dell'utente, 29 dicembre 2026)
 
-I palazzi disegnati dal codice gli piacciono «moltissimo»; si è chiesto se rifarli con PixelLab («magari»). **Da decidere con lui**, non cominciato. Consiglio di Claude: farli dopo i primi 4 pezzi della tabella, che stanno sotto i campioni e si vedono da vicino.
+I palazzi disegnati dal codice gli piacciono «moltissimo»; si è chiesto se rifarli con PixelLab. **Deciso dall'utente (30 dicembre 2026): si prova una facciata sola, dal 14 gennaio 2027** (prima se vuole lui). Se non è meglio di quella di oggi, i palazzi restano come sono.
 
-- **Cosa cambiare:** solo le facce, non le forme. In `src/motore/citta.js` ogni faccia è 128 × 128, un piano è alto 64 pixel e un modulo con una finestra è largo 32; deve ripetersi da sinistra a destra senza giunture.
-- **Quante:** bastano 4 immagini. Facciata dei piani alti, facciata del piano terra con porta sull'acqua, tegole, pietra della banchina. Le 4 tinte dell'intonaco le fa il codice.
-- **Finestre spente nel disegno:** le accende il codice, come oggi, ognuna a caso. Se la luce fosse nel disegno, le stesse finestre accese si ripeterebbero in fila e il blackout di Noctelia non le spegnerebbe.
-- **Prima una sola prova:** la facciata dei piani alti, messa nel gioco accanto a quella di oggi. Se non è meglio, ci si ferma lì.
-- **Colori:** freddi; niente giallo, viola, rosso o arancione.
+- **Cosa cambia:** solo le facce, non le forme. In `src/motore/citta.js` un piano è alto 64 pixel e un modulo con una finestra è largo 32; la faccia da 128 × 128 si compone ripetendo la cella qui sotto.
+- **Finestre spente nel disegno:** le accende il codice, come oggi, ognuna a caso. Se la luce fosse nel disegno, le stesse finestre accese si ripeterebbero in fila e il blackout di Noctelia non le spegnerebbe. Per trovare il vetro il codice cerca il blu scurissimo: deve essere di un colore solo, senza riflessi.
+- **Una tinta sola:** le 4 tinte dell'intonaco le fa il codice.
+- **Se piace:** servono altre 3 immagini (piano terra con porta sull'acqua, tegole, pietra della banchina), dopo i primi 4 pezzi della tabella, che stanno sotto i campioni e si vedono da vicino.
+
+#### Facciata dei piani alti: prompt della prova (64 × 64)
+
+| Impostazione | Valore |
+|---|---|
+| Strumento | **Create S-XL image (Pro)** |
+| Misura | **64 × 64** |
+| No background | **spento** (la parete riempie tutta l'immagine) |
+| Immagine di stile | [`stile-facciata-64x64.png`](../../assets/arene/mercato-dei-canali/riferimenti-stile/stile-facciata-64x64.png), copiando **colori, contorno e ombreggiatura**, non il dettaglio |
+| Immagini di riferimento | nessuna |
+
+Uscita attesa: 16 varianti (4 × 4), immagine 256 × 256.
+
+```
+Flat square texture of one storey of an old canal-side house wall at night, viewed straight from the front, no perspective, filling the whole image. Exactly two identical tall arched windows side by side, one centered in the left half and one centered in the right half, pale grey stone frames and stone sills, thin dark mullions. All window glass is one flat very dark navy color, lights off, no reflections. Left window has narrow open dark teal wooden shutters, right window has a small flower box with dark green leaves and pale blue flowers. Weathered blue-grey plaster with fine cracks and a few worn patches of grey stone. One thin horizontal stone ledge along the top edge. Plain plaster along the left and right edges so it repeats sideways without visible seams. Flat even lighting, no cast shadows, no sky, no roof, no ground, no door, no lamp, no people, no text, no yellow, no purple, no red, no orange.
+```
+
+**Controlli** (`python3 tools/arene/controlla_facciata.py FOGLIO.png --anteprima anteprima.png`): 0 pixel trasparenti (se sono solo i 2 pixel del bordo, lo script li riempie); zero gialli, viola, rossi e arancioni; due finestre centrate, a 16 e 48 pixel, con 3 di tolleranza; lati che si attaccano; luminosità vicina a quella di oggi (74). Lo script mette la cella accanto alla facciata di oggi, nelle 4 tinte e con le finestre accese. A occhio, a grandezza vera: finestre leggibili e niente macchie che si notano quando si ripetono.
+
+**Poi:** si sceglie la cella con l'utente sull'anteprima; solo se è meglio si collega a `citta.js` su un ramo, si guarda nel gioco (qualità Alta e Bassa, blackout di Noctelia) e si pubblica dopo il suo sì.
+
+L'immagine di stile è la facciata di oggi a finestre spente; se `citta.js` cambia si rifà con `python3 tools/arene/controlla_facciata.py --riferimento FILE.png`.
 
 ### Acqua: prompt (prova facoltativa)
 
