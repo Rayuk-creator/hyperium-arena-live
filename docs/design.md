@@ -128,7 +128,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 
 | Ruolo | Compito | Profilo |
 |---|---|---|
-| Bastione | Tiene le zone e protegge gli alleati | Passo 3, Guardia 3, Integrità 12 |
+| Bastione | Tiene le zone e protegge gli alleati | Passo 3, Guardia 3, Integrità 12 (Tibor: Passo 4, Guardia 2) |
 | Lama | Assalto in mischia, mette K.O. | Passo 5, Guardia 1, Integrità 8 |
 | Cecchino | Colpisce da lontano, meglio se in alto | Passo 4, Guardia 1, Integrità 7 |
 | Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 9 |
@@ -355,6 +355,8 @@ Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra 
 
 Vittorie: Okoro da 58% a 56%, Tibor da 46% a 41%, Ordan da 45% a 46%; gli altri si spostano al massimo di 3–4 punti, dentro l'incertezza. I danni salgono del 3%, probabilmente perché i Bastioni attaccano invece di mettersi in Guardia per prendere la zona. Provata anche la via di mezzo, in cui il 2 serve a non perdere la zona ma non a prenderla: non aiuta Tibor (39% in 400 partite), scartata. Al Mercato dei Canali non ci sono zone: non cambia niente. Strumento: `node tools/regole/misura_zone.mjs 1 201`.
 
+Tibor, il più penalizzato, ha avuto Passo 4 al posto di 3 lo stesso giorno (deciso dall'utente): torna al 50%. Con tutti e due i cambi, rispetto a prima: danni 67,7 → 70,5 (+4%), K.O. 6,04 → 6,28 (+4%), punti 16,8 → 16,5 (−2%). Se serve un altro ritocco, deve togliere danni, non aggiungerne.
+
 ### Console
 
 - Hackerare costa 1 azione da un esagono adiacente: si tirano 3 dadi e servono almeno 2 successi (probabilità 50%).
@@ -435,7 +437,7 @@ Chiesti dall'utente («Fai tutti i punti… Non voglio powercreep ma neanche dow
 - **Forma:** 6 squadre, 5 giornate (tutti contro tutti, una volta), semifinali (prima contro quarta, seconda contro terza) e finale: al massimo 7 puntate. Studio Zenit e Mercato dei Canali si alternano, la finale è allo Studio Zenit. Vittoria 3 punti, pareggio 1; a pari punti contano differenza punti, punti fatti, scontro diretto. Se in semifinale o in finale è pari passa chi era più in alto in classifica.
 - **Niente potenziamenti** tra una puntata e l'altra, per nessuno. Il livello del computer si sceglie all'inizio e vale per tutta la stagione.
 - **Rivali** (`RIVALI` in `src/regole/stagione.js`; nomi e motti proposti da Claude, l'utente può cambiarli): Fonderia Ovest, Nastro Rotto, Giardino d'Inverno, Zucchero e Ruggine, Alta Marea. Ognuna ha 4 campioni preferiti e uno sponsor: li prende se sono liberi, quindi glieli si può soffiare. Per il resto gioca come il computer di sempre.
-- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie, rifatte il 30 dicembre 2026 con Ordan e le zone contese: Zucchero 56%, Fonderia 55%, Marea 53%, Giardino 47%, Nastro 34%. Da rifare se cambiano regole o campioni.
+- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie, rifatte il 30 dicembre 2026 con Ordan, le zone contese e Tibor a Passo 4: Fonderia 53%, Zucchero 53%, Marea 52%, Nastro 49%, Giardino 41%. Da rifare se cambiano regole o campioni.
 - **Salvata sul dispositivo,** con l'albo delle ultime 20 stagioni. Il risultato si scrive appena la partita finisce, una volta sola.
 
 ### Riprendere la partita

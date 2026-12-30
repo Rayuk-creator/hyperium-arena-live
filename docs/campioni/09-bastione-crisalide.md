@@ -11,7 +11,9 @@
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 3 | 2 | 12 | 3 |
+| 4 | 2 | 12 | 3 |
+
+Passo 4 dal 30 dicembre 2026 (prima 3): motivi e misure in fondo, «Dopo le zone contese».
 
 Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Nelle zone conta 1, come tutti (dal 30 dicembre 2026).
 
@@ -107,4 +109,14 @@ Da quando un Bastione in Guardia non vale più 2 nelle zone, Tibor allo Studio Z
 | Guardia 3 | 38% | 66,4 / 66,2 | 15,9 / 13,2 |
 | **Passo 4** | **49%** | 68,5 / 68,7 | 15,8 / 12,5 |
 
-Resistere di più non serve, arrivare prima sì. Proposta di Claude: Passo 4. NON applicato, decide l'utente.
+Resistere di più non serve, arrivare prima sì. **Passo 4 APPLICATO il 30 dicembre 2026** («Fai anche Tibor»). Riprovato su numeri più grandi:
+
+| Misura | Passo 3 | Passo 4 |
+|---|---|---|
+| Vittorie, Studio Zenit, squadre a caso (1200 partite) | 41% | 50% |
+| Vittorie, lui sempre in campo, metà Mercato (700 partite) | 42% | 51% |
+| Danni a partita, Studio Zenit | 70,0 | 70,5 |
+| K.O. a partita, Studio Zenit | 6,18 | 6,28 |
+| Punti a partita, Studio Zenit | 16,4 | 16,5 |
+
+Okoro resta più forte (circa 53%). Voto del computer nella scelta (`FORZA`) da 45 a 49.
