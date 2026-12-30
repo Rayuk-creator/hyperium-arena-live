@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 3 | 3 | 12 | 3 |
 
-Come tutti i Bastioni, in una zona conta come 2 campioni finché è in Guardia, altrimenti come 1 (deciso il 22 dicembre 2026: prima contava sempre 2 e vinceva il 74% delle partite tra computer).
+Nelle zone conta come 1 campione, come tutti (deciso dall'utente il 30 dicembre 2026; prima, in Guardia, i Bastioni contavano 2).
 
 Equilibrio (25 dicembre 2026): Mazza d'urto da 4 a 3 dadi, e la Carica ne tira 1 in più (4, come prima). Vinceva il 58% delle partite tra computer e faceva più danni di quasi tutti, pur essendo un difensore. Togliergli Integrità non cambiava niente: va K.O. una volta ogni 100 partite.
 

@@ -50,7 +50,7 @@ const casi = {
   },
   'Pagella: le cure della Lanterna vanno a Ilka, quelle dello sponsor a nessuno'() {
     let visti = 0; const senza = [0, 0]; // colte in flagrante: le cure della Lanterna arrivate nella stessa azione di un'altra abilità, e dopo lo sponsor
-    for (let s = 1; s <= 90; s++) {
+    for (let s = 1; s <= 150; s++) {
       let z = s * 7919; const caso = () => { z = (z * 16807 + 11) % 2147483647; return z / 2147483647; }, r = new Registro({ arena: 0, mappa: () => SERATA, caso, squadre: { A: [IL, OK, VA, RE], B: [NE, TH, LE, DU] } }), p = r.partita, cure = Array(8).fill(0); let azione = null, dentro = false;
       const cura = p._cura.bind(p), chiudi = p._chiudi.bind(p); p._chiudi = (ev) => { dentro = true; try { return chiudi(ev); } finally { dentro = false; } };
       p._cura = (i, n, ...x) => { const fatta = cura(i, n, ...x), da = dentro ? 0 : azione.tipo === 'colpo' ? -1 : azione.chi; if (da >= 0) cure[da] += fatta; if (dentro && fatta) { visti++; if (azione.tipo === 'abilita' && azione.chi) senza[0]++; if (azione.tipo === 'colpo') senza[1]++; } return fatta; };

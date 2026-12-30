@@ -341,7 +341,19 @@ Vince chi ha più punti dopo 5 round; chi arriva a 15 punti vince subito. In cas
 
 ### Zone
 
-Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra con più campioni dentro; un Bastione conta come 2 finché è in Guardia, altrimenti 1 (deciso il 22 dicembre 2026). In parità nessuno la controlla.
+Una zona è un gruppo di 3–7 esagoni segnato a terra. La controlla la squadra con più campioni dentro: ogni campione conta 1, Bastioni compresi. In parità (1 contro 1, 2 contro 2) è **contesa** e resta tale finché una squadra non ha più campioni dell'altra: a fine round non dà punti a nessuno.
+
+**Deciso dall'utente il 30 dicembre 2026** («Se c'è un 1-1 nessuno prende punto, altrimenti non si vince mai»). Prima un Bastione in Guardia contava 2 (deciso il 22 dicembre 2026) e quindi in 1 contro 1 il punto lo prendeva lui: era l'unico caso, circa 3 volte ogni 4 partite. Allo Studio Zenit, 1200 partite per regola tra computer Difficile, squadre a caso, stessi semi:
+
+| A partita | Bastione in Guardia vale 2 | Ognuno vale 1 |
+|---|---|---|
+| Zone pari a fine round (su 15) | 3,95 | 4,13 |
+| Punti dati in parità | 0,77 | 0 |
+| Punti | 16,8 | 16,4 |
+| Danni | 67,7 | 70,0 |
+| K.O. | 6,04 | 6,18 |
+
+Vittorie: Okoro da 58% a 56%, Tibor da 46% a 41%, Ordan da 45% a 46%; gli altri si spostano al massimo di 3–4 punti, dentro l'incertezza. I danni salgono del 3%, probabilmente perché i Bastioni attaccano invece di mettersi in Guardia per prendere la zona. Provata anche la via di mezzo, in cui il 2 serve a non perdere la zona ma non a prenderla: non aiuta Tibor (39% in 400 partite), scartata. Al Mercato dei Canali non ci sono zone: non cambia niente. Strumento: `node tools/regole/misura_zone.mjs 1 201`.
 
 ### Console
 
@@ -423,7 +435,7 @@ Chiesti dall'utente («Fai tutti i punti… Non voglio powercreep ma neanche dow
 - **Forma:** 6 squadre, 5 giornate (tutti contro tutti, una volta), semifinali (prima contro quarta, seconda contro terza) e finale: al massimo 7 puntate. Studio Zenit e Mercato dei Canali si alternano, la finale è allo Studio Zenit. Vittoria 3 punti, pareggio 1; a pari punti contano differenza punti, punti fatti, scontro diretto. Se in semifinale o in finale è pari passa chi era più in alto in classifica.
 - **Niente potenziamenti** tra una puntata e l'altra, per nessuno. Il livello del computer si sceglie all'inizio e vale per tutta la stagione.
 - **Rivali** (`RIVALI` in `src/regole/stagione.js`; nomi e motti proposti da Claude, l'utente può cambiarli): Fonderia Ovest, Nastro Rotto, Giardino d'Inverno, Zucchero e Ruggine, Alta Marea. Ognuna ha 4 campioni preferiti e uno sponsor: li prende se sono liberi, quindi glieli si può soffiare. Per il resto gioca come il computer di sempre.
-- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie: Fonderia 57%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%. Da rifare se cambiano regole o campioni.
+- **Partite degli altri:** non si inventano. `tools/regole/misura_rivali.mjs` ha fatto giocare 800 partite vere tra le rivali, a Normale, 40 per coppia e per arena; la Stagione pesca da lì. Vittorie, rifatte il 30 dicembre 2026 con Ordan e le zone contese: Zucchero 56%, Fonderia 55%, Marea 53%, Giardino 47%, Nastro 34%. Da rifare se cambiano regole o campioni.
 - **Salvata sul dispositivo,** con l'albo delle ultime 20 stagioni. Il risultato si scrive appena la partita finisce, una volta sola.
 
 ### Riprendere la partita

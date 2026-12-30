@@ -5,7 +5,7 @@
 - **Ruolo:** Stratega, in inglese Strategist. RUOLO NUOVO, chiesto dall'utente; scartati Regista e Conduttore.
   - **Compito:** sposta i compagni. Nessun altro ruolo ha questo compito.
   - **Profilo:** Passo 4, Guardia 2, Integrità 10.
-  - Non conta 2 nelle zone: quello resta solo dei Bastioni.
+  - Nelle zone conta 1, come tutti: dal 30 dicembre 2026 anche i Bastioni.
   - Al massimo 1 per squadra, se un giorno gli Strateghi saranno più di uno.
 - **Concept di riferimento:** un comandante bio-robotico gigantesco e corazzato, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Resta solo l'idea generale: un colosso metà macchina e metà organismo che guida la squadra. Il disegno del gioco è originale.
 - **Sponsor di provenienza:** Mirobios (inventato), laboratorio che non costruisce le macchine: le coltiva in vasca. Dodici prototipi non si sono mai svegliati. Il tredicesimo ha aperto la vasca da solo e ha cominciato a dare ordini ai tecnici.

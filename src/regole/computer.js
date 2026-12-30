@@ -145,14 +145,13 @@ function piano(p, i, az, att, mosso, da = -1, fatte = {}) {
   // Riavvolgi non costa azioni ma il posto di un attacco: se ne tiene uno da parte può contare di finire dove ha iniziato
   const sua = p.attiva === i, inizio = sua ? p.inizio : da >= 0 ? da : k0, torna = usaTecno && q.tecno.libera && !(sua && p.usate.tecno) && (sua ? q.energia : Math.min(q.vis, q.energia + 1)) >= q.tecno.costo && (inizio === k0 || p.libero(inizio)) ? sta(p, i, inizio, M) - spesa(q, q.tecno.costo - 0.5) : -Infinity;
   const colpo = VALE.reazione * (p.porta(i) ? 2.5 : 1); // una Reazione può far cadere la bandiera
-  // la Guardia di un Bastione in una zona può cambiarne il controllo
-  const scudi = new Map(), scudoIn = (k) => { if (q.inGuardia) return 0; if (q.ruolo !== 'Bastione') return VALE.guardia; let v = scudi.get(k); if (v === undefined) scudi.set(k, v = VALE.guardia + guardiaInZona(p, i, k) * VALE.zona); return v; };
+  const scudo = q.inGuardia ? 0 : VALE.guardia;
   // circondato con la bandiera: per muoversi deve prima riuscire a sganciarsi, se no resta dov'è
   const P = p.stretto(i) ? p.tiroSgancio(i).riesce : 1, tenta = (v, val) => (P < 1 && v.mosse ? P * val + (1 - P) * sta(p, i, k0, M) : val);
   const cerca = (az, att, senza = false) => {
     let m = null;
     for (const [k, v] of mete) {
-      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const scudo = scudoIn(k), qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
+      if (v.mosse > az || (senza && v.a?.tipo === 'abilita')) continue; const qua = sta(p, i, k, M), via = k === inizio ? 0 : Math.max(0, torna - qua), s = qua - v.danno * VALE.caduta - v.mosse * VALE.passo - (v.extra || 0) - (v.reazioni ? colpo : 0), resto = az - v.mosse, t = resto && att ? (v.mosse ? tiri(p, i, k, v.abile ? mosso : true, M) : qui) : null; // solo Muovi conta per Mira ferma e Rincorsa
       for (let n = t ? Math.min(att, resto) : 0; n >= 0; n--) { const val = tenta(v, s + (n < att ? via : 0) + (n ? t.v[n] : q.risuona ? VALE.risuona : 0) + (resto > n ? scudo : 0)); if (!m || val > m.v) m = { v: val, a: v.a || (n ? { tipo: 'attacca', j: t.j[n] } : { tipo: q.inGuardia || !az ? 'fine' : 'guardia' }) }; }
       if (qui && v.mosse) for (let x = 1; x <= Math.min(att, resto); x++) { const val = qui.v[x] + tenta(v, s + (x < att ? via : 0) + (resto > x ? scudo : 0)); if (val > m.v) m = { v: val, a: { tipo: 'attacca', j: qui.j[x] } }; } // prima colpisce, poi si sposta
     }
@@ -212,11 +211,6 @@ function conVisSpesa(p, i, v, f) {
 // quanto fa male a i attraversare queste celle se c'è un Occhio vigile nemico: il colpo che si prende, di sorpresa (1 dado di difesa in meno)
 function sorvegliato(p, i, celle) {
   const q = p.pedine[i]; let s = 0; for (const a of p.aree) if (a.tipo === 'occhio' && p.pedine[a.i].sq !== q.sq && celle.some((x, n) => n && a.celle.includes(x))) s += L.pericolo * valore(previsione(p.pedine[a.i].armi[0].dadi + 1, Math.max(0, q.guardia - 1), 1).danni, q.integrita) * 0.6; return s;
-}
-// quanto cambia il controllo della zona in k se i ci sta in Guardia: 0, 1 o 2
-function guardiaInZona(p, i, k) {
-  const q = p.pedine[i], z = Object.keys(p.zone).find((x) => p.zone[x].includes(k)); if (!z) return 0; const { r, c } = q, v = () => { const x = p.controllo(z); return x === q.sq ? 1 : x ? -1 : 0; };
-  Object.assign(q, rc(k)); const prima = v(); q.inGuardia = true; const dopo = v(); Object.assign(q, { r, c, inGuardia: false }); return dopo - prima;
 }
 const spesa = (q, n) => VALE.vis * n * (q.energia >= q.vis ? 0.3 : 1); // con la Vis al massimo conviene usarla: se no si perde quella nuova
 const sta = (p, i, k, M) => { let v = M.posti.get(k); if (v === undefined) M.posti.set(k, v = posto(p, i, k) + (L.errore ? sorte(i, POSTO, k) * L.errore : 0)); return v; };

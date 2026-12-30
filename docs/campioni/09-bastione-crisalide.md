@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 3 | 2 | 12 | 3 |
 
-Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Come tutti i Bastioni conta 2 nelle zone solo in Guardia.
+Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Nelle zone conta 1, come tutti (dal 30 dicembre 2026).
 
 ## Attacco: Spadone
 
@@ -95,3 +95,16 @@ PixelLab accetta solo numeri pari e aggiunge da solo la posa di partenza.
   `stomps one foot, then sinks into a low wide crouch with both feet planted and head tucked down, holds still like a rock, greatsword stays low in his right hand, no jump, no dust, keeps original colors`
 
 La Muta usa la Corsa. Il guscio vuoto è ricavato dalla schiena di Tibor (vedi STATO.md): non serve generarlo.
+
+## Dopo le zone contese (30 dicembre 2026)
+
+Da quando un Bastione in Guardia non vale più 2 nelle zone, Tibor allo Studio Zenit scende dal 46% al 41% di vittorie (1200 partite, squadre a caso) ed è il più debole. Ritocchi provati, 300 partite l'uno, metà Studio Zenit e metà Mercato, incertezza circa ±6 punti (`MOD=… node tools/regole/misura_campione.mjs crisalide 1 76`):
+
+| Prova | Vince | Danni a partita, Zenit / Mercato | Punti a partita, Zenit / Mercato |
+|---|---|---|---|
+| Com'è oggi | 40% | 66,9 / 66,5 | 16,2 / 13,2 |
+| Integrità 13 | 41% | 67,0 / 66,6 | 16,2 / 13,2 |
+| Guardia 3 | 38% | 66,4 / 66,2 | 15,9 / 13,2 |
+| **Passo 4** | **49%** | 68,5 / 68,7 | 15,8 / 12,5 |
+
+Resistere di più non serve, arrivare prima sì. Proposta di Claude: Passo 4. NON applicato, decide l'utente.

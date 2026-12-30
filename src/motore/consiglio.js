@@ -116,8 +116,7 @@ export function consiglia(p) {
     case 'raccogli': return dai(T`${x.nome} raccoglie la bandiera`, [T`portata nel tuo schieramento vale ${BANDIERA.punti} punti`]);
     case 'passa': return dai(T`${x.nome} passa la bandiera a ${p.pedine[b.j].nome}`, [T`è messo meglio per portarla a casa`]);
     case 'guardia': {
-      const n = mirano(p, i), l = [], z = Object.keys(p.zone).find((y) => p.zone[y].includes(p.cella(i))); if (z && x.ruolo === 'Bastione') { const prima = p.controllo(z); x.inGuardia = true; const dopo = p.controllo(z); x.inGuardia = false; l.push(dopo === x.sq && prima !== dopo ? T`in Guardia conta come 2 e la zona diventa tua` : T`in Guardia nella zona conta come 2`); }
-      l.push(n ? T`è sotto tiro di ${sottoTiro(n)}: tirerà 1 dado di difesa in più` : T`tirerà 1 dado di difesa in più`); return dai(T`metti ${x.nome} in Guardia`, l);
+      const n = mirano(p, i); return dai(T`metti ${x.nome} in Guardia`, [n ? T`è sotto tiro di ${sottoTiro(n)}: tirerà 1 dado di difesa in più` : T`tirerà 1 dado di difesa in più`]);
     }
     case 'azione': {
       const dopo = pensa(p, () => { p.azioni++; try { return pianifica(p, i, 1); } finally { p.azioni--; } }), t = dopo.tipo === 'attacca' ? p.tiro(i, dopo.j) : null;

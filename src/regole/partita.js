@@ -197,9 +197,9 @@ export class Partita {
     let min = 99, l = []; for (let k = 0; k < N * N; k++) { if (!this.libero(k)) continue; const d = Math.min(...this.posti[sq].map((x) => distanza(x, k))); if (d < min) { min = d; l = []; } if (d === min) l.push(k); } return l;
   }
 
-  // Chi controlla una zona adesso: più campioni dentro, il Bastione in Guardia vale 2, in parità nessuno
+  // Chi controlla una zona adesso: chi ha più campioni dentro; in parità è contesa e non è di nessuno (deciso dall'utente il 30 dicembre 2026: prima il Bastione in Guardia valeva 2 e in 1 contro 1 prendeva il punto)
   controllo(nome) {
-    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += (p.sq === 'A' ? 1 : -1) * (p.ruolo === 'Bastione' && p.inGuardia ? 2 : 1);
+    let s = 0; for (const p of this.pedine) if (p.r >= 0 && this.zone[nome].includes(chiave(p.r, p.c))) s += p.sq === 'A' ? 1 : -1;
     return s > 0 ? 'A' : s < 0 ? 'B' : null;
   }
 
