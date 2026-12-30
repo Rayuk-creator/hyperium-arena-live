@@ -134,6 +134,7 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 9 |
 | Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
 | Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
+| Stratega | Muove i compagni e prende il loro posto (dal 30 dicembre 2026) | Passo 4, Guardia 2, Integrità 10 |
 
 I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, e 1 solo Bastione (25 dicembre 2026: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
 
@@ -172,6 +173,8 @@ Secondo: la **cicala d'argento**, seconda Lama, [Leander Sisk, «la Cicala d'Arg
 
 Terza: la **guerriera rossa**, secondo Cecchino, [Ysolde Kray, «l'Occhio Cremisi»](campioni/11-cecchino-occhio-cremisi.md).
 
+**Con Ordan-13 (30 dicembre 2026, ramo `stratega`).** Tredicesimo campione e primo Stratega, [Ordan-13, «il Colosso Innestato»](campioni/13-stratega-colosso-innestato.md): in 1000 partite vince il 52%; danni −2%, K.O. −3%, punti uguali.
+
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa** (come Bastione).
 
 ## Scelta della squadra
@@ -179,7 +182,7 @@ Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 9
 Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione e 1 sola Lama.
 
 - **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
-- **Ultimo campione:** con 12 campioni se ne scelgono 8 e 4 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
+- **Ultimo campione:** con 13 campioni se ne scelgono 8 e 5 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
 - **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.

@@ -108,15 +108,16 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("serra-viva", "Nerine Valk", "Arcanista"), ("lanterna-palude", "Ilka Moor", "Tecnico"),
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
     ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama"),
-    ("occhio-cremisi", "Ysolde Kray", "Cecchino"), ("scia-dolce", "Dulcie Marr", "Corridore")]
+    ("occhio-cremisi", "Ysolde Kray", "Cecchino"), ("scia-dolce", "Dulcie Marr", "Corridore"),
+    ("colosso-innestato", "Ordan-13", "Stratega")]
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
-ANIM = {"attesa": (r"idle|ready_stance_axe", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge|^strong_forward_kick", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
-SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant|^stomps_her", 7, 7)}
+ANIM = {"attesa": (r"idle|ready_stance_axe|^slow_heavy_breathing", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge|^strong_forward_kick|^pulls_his_right_fist", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
+SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant|^stomps_her|^pounds_his_chest", 7, 7)}
 FRAME = {("crisalide", "vittoria"): 9, ("occhio-cremisi", "vittoria"): 8}  # chi ha un numero di frame diverso
 # animazione dell'abilita' base, per chi ce l'ha (dopo le altre, colonne 26-32); Varek usa la corsa, Reel-9 nessuna
 ABIL = {"mastodonte": (r"^braces_in", 5), "vedova-di-seta": (r"^short_high_leap", 7), "serra-viva": (r"^kneels_and", 7), "lanterna-palude": (r"^bends_forward", 7),
         "campana-di-schiuma": (r"^crouches_and", 7), "controcorrente": (r"^drops_into_a_low", 7), "crisalide": (r"^stomps_one_foot", 5), "cicala": (r"^turns_sideways", 5),
-        "occhio-cremisi": (r"^goes_down_on_one_knee", 7)}
+        "occhio-cremisi": (r"^goes_down_on_one_knee", 7), "colosso-innestato": (r"^raises_his_left_hand", 5)}
 CANNA = {"occhio-cremisi"}  # chi spara dalla punta della canna: il punto si misura sul frame dello sparo, il sesto dell'elenco
 # chi resta in posa e spara da li' (Ysolde, Occhio vigile, in ginocchio): si inginocchia, rincula nei frame 5 e 6, si rialza. Lo sparo e' il sesto dell'elenco
 SPARO = {"occhio-cremisi": [0, 1, 2, 3, 4, 5, 6, 4, 3, 2, 1, 0]}
@@ -126,7 +127,8 @@ SPECCHIA = {("mastodonte", "attesa", "west"): "east", ("mastodonte", "corsa", "w
             ("lanterna-palude", "attesa", "west"): "east", ("serra-viva", "corsa", "south-west"): "south-east",
             ("riavvolgitore", "attacco", "west"): "east", ("vedova-di-seta", "attacco", "west"): "east",
             ("lanterna-palude", "attacco", "east"): "west", ("campana-di-schiuma", "attacco", "north-west"): "north-east",
-            ("mastodonte", "abilita", "west"): "east", ("lanterna-palude", "abilita", "east"): "west", ("lanterna-palude", "abilita", "north-east"): "north-west", ("cicala", "corsa", "west"): "east"}
+            ("mastodonte", "abilita", "west"): "east", ("lanterna-palude", "abilita", "east"): "west", ("lanterna-palude", "abilita", "north-east"): "north-west", ("cicala", "corsa", "west"): "east",
+            ("colosso-innestato", "attacco", "west"): "east", ("colosso-innestato", "colpo", "west"): "east"}  # Ordan e' uguale dai due lati
 ALTRA = {("mastodonte", "attacco", "north-west"): "mace_from_the_sh", ("mastodonte", "attacco", "south-west"): "mace_from_the_sh"}  # attacco vecchio
 SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", "attesa", "north-west"): [0, 1, 2],
         ("vedova-di-seta", "corsa", "north-west"): [1, 2, 3, 4, 5],
@@ -158,6 +160,10 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         **{("scia-dolce", "attesa", d): [0, 1, 2, 1] for d in ("south-east", "east", "west", "south-west")}, ("scia-dolce", "attesa", "north-west"): [0, 1, 4, 4, 1],
         ("scia-dolce", "attacco", "north"): [0, 1, 2, 3, 4, 5, 6, 3, 2, 0], **{("scia-dolce", "attacco", d): [0, 1, 2, 3, 3, 4, 5, 6, 7, 8] for d in ("west", "south-west")},
         ("scia-dolce", "colpo", "north"): [0, 1, 2, 4, 1],
+        # Ordan: PixelLab ha riempito il pugno di lampi; si usano solo i frame puliti, con il braccio teso sul sesto dell'elenco
+        ("colosso-innestato", "attacco", "south"): [0, 1, 2, 3, 3, 7, 7, 8, 0], ("colosso-innestato", "attacco", "south-east"): [0, 1, 2, 3, 3, 6, 6, 7, 8, 0], **{("colosso-innestato", "attacco", d): [0, 1, 2, 8, 7, 6, 6, 7, 8, 0] for d in ("east", "west")},
+        ("colosso-innestato", "attacco", "north-east"): [0, 1, 2, 2, 7, 6, 6, 7, 8, 0], ("colosso-innestato", "attacco", "north"): [0, 1, 2, 3, 3, 4, 4, 3, 2, 0], ("colosso-innestato", "attacco", "north-west"): [0, 1, 2, 2, 7, 6, 6, 7, 8, 0], ("colosso-innestato", "attacco", "south-west"): [0, 1, 2, 3, 3, 5, 5, 6, 7, 8],
+        ("colosso-innestato", "corsa", "south"): [5, 4, 6, 3], **{("colosso-innestato", "abilita", d): [0, 1, 2, 3, 4, 4, 4, 3, 2] for d in DIR}, ("colosso-innestato", "vittoria"): [0, 1, 2, 3, 4, 3, 2, 3, 4, 5, 6],
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 
@@ -167,6 +173,10 @@ def frame(base, cartella, direzione, quanti, specchia=False):
     assert len(ff) == quanti, (cartella, direzione, len(ff))
     for f in ff:
         im = Image.open(f).convert("RGBA")
+        if im.width > L:  # Ordan: fogli fino a 120, il disegno sta comunque nei 112 al centro
+            m, b = (im.width - L) // 2, im.getbbox()
+            assert b[0] >= m and b[1] >= m and b[2] <= m + L and b[3] <= m + L, ("non ci sta", cartella, direzione, f, b)
+            im = im.crop((m, m, m + L, m + L))
         yield im.transpose(Image.FLIP_LEFT_RIGHT) if specchia else im
 
 
@@ -200,9 +210,10 @@ def campioni():
         for nome_, elenco_ in (("sparo", SPARO), ("alzati", ALZATI)):
             if cart in elenco_: usa[nome_] = [[26 + i for i in elenco_[cart]]] * 8
         # appoggio: riga piu' bassa del disegno, mediana delle 8 rotazioni, in coordinate della cella
-        piedi = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA").getbbox() for d in DIR]
-        basso = sorted(b[3] for b in piedi)[4] + (L - 80) // 2
-        alto = basso - (sorted(b[1] for b in piedi)[4] + (L - 80) // 2)
+        ferme = [Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA") for d in DIR]
+        piedi, m = [im.getbbox() for im in ferme], (L - ferme[0].width) // 2
+        basso = sorted(b[3] for b in piedi)[4] + m
+        alto = basso - (sorted(b[1] for b in piedi)[4] + m)
         foglio.save(os.path.join(FUORI, "campioni", cart + ".png"), optimize=True)
         if cart in CANNA:  # da sud a nord-est la canna guarda a destra, nelle altre direzioni a sinistra: e' il pixel piu' esterno. [quanto a destra del centro, quanto sopra i piedi]
             for dove, da in (("bocca", "attacco"), ("boccaSparo", "sparo")):

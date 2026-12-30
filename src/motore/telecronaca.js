@@ -21,6 +21,7 @@ const FRASI = {
   'ko-crisalide': [() => T`Tibor ha tutta la calma del mondo. E uno spadone.`, (x, y) => T`Lezione di scherma alla vecchia maniera per ${y}.`],
   'ko-cicala': [() => T`Una nota sola, e cala il sipario: applausi a Leander.`, (x, y) => T`Il canto della cicala, ultimo atto di ${y}.`],
   'ko-occhio-cremisi': [() => T`Ysolde sbatte le palpebre dopo. Prima spara.`, (x, y) => T`Il puntino rosso era su ${y}. Ora non c'è più nessuno.`],
+  'ko-colosso-innestato': [() => T`Ordan non alza mai la voce. Alza i pugni.`, (x, y) => T`Ordine eseguito: ${y} lascia l'arena.`],
   'ko-scia-dolce': [() => T`Stivali enormi, impronta enorme. Dulcie, signore e signori!`, (x, y) => T`Dolce per chi guarda, amaro per ${y}.`],
   ko: [(x, y) => T`Fuori ${y}! La regia chiede un altro replay!`, (x, y) => T`${y} finisce al tappeto, e la discussione è chiusa.`, () => T`Questo finisce nella sigla di domani!`, () => T`E il pubblico salta in piedi!`, () => T`Signore e signori, qui non si scherza.`],
   torna: [(x, y) => T`Un applauso per ${y}, che ci riprova al prossimo round.`], // non all'ultimo

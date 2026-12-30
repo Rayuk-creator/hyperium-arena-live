@@ -81,6 +81,12 @@ TESTI = {
   tecno='Si muove fino a <b>4 esagoni</b> portando con sé <b>un alleato accanto</b>, che arriva accanto a lei. <b>Nessuno dei due provoca Reazioni.</b> Con la bandiera, sua o di lui, 1 esagono in meno.',
   usa=['Porta Okoro o Tibor in una zona: da soli ci mettono di più.', 'Muovi, poi due Stivalate: colpisce a 4 dadi.', 'Al Mercato porta verso casa chi ha la bandiera.', 'Passa davanti ai compagni con la Scia quando i nemici sparano da lontano.'],
   occhio='Il vapore disturba anche i tuoi che sparano. La Consegna serve solo se ha un compagno accanto.'),
+ 'colosso-innestato': dict(sop='il Colosso Innestato', riga='Muove i compagni e prende il loro posto',
+  arma='Nessun effetto in più: la sua forza sono gli ordini.',
+  base='Un <b>alleato in vista entro 3 esagoni</b> si muove subito fino a <b>2 esagoni</b>, senza spendere niente, anche se ha già giocato. Provoca Reazioni come un Muovi. Con la bandiera 1 esagono.',
+  tecno='Si <b>scambia di posto</b> con un alleato in vista entro <b>4 esagoni</b>, 3 se uno dei due ha la bandiera. <b>Nessuno dei due provoca Reazioni</b>, e un alleato circondato se ne va senza tirare.',
+  usa=['Usa l\'Impulso su chi ha già giocato: è un movimento in regalo.', 'Con il Cambio togli dai guai un compagno ferito e metti lui al suo posto.', 'Al Mercato avvicina a casa chi ha la bandiera.'],
+  occhio='Da solo vale poco: gli ordini vogliono compagni vicini e in vista.'),
 }
 manca = [i for i in C if i not in TESTI]
 if manca: sys.exit(f'Mancano i testi di: {manca}')
@@ -90,7 +96,7 @@ def png(i, dove='south', x=6):
 font = lambda p: base64.b64encode(open(f'{QUI}/lib/chakra-petch/chakra-petch-{p}.woff2', 'rb').read()).decode()
 dove = lambda w: 'mischia' if w['gittata'] == 1 else f"gittata {w['gittata']}"
 costo = lambda t: f"{t['costo']} Vis, nessuna azione" if t.get('libera') else f"1 azione e {t['costo']} Vis"
-ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', 'Tecnico', 'Corridore'].index(C[i]['ruolo'])); PRIMA = 5
+ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', 'Tecnico', 'Corridore', 'Stratega'].index(C[i]['ruolo'])); PRIMA = 5
 
 def scheda(n, i):
     c, t = C[i], TESTI[i]; armi = ' '.join(f"<h3>{w['nome']} <em>{w['dadi']} dadi, {dove(w)}</em></h3>" for w in c['armi'])

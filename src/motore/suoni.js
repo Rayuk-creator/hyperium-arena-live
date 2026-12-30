@@ -78,6 +78,8 @@ export const SUONI = {
   scia: [0.78, (k) => { k.rumore(1500, { a: 3600, d: 0.55, v: 0.5, q: 0.7, att: 0.06 }); for (const t of [0, 0.12, 0.24]) k.tono(150, { a: 90, d: 0.09, t, v: 0.45 }); }], // Dulcie: stivali a vapore
   espressa: [0.63, (k) => { k.rumore(900, { a: 4200, d: 0.45, v: 0.5, q: 0.9, att: 0.04 }); k.scala([659, 880, 1319], 0.08, { d: 0.18, v: 0.24 }); }],
   portato: [0.8, (k) => { k.rumore(700, { a: 1900, d: 0.18, v: 0.45, q: 1.1, att: 0.03 }); k.tono(880, { a: 1319, d: 0.14, t: 0.12, tipo: 'triangle', v: 0.3 }); }],
+  impulso: [0.77, (k) => { k.tono(110, { a: 440, d: 0.22, tipo: 'sawtooth', v: 0.3, taglio: 1500 }); for (const t of [0.05, 0.15, 0.25]) k.tono(660, { a: 990, d: 0.08, t, tipo: 'triangle', v: 0.35 }); }], // Ordan: l'ordine passa dalle spine
+  cambio: [0.27, (k) => { k.tono(330, { a: 1320, d: 0.32, v: 0.35, trema: 0.03, fr: 24 }); k.tono(1320, { a: 330, d: 0.32, v: 0.35 }); k.tono(90, { a: 48, d: 0.25, t: 0.3, v: 0.8 }); }],
   sbuffi: [0.98, (k) => { for (const t of [0, 0.1, 0.22]) k.rumore(3000, { a: 1500, d: 0.2, t, v: 0.4, q: 0.6, att: 0.03 }); }],
   // ---------- dadi ----------
   dado: [0.45, (k) => { k.rumore(caso(1500, 2700), { d: 0.03, q: 2.2, v: 0.9 }); k.tono(caso(380, 560), { d: 0.03, v: 0.35, tipo: 'triangle' }); }],
@@ -93,6 +95,7 @@ export const SUONI = {
   'arma-campana-di-schiuma': [0.47, (k) => { k.rumore(3400, { a: 1700, d: 0.42, v: 0.6, q: 0.6, att: 0.02 }); k.tono(180, { a: 110, d: 0.16, v: 0.4 }); }],
   'arma-controcorrente': [0.61, (k) => { for (const t of [0, 0.07, 0.15]) k.rumore(4200, { a: 1400, d: 0.1, t, v: 0.55, q: 2 }); k.metallo(1050, { d: 0.3, t: 0.05, v: 0.2 }); }],
   'arma-scia-dolce': [0.51, (k) => { k.tono(130, { a: 48, d: 0.18, t: 0.05, v: 0.9 }); k.rumore(1100, { a: 380, d: 0.16, t: 0.05, v: 0.6, q: 0.8 }); k.rumore(3200, { a: 1600, d: 0.14, v: 0.35, q: 0.8 }); }], // lo stivale e lo sbuffo
+  'arma-colosso-innestato': [0.35, (k) => { k.rumore(2600, { a: 700, d: 0.1, v: 0.5, q: 1.2 }); k.tono(150, { a: 40, d: 0.24, t: 0.06, v: 1 }); k.metallo(300, { d: 0.22, t: 0.06, v: 0.25 }); }], // il pistone scatta e il pugno arriva
   'arma-crisalide': [0.36, (k) => { k.rumore(900, { a: 2600, d: 0.2, v: 0.6, q: 1.3, att: 0.05 }); k.rumore(2400, { a: 700, d: 0.16, t: 0.14, v: 0.5, q: 1.2 }); k.metallo(415, { d: 0.5, t: 0.1, v: 0.26 }); k.tono(120, { a: 60, d: 0.2, t: 0.1, v: 0.5 }); }], // lama grande: fende l'aria e risuona
   'arma-cicala': [0.36, (k) => { k.rumore(2600, { a: 5600, d: 0.12, v: 0.5, q: 2 }); k.metallo(880, { d: 0.7, t: 0.05, v: 0.3, parti: [1, 2.76] }); }], // la lama accordata: un fruscio e la nota che resta
   acuto: [0.39, (k) => { k.tono(880, { a: 1760, d: 0.4, tipo: 'triangle', v: 0.35, att: 0.04 }); k.metallo(1760, { d: 0.9, t: 0.12, v: 0.26, parti: [1, 1.5, 2.76] }); k.rumore(3200, { a: 7000, d: 0.3, v: 0.35, q: 2.4, att: 0.05 }); }],

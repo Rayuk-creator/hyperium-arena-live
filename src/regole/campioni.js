@@ -1,4 +1,4 @@
-// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask, Leander Sisk, Ysolde Kray e Dulcie Marr
+// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask, Leander Sisk, Ysolde Kray, Dulcie Marr e Ordan-13
 // Armi: critico = danni di un critico passato; fermo = +1 dado se non si è mosso; lontano = non si usa con un nemico adiacente;
 // fuoco = +1 dado se il bersaglio è almeno a quella distanza; reazione = in Reazione non perde il dado; rincorsa = +1 dado se ha già usato Muovi (non in Reazione); solista = +1 dado se accanto al bersaglio non c'è nessun altro campione; abilità: base (1 azione) e tecno (1 azione + costo in Vis; libera: solo Vis, nessuna azione), gli effetti sono in abilita.js
 // effetto: spinta (se passa un critico), trazione, radicato, passo (se fa almeno 1 danno)
@@ -27,9 +27,11 @@ export const CAMPIONI = {
     base: { id: 'rifrazione', nome: 'Rifrazione' }, tecno: { id: 'occhio', nome: 'Occhio vigile', costo: 2 } },
   'scia-dolce': { nome: 'Dulcie Marr', ruolo: 'Corridore', passo: 5, guardia: 2, integrita: 8, vis: 3, armi: [{ nome: 'Stivalata', dadi: 3, gittata: 1, rincorsa: true }],
     base: { id: 'scia', nome: 'Scia di vapore' }, tecno: { id: 'espressa', nome: 'Consegna espressa', costo: 2 } },
+  'colosso-innestato': { nome: 'Ordan-13', ruolo: 'Stratega', passo: 4, guardia: 2, integrita: 10, vis: 3, armi: [{ nome: 'Pugno a pistone', dadi: 3, gittata: 1 }],
+    base: { id: 'impulso', nome: 'Impulso' }, tecno: { id: 'cambio', nome: 'Cambio della guardia', costo: 2 } },
 };
-// quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione e 1 sola Lama (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)
-export const quantiRuolo = (ruolo) => (ruolo === 'Bastione' || ruolo === 'Lama' ? 1 : 2);
+// quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione, 1 sola Lama e 1 solo Stratega (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)
+export const quantiRuolo = (ruolo) => (['Bastione', 'Lama', 'Stratega'].includes(ruolo) ? 1 : 2);
 // Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
 export const NUOVI = {
 };

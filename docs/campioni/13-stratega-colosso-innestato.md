@@ -1,23 +1,23 @@
 # Ordan-13, «il Colosso Innestato»
 
-> 30 dicembre 2026. ASPETTO APPROVATO dall'utente («mi piace un sacco e non cambierei nulla»). Ruolo nuovo accettato, ma con un nome diverso da «Regista». DA CONFERMARE: nome del ruolo «Conduttore», nome e frase del campione, abilità. Niente è ancora nelle regole né nel gioco. La prima, l'ammiraglio-manta Halvar Dunn, è stata SCARTATA dall'utente dopo averla provata in PixelLab: «è un pesce. Io lo volevo come l'immagine, ovvero bio-robotico».
+> 30 dicembre 2026. ASPETTO APPROVATO dall'utente («mi piace un sacco e non cambierei nulla»). Ruolo nuovo scelto da lui: Stratega, in inglese Strategist («Preferisco Strategist»); alla domanda su nome, frase e abilità non ha chiesto cambi. Animazioni fatte da lui lo stesso giorno. È nel gioco sul ramo `stratega`, da provare: NON pubblicato. La prima, l'ammiraglio-manta Halvar Dunn, è stata SCARTATA dall'utente dopo averla provata in PixelLab: «è un pesce. Io lo volevo come l'immagine, ovvero bio-robotico».
 
-- **Ruolo:** Conduttore, in inglese Conductor: RUOLO NUOVO, chiesto dall'utente. «Regista» gli sembrava da cambiare con qualcosa di simile che stesse bene anche in inglese. Conduttore è chi conduce lo show, chi guida la squadra e ciò che trasmette un impulso; in inglese Conductor è anche il direttore d'orchestra. Riserve: Stratega / Strategist, Coordinatore / Coordinator.
+- **Ruolo:** Stratega, in inglese Strategist. RUOLO NUOVO, chiesto dall'utente; scartati Regista e Conduttore.
   - **Compito:** sposta i compagni. Nessun altro ruolo ha questo compito.
-  - **Profilo:** Passo 3, Guardia 2, Integrità 10.
+  - **Profilo:** Passo 4, Guardia 2, Integrità 10.
   - Non conta 2 nelle zone: quello resta solo dei Bastioni.
-  - Al massimo 1 per squadra, se un giorno i Conduttori saranno più di uno.
+  - Al massimo 1 per squadra, se un giorno gli Strateghi saranno più di uno.
 - **Concept di riferimento:** un comandante bio-robotico gigantesco e corazzato, da un'immagine di un altro artista scelta dall'utente (non salvata nel repository). Resta solo l'idea generale: un colosso metà macchina e metà organismo che guida la squadra. Il disegno del gioco è originale.
 - **Sponsor di provenienza:** Mirobios (inventato), laboratorio che non costruisce le macchine: le coltiva in vasca. Dodici prototipi non si sono mai svegliati. Il tredicesimo ha aperto la vasca da solo e ha cominciato a dare ordini ai tecnici.
 - **Frase di presentazione dello show:** «Non l'hanno costruito: l'hanno coltivato. E adesso comanda lui!»
 
-## Statistiche (di partenza, da misurare)
+## Statistiche
 
 | Passo | Guardia | Integrità | Vis |
 |---|---|---|---|
-| 3 | 2 | 10 | 3 |
+| 4 | 2 | 10 | 3 |
 
-Integrità 10 e non 12: da Conduttore può stare in squadra con un Bastione, e due Bastioni insieme erano troppo forti (Okoro e Tibor vincevano il 60%).
+Integrità 10 e non 12: da Stratega può stare in squadra con un Bastione, e due Bastioni insieme erano troppo forti (Okoro e Tibor vincevano il 60%).
 
 ## Attacco: Pugno a pistone
 
@@ -32,7 +32,7 @@ Integrità 10 e non 12: da Conduttore può stare in squadra con un Bastione, e d
 - **Precisazioni (Claude, da rivedere giocando):**
   - vale come un Muovi più corto dell'alleato: provoca Reazioni e segue le stesse regole per salire, cadere, acqua, macerie, Zampe a terra di Tibor e Occhio vigile di Ysolde;
   - un alleato Radicato si muove di 1 esagono, come con le altre abilità di movimento (2 in meno, minimo 1);
-  - se l'alleato porta la bandiera si muove di 1 esagono; se è circondato deve prima sganciarsi, con il solito tiro. Se fallisce, l'ordine è speso;
+  - se l'alleato porta la bandiera si muove di 1 esagono; se è circondato deve prima sganciarsi, con il solito tiro, che fa lui con i suoi dadi. Se fallisce si perde l'azione, ma l'Impulso si può riprovare, come per le altre abilità;
   - non conta come Muovi per la Mira ferma di Reel-9 e la Rincorsa di Dulcie: quelle guardano solo la loro attivazione.
 
 ## Abilità tecnomagica: Cambio della guardia
@@ -55,12 +55,26 @@ Integrità 10 e non 12: da Conduttore può stare in squadra con un Bastione, e d
 
 Anche Dulcie sposta un alleato, ma deve averlo accanto e correre con lui. Ordan resta fermo e lo manda, oppure ci si scambia.
 
-## Da misurare prima di metterlo nel gioco
+## Equilibrio (30 dicembre 2026)
 
-- Niente power creep e niente downcreep: danni, K.O. e punti a partita come adesso, nelle due arene, con le squadre a turno e a caso.
-- In squadra con Okoro e con Tibor: le coppie non devono diventare troppo forti, come era successo con due Bastioni.
-- Il rischio più grosso è al Mercato: il Cambio della guardia può accorciare la strada della bandiera. Se rende troppo, prima correzione da provare: con la bandiera non si può usare.
-- Se è debole: dopo il Cambio della guardia Ordan arriva in Guardia. Se è troppo forte: Integrità 9.
+Partite tra computer Difficile, stessi semi con e senza di lui, 250 per riga. Incertezza circa ±4 punti sulle vittorie.
+
+| Misura | Ordan vince | Danni con / senza | K.O. con / senza | Punti con / senza |
+|---|---|---|---|---|
+| Studio Zenit, scelta a turno | 48% | 71,6 / 74,0 | 6,64 / 6,84 | 17,4 / 17,9 |
+| Studio Zenit, squadre a caso | 56% | 67,7 / 68,4 | 6,04 / 6,22 | 17,1 / 17,3 |
+| Mercato, scelta a turno | 53% | 74,0 / 74,9 | 6,86 / 6,96 | 13,7 / 13,5 |
+| Mercato, squadre a caso | 53% | 69,7 / 71,0 | 6,38 / 6,61 | 13,4 / 13,4 |
+
+- **Niente power creep:** in media vince il 52%; danni −2%, K.O. −3%, punti uguali.
+- **Passo da 3 a 4:** con Passo 3 vinceva il 39–40% (2000 partite, più 500 con lui sempre in campo). Con 12 Integrità al posto di 10 non cambiava niente (39%); Passo 4 da solo lo porta al 48% di quella misura, con danni e K.O. nella norma. Provati e scartati anche Impulso di 3 esagoni e Guardia gratis dopo il Cambio: 150 partite l'uno, nessun miglioramento visibile.
+- **In coppia con un Bastione** (150 partite l'una, incertezza ±8): con Okoro 59%, con Tibor 42%. Con Okoro da tenere d'occhio, ma Okoro è già tra i più forti.
+- Il computer usa Impulso e Cambio della guardia circa 0,3–0,7 volte a partita: poco. Un giocatore può farne di più.
+- Strumento: `node tools/regole/misura_campione.mjs colosso-innestato 1 126`, con `MOD` per provare una modifica.
+
+## Nel gioco
+
+Sul ramo `stratega` dal 30 dicembre 2026, NON pubblicato. Regole, computer, Consiglio, effetti, tre suoni, telecronaca, inglese, online e guida. Per l'Impulso si tocca l'alleato o il suo pulsante, poi l'esagono d'arrivo; nel Cambio della guardia si tocca l'alleato. Se qualcuno può reagire decide contro l'alleato che si muove, non contro Ordan. Con 13 campioni la scelta ha 7 riquadri per riga (5 sul telefono in verticale) e sta su due righe (tre).
 
 ## Sprite PixelLab
 
@@ -78,7 +92,7 @@ massive towering biomechanical creature, living organism grown together with a m
 
 Sprite in [`assets/sprites/colosso-innestato/`](../../assets/sprites/colosso-innestato/), controllo in [`STATO.md`](../../assets/sprites/colosso-innestato/STATO.md).
 
-### Animazioni (prompt dati all'utente il 30 dicembre 2026)
+### Animazioni (fatte; prompt dati all'utente il 30 dicembre 2026)
 
 Si fanno sullo stesso personaggio di PixelLab, senza importarlo di nuovo. Prima Attesa e Corsa.
 
@@ -98,7 +112,3 @@ Si fanno sullo stesso personaggio di PixelLab, senza importarlo di nuovo. Prima 
   `raises his left hand open in front of his chest to give an order, holds the pose, then lowers it, right arm stays low, both feet planted, bone spines stay rigid, keeps original colors`
 
 L'impulso luminoso lo disegna il motore: non nominarlo nei prompt. Il Cambio della guardia non ha bisogno di un'animazione.
-
-## Quando si aggiunge il ruolo nuovo
-
-Punti del codice da toccare: `quantiRuolo` in `src/regole/campioni.js`, l'ordine di schieramento in `src/regole/computer.js`, i nomi in `src/motore/inglese.js`, `tools/motore/prepara_dati.py`, `tools/guida/guida_campioni.py`, e la tabella «Ruoli» in `docs/design.md`.
