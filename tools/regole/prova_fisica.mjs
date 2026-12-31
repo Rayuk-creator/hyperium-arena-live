@@ -4,6 +4,7 @@
 import { createRequire } from 'node:module';
 const R = new URL('../../', import.meta.url).href; const { N, Pianta, distanza, vicino, dentro, DIREZIONI, RESISTENZA } = await import(R+'src/regole/pianta.js');
 const { Partita, squadreACaso } = await import(R+'src/regole/partita.js'); const { SPONSOR, postiCasse } = await import(R+'src/regole/sponsor.js'); const { scegli } = await import(R+'src/regole/computer.js'); const { ABILITA } = await import(R+'src/regole/abilita.js');
+const { CAMPIONI, NUOVI } = await import(R+'src/regole/campioni.js'); Object.assign(CAMPIONI, NUOVI); // anche i campioni in preparazione
 const { generaArena } = createRequire(import.meta.url)('../../src/arene/generatore.js');
 const rc=k=>[k>>4,k&15], ch=(r,c)=>r*16+c;
 const conta={}, err=new Map(); const E=(m,d)=>{ if(!err.has(m))err.set(m,{n:0,es:[]}); const e=err.get(m); e.n++; if(e.es.length<4)e.es.push(d); };
@@ -23,9 +24,9 @@ function segui(p,prima,ev,a,info){
           const chi=m.pos.findIndex((q,j)=>q===y&&j!==e.i); if(chi>=0&&sq(chi)!==sq(e.i)&&e.modo!=='scivolata')E('attraversa un nemico '+e.modo,D(e));
           m.dop.forEach((q,j)=>{if(q===y&&sq(j)!==sq(e.i)&&e.modo!=='scivolata')E('attraversa un doppione '+e.modo,D(e));});
           const sc=scalaDa(P,x,y), giuSc=scalaDa(P,y,x);
-          const max={muovi:sc?9:1,impulso:sc?9:1,scia:sc?9:1,carica:1,balzo:1,filo:2,scivolata:0,muta:0,espressa:1,passo:0}[e.modo]; if(max===undefined)E('modo sconosciuto',e.modo); if(su>max)E('sale troppo '+e.modo,D(e)+' su '+su); if(sc&&su>2)E('scala piu corta del dislivello',D(e)+' su '+su);
+          const max={muovi:sc?9:1,impulso:sc?9:1,valzer:sc?9:1,scia:sc?9:1,carica:1,balzo:1,filo:2,scivolata:0,muta:0,espressa:1,passo:0}[e.modo]; if(max===undefined)E('modo sconosciuto',e.modo); if(su>max)E('sale troppo '+e.modo,D(e)+' su '+su); if(sc&&su>2)E('scala piu corta del dislivello',D(e)+' su '+su);
           if(e.modo==='balzo'&&su<-1)E('balzo scende troppo',D(e)); if(e.modo==='passo'&&su<-1)E('passo scende troppo',D(e));
-          if(['muovi','impulso','scia','carica','scivolata','muta','espressa'].includes(e.modo)&&su<=-2&&!giuSc)dan+=-su-1; if(giuSc&&su<-2)E('scala piu corta in discesa',D(e)+' su '+su); }
+          if(['muovi','impulso','valzer','scia','carica','scivolata','muta','espressa'].includes(e.modo)&&su<=-2&&!giuSc)dan+=-su-1; if(giuSc&&su<-2)E('scala piu corta in discesa',D(e)+' su '+su); }
         const fine=via.at(-1); if(e.modo==='carica'&&via.length>2){const v=via.slice(1).map((y,n)=>DIREZIONI.find(d=>ch(...vicino(...rc(via[n]),d))===y)); if(new Set(v).size>1)E('carica storta',D(e));}
         if(dan!==e.danno)E('danno da caduta sbagliato '+e.modo,D(e)+' atteso '+dan); m.vita[e.i]-=e.danno; m.pos[e.i]=fine; break; }
       case 'portato': for(let n=1;n<e.celle.length;n++){ if(distanza(e.celle[n-1],e.celle[n])!==1||m.solido.has(e.celle[n])||L(m,e.celle[n])-L(m,e.celle[n-1])>1)E('portato attraverso qualcosa',D(e)); } if(e.celle[0]!==e.da||e.celle.at(-1)!==e.k)E('portato: strada sbagliata',D(e)); m.pos[e.i]=e.k; if(distanza(m.pos[e.chi],e.k)!==1&&p.pedine[e.chi].r>=0)E('portato lontano',D(e)); break;

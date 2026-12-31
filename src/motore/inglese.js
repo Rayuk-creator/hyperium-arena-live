@@ -2,6 +2,7 @@
 export const EN = {
   // ---------- campioni, armi, abilità, sponsor (dalle regole) ----------
   Bastione: 'Bastion', Lama: 'Blade', Cecchino: 'Sniper', Arcanista: 'Arcanist', Tecnico: 'Technician', Corridore: 'Runner', Stratega: 'Strategist',
+  'Presa volante': 'Flying Lift', 'Passo a due': 'Pas de Deux', 'Cambio di dama': 'Change Partners', 'nessun alleato in vista entro 6 esagoni che possa muoversi': 'no teammate in sight within 6 hexes who can move', 'servono due alleati in vista entro 6 esagoni, vicini tra loro': 'needs two teammates in sight within 6 hexes, close to each other',
   'Pugno a pistone': 'Piston Fist', Impulso: 'Impulse', 'Cambio della guardia': 'Changing of the Guard', 'nessun alleato in vista entro 3 esagoni che possa muoversi': 'no teammate in sight within 3 hexes who can move', 'nessun alleato in vista abbastanza vicino': 'no teammate in sight close enough',
   'un alleato in vista entro 3 esagoni si muove subito fino a 2, senza spendere niente': 'a teammate in sight within 3 hexes moves up to 2 right away, spending nothing', 'si scambia di posto con un alleato in vista entro 4 esagoni, senza Reazioni': 'swaps places with a teammate in sight within 4 hexes, without Reactions',
   '{0} ordina: {1} si muove qui': '{0} gives the order: {1} moves here', "{0} dà l'ordine a {1}. Tocca dove{2}": '{0} gives the order to {1}. Tap where{2}', ', oppure un altro alleato vicino': ', or another nearby teammate', '{0}: {1} e {2} si scambiano di posto': '{0}: {1} and {2} swap places', 'Ordina a {0}': 'Order {0}', 'Cambio!': 'Swap!',

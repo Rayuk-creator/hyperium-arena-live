@@ -1,6 +1,7 @@
 // Le abilità dei campioni, dalle schede in docs/campioni/. Ognuna si usa indicando un esagono.
 // scatto: muove il campione, quindi chi ha la bandiera ed è circondato deve prima sganciarsi (_sgancia in partita.js)
 // ordina: muove un alleato, v.j: se è lui a essere circondato con la bandiera, il tiro lo fa lui
+// doppio: vale due volte, su due alleati diversi; la seconda non costa azioni e resta pronta fino a fine attivazione (puoSecondo in partita.js)
 // scelte(p, i): Map da esagono a dettagli (percorso, area, tiro…); fai(p, i, k, v, ev): l'effetto; vuoto: perché non si può usare quando non c'è scelta
 import { DIREZIONI, N, RESISTENZA, dentro, distanza, vicino } from './pianta.js';
 import { BUIO } from './sponsor.js';
@@ -49,6 +50,19 @@ const crea = (tipo) => ({
 const occhio = posaArea('occhio', 8), STRADA = 8; // STRADA: quanti esagoni fa al massimo il raggio della Rifrazione, prima e dopo la piega
 const fioritura = posaArea('fioritura', 5), lanterna = posaArea('lanterna', 4), ignifuga = posaArea('ignifuga', 4);
 
+// un alleato in vista entro `raggio` esagoni fa subito un Muovi di `passi`, con le stesse regole (Reazioni comprese), anche se ha già giocato. con: per ogni arrivo, chi ci può andare; tranne: chi ha già avuto il suo ordine
+const ordine = (modo, passi, raggio) => ({ ordina: true, passi, raggio,
+  vuoto: `nessun alleato in vista entro ${raggio} esagoni che possa muoversi`,
+  scelte(p, i, tranne = -1) {
+    const a = p.cella(i), m = new Map(); for (const j of dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq)) {
+      const b = p.cella(j); if (j === i || j === tranne || distanza(a, b) > this.raggio || !p.pianta.vista(a, b).libera) continue;
+      for (const [k, v] of p.arrivi(j, 1, p.passiAbilita(j, this.passi))) { if (!m.has(k)) m.set(k, { con: new Map() }); m.get(k).con.set(j, { ...v, j }); }
+    }
+    for (const v of m.values()) Object.assign(v, [...v.con.values()][0]); return m; // senza indicarne uno, il primo
+  },
+  fai(p, i, k, v, ev) { p._cammina(v.j, v.celle, { reazioni: true, cade: true, modo }, ev); },
+});
+
 export const ABILITA = {
   // ---------- base ----------
   muro: { vuoto: '', scelte: (p, i) => new Map([[p.cella(i), { subito: true }]]), fai(p, i, k, v, ev) { p.pedine[i].muro = true; ev.push({ tipo: 'muro', i }); } },
@@ -91,18 +105,8 @@ export const ABILITA = {
     fai(p, i, k, v, ev) { p.attacchi++; ev.push({ tipo: 'piega', i, k: v.piega, j: v.j }); p._attacca(i, v.j, v.t, ev); },
   },
 
-  // un alleato in vista entro 3 esagoni fa subito un Muovi di 2, con le stesse regole (Reazioni comprese), anche se ha già giocato. con: per ogni arrivo, chi ci può andare
-  impulso: { ordina: true, passi: 2,
-    vuoto: 'nessun alleato in vista entro 3 esagoni che possa muoversi',
-    scelte(p, i) {
-      const a = p.cella(i), m = new Map(); for (const j of dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq)) {
-        const b = p.cella(j); if (j === i || distanza(a, b) > 3 || !p.pianta.vista(a, b).libera) continue;
-        for (const [k, v] of p.arrivi(j, 1, p.passiAbilita(j, this.passi))) { if (!m.has(k)) m.set(k, { con: new Map() }); m.get(k).con.set(j, { ...v, j }); }
-      }
-      for (const v of m.values()) Object.assign(v, [...v.con.values()][0]); return m; // senza indicarne uno, il primo
-    },
-    fai(p, i, k, v, ev) { p._cammina(v.j, v.celle, { reazioni: true, cade: true, modo: 'impulso' }, ev); },
-  },
+  impulso: ordine('impulso', 2, 3), // Ordan-13: un alleato, 2 esagoni
+  valzer: { ...ordine('valzer', 1, 6), doppio: true }, // Ambrus e Odile: due alleati diversi, 1 esagono a testa; dirigono da lontano: con 3 esagoni ne avevano due a portata 1 attivazione su 5
 
   // ---------- tecnomagiche ----------
   // si scambia di posto con un alleato in vista entro 4 esagoni, 3 se uno dei due porta la bandiera, che resta a chi ce l'ha. Niente Reazioni, cadute o tiri per sganciarsi
@@ -110,6 +114,15 @@ export const ABILITA = {
     vuoto: 'nessun alleato in vista abbastanza vicino',
     scelte: (p, i) => { const a = p.cella(i); return new Map(dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq).filter((j) => { const b = p.cella(j); return j !== i && distanza(a, b) <= 4 - (p.porta(i) || p.porta(j) ? 1 : 0) && p.pianta.vista(a, b).libera; }).map((j) => [p.cella(j), { j }])); },
     fai(p, i, k, v, ev) { const da = p.cella(i), x = p.pedine[i], y = p.pedine[v.j]; [x.r, x.c] = rc(k); [y.r, y.c] = rc(da); ev.push({ tipo: 'cambio', i, j: v.j, da, k }); for (const j of [i, v.j]) if (p._fiorito(j)) p._radica(j, ev); },
+  },
+  // due alleati, tutti e due in vista entro 6 esagoni, si scambiano di posto; tra loro al massimo 4 esagoni, 3 se uno porta la bandiera. Per il resto come il Cambio della guardia. k: l'esagono di uno, con: gli altri con cui può scambiarsi
+  dama: { raggio: 6,
+    vuoto: 'servono due alleati in vista entro 6 esagoni, vicini tra loro',
+    scelte(p, i) {
+      const a = p.cella(i), l = dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq).filter((j) => j !== i && distanza(a, p.cella(j)) <= this.raggio && p.pianta.vista(a, p.cella(j)).libera), m = new Map();
+      for (const x of l) { const con = new Map(l.filter((j) => j !== x && distanza(p.cella(x), p.cella(j)) <= 4 - (p.porta(x) || p.porta(j) ? 1 : 0)).map((j) => [j, { x, j }])); if (con.size) m.set(p.cella(x), { ...[...con.values()][0], con }); } return m;
+    },
+    fai(p, i, k, { x, j }, ev) { const a = p.pedine[x], b = p.pedine[j], arrivo = p.cella(j); [a.r, a.c, b.r, b.c] = [b.r, b.c, a.r, a.c]; ev.push({ tipo: 'cambio', i: x, j, da: k, k: arrivo }); for (const y of [x, j]) if (p._fiorito(y)) p._radica(y, ev); },
   },
   // sorveglia un esagono e i 6 intorno fino alla sua prossima attivazione: il primo nemico che ci entra o ci si muove con Muovi o con la Carica riceve un colpo di Fucile ottico, di sorpresa: 1 dado di difesa in meno (_vigila in partita.js)
   occhio: { vuoto: '', scelte: occhio.scelte, fai: occhio.metti },

@@ -34,4 +34,7 @@ export const CAMPIONI = {
 export const quantiRuolo = (ruolo) => (['Bastione', 'Lama', 'Stratega'].includes(ruolo) ? 1 : 2);
 // Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
 export const NUOVI = {
+  // una coppia, ma un campione solo: due figure sullo stesso esagono, una Integrità, un'attivazione
+  'valzer-corazzato': { nome: 'Ambrus e Odile', ruolo: 'Stratega', passo: 4, guardia: 2, integrita: 10, vis: 3, armi: [{ nome: 'Presa volante', dadi: 3, gittata: 2 }],
+    base: { id: 'valzer', nome: 'Passo a due' }, tecno: { id: 'dama', nome: 'Cambio di dama', costo: 2 } },
 };
