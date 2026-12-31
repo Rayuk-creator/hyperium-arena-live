@@ -27,10 +27,143 @@
           "west": "Idle/rotations/west.png",
           "south-west": "Idle/rotations/south-west.png"
         },
-        "animations": {}
+        "animations": {
+          "light_graceful_run_cycle_long_legs_alternating_wit": {
+            "south-west": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-west/frame_006.png"
+            ],
+            "south": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south/frame_006.png"
+            ],
+            "north-west": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-west/frame_006.png"
+            ],
+            "north": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north/frame_006.png"
+            ],
+            "north-east": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/north-east/frame_006.png"
+            ],
+            "west": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/west/frame_006.png"
+            ],
+            "south-east": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/south-east/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_000.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_001.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_002.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_003.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_004.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_005.png",
+              "Idle/animations/light_graceful_run_cycle_long_legs_alternating_wit/east/frame_006.png"
+            ]
+          },
+          "calm_elegant_breathing_idle_chest_rises_and_settle": {
+            "north-east": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-east/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-east/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-east/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-east/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-east/frame_004.png"
+            ],
+            "south": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south/frame_004.png"
+            ],
+            "west": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/west/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/west/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/west/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/west/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/west/frame_004.png"
+            ],
+            "east": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/east/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/east/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/east/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/east/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/east/frame_004.png"
+            ],
+            "north": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north/frame_004.png"
+            ],
+            "south-west": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-west/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-west/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-west/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-west/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-west/frame_004.png"
+            ],
+            "north-west": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-west/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-west/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-west/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-west/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/north-west/frame_004.png"
+            ],
+            "south-east": [
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-east/frame_000.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-east/frame_001.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-east/frame_002.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-east/frame_003.png",
+              "Idle/animations/calm_elegant_breathing_idle_chest_rises_and_settle/south-east/frame_004.png"
+            ]
+          }
+        }
       }
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-31T22:26:50.282333"
+  "export_date": "2026-12-31T22:46:34.851845"
 }

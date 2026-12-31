@@ -110,7 +110,7 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
   - Odile: `light graceful run cycle, long legs alternating with long strides, arms close to the body, head and beak steady, keeps original colors`
 - **Attacco – Presa volante** (8 frame, 8 direzioni)
   - Ambrus: `bends his knees, then swings both open hands forward and up in one strong throwing motion, holds the pose with arms extended, then returns to calm stance, both feet planted, shell stays rigid, keeps original colors`
-  - Odile: `small jump, then one long flying kick forward with her right leg fully extended at waist height, then lands on both feet and returns to calm stance, arms low, small white spark only at the impact, keeps original colors`
+  - Odile: `small jump, then one long flying kick forward with her right leg fully extended at waist height, then lands on both feet and returns to calm stance, arms low, keeps original colors` (tolta la scintilla all'impatto: con Ordan e Tibor PixelLab ne ha fatto lampi enormi; il colpo lo illumina il motore)
 - **Colpo subito** (4 frame, 8 direzioni)
   - Ambrus: `takes a hit, flinches back one step, recovers to calm stance, arms stay low, shell stays rigid, keeps original colors`
   - Odile: `takes a hit, flinches back one step, recovers to calm stance, arms stay low, keeps original colors`
@@ -126,10 +126,10 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 
 1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
 2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
-3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. Dati in chat Attesa e Corsa; gli altri dopo il controllo di queste.
+3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), mostrate in movimento: DA APPROVARE. Prompt di Attacco e Colpo subito dati in chat; dopo, K.O., Vittoria e Ordine.
 4. Quando ci sono gli sprite, spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
    - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
    - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
    - `src/motore/consiglio.js` (`valzer`, `dama`; nel `cambio` si guarda chi si scambia), `telecronaca.js`, `suoni.js`, `inglese.js`, guida PDF;
-   - `tools/motore/prepara_dati.py`: unire i due personaggi in un foglio solo.
+   - `tools/motore/prepara_dati.py`: unire i due personaggi in un foglio solo, con `unita()` di `tools/arene/coppia.py`; attesa avanti e indietro.
 5. Pagina privata da provare. Si pubblica solo su sua richiesta: scheda in `docs/campioni/`, README, itch.io, zip.
