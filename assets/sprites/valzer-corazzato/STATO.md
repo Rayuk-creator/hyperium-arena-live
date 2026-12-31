@@ -1,4 +1,4 @@
-# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme arrivate, DA APPROVARE unite)
+# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme e unione APPROVATE dall'utente, «mi piacciono un sacco»; animazioni in corso)
 
 Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descrizioni della scheda: 80 × 80, 8 direzioni, low top-down. Li unisce `tools/arene/coppia.py`.
 

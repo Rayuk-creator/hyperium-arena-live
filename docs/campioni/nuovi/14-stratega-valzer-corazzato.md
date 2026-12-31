@@ -125,8 +125,8 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 ## A che punto siamo
 
 1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
-2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. DA APPROVARE dall'utente.
-3. Animazioni, dopo il sì alle figure: prompt pronti qui sopra, le fa l'utente quando vuole.
+2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
+3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. Dati in chat Attesa e Corsa; gli altri dopo il controllo di queste.
 4. Quando ci sono gli sprite, spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
    - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
    - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
