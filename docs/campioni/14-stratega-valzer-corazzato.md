@@ -135,5 +135,6 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 ## A che punto siamo
 
 1. FATTO: regole, computer, prove, equilibrio, figure, animazioni, schermo, testi, inglese, guida. Tutto sul ramo `coppia`. NON unirlo a main finché non lo chiede l'utente: cambia l'impronta delle regole.
-2. DA FARE ADESSO: l'utente li prova sulla pagina privata. Da approvare anche l'animazione dell'Ordine.
-3. Quando dice di pubblicare: unire a main, controllare il sito, rifare itch.io (descrizione «cast of 14», immagine 5-draft, zip).
+2. CONTROLLATI il 1 gennaio 2027, sera, con tutto il gioco: nessun errore nelle loro regole né nei loro comandi (docs/design.md, «Controllo di codice, meccanica e regole»).
+3. DA FARE ADESSO: l'utente li prova sulla pagina privata. Da approvare anche l'animazione dell'Ordine.
+4. Quando dice di pubblicare: unire a main, controllare il sito, rifare itch.io (descrizione «cast of 14», immagine 5-draft, zip).

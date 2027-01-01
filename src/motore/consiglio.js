@@ -116,7 +116,7 @@ export function consiglia(p) {
   switch (b.tipo) {
     case 'muovi': return dai(T`muovi ${x.nome} nell'esagono indicato`, perPosto(p, i, k, azioni - (p.arrivi(i, 1).get(k)?.mosse ?? 1)));
     case 'passo': return dai(T`sposta ${x.nome} di 1 esagono, è gratis`, perPosto(p, i, k, azioni));
-    case 'attacca': return dai(T`${x.nome} attacca ${p.pedine[b.j].nome}`, perColpo(p, p.tiro(i, b.j), b.j));
+    case 'attacca': return dai(T`${x.nome} attacca ${p.pedine[b.j].nome}`, perColpo(p, p.bersagli(i).get(b.j) ?? p.tiro(i, b.j), b.j)); // bersagli: conta anche il Nodus che assorbe attivandosi
     case 'abilita': return dai(T`${x.nome} usa ${D(x[b.quale].nome)}`, perAbilita(p, i, b));
     case 'raccogli': return dai(T`${x.nome} raccoglie la bandiera`, [T`portata nel tuo schieramento vale ${BANDIERA.punti} punti`]);
     case 'passa': soggetto(p.pedine[b.j].id); return dai(T`${x.nome} passa la bandiera a ${p.pedine[b.j].nome}`, [T`è messo meglio per portarla a casa`]);

@@ -1,2 +1,2 @@
 // Scritto da tools/rete/versione.mjs: non modificare a mano
-export const VERSIONE = '266bace4ec';
+export const VERSIONE = '34dd0ad1b1';

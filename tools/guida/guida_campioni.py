@@ -60,7 +60,7 @@ TESTI = {
  'crisalide': dict(sop='la Crisalide', riga='Trattiene i nemici e lascia una copertura',
   arma='In Reazione <b>non perde il dado</b>: ne tira 3 invece di 2.',
   base='Fino alla sua prossima attivazione non può essere spinto né tirato, e ai nemici accanto a lui <b>andarsene costa 1 di movimento in più</b>.',
-  tecno='Si libera di Radicato e Registrato, si sposta fino a <b>2 esagoni</b> senza Reazioni e lascia dov\'era un <b>guscio</b> che ripara come una cassa. Uno alla volta.',
+  tecno='Si libera di Radicato e Registrato, si sposta fino a <b>2 esagoni</b> senza Reazioni e lascia dov\'era un <b>guscio</b> che ripara come una cassa. Uno alla volta. Con la bandiera 1 esagono.',
   usa=['Fallo giocare tardi: finché non si attiva, chi gli entra accanto rischia una Reazione a 3 dadi.', 'Se nella zona siete uno contro uno nessuno prende il punto: per vincerla porta un compagno.', 'Usa la Muta per lasciare un riparo a un compagno.'],
   occhio='Guardia 2, non 3 come Okoro: da lontano si colpisce meglio.'),
  'cicala': dict(sop='la Cicala d\'Argento', riga='Cerca chi è solo e punisce chi lo attacca',
@@ -104,6 +104,7 @@ font = lambda p: base64.b64encode(open(f'{QUI}/lib/chakra-petch/chakra-petch-{p}
 dove = lambda w: 'mischia' if w['gittata'] == 1 else f"gittata {w['gittata']}"
 costo = lambda t: f"{t['costo']} Vis, nessuna azione" if t.get('libera') else f"1 azione e {t['costo']} Vis"
 ordine = sorted(C, key=lambda i: ['Bastione', 'Lama', 'Cecchino', 'Arcanista', 'Tecnico', 'Corridore', 'Stratega'].index(C[i]['ruolo'])); PRIMA = 5
+_r = [C[i]['nome'].split(' ')[0] for i in ordine if any(w['gittata'] == 1 for w in C[i]['armi'])]; REAGISCE = ', '.join(_r[:-1]) + ' e ' + _r[-1]  # chi ha un'arma da mischia: dalle regole, così un campione nuovo non si dimentica
 
 def scheda(n, i):
     c, t = C[i], TESTI[i]; armi = ' '.join(f"<h3>{w['nome']} <em>{w['dadi']} dadi, {dove(w)}</em></h3>" for w in c['armi'])
@@ -135,7 +136,7 @@ dl{{display:grid;grid-template-columns:repeat(4,1fr);background:#e8edf6}}dl div{
 <h4>I dadi</h4><table><tr><th>Esce</th><th>Se attacchi</th><th>Se difendi</th></tr><tr><td>1, 2, 3</td><td>Niente</td><td>Niente</td></tr><tr><td>4, 5</td><td>1 danno</td><td>Annulla un 4 o un 5</td></tr><tr><td><b>6</b></td><td><b>Critico:</b> 1 danno</td><td>Annulla un critico, o un 4 o 5</td></tr></table><p style="margin-top:1.5mm">Un critico si ferma solo con un 6.</p>
 <h4>Dadi in più per chi attacca</h4><ul><li>Sei più in alto del bersaglio: 1 dado.</li><li>In mischia, 1 dado per ogni altro tuo campione accanto al bersaglio, fino a 2.</li><li>Ti sei fermato su un cristallo viola (Nodus): 1 Vis e 1 dado al prossimo attacco.</li><li>Oltre la gittata, fino al doppio: 1 dado in meno.</li></ul>
 <h4>Dadi in più per chi difende</h4><ul><li>Guardia: 1 dado fino alla prossima attivazione.</li><li>Copertura subito davanti: 1 dado, 2 se è un muretto.</li></ul>
-<h4>Vis e Reazione</h4><p>Ogni campione parte con 1 Vis e ne prende 1 quando si attiva: già alla prima attivazione può usare la tecnomagica.</p><p><b>Reazione:</b> se un nemico ti entra accanto e non hai ancora giocato, puoi colpirlo con 1 dado in meno. Poi avrai 2 azioni invece di 3. Possono farlo Okoro, Tibor, Varek, Leander, Reel-9, Ren e Dulcie.</p><footer>2</footer></section>
+<h4>Vis e Reazione</h4><p>Ogni campione parte con 1 Vis e ne prende 1 quando si attiva: già alla prima attivazione può usare la tecnomagica.</p><p><b>Reazione:</b> se un nemico ti entra accanto e non hai ancora giocato, puoi colpirlo con 1 dado in meno. Poi avrai 2 azioni invece di 3. Possono farlo {REAGISCE}.</p><footer>2</footer></section>
 <section class="testo fitta"><h2>Come guadagnare Hype</h2>
 <table><tr><th>Cosa fai</th><th class="n">Hype</th></tr><tr><td>Ogni critico (6) che l'avversario non annulla</td><td class="n"><b>+1</b></td></tr><tr><td>Mandi K.O. un avversario</td><td class="n"><b>+2</b></td></tr><tr><td>Attacchi da almeno 2 livelli più in alto, anche se manchi</td><td class="n"><b>+1</b></td></tr><tr><td>Rompi una copertura con un nemico subito dietro</td><td class="n"><b>+1</b></td></tr></table>
 <p style="margin-top:3mm">In 300 partite tra computer a Normale ogni squadra ne guadagna circa 20 a partita: <b>due terzi dai critici, quasi tutto il resto dai K.O.</b> Quindi servono più attacchi, con più dadi, contro chi si difende con meno dadi.</p>

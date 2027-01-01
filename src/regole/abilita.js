@@ -14,7 +14,7 @@ const inVista = (p, i, raggio) => { const a = p.cella(i); return tutte.filter((k
 export const area = (p, k) => { const [r, c] = rc(k), l = p.pianta.lv; return [k, ...vicini(k)].filter((x) => l[Math.floor(x / N)][x % N] === l[r][c]); };
 const oggetto = (p, k) => p.daBandiera(k) || p.pianta.tipi(...rc(k)).some((t) => ['nodus', 'scala', 'portale', 'console', 'ascensore', 'nucleo'].includes(t));
 // un campione che si attiva spegne i propri effetti: il suo vecchio doppione non occupa più l'esagono
-const libero = (p, i, k) => p.libero(k) || (p.attiva < 0 && p.pedine[i].doppione === k && p.chi(...rc(k)) < 0);
+const libero = (p, i, k) => p.libero(k, i);
 const dentroArea = (p, celle, f) => p.pedine.map((q, j) => j).filter((j) => p.pedine[j].r >= 0 && celle.includes(p.cella(j)) && f(p.pedine[j]));
 
 // Movimenti che non provocano Reazioni. passa(su, kk, da): il costo del passo, o null se non si può; arriva: controllo sull'esagono finale
@@ -56,7 +56,7 @@ const ordine = (modo, passi, raggio) => ({ ordina: true, passi, raggio,
   scelte(p, i, tranne = -1) {
     const a = p.cella(i), m = new Map(); for (const j of dentroArea(p, tutte, (q) => q.sq === p.pedine[i].sq)) {
       const b = p.cella(j); if (j === i || j === tranne || distanza(a, b) > this.raggio || !p.pianta.vista(a, b).libera) continue;
-      for (const [k, v] of p.arrivi(j, 1, p.passiAbilita(j, this.passi))) { if (!m.has(k)) m.set(k, { con: new Map() }); m.get(k).con.set(j, { ...v, j }); }
+      for (const [k, v] of p.arrivi(j, 1, p.passiAbilita(j, this.passi), true)) { if (!m.has(k)) m.set(k, { con: new Map() }); m.get(k).con.set(j, { ...v, j }); }
     }
     for (const v of m.values()) Object.assign(v, [...v.con.values()][0]); return m; // senza indicarne uno, il primo
   },
@@ -187,9 +187,9 @@ export const ABILITA = {
       if (p._fiorito(j)) p._radica(j, ev);
     },
   },
-  // si libera, si sposta senza salire e lascia il guscio dov'era: uno alla volta, non su Nodus e scale né dove c'è già un blocco di schiuma
+  // si libera, si sposta senza salire e lascia il guscio dov'era: uno alla volta, non su Nodus e scale né dove c'è già un blocco di schiuma. Con la bandiera 1 esagono in meno, come le altre; Radicato no, perché se ne libera prima
   muta: { scatto: true,
-    vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, p.stretto(i) || p.sganciato(i) ? 1 : 2, { cade: true, passa: (su, k) => (su > 0 ? null : 1 + fatica(p, k)) }),
+    vuoto: 'nessun esagono raggiungibile', scelte: (p, i) => mete(p, i, Math.max(1, 2 - p.peso(i)), { cade: true, passa: (su, k) => (su > 0 ? null : 1 + fatica(p, k)) }),
     fai(p, i, k, v, ev) {
       const q = p.pedine[i], da = p.cella(i), P = p.pianta; if (q.radicato || q.registrato) { Object.assign(q, { radicato: 0, registrato: false }); ev.push({ tipo: 'liberato', i }); }
       p._cammina(i, v.celle, { reazioni: false, cade: true, modo: 'muta' }, ev); if (oggetto(p, da) || P.aggiunte.has(da)) return;

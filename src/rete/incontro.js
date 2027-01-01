@@ -2,14 +2,14 @@
 // Le due pagine hanno ciascuna la sua Partita. Decide sempre chi ospita (squadra blu, A): controlla l'azione, tira i dadi e invia
 // l'azione con i numeri usciti; l'altra pagina la ripete con gli stessi numeri e ottiene lo stesso risultato.
 // Il registro delle azioni basta a rifare tutta la partita: serve per ricollegarsi e per riprenderla dopo aver chiuso la pagina.
-import { Pianta } from '../regole/pianta.js';
+import { N, Pianta } from '../regole/pianta.js';
 import { Partita, squadreACaso } from '../regole/partita.js';
 import { VERSIONE } from './versione.js';
 
 const intero = (x) => Number.isInteger(x) && x >= -1 && x < 256;
 // campi ammessi per ogni azione: quello che arriva dalla rete si ricopia solo se è a posto
 const CAMPI = { prendi: ['id'], sponsor: ['id'], colpo: ['celle', 'j'], schiera: ['i', 'r', 'c'], attiva: ['i'], muovi: ['r', 'c'], abilita: ['quale', 'k', 'j'], reagisci: ['si'], ritira: ['dadi'], azione: [], guardia: [], attacca: ['j', 'k'], passo: ['r', 'c'], rientra: ['i', 'r', 'c'], raccogli: [], passa: ['j'], fine: [] };
-const GIUSTO = { id: (x) => typeof x === 'string' && x.length < 40, quale: (x) => x === 'base' || x === 'tecno', si: (x) => typeof x === 'boolean', celle: (x) => Array.isArray(x) && x.length < 9 && x.every(intero), dadi: (x) => Array.isArray(x) && x.length < 9 && x.every(intero) };
+const GIUSTO = { r: (x) => Number.isInteger(x) && x >= 0 && x < N, c: (x) => Number.isInteger(x) && x >= 0 && x < N, id: (x) => typeof x === 'string' && x.length < 40, quale: (x) => x === 'base' || x === 'tecno', si: (x) => typeof x === 'boolean', celle: (x) => Array.isArray(x) && x.length < 9 && x.every(intero), dadi: (x) => Array.isArray(x) && x.length < 9 && x.every(intero) };
 export function pulita(a) {
   if (!a || typeof a !== 'object' || !Object.hasOwn(CAMPI, a.tipo)) return null; const b = { tipo: a.tipo };
   for (const c of CAMPI[a.tipo]) if (a[c] !== undefined && a[c] !== null) { if (!(GIUSTO[c] || intero)(a[c])) return null; b[c] = a[c]; }
@@ -41,9 +41,10 @@ export class Incontro {
   salvata() { return { inizio: this.inizio, registro: this.registro, opzioni: this.opzioni }; }
   riprendi(s) { this.opzioni = s.opzioni; this.#carica(s.inizio, s.registro); this.su.comincia(); }
   // esegue una o più azioni di fila e le invia insieme. Restituisce { ev, errore }: le azioni prima dell'errore valgono
-  esegui(l) {
+  // di: la squadra che le chiede. Ogni azione vale solo se tocca ancora a lei: una sola richiesta può finire il turno, e quelle dopo muoverebbero i campioni dell'altro
+  esegui(l, di = null) {
     const da = this.registro.length, ev = []; let errore = null;
-    for (const a of l) { this.numeri = []; try { ev.push(...this.partita.fai(a)); } catch (e) { errore = e; break; } this.registro.push({ a, c: this.numeri, h: impronta(this.partita) }); }
+    for (const a of l) { if (di && this.partita.turno !== di) { errore = new Error('Non è il tuo turno'); break; } this.numeri = []; try { ev.push(...this.partita.fai(a)); } catch (e) { errore = e; break; } this.registro.push({ a, c: this.numeri, h: impronta(this.partita) }); }
     this.numeri = null; if (this.registro.length > da) this.#invia({ t: 'mosse', id: this.inizio.id, n: da, l: this.registro.slice(da) }); return { ev, errore };
   }
 
@@ -57,7 +58,7 @@ export class Incontro {
       if (this.lato === 'A') {
         if (m.id !== this.inizio.id || m.n !== this.registro.length) continue; // vecchia: la risposta è già partita
         if (this.partita.turno !== 'B' || this.partita.fase === 'fine') { this.#invia({ t: 'no', testo: 'Non è il tuo turno' }); continue; }
-        const { ev, errore } = this.esegui(m.l); if (errore) this.#invia({ t: 'no', testo: errore.message }); if (ev.length) return { ev, a: m.l.at(-1) }; continue;
+        const { ev, errore } = this.esegui(m.l, 'B'); if (errore) this.#invia({ t: 'no', testo: errore.message }); if (ev.length) return { ev, a: m.l.at(-1) }; continue;
       }
       const ev = []; let a = null; try { for (const x of m) { ev.push(...this.#rifai(x)); this.registro.push(x); a = x.a; } } catch (e) { return this.#separate(e); }
       this.chiesta = false; this.riprove = 0; if (a) return { ev, a };

@@ -38,6 +38,7 @@ Un dado di Guardia in meno di Okoro: protegge il posto, non è un muro. Nelle zo
 - **Effetto:** esce dalla corazza vecchia e si sposta fino a 2 esagoni, senza provocare Reazioni e senza salire di livello. Prima di muoversi si libera di Radicato e Registrazione.
 - **Guscio vuoto:** nell'esagono di partenza resta il guscio, che vale come una cassa (+1 dado di difesa, resistenza 3). Uno alla volta: il nuovo fa sparire il vecchio. Non resta su Nodus, scale e blocchi di schiuma: lì si sposta soltanto. Rotto sparisce, senza macerie, e resta in campo anche se Tibor va K.O.
 - **Scendendo** valgono le normali regole di caduta.
+- **Con la bandiera** si sposta di 1 esagono, come tutte le abilità di movimento (corretto il 1 gennaio 2027: prima ne faceva 2).
 
 ## Differenze da Okoro
 

@@ -151,9 +151,9 @@ export function avviaGioco(E) {
     guarda(ped[j].pos.x, ped[j].pos.z); tiro.anteprima(t, p.turno, { base: q(i), bersaglio: q(j) }); E.evidenzia('mira', [p.cella(j)], MIRA, { fondo: 0.42, spesso: 4 }); E.evidenzia('posti', [p.cella(i)], 0xffffff, { fondo: 0.2 }); disegna();
   }
   function centraCella(r, c) { const k = ped.find((x) => x.r === r && x.c === c && x.s.gruppo.visible); if (k) guarda(k.pos.x, k.pos.z); else guarda((c + (r & 1) / 2 - 7.75) * 64, (r - 7.5) * 55.4); }
-  async function fai(a, ok) {
+  async function fai(a, ok, prima = []) {
     if (lez && !ok && !lecita(a)) return; lez?.prepara();
-    if (rete) return mandaMossa([a]); let ev; try { ev = esegui(a); } catch (e) { E.avviso(D(e.message)); return; } if (lez) { lez.avanza(); segnato = -1; togliFreccia(); if (!ok || ok === 'tua') $('maestro').classList.add('dopo'); } await presenta(ev, a);
+    if (rete) return mandaMossa([a]); let ev; try { ev = esegui(a); } catch (e) { E.avviso(D(e.message)); return; } if (lez) { lez.avanza(); segnato = -1; togliFreccia(); if (!ok || ok === 'tua') $('maestro').classList.add('dopo'); } await presenta([...prima, ...ev], a);
   }
   async function presenta(ev, a) {
     const mio = giro; occupato = true; invio = false; pulisci(); meta = mira = abil = spon = dritta = null; mostraDritta(); if (a.tipo === 'attacca' || a.tipo === 'ritira') inTiro = true; else disegna();
@@ -488,8 +488,8 @@ export function avviaGioco(E) {
   async function agisci(i, a) {
     if (!lecita({ ...a, i })) return;
     if (rete) return mandaMossa(p.attiva < 0 ? [{ tipo: 'attiva', i }, a] : [a]);
-    if (p.attiva < 0) { try { esegui({ tipo: 'attiva', i }); } catch (e) { E.avviso(D(e.message)); return; } }
-    await fai(a, 'tua');
+    let prima = []; if (p.attiva < 0) { try { prima = esegui({ tipo: 'attiva', i }).filter((e) => e.tipo === 'nodus'); } catch (e) { E.avviso(D(e.message)); return; } } // chi comincia su un Nodus acceso lo assorbe: si vede prima della mossa
+    await fai(a, 'tua', prima);
   }
   function tocca(cella, pedina, mouse) {
     if (!p || p.fase === 'reazione' || p.fase === 'ritiro') return; const k = cella ? cella[0] * N + cella[1] : -1; if (lez && (!umano() || !lez.toccabile(k, pedina?.i ?? (cella ? p.chi(...cella) : -1)))) { if (umano()) E.avviso(T`Per ora segui la lezione: fai quello che c'è scritto qui sotto`); return; } if (spon && umano()) return toccaSponsor(k, pedina); if (abil && umano()) { const kk = pedina && abil.scelte.has(p.cella(pedina.i)) ? p.cella(pedina.i) : k; return kk < 0 ? undefined : toccaAbilita(kk, mouse); }
