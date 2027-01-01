@@ -1,4 +1,4 @@
-# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme e unione APPROVATE dall'utente, «mi piacciono un sacco»; Attesa e Corsa controllate, ritoccate e mostrate in movimento, DA APPROVARE)
+# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme e unione APPROVATE dall'utente, «mi piacciono un sacco»; 1 gennaio 2027: Attesa e Corsa APPROVATE, «vanno benissimo»: non toccarle; Attacco, Colpo subito, K.O. e Vittoria controllati, ritoccati e mostrati in movimento, DA APPROVARE)
 
 Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descrizioni della scheda: 80 × 80, 8 direzioni, low top-down. Li unisce `tools/arene/coppia.py`.
 
@@ -19,6 +19,10 @@ Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descri
 |---|---|---|---|
 | Attesa | 5, 8 direzioni | OK, nessun ritocco | **Ritoccata** in tutte le direzioni |
 | Corsa | 7, 8 direzioni (il ciclo parte dal frame 1) | OK. **Ritoccata** a sud (6 frame) e a sud-est (frame 3) | **Ritoccata** in tutte le direzioni |
+| Attacco (Presa volante) | 9, 8 direzioni, colpisce al frame 5 | OK, nessun ritocco | **Ritoccata**; a ovest, sud-ovest e nord-est è specchiata |
+| Colpo subito | 5, 8 direzioni | OK; ordine cambiato a est, sud-est e nord-est | **Ritoccata**; ordine cambiato a sud e sud-est |
+| K.O. | 7, solo sud | OK, a terra sulle mani come Ordan | OK, a terra su un fianco |
+| Vittoria | 7, solo sud | OK, mano sul petto (l'inchino è appena accennato) | **Ritoccata** |
 
 Zip del 31 dicembre 2026: est e ovest giusti, frame 0 identico alle figure ferme in tutte le direzioni, nessun pixel semitrasparente, fogli da 104 a 112. Tutti i ritocchi li rifa' `python3 tools/arene/coppia.py animazioni CARTELLA_AMBRUS CARTELLA_ODILE`.
 
@@ -26,6 +30,10 @@ Zip del 31 dicembre 2026: est e ovest giusti, frame 0 identico alle figure ferme
 - **Attesa nel gioco:** avanti e indietro, `[0, 1, 2, 3, 4, 3, 2, 1]`: Ambrus fa un respiro, Odile due.
 - **Corsa di Odile:** la gamba nera è avorio in ombra, frame per frame. A nord PixelLab ne disegnava una sola: ora sono due, quelle della figura ferma, e si alzano a turno; nei frame 5 e 6 la testa è quella del frame 2, perché si girava e perdeva pezzi.
 - **Corsa di Ambrus a sud:** i piedi non si alzavano mai; ora ginocchio e stivale salgono prima da una parte e poi dall'altra. A sud-est, frame 3, la suola nera è blu scuro.
-- **Insieme:** stanno sempre nella cella di 112, con almeno 8 pixel di margine. Per rivederli: `coppia.py movimento USCITA.gif attesa` (o `corsa`) e `coppia.py fogli CARTELLA`.
+- **Calcio di Odile** (zip del 1 gennaio 2027, stessi controlli, tutto giusto): a ovest, sud-ovest e nord-est quasi non si vedeva, quindi si specchia quello di est, sud-est e nord-ovest. A sud, verso chi guarda, era solo un passo: nei frame 4 e 5 il piede arriva in primo piano, disegnato da noi (`SUOLA`), e l'occhio, che diventava una fascia bianca, torna quello della figura ferma. A est, frame 3, tolta una terza gamba; a sud-est il frame 3 è una copia del 6, perché la gamba era una macchia nera.
+- **Lancio:** nei frame 3-6 dell'attacco `unita()` alza Odile da 3 a 8 pixel (`ALZA`): Ambrus la lancia e lei si stacca da terra.
+- **Colpo subito:** PixelLab spesso non tornava alla posa di partenza (Odile a sud girava la testa dall'altra parte): si riusano i frame in un altro ordine, `ORDINE`. I file nel repository sono già in ordine.
+- **Vittoria di Odile:** la riverenza quasi non si vedeva, ora scende da 3 a 6 pixel; dal frame 3 il corpo è specchiato, perché il pugno alzato spariva davanti alla corazza di Ambrus. La testa resta girata verso di lui.
+- **Insieme:** stanno sempre nella cella di 112: almeno 8 pixel di margine in attesa e corsa, 1 nell'attacco (la punta del calcio a est e a ovest). Per rivederli: `coppia.py movimento USCITA.gif attesa` (o `corsa`, `attacco`, `colpo`, `ko`, `vittoria`) e `coppia.py fogli CARTELLA`.
 
 A ogni zip di animazioni: confrontare il frame 0 con `Idle/rotations/` (per Odile con quelle dello zip originale, prima del ritocco), controllare est e ovest, frame per frame. Ambrus e Odile devono avere lo stesso numero di frame per ogni animazione.

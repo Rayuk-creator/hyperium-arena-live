@@ -120,13 +120,13 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 - **Vittoria** (6 frame, solo sud)
   - Ambrus: `places his right hand on his chest and makes one deep formal bow, then stands tall again, left arm stays low, shell stays rigid, keeps original colors`
   - Odile: `makes one elegant curtsy bending her knees, then stands tall and raises her right hand beside her head, left arm stays low, keeps original colors`
-- **Ordine** (4 frame, 8 direzioni, facoltativa, solo Odile; per Ambrus si usa l'Attesa): `raises her left hand open in front of her chest to give an order, holds the pose, then lowers it, right arm stays low, both feet planted, keeps original colors`
+- **Ordine** (4 frame, 8 direzioni, facoltativa, solo Odile; per Ambrus si usa l'Attesa): `extends her left arm forward at shoulder height with open hand to give an order, holds the pose, then lowers it, right arm stays low, both feet planted, keeps original colors` (braccio teso: la mano nera davanti al petto si vedrebbe poco)
 
 ## A che punto siamo
 
 1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
 2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
-3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), mostrate in movimento: DA APPROVARE. Prompt di Attacco, Colpo subito, K.O. e Vittoria dati in chat; dopo, Ordine.
+3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), APPROVATE il 1 gennaio 2027 («vanno benissimo»). ATTACCO, COLPO SUBITO, K.O. e VITTORIA arrivati il 1 gennaio 2027, controllati, ritoccati e mostrati in movimento: DA APPROVARE. Prompt di Ordine (facoltativa, l'unica rimasta) dato in chat; senza, si usa l'Attesa.
 4. Quando ci sono gli sprite, spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
    - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
    - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
