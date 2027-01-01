@@ -1,4 +1,4 @@
-// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask, Leander Sisk, Ysolde Kray, Dulcie Marr e Ordan-13
+// Statistiche e armi dei campioni, dalle schede in docs/campioni/: gli 8 del lancio, Tibor Hask, Leander Sisk, Ysolde Kray, Dulcie Marr, Ordan-13, Ambrus e Odile
 // Armi: critico = danni di un critico passato; fermo = +1 dado se non si è mosso; lontano = non si usa con un nemico adiacente;
 // fuoco = +1 dado se il bersaglio è almeno a quella distanza; reazione = in Reazione non perde il dado; rincorsa = +1 dado se ha già usato Muovi (non in Reazione); solista = +1 dado se accanto al bersaglio non c'è nessun altro campione; abilità: base (1 azione) e tecno (1 azione + costo in Vis; libera: solo Vis, nessuna azione), gli effetti sono in abilita.js
 // effetto: spinta (se passa un critico), trazione, radicato, passo (se fa almeno 1 danno)
@@ -29,12 +29,13 @@ export const CAMPIONI = {
     base: { id: 'scia', nome: 'Scia di vapore' }, tecno: { id: 'espressa', nome: 'Consegna espressa', costo: 2 } },
   'colosso-innestato': { nome: 'Ordan-13', ruolo: 'Stratega', passo: 4, guardia: 2, integrita: 10, vis: 3, armi: [{ nome: 'Pugno a pistone', dadi: 3, gittata: 1 }],
     base: { id: 'impulso', nome: 'Impulso' }, tecno: { id: 'cambio', nome: 'Cambio della guardia', costo: 2 } },
-};
-// quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione, 1 sola Lama e 1 solo Stratega (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)
-export const quantiRuolo = (ruolo) => (['Bastione', 'Lama', 'Stratega'].includes(ruolo) ? 1 : 2);
-// Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
-export const NUOVI = {
   // una coppia, ma un campione solo: due figure sullo stesso esagono, una Integrità, un'attivazione
   'valzer-corazzato': { nome: 'Ambrus e Odile', ruolo: 'Stratega', passo: 4, guardia: 2, integrita: 10, vis: 3, armi: [{ nome: 'Presa volante', dadi: 3, gittata: 2 }],
     base: { id: 'valzer', nome: 'Passo a due' }, tecno: { id: 'dama', nome: 'Cambio di dama', costo: 2 } },
 };
+// il nome corto, per riquadri ed elenchi: «Okoro». Ambrus e Odile restano in due
+export const corto = (nome) => (/ (e|&) /.test(nome) ? nome : nome.split(' ')[0]);
+// quanti campioni dello stesso ruolo può avere una squadra: 2, ma 1 solo Bastione, 1 sola Lama e 1 solo Stratega (tra computer, Okoro e Tibor insieme vincevano il 60% delle partite, Varek e Leander il 61%)
+export const quantiRuolo = (ruolo) => (['Bastione', 'Lama', 'Stratega'].includes(ruolo) ? 1 : 2);
+// Campioni in preparazione, dalle schede in docs/campioni/nuovi/: le regole li conoscono, ma nel gioco non si vedono. Quando hanno gli sprite passano in CAMPIONI
+export const NUOVI = {};

@@ -301,7 +301,7 @@ export class Partita {
   // prima di un movimento di chi ha la bandiera ed è circondato: vero se può muoversi. Se il tiro fallisce perde l'azione, ma non la Vis né l'abilità
   _sgancia(ev, i = this.attiva, gratis = false) {
     if (!this.stretto(i)) return true; const { dadi, serve } = this.tiroSgancio(i), valori = lancia(dadi, this.caso), riuscito = valori.filter((d) => d > 3).length >= serve;
-    if (riuscito) { if (i === this.attiva) this.usate.sgancio = true; } else { if (!gratis) this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito }); return riuscito;
+    if (riuscito) { if (i === this.attiva) this.usate.sgancio = true; } else { if (!gratis) this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito, ...(gratis ? { gratis } : {}) }); return riuscito;
   }
   puoRaccogliere(i = this.attiva) {
     if (i < 0 || this.fase !== 'attivazioni') return { no: 'Prima attiva un campione' }; const b = this.aTerra(this.cella(i)); if (!b || b.sq === this.pedine[i].sq) return { no: "Qui non c'è la bandiera" }; if (this.porta(i)) return { no: 'Ne porta già una' };

@@ -1,6 +1,6 @@
 # Ambrus e Odile Fenn, «il Valzer Corazzato»
 
-> 31 dicembre 2026. CONFERMATI dall'utente («va benissimo»): animali, nome, frase, abilità, e una coppia che è un campione solo su un esagono. Chiesto da lui: un altro Stratega, da un'immagine di riferimento, «Loro sono una coppia e così deve essere». Regole, computer, prove ed equilibrio FATTI sul ramo `coppia`, in `NUOVI` di `src/regole/campioni.js`: nel gioco non si vede ancora. Dopo le misure Claude ha cambiato due valori, da dire all'utente: Integrità 10 invece di 9 e ordini fino a 6 esagoni invece di 3 e 4.
+> 31 dicembre 2026. CONFERMATI dall'utente («va benissimo»): animali, nome, frase, abilità, e una coppia che è un campione solo su un esagono. Chiesto da lui: un altro Stratega, da un'immagine di riferimento, «Loro sono una coppia e così deve essere». Dopo le misure Claude ha cambiato due valori e glielo ha detto: Integrità 10 invece di 9 e ordini fino a 6 esagoni invece di 3 e 4. Dal 1 gennaio 2027 sono NEL GIOCO, sul ramo `coppia` e sulla pagina privata: da provare dall'utente, NON pubblicati.
 
 - **Ruolo:** Stratega (il secondo, con Ordan-13). Al massimo 1 Stratega per squadra: è già così in `quantiRuolo`.
 - **Una coppia, un campione solo:** due figure sullo stesso esagono, con un'Integrità sola, un'attivazione sola e un solo posto in squadra. Nelle zone contano 1, come tutti. Vanno K.O. insieme e insieme rientrano.
@@ -122,14 +122,18 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
   - Odile: `makes one elegant curtsy bending her knees, then stands tall and raises her right hand beside her head, left arm stays low, keeps original colors`
 - **Ordine** (4 frame, 8 direzioni, facoltativa, solo Odile; per Ambrus si usa l'Attesa): `extends her left arm forward at shoulder height with open hand to give an order, holds the pose, then lowers it, right arm stays low, both feet planted, keeps original colors` (braccio teso: la mano nera davanti al petto si vedrebbe poco)
 
+## Nel gioco (1 gennaio 2027)
+
+- **Presa volante:** Ambrus lancia e Odile si stacca davvero: vola nel calcio fino al bersaglio, colpisce e torna tra le sue braccia, mentre lui aspetta a braccia tese. Passa sopra coperture e piani. È un disegno a parte, in fondo al foglio (`info.volo`), mosso da `vola` in `src/motore/prova.js`.
+- **Passo a due:** si tocca l'alleato, o il suo pulsante, poi l'esagono. Dopo il primo ordine compare il pulsante acceso «Secondo ordine», che resta fino a fine attivazione, anche senza azioni. Se chi ha la bandiera non si sgancia, l'avviso dice se è persa l'azione o solo l'ordine.
+- **Cambio di dama:** si toccano i due alleati, uno alla volta, o i loro pulsanti. Se i possibili sono solo due sono già scelti, e basta premere «Usa».
+- **Sono in due:** le frasi del gioco su di loro vanno al plurale («Ambrus e Odile attaccano…», «hanno la bandiera»), in italiano e in inglese: `src/motore/plurali.js`. Dopo ogni testo nuovo che parla di un campione: `node tools/lingua/controlla.mjs` e `node tools/lingua/frasi_coppia.mjs`.
+- **Nome nei riquadri:** intero, su due righe; gli altri hanno solo il nome di battesimo (`corto` in `src/regole/campioni.js`).
+- **Larghezza:** sono larghi il doppio degli altri, quindi il tocco li prende su una zona più larga (`mezzo` in `dati/campioni.json`) e stanno un po' più avanti, così un piano alto accanto non copre le gambe di Odile.
+- **Il resto:** due suoni nuovi (ordine a tempo di valzer, lancio), colori avorio e ottanio, due frasi di telecronaca per i loro K.O., Consiglio, guida PDF. Con 14 campioni la scelta ha 7 riquadri per riga su due righe piene (5 per riga sul telefono in verticale).
+
 ## A che punto siamo
 
-1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
-2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
-3. FATTO: animazioni, TUTTE, dell'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), APPROVATE il 1 gennaio 2027 («vanno benissimo»). ATTACCO, COLPO SUBITO, K.O. e VITTORIA arrivati il 1 gennaio 2027, controllati, ritoccati e APPROVATI («vanno benissimo»). ORDINE arrivata il 1 gennaio 2027, controllata, ritoccata e mostrata in movimento: DA APPROVARE.
-4. DA FARE ADESSO (gli sprite ci sono tutti): spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
-   - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
-   - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
-   - `src/motore/consiglio.js` (`valzer`, `dama`; nel `cambio` si guarda chi si scambia), `telecronaca.js`, `suoni.js`, `inglese.js`, guida PDF;
-   - `tools/motore/prepara_dati.py`: unire i due personaggi in un foglio solo, con `unita()` di `tools/arene/coppia.py`; attesa avanti e indietro; l'Ordine va nelle colonne dell'abilità base (5 frame, come Ordan); K.O. e Vittoria solo verso sud.
-5. Pagina privata da provare. Si pubblica solo su sua richiesta: scheda in `docs/campioni/`, README, itch.io, zip.
+1. FATTO: regole, computer, prove, equilibrio, figure, animazioni, schermo, testi, inglese, guida. Tutto sul ramo `coppia`. NON unirlo a main finché non lo chiede l'utente: cambia l'impronta delle regole.
+2. DA FARE ADESSO: l'utente li prova sulla pagina privata. Da approvare anche l'animazione dell'Ordine.
+3. Quando dice di pubblicare: unire a main, controllare il sito, rifare itch.io (descrizione «cast of 14», immagine 5-draft, zip).

@@ -1,7 +1,7 @@
 // Il pannello della Stagione: iscrizione, prossima puntata, classifica, risultati, albo. Le regole del campionato sono in src/regole/stagione.js, la partita la gioca gioco.js.
 import { RIVALI, TU, GIORNATE, SEMIFINALE, FINALE, avversaria, classifica, creaStagione, luogo, posto, registra } from '../regole/stagione.js';
 import { LIVELLI } from '../regole/computer.js';
-import { CAMPIONI } from '../regole/campioni.js';
+import { CAMPIONI, corto } from '../regole/campioni.js';
 import { SPONSOR } from '../regole/sponsor.js';
 import { leggiPartita, togliPartita } from './salvataggio.js';
 import { T, D } from './lingua.js';
@@ -27,7 +27,7 @@ export function salottoStagione(G) {
   }
   function prossima(s) {
     const id = avversaria(s), R = RIVALI[id], meta = aMeta(s), c = el('section', '', 'sfida'), i = el('div', '', 'volti'); for (const b of R.beniamini) { const v = el('i'); v.style.backgroundImage = `url(${G.foto(b)})`; v.title = CAMPIONI[b].nome; i.append(v); }
-    c.append(el('small', `${turno(s.giornata)} · ${dove(s.giornata)}`), el('h3', T`${s.nome} contro ${nomeDi(s, id)}`), el('q', D(R.motto)), i, el('p', T`Preferiti: ${R.beniamini.map((b) => CAMPIONI[b].nome.split(' ')[0]).join(', ')}. Sponsor: ${SPONSOR[R.sponsor].nome}. Se glieli prendi prima tu, deve arrangiarsi.`),
+    c.append(el('small', `${turno(s.giornata)} · ${dove(s.giornata)}`), el('h3', T`${s.nome} contro ${nomeDi(s, id)}`), el('q', D(R.motto)), i, el('p', T`Preferiti: ${R.beniamini.map((b) => corto(CAMPIONI[b].nome)).join(', ')}. Sponsor: ${SPONSOR[R.sponsor].nome}. Se glieli prendi prima tu, deve arrangiarsi.`),
       meta ? bottone(T`Riprendi la puntata`, () => { chiudi(); G.riprendi(); }, true, descrivi(meta.dati)) : bottone(T`Vai in onda`, () => { chiudi(); G.gioca({ arena: s.arene[s.giornata], livello: s.livello, rivale: id, giornata: s.giornata, n: s.n }); }, true, T`Computer ${D(LIVELLI[s.livello].nome).toLowerCase()}`)); return c;
   }
   function tabella(s) {

@@ -87,12 +87,19 @@ TESTI = {
   tecno='Si <b>scambia di posto</b> con un alleato in vista entro <b>4 esagoni</b>, 3 se uno dei due ha la bandiera. <b>Nessuno dei due provoca Reazioni</b>, e un alleato circondato se ne va senza tirare.',
   usa=['Usa l\'Impulso su chi ha già giocato: è un movimento in regalo.', 'Con il Cambio togli dai guai un compagno ferito e metti lui al suo posto.', 'Al Mercato avvicina a casa chi ha la bandiera.'],
   occhio='Da solo vale poco: gli ordini vogliono compagni vicini e in vista.'),
+ 'valzer-corazzato': dict(sop='il Valzer Corazzato', riga='Due figure, un campione solo: dirigono la squadra da lontano',
+  arma='Ambrus lancia Odile, che colpisce e torna. Non possono reagire.',
+  base='<b>Due alleati diversi</b>, in vista entro <b>6 esagoni</b>, si muovono subito di <b>1 esagono</b> a testa, anche se hanno già giocato. Il secondo ordine non costa niente e si può dare più tardi nella stessa attivazione. Provoca Reazioni.',
+  tecno='<b>Due alleati</b> in vista entro 6 esagoni <b>si scambiano di posto</b>; tra loro al massimo 4 esagoni, 3 con la bandiera. <b>Niente Reazioni</b>, e chi è circondato se ne va senza tirare.',
+  usa=['Falli giocare dopo i compagni: gli ordini valgono anche per chi ha già giocato.', 'Porta due compagni dentro una zona, o via dal tiro.', 'Con il Cambio metti un compagno sano al posto di un ferito.'],
+  occhio='Con 1 esagono non si salgono gradini né si entra in acqua o macerie. Un compagno solo in vista vale metà.'),
 }
 manca = [i for i in C if i not in TESTI]
 if manca: sys.exit(f'Mancano i testi di: {manca}')
 
 def png(i, dove='south', x=6):
-    s = Image.open(f'{QUI}/assets/sprites/{i}/Idle/rotations/{dove}.png').convert('RGBA'); s = s.resize((s.width * x, s.height * x), 0); b = io.BytesIO(); s.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+    s = Image.open(f'{QUI}/dati/campioni/{i}.png').convert('RGBA').crop((7, 14, 97, 104)) if i == 'valzer-corazzato' else Image.open(f'{QUI}/assets/sprites/{i}/Idle/rotations/{dove}.png').convert('RGBA'); # Ambrus e Odile: il foglio con i due uniti
+    s = s.resize((s.width * x, s.height * x), 0); b = io.BytesIO(); s.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 font = lambda p: base64.b64encode(open(f'{QUI}/lib/chakra-petch/chakra-petch-{p}.woff2', 'rb').read()).decode()
 dove = lambda w: 'mischia' if w['gittata'] == 1 else f"gittata {w['gittata']}"
 costo = lambda t: f"{t['costo']} Vis, nessuna azione" if t.get('libera') else f"1 azione e {t['costo']} Vis"
@@ -105,7 +112,7 @@ def scheda(n, i):
 <div class="corpo"><div class="voce"><p class="tipo">Attacco</p><div>{armi}<p>{t['arma']}</p></div></div>
 <div class="voce"><p class="tipo">Abilità base</p><div><h3>{c['base']['nome']} <em>1 azione</em></h3><p>{t['base']}</p></div></div>
 <div class="voce vis"><p class="tipo">Tecno&shy;magica</p><div><h3>{c['tecno']['nome']} <em>{costo(c['tecno'])}</em></h3><p>{t['tecno']}</p></div></div>
-<h4>Come usarlo bene</h4><ul>{''.join(f'<li>{x}</li>' for x in t['usa'])}</ul><p class="occhio"><b>Attento:</b> {t['occhio']}</p></div><footer>{n}</footer></section>'''.replace('Come usarlo bene', 'Come usarla bene' if i in ('vedova-di-seta','serra-viva','lanterna-palude','campana-di-schiuma','occhio-cremisi','scia-dolce') else 'Come usarlo bene')
+<h4>Come usarlo bene</h4><ul>{''.join(f'<li>{x}</li>' for x in t['usa'])}</ul><p class="occhio"><b>Attento:</b> {t['occhio']}</p></div><footer>{n}</footer></section>'''.replace('Come usarlo bene', 'Come usarla bene' if i in ('vedova-di-seta','serra-viva','lanterna-palude','campana-di-schiuma','occhio-cremisi','scia-dolce') else 'Come usarli bene' if i == 'valzer-corazzato' else 'Come usarlo bene')
 
 tab = ''.join(f"<tr><td><img src='{png(i,x=2)}'></td><td><b>{C[i]['nome']}</b><br><span>{C[i]['ruolo']}{', in arrivo' if i in NUOVI else ''}</span></td><td>{C[i]['passo']}</td><td>{C[i]['guardia']}</td><td>{C[i]['integrita']}</td><td>{C[i]['armi'][0]['dadi']}</td><td>{'1' if C[i]['armi'][0]['gittata']==1 else C[i]['armi'][0]['gittata']}</td><td class='p'>{PRIMA+n}</td></tr>" for n, i in enumerate(ordine))
 html = f'''<!doctype html><html lang="it"><meta charset="utf-8"><title>Hyperium: Arena Live, guida ai campioni</title><style>
@@ -113,10 +120,10 @@ html = f'''<!doctype html><html lang="it"><meta charset="utf-8"><title>Hyperium:
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}body{{font:500 10.5pt/1.38 CP;color:#131a2e;-webkit-print-color-adjust:exact}}
 section{{width:148.4mm;height:210mm;position:relative;overflow:hidden;break-after:page;background:#fff}}section:last-child{{break-after:auto}}footer{{position:absolute;right:10mm;bottom:6mm;font-size:9pt;color:#5a6785}}
 h1{{font-size:34pt;line-height:1.02}}h2{{font-size:24pt;line-height:1.05}}h3{{font-size:12pt;line-height:1.25}}h3 em{{font-style:normal;font-weight:500;font-size:9.5pt;color:#4a5775;white-space:nowrap;margin-left:1.5mm}}
-.cop{{background:#0b1120;color:#e6edf7;padding:16mm 10mm}}.cop p{{color:#b6c4db;font-size:13pt;margin-top:4mm}}.fila{{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm 1mm;margin-top:14mm}}.fila div{{text-align:center;font-size:8.5pt;font-weight:700}}.fila img{{width:29mm;display:block;margin:0 auto 1mm;image-rendering:pixelated}}
+.cop{{background:#0b1120;color:#e6edf7;padding:16mm 10mm}}.cop p{{color:#b6c4db;font-size:13pt;margin-top:4mm}}.fila{{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm 1mm;margin-top:8mm}}.fila div{{text-align:center;font-size:8.5pt;font-weight:700}}.fila img{{width:27mm;display:block;margin:0 auto 1mm;image-rendering:pixelated}}
 .testo{{padding:12mm 11mm}}.testo h2{{margin-bottom:4mm}}.testo h4{{font-size:12.5pt;margin:4.5mm 0 1.2mm}}.testo p+p{{margin-top:2mm}}ul{{padding-left:4.5mm}}li{{margin-top:1.1mm}}li::marker{{color:#0b8c80}}
 .fitta{{padding-top:9mm}}.fitta h2{{margin-bottom:2mm}}.fitta h4{{margin-top:3.2mm}}.fitta td,.fitta th{{padding-top:.65mm;padding-bottom:.65mm}}.fitta li{{margin-top:.6mm}}table{{width:100%;border-collapse:collapse;margin-top:2mm}}td,th{{border-bottom:.25mm solid #d3dae8;padding:1.1mm 1.2mm;text-align:left;vertical-align:middle}}th{{font-size:9pt;color:#4a5775}}td.n,th.n{{text-align:right;white-space:nowrap}}
-.elenco td:nth-child(n+3),.elenco th:nth-child(n+3){{text-align:center}}.elenco img{{width:12.2mm;display:block;image-rendering:pixelated}}.elenco td{{padding:.4mm 1mm}}.elenco span{{color:#4a5775;font-size:9pt}}.elenco .p{{color:#0b776d;font-weight:700}}
+.elenco td:nth-child(n+3),.elenco th:nth-child(n+3){{text-align:center}}.elenco img{{width:10.4mm;display:block;image-rendering:pixelated}}.elenco td{{padding:.25mm 1mm;line-height:1.22}}.elenco span{{color:#4a5775;font-size:9pt}}.elenco .p{{color:#0b776d;font-weight:700}}
 .camp header{{background:#0b1120;color:#e6edf7;height:58mm;display:grid;grid-template-columns:56mm 1fr;align-items:center;padding:0 9mm 0 5mm}}.camp header img{{width:54mm;image-rendering:pixelated}}.ruolo{{color:#3ee0d0;font-weight:700;font-size:11pt}}.sop{{font-size:12.5pt;color:#b6c4db;margin-top:1mm}}.riga{{margin-top:3mm;font-size:11pt;line-height:1.3}}
 dl{{display:grid;grid-template-columns:repeat(4,1fr);background:#e8edf6}}dl div{{text-align:center;padding:1.8mm 0}}dt{{font-size:9pt;color:#4a5775}}dd{{font-weight:700;font-size:16pt;line-height:1.1}}
 .corpo{{padding:3.5mm 10mm 0}}.voce{{display:grid;grid-template-columns:19mm 1fr;gap:3mm;padding:2.3mm 0;border-bottom:.25mm solid #d3dae8}}.tipo{{font-size:9pt;font-weight:700;line-height:1.25;color:#0b776d;padding-top:.7mm;hyphens:manual}}.vis .tipo{{color:#8a5f00}}

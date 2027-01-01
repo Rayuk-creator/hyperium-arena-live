@@ -87,7 +87,7 @@ GUARDA = """async () => {
   return { it, fuori, lingua: document.documentElement.lang, scorre: document.documentElement.scrollWidth > innerWidth };
 }"""
 # il campione scelto si deve vedere: testa, petto e piedi dentro lo schermo e non sotto tabellone, riquadro o pulsanti
-SCOPERTO = """() => { const g = prova.gioco, k = prova.motore.pedine.find((x) => x.i === (g.partita.attiva >= 0 ? g.partita.attiva : g.partita.pedine.findIndex((x) => x.nome.split(' ')[0] === document.querySelector('#squadra [aria-pressed=true] strong')?.textContent)));
+SCOPERTO = """() => { const g = prova.gioco, k = prova.motore.pedine.find((x) => x.i === (g.partita.attiva >= 0 ? g.partita.attiva : g.partita.pedine.findIndex((x) => x.nome.startsWith(document.querySelector('#squadra [aria-pressed=true] strong')?.textContent || '-'))));
   if (!k) return 'nessun campione scelto'; const l = [['testa', k.info.altezza - 4], ['petto', k.info.altezza / 2], ['piedi', 2]].filter(([, h]) => { const [x, y] = prova.proietta(k.pos.x, k.pos.y + h, k.pos.z); if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return true;
     return ['tabella', 'comando', 'vista', 'destra'].some((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width && x > r.left && x < r.right && y > r.top && y < r.bottom; }); });
   return l.length ? `${k.info.nome} coperto (${l.map((x) => x[0]).join(', ')})` : ''; }"""

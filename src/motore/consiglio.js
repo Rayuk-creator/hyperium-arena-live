@@ -6,7 +6,7 @@ import { CAMPIONI } from '../regole/campioni.js';
 import { confronta } from '../regole/dadi.js';
 import { BUIO, SPONSOR } from '../regole/sponsor.js';
 import { forza, pianifica, scegli } from '../regole/computer.js';
-import { T, D, motivo, virgola } from './lingua.js';
+import { T, D, motivo, soggetto, virgola } from './lingua.js';
 
 const rc = (k) => [Math.floor(k / N), k % N], cento = (v) => `${Math.round(v * 100)}%`, su100 = (v) => Math.max(1, Math.min(99, Math.round(v * 100))), nomi = (l) => l.join(', ');
 // mentre si pensa i numeri a caso sono sempre gli stessi: chiedere due volte dà la stessa risposta, e i dadi veri non avanzano
@@ -20,14 +20,14 @@ const lontano = (p, k, mete) => Math.min(...mete.map((x) => distanza(k, x)));
 
 // perché conviene un attacco con il tiro t contro j
 function perColpo(p, t, j) {
-  const q = p.pedine[j], l = []; if (t.scambio) return [T`il colpo va a vuoto, ma fa sparire il doppione`];
+  const q = p.pedine[j], l = []; soggetto(q.id); if (t.scambio) return [T`il colpo va a vuoto, ma fa sparire il doppione`];
   l.push(t.ko >= 0.15 ? T`va a segno ${su100(t.prev.colpisce)} volte su 100, K.O. ${su100(t.ko)} su 100` : T`va a segno ${su100(t.prev.colpisce)} volte su 100, ${virgola(t.prev.media.toFixed(1))} danni in media`);
   if (p.porta(j)) l.push(T`ha la bandiera: se va K.O. la perde`); else { const piu = t.piu.filter(([, n]) => n > 0).map(([m]) => motivo(m)); if (piu.length) l.push(T`dadi in più: ${nomi(piu)}`); } return l;
 }
 // perché conviene spostare i nell'esagono k; resta: azioni che avanzano dopo
 // lascia: la bandiera che porta resta dov'è (Riavvolgi)
 function perPosto(p, i, k, resta, { attacchi = p.attiva === i ? p.attacchi : 0, lascia = false } = {}) {
-  const q = p.pedine[i], sq = q.sq, k0 = p.cella(i), l = [], qui = (f) => spostato(p, i, k, f);
+  const q = p.pedine[i], sq = q.sq, k0 = p.cella(i), l = [], qui = (f) => spostato(p, i, k, f); soggetto(q.id);
   if (p.porta(i) && !lascia && p.stretto(i)) l.push(T`deve prima sganciarsi: ci riesce ${su100(p.tiroSgancio(i).riesce)} volte su 100`);
   if (p.porta(i)) { if (lascia) l.push(T`attenzione, la bandiera resta a terra`); else if (p.posti[sq].includes(k)) l.push(T`consegna la bandiera: ${BANDIERA.punti} punti`); else if (lontano(p, k, p.posti[sq]) < lontano(p, k0, p.posti[sq])) l.push(T`porta la bandiera più vicino a casa`); }
   else if (p.aTerra(k)) l.push(resta > 0 ? T`arriva sulla bandiera e può raccoglierla subito` : T`arriva sulla bandiera`);
@@ -59,7 +59,7 @@ function perAbilita(p, i, a) {
     case 'contrappunto': return [T`va in Guardia`, T`il primo che lo attacca in mischia riceve subito un colpo`];
     case 'registrazione': return [T`${nome(v.j)} è al riparo: fino a fine round la sua copertura vale 1 dado in meno`];
     case 'siepe': case 'schiuma': return [T`mette un riparo tra i tuoi e chi mira da lontano`];
-    case 'gel': return v.j === undefined ? [T`ridà ${v.ripara} di resistenza al riparo accanto`] : [v.cura && T`${nome(v.j)} recupera ${v.cura} Integrità`, p.pedine[v.j].radicato && (v.cura ? T`e non è più Radicato` : T`${nome(v.j)} non è più Radicato`)].filter(Boolean);
+    case 'gel': if (v.j !== undefined) soggetto(p.pedine[v.j].id); return v.j === undefined ? [T`ridà ${v.ripara} di resistenza al riparo accanto`] : [v.cura && T`${nome(v.j)} recupera ${v.cura} Integrità`, p.pedine[v.j].radicato && (v.cura ? T`e non è più Radicato` : T`${nome(v.j)} non è più Radicato`)].filter(Boolean);
     case 'doppione': return [T`il prossimo attacco contro di lei andrà a vuoto`];
     case 'fioritura': { const n = dentro(nemici(p, i)).filter((j) => !p.pedine[j].radicato); return [n.length ? T`restano Radicati: ${nomi(n.map(nome))}` : T`chi entra lì resta Radicato`]; }
     case 'lanterna': { const n = dentro(amici(p, i).concat(i)).filter((j) => p.pedine[j].integrita < p.pedine[j].massimo); return [n.length ? T`1 Integrità subito a ${nomi(n.map(nome))}` : T`cura chi finisce lì l'attivazione`]; }
@@ -71,6 +71,11 @@ function perAbilita(p, i, a) {
       const j = v.j, z = p.pedine[j], k0 = p.cella(i), prima = [mirano(p, j), p.stretto(j)], casa = (k) => lontano(p, k, p.posti[q.sq]), gira = () => { [q.r, q.c, z.r, z.c] = [z.r, z.c, q.r, q.c]; }; gira(); const dopo = mirano(p, j); gira();
       if (p.porta(j) && p.posti[q.sq].includes(k0)) l.push(T`${nome(j)} consegna la bandiera: ${BANDIERA.punti} punti`); else if (prima[1]) l.push(T`${nome(j)} esce dall'accerchiamento senza tirare`); else if (p.porta(j) && casa(k0) < casa(a.k)) l.push(T`porta la bandiera più vicino a casa`); else if (dopo < prima[0]) l.push(dopo ? T`${nome(j)} resta sotto tiro di ${sottoTiro(dopo)} invece di ${prima[0]}` : T`${nome(j)} adesso è fuori tiro da tutti`);
       return [T`si scambia di posto con ${nome(j)}`, ...l.slice(0, 1)]; }
+    case 'valzer': { const altro = p.attiva !== i || !p.puoSecondo() ? [...new Set([...o.scelte.values()].flatMap((z) => [...z.con.keys()]))].some((j) => j !== v.j) : false; soggetto(q.id); return [T`fa muovere ${nome(v.j)} senza spendere le sue azioni`, ...perPosto(p, v.j, a.k, 0).slice(0, 1), ...(altro ? [T`poi c'è un secondo ordine gratis per un altro alleato`] : [])].slice(0, 2); }
+    case 'dama': { // i fatti si contano con tutti e due già scambiati
+      const due = [v.x, v.j].map((y) => p.pedine[y]), gira = () => { [due[0].r, due[0].c, due[1].r, due[1].c] = [due[1].r, due[1].c, due[0].r, due[0].c]; }, casa = (k) => lontano(p, k, p.posti[q.sq]), prima = [v.x, v.j].map((y) => ({ y, da: p.cella(y), tiro: mirano(p, y), stretto: p.stretto(y) })); gira(); const dopo = prima.map(({ y }) => mirano(p, y)); gira();
+      prima.forEach(({ y, da, tiro, stretto }, n) => { const va = prima[1 - n].da; if (p.porta(y) && p.posti[q.sq].includes(va)) l.push([0, T`${nome(y)} consegna la bandiera: ${BANDIERA.punti} punti`]); else if (stretto) l.push([1, T`${nome(y)} esce dall'accerchiamento senza tirare`]); else if (p.porta(y) && casa(va) < casa(da)) l.push([2, T`${nome(y)} porta la bandiera più vicino a casa`]); else if (dopo[n] < tiro) l.push([3, dopo[n] ? T`${nome(y)} resta sotto tiro di ${sottoTiro(dopo[n])} invece di ${tiro}` : T`${nome(y)} adesso è fuori tiro da tutti`]); });
+      return [T`${nome(v.x)} e ${nome(v.j)} si scambiano di posto`, ...(l.length ? l.sort((a, b) => a[0] - b[0]).slice(0, 1).map((y) => y[1]) : [T`in due sono messi meglio così`])]; }
     case 'espressa': return [T`porta con sé ${nome(v.porta)}`, ...perPosto(p, i, a.k, resta).slice(0, 1)];
     case 'scia': return [...perPosto(p, i, a.k, resta).slice(0, 1), T`il vapore disturba i colpi da lontano`];
     case 'muta': return [q.radicato || q.registrato ? T`si libera dagli effetti nemici` : T`lascia dietro di sé un riparo`, ...perPosto(p, i, a.k, resta).slice(0, 1)];
@@ -103,9 +108,9 @@ export function consiglia(p) {
     return { a, i: S.i, testo: l.length === 1 ? T`ritira 1 dado, quello segnato` : T`ritira i ${l.length} dadi segnati`, motivi: [S.k === undefined ? T`i danni passano da ${ora} a ${virgola(mediaRitiro(p, sq, l).toFixed(1))} in media` : T`la resistenza tolta passa da ${ora} a ${virgola(mediaRitiro(p, sq, l).toFixed(1))} in media`] };
   }
   if (p.fase === 'schieramento' || p.fase === 'rientro') {
-    const x = p.pedine[a.i], alto = p.fase === 'schieramento' && x.ruolo === 'Cecchino'; return { a, i: a.i, testo: p.fase === 'rientro' ? T`fai rientrare ${x.nome} da qui` : T`schiera ${x.nome} qui`, motivi: [alto ? (p.pianta.mappa.luogo === 'mercato-dei-canali' ? T`da qui arriva prima in cima a un'altana, dove tira meglio` : T`da qui arriva prima in cima a un'insegna, dove tira meglio`) : p.bandiere.length ? T`da qui arriva prima alla bandiera` : p.fase === 'schieramento' && x.ruolo === 'Bastione' ? T`da qui arriva prima alla zona centrale` : T`da qui arriva prima a una zona da prendere`] };
+    soggetto(p.pedine[a.i].id); const x = p.pedine[a.i], alto = p.fase === 'schieramento' && x.ruolo === 'Cecchino'; return { a, i: a.i, testo: p.fase === 'rientro' ? T`fai rientrare ${x.nome} da qui` : T`schiera ${x.nome} qui`, motivi: [alto ? (p.pianta.mappa.luogo === 'mercato-dei-canali' ? T`da qui arriva prima in cima a un'altana, dove tira meglio` : T`da qui arriva prima in cima a un'insegna, dove tira meglio`) : p.bandiere.length ? T`da qui arriva prima alla bandiera` : p.fase === 'schieramento' && x.ruolo === 'Bastione' ? T`da qui arriva prima alla zona centrale` : T`da qui arriva prima a una zona da prendere`] };
   }
-  const i = a.tipo === 'attiva' ? a.i : p.attiva, b = a.tipo === 'attiva' ? pensa(p, () => pianifica(p, i)) : a, x = p.pedine[i], azioni = p.attiva === i ? p.azioni : p.azioniDi(i), dai = (testo, motivi) => ({ a: b, i, testo, motivi: motivi.slice(0, 2) }), k = b.k ?? b.r * N + b.c;
+  const i = a.tipo === 'attiva' ? a.i : p.attiva, b = a.tipo === 'attiva' ? pensa(p, () => pianifica(p, i)) : a, x = p.pedine[i], azioni = p.attiva === i ? p.azioni : p.azioniDi(i), dai = (testo, motivi) => ({ a: b, i, testo, motivi: motivi.slice(0, 2) }), k = b.k ?? b.r * N + b.c; soggetto(x.id);
   // è fermo su un Nodus acceso: la Vis per l'abilità gli arriva solo quando si attiva
   if (b.tipo === 'abilita' && p.attiva !== i && !p.opzioni(i, b.quale).scelte?.has(b.k)) return { a: { tipo: 'attiva', i }, i, testo: T`attiva ${x.nome}`, motivi: [T`è su un Nodus acceso: lo assorbe e può usare ${D(x[b.quale].nome)}`] };
   switch (b.tipo) {
@@ -114,7 +119,7 @@ export function consiglia(p) {
     case 'attacca': return dai(T`${x.nome} attacca ${p.pedine[b.j].nome}`, perColpo(p, p.tiro(i, b.j), b.j));
     case 'abilita': return dai(T`${x.nome} usa ${D(x[b.quale].nome)}`, perAbilita(p, i, b));
     case 'raccogli': return dai(T`${x.nome} raccoglie la bandiera`, [T`portata nel tuo schieramento vale ${BANDIERA.punti} punti`]);
-    case 'passa': return dai(T`${x.nome} passa la bandiera a ${p.pedine[b.j].nome}`, [T`è messo meglio per portarla a casa`]);
+    case 'passa': soggetto(p.pedine[b.j].id); return dai(T`${x.nome} passa la bandiera a ${p.pedine[b.j].nome}`, [T`è messo meglio per portarla a casa`]);
     case 'guardia': {
       const n = mirano(p, i); return dai(T`metti ${x.nome} in Guardia`, [n ? T`è sotto tiro di ${sottoTiro(n)}: tirerà 1 dado di difesa in più` : T`tirerà 1 dado di difesa in più`]);
     }

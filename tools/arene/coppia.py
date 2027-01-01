@@ -471,6 +471,17 @@ def unita(nome, d, i):
     return cella
 
 
+def da_solo(chi, d, i=5):
+    """Uno dei due nel frame dell'impatto dell'attacco: Ambrus al suo posto con le braccia tese, Odile nel calcio al centro dell'esagono. Il motore la fa volare fino al bersaglio."""
+    verso, (x, y) = (-1 if "west" in d else 1), POSTO[d.replace("west", "east")][0] if chi == "ambrus" else (0, 3)
+    a, m = leggi(os.path.join(QUI, chi), "attacco", d, i)
+    cella, im = Image.new("RGBA", (W, W)), Image.fromarray(a)
+    sx, sy, b = W // 2 - 40 - m + x * verso, W - TERRA - 78 - m + y, im.getbbox()
+    assert sx + b[0] >= 0 and sx + b[2] <= W and sy + b[1] >= 0 and sy + b[3] <= W, f"{chi} da solo, {d}: esce dalla cella"
+    cella.alpha_composite(im, (max(0, sx), max(0, sy)), (max(0, -sx), max(0, -sy)))
+    return cella
+
+
 GIRO = {"attesa": [0, 1, 2, 3, 4, 3, 2, 1], "corsa": [1, 2, 3, 4, 5, 6], "attacco": [0, 0, 0, *range(1, 9), 0, 0, 0],
         "colpo": [0, 0, 0, 1, 2, 3, 4, 0, 0, 0], "ordine": [0, 0, 0, 1, 2, 3, 4, 0, 0, 0],
         "ko": [0, 0, 0, *range(1, 7), *[6] * 12], "vittoria": [0, 0, *range(1, 7), *[6] * 8]}  # come nel gioco: 5 frame al secondo l'attesa, 11 la corsa, gli altri una volta sola

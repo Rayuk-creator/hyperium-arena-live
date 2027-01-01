@@ -1,6 +1,7 @@
 // La telecronaca di Vis-à-Vis: una frase breve del presentatore quando succede qualcosa, legata a quello che è successo davvero. Solo testo: non tocca regole né tempi.
 // Si accende e si spegne in «Regola»; ogni dispositivo lo ricorda. Prova: node tools/regole/prova_telecronaca.mjs
 import { ROUND, TRAGUARDO, altra } from '../regole/partita.js';
+import { corto } from '../regole/campioni.js';
 import { T } from './lingua.js';
 
 const DOVE = 'hyperium-telecronaca'; let accesa = true; try { accesa = localStorage.getItem(DOVE) !== 'spenta'; } catch { /* niente memoria: accesa */ }
@@ -22,6 +23,7 @@ const FRASI = {
   'ko-cicala': [() => T`Una nota sola, e cala il sipario: applausi a Leander.`, (x, y) => T`Il canto della cicala, ultimo atto di ${y}.`],
   'ko-occhio-cremisi': [() => T`Ysolde sbatte le palpebre dopo. Prima spara.`, (x, y) => T`Il puntino rosso era su ${y}. Ora non c'è più nessuno.`],
   'ko-colosso-innestato': [() => T`Ordan non alza mai la voce. Alza i pugni.`, (x, y) => T`Ordine eseguito: ${y} lascia l'arena.`],
+  'ko-valzer-corazzato': [() => T`Ambrus lancia, Odile colpisce: mille serate insieme, e si vede.`, (x, y) => T`Ultimo giro di valzer per ${y}. La pista resta ad Ambrus e Odile.`],
   'ko-scia-dolce': [() => T`Stivali enormi, impronta enorme. Dulcie, signore e signori!`, (x, y) => T`Dolce per chi guarda, amaro per ${y}.`],
   ko: [(x, y) => T`Fuori ${y}! La regia chiede un altro replay!`, (x, y) => T`${y} finisce al tappeto, e la discussione è chiusa.`, () => T`Questo finisce nella sigla di domani!`, () => T`E il pubblico salta in piedi!`, () => T`Signore e signori, qui non si scherza.`],
   torna: [(x, y) => T`Un applauso per ${y}, che ci riprova al prossimo round.`], // non all'ultimo
@@ -61,7 +63,7 @@ export function creaCronista(caso = Math.random) {
   const pesca = (v, ...dati) => { let m = mazzi[v]; if (!m?.length) { m = mazzi[v] = FRASI[v].map((_, i) => i); for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } } return FRASI[v][m.pop()](...dati); };
   // La frase per l'evento n della lista, o null. punti: il tabellone prima dell'evento; squadra(sq): il nome da mostrare
   function racconta(ev, n, p, { punti, squadra }) {
-    const e = ev[n], nome = (i) => (i >= 0 ? p.pedine[i]?.nome.split(' ')[0] : ''), poco = (q) => caso() < q;
+    const e = ev[n], nome = (i) => (i >= 0 ? corto(p.pedine[i]?.nome || '') : ''), poco = (q) => caso() < q;
     // il tabellone cambia: sorpasso o pareggio contano più del resto
     const cambia = (sq, x) => { const io = punti[sq], lui = punti[altra(sq)]; return io < lui && io + x > lui ? 'sorpasso' : io < lui && io + x === lui && p.round > 1 ? 'pareggio' : null; };
     switch (e.tipo) {

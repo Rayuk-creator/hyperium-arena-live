@@ -13,6 +13,8 @@ Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descri
 - **Gambe di Odile, ritoccate** (`coppia.py ritocca`): PixelLab fa nera la gamba più lontana, e a ogni direzione cambia quale; ora è avorio in ombra. A nord ne aveva una sola: ora sono due. Da rifare su ogni animazione, frame per frame: nei calci la gamba si alza, quindi la zona da ritoccare cambia.
 - **Unione:** lei sta sempre dalla parte in cui guardano e un po' più vicina alla telecamera, così non finisce mai dietro il guscio. Insieme sono larghi da 76 a 86 pixel e alti da 76 a 82; tra Leander e Okoro su esagoni vicini si distinguono bene. Anteprima: `python3 tools/arene/coppia.py anteprima USCITA.png`.
 
+**Nel gioco dal 1 gennaio 2027:** `tools/motore/prepara_dati.py` unisce i due in un foglio solo, `dati/campioni/valzer-corazzato.png`, con `unita()` e `da_solo()` di `coppia.py`. In fondo, nella riga del sud, lui da solo con le braccia tese e lei da sola nel calcio, 8 direzioni l'uno: servono quando Odile vola fino al bersaglio.
+
 ## Animazioni
 
 | Animazione | Frame | Ambrus | Odile |
