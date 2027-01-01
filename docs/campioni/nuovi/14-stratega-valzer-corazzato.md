@@ -116,7 +116,7 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
   - Odile: `takes a hit, flinches back one step, recovers to calm stance, arms stay low, keeps original colors`
 - **K.O.** (6 frame, solo sud)
   - Ambrus: `falls to both knees, then collapses forward and lies still face down on the ground, shell on top, keeps original colors`
-  - Odile: `falls to both knees, then collapses sideways and lies still on the ground, keeps original colors`
+  - Odile: `falls to both knees, then slumps down to the ground with her long legs folded under her and lies still, keeps original colors` (raccolta: distesa di lato rischia di uscire dalla cella di 112)
 - **Vittoria** (6 frame, solo sud)
   - Ambrus: `places his right hand on his chest and makes one deep formal bow, then stands tall again, left arm stays low, shell stays rigid, keeps original colors`
   - Odile: `makes one elegant curtsy bending her knees, then stands tall and raises her right hand beside her head, left arm stays low, keeps original colors`
@@ -126,7 +126,7 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 
 1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
 2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
-3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), mostrate in movimento: DA APPROVARE. Prompt di Attacco e Colpo subito dati in chat; dopo, K.O., Vittoria e Ordine.
+3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), mostrate in movimento: DA APPROVARE. Prompt di Attacco, Colpo subito, K.O. e Vittoria dati in chat; dopo, Ordine.
 4. Quando ci sono gli sprite, spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
    - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
    - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
