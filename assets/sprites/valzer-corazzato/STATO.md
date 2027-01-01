@@ -1,4 +1,4 @@
-# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme e unione APPROVATE dall'utente, «mi piacciono un sacco»; 1 gennaio 2027: Attesa e Corsa APPROVATE, «vanno benissimo»: non toccarle; Attacco, Colpo subito, K.O. e Vittoria controllati, ritoccati e mostrati in movimento, DA APPROVARE)
+# Valzer Corazzato (Ambrus e Odile) – stato degli sprite (31 dicembre 2026: figure ferme e unione APPROVATE dall'utente, «mi piacciono un sacco»; 1 gennaio 2027: Attesa, Corsa, Attacco, Colpo subito, K.O. e Vittoria APPROVATI, «vanno benissimo»: non toccarli; Ordine controllato, ritoccato e mostrato in movimento, DA APPROVARE. Le animazioni ci sono TUTTE)
 
 Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descrizioni della scheda: 80 × 80, 8 direzioni, low top-down. Li unisce `tools/arene/coppia.py`.
 
@@ -23,6 +23,7 @@ Due personaggi PixelLab separati, fatti dall'utente al primo colpo con le descri
 | Colpo subito | 5, 8 direzioni | OK; ordine cambiato a est, sud-est e nord-est | **Ritoccata**; ordine cambiato a sud e sud-est |
 | K.O. | 7, solo sud | OK, a terra sulle mani come Ordan | OK, a terra su un fianco |
 | Vittoria | 7, solo sud | OK, mano sul petto (l'inchino è appena accennato) | **Ritoccata** |
+| Ordine (abilità) | 5, 8 direzioni | non c'è: usa i 5 frame dell'Attesa | **Ritoccata** in tutte le direzioni |
 
 Zip del 31 dicembre 2026: est e ovest giusti, frame 0 identico alle figure ferme in tutte le direzioni, nessun pixel semitrasparente, fogli da 104 a 112. Tutti i ritocchi li rifa' `python3 tools/arene/coppia.py animazioni CARTELLA_AMBRUS CARTELLA_ODILE`.
 
@@ -34,6 +35,7 @@ Zip del 31 dicembre 2026: est e ovest giusti, frame 0 identico alle figure ferme
 - **Lancio:** nei frame 3-6 dell'attacco `unita()` alza Odile da 3 a 8 pixel (`ALZA`): Ambrus la lancia e lei si stacca da terra.
 - **Colpo subito:** PixelLab spesso non tornava alla posa di partenza (Odile a sud girava la testa dall'altra parte): si riusano i frame in un altro ordine, `ORDINE`. I file nel repository sono già in ordine.
 - **Vittoria di Odile:** la riverenza quasi non si vedeva, ora scende da 3 a 6 pixel; dal frame 3 il corpo è specchiato, perché il pugno alzato spariva davanti alla corazza di Ambrus. La testa resta girata verso di lui.
-- **Insieme:** stanno sempre nella cella di 112: almeno 8 pixel di margine in attesa e corsa, 1 nell'attacco (la punta del calcio a est e a ovest). Per rivederli: `coppia.py movimento USCITA.gif attesa` (o `corsa`, `attacco`, `colpo`, `ko`, `vittoria`) e `coppia.py fogli CARTELLA`.
+- **Ordine di Odile** (zip del 1 gennaio 2027, con le sole 8 cartelle delle direzioni: per rifare i ritocchi vanno messe in `Idle/animations/extends_her_left_arm_…/` dentro la cartella di Odile; non è in `metadata.json`). A est e a nord-est il gesto non si vedeva: specchiati ovest e nord-ovest. A sud stringeva i pugni al petto: si usa il braccio alzato della Vittoria. A nord tolte le scintille attorno alla testa, e il corpo è specchiato perché il braccio non sparisca davanti al guscio. Gambe ferme a sud, sud-est, sud-ovest e nord. I file sono già in ordine; `unita("ordine", …)` mette Ambrus in Attesa.
+- **Insieme:** stanno sempre nella cella di 112: almeno 8 pixel di margine in attesa e corsa, 1 nell'attacco (la punta del calcio a est e a ovest). Per rivederli: `coppia.py movimento USCITA.gif attesa` (o `corsa`, `attacco`, `colpo`, `ordine`, `ko`, `vittoria`) e `coppia.py fogli CARTELLA`.
 
 A ogni zip di animazioni: confrontare il frame 0 con `Idle/rotations/` (per Odile con quelle dello zip originale, prima del ritocco), controllare est e ovest, frame per frame. Ambrus e Odile devono avere lo stesso numero di frame per ogni animazione.

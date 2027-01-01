@@ -126,10 +126,10 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 
 1. FATTO sul ramo `coppia`: regole, computer, prove (`prova_nuovi.mjs`, `prova_fisica.mjs`), equilibrio, nomi e messaggi in inglese. NON unirlo a main: cambia l'impronta delle regole.
 2. FATTO: figure ferme in PixelLab, controllate, ritoccate e unite. APPROVATE dall'utente («mi piacciono un sacco»): non toccarle.
-3. IN CORSO: animazioni, le sta facendo l'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), APPROVATE il 1 gennaio 2027 («vanno benissimo»). ATTACCO, COLPO SUBITO, K.O. e VITTORIA arrivati il 1 gennaio 2027, controllati, ritoccati e mostrati in movimento: DA APPROVARE. Prompt di Ordine (facoltativa, l'unica rimasta) dato in chat; senza, si usa l'Attesa.
-4. Quando ci sono gli sprite, spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
+3. FATTO: animazioni, TUTTE, dell'utente con i prompt qui sopra. ATTESA e CORSA arrivate il 31 dicembre 2026, controllate, ritoccate e unite (`STATO.md`), APPROVATE il 1 gennaio 2027 («vanno benissimo»). ATTACCO, COLPO SUBITO, K.O. e VITTORIA arrivati il 1 gennaio 2027, controllati, ritoccati e APPROVATI («vanno benissimo»). ORDINE arrivata il 1 gennaio 2027, controllata, ritoccata e mostrata in movimento: DA APPROVARE.
+4. DA FARE ADESSO (gli sprite ci sono tutti): spostare la coppia da `NUOVI` a `CAMPIONI` e fare lo schermo:
    - `src/motore/gioco.js`: testi delle due abilità, `ordine()` e `apri` anche per `valzer`; pulsante della base anche con le azioni finite, se `puoSecondo()`; scelta in due tocchi per `dama` (primo alleato, poi secondo); messaggi, suono e gesto;
    - `src/motore/prova.js`: modo `valzer` in `MODI`, come `impulso`; `tools/motore/prova_movimenti.py`: aggiungere `valzer`;
    - `src/motore/consiglio.js` (`valzer`, `dama`; nel `cambio` si guarda chi si scambia), `telecronaca.js`, `suoni.js`, `inglese.js`, guida PDF;
-   - `tools/motore/prepara_dati.py`: unire i due personaggi in un foglio solo, con `unita()` di `tools/arene/coppia.py`; attesa avanti e indietro.
+   - `tools/motore/prepara_dati.py`: unire i due personaggi in un foglio solo, con `unita()` di `tools/arene/coppia.py`; attesa avanti e indietro; l'Ordine va nelle colonne dell'abilità base (5 frame, come Ordan); K.O. e Vittoria solo verso sud.
 5. Pagina privata da provare. Si pubblica solo su sua richiesta: scheda in `docs/campioni/`, README, itch.io, zip.

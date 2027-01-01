@@ -3,7 +3,7 @@
 Uso: python3 tools/arene/coppia.py ritocca CARTELLA_ODILE      (la cartella dello zip che contiene Idle/): figure ferme di Odile, in assets/sprites/valzer-corazzato/odile/
      python3 tools/arene/coppia.py animazioni CARTELLA_AMBRUS CARTELLA_ODILE      tutte le animazioni dei due (rifa' le loro cartelle)
      python3 tools/arene/coppia.py anteprima USCITA.png        le 8 direzioni unite, e in basso la coppia tra Leander e Okoro su esagoni vicini
-     python3 tools/arene/coppia.py movimento USCITA.gif [attesa | corsa | attacco | colpo | ko | vittoria]     la coppia in movimento, al ritmo del gioco
+     python3 tools/arene/coppia.py movimento USCITA.gif [attesa | corsa | attacco | colpo | ordine | ko | vittoria]     la coppia in movimento, al ritmo del gioco
      python3 tools/arene/coppia.py fogli CARTELLA              tutti i frame uniti, uno accanto all'altro, per controllarli
 
 Lei sta sempre dalla parte in cui guardano e un po' piu' vicina alla telecamera: cosi' non finisce mai nascosta dietro il guscio.
@@ -79,7 +79,7 @@ def ritocca(cartella):
 # ---- animazioni. Le coordinate sono sempre quelle della figura ferma 80 x 80, al centro di fogli piu' grandi ----
 NOMI = {"attesa": ("breathing_idle",), "corsa": ("run_cycle",), "attacco": ("swings_both_open_hands", "flying_kick"), "colpo": ("takes_a_hit",),
         "ko": ("to_both_knees",), "vittoria": ("right_hand_on_his_chest", "elegant_curtsy"), "ordine": ("extends_her_left_arm",)}
-QUANTI = {"attesa": 5, "corsa": 7, "attacco": 9, "colpo": 5, "ko": 7, "vittoria": 7}
+QUANTI = {"attesa": 5, "corsa": 7, "attacco": 9, "colpo": 5, "ko": 7, "vittoria": 7, "ordine": 5}
 SOLO_SUD = ("ko", "vittoria")
 # corsa di Odile: dove cercare la gamba nera (x0, y0, x1, y1). Di norma sotto il ginocchio; di profilo si vede anche la coscia
 ZONA = {**{("east", i): [(43, 50, 80, 62), (39, 62, 80, 80)] for i in (4, 5, 6)}, ("east", 3): [(45, 50, 80, 80)],
@@ -316,6 +316,19 @@ def riverenza(a, m, i):
     return a
 
 
+def due_gambe(a, m, f, largo=12):
+    """A nord: sotto la gonna di `a` le due gambe della figura ferma `f`."""
+    v = a[m:m + 80, m:m + 80]
+    orlo = next(y for y in range(58, 80) if (v[y, :, 3] > 0).sum() <= largo)  # la prima riga sotto la gonna
+    a[m + orlo:] = 0
+    sopra = v[56:orlo].copy()
+    g = next(y for y in range(58, 80) if (f[y, :, 3] > 0).sum() <= 18)
+    v[g:] = f[g:]
+    v[56:g] = f[g]
+    v[56:orlo] = np.where(sopra[..., 3:] > 0, sopra, v[56:orlo])
+    v[56:orlo][(sopra[..., 3] == 0) & (np.arange(56, orlo)[:, None] < g - 3)] = 0
+
+
 def odile_altro(base, nome, d, i):
     da = SPECCHIO.get(d, d) if nome == "attacco" else d
     j = ORDINE.get(("odile", nome, d), range(9))[i]
@@ -339,15 +352,7 @@ def odile_altro(base, nome, d, i):
         zone = GAMBA.get((nome, da), {}).get(j, [(-14, 58, 94, 88)])
         a = schiarisci(a, [(x0 + m, y0 + m, x1 + m, y1 + m) for x0, y0, x1, y1 in zone])
     if d == "north" and (nome == "colpo" or j == 1):  # a nord una gamba sola: tornano le due della figura ferma
-        v, f = a[m:m + 80, m:m + 80], np.array(ferma("odile", "north"))
-        orlo = next(y for y in range(58, 80) if (v[y, :, 3] > 0).sum() <= 12)
-        a[m + orlo:] = 0
-        sopra = v[56:orlo].copy()
-        g = next(y for y in range(58, 80) if (f[y, :, 3] > 0).sum() <= 18)
-        v[g:] = f[g:]
-        v[56:g] = f[g]
-        v[56:orlo] = np.where(sopra[..., 3:] > 0, sopra, v[56:orlo])
-        v[56:orlo][(sopra[..., 3] == 0) & (np.arange(56, orlo)[:, None] < g - 3)] = 0
+        due_gambe(a, m, np.array(ferma("odile", "north")))
     if nome == "vittoria":
         a = riverenza(a, m, j)
         if j >= 3:  # il pugno alzato spariva davanti alla corazza di Ambrus: si alza l'altro braccio, la testa resta girata verso di lui
@@ -362,6 +367,40 @@ def odile_altro(base, nome, d, i):
             dove[t[..., 3] > 0] = t[t[..., 3] > 0]
     a = togli_briciole(a)
     return a[:, ::-1].copy() if da != d else a
+
+
+# Ordine: solo Odile, Ambrus resta in Attesa. A est e nord-est il gesto non si vedeva, si specchia; a nord-ovest il frame 4 ha la mano bianca
+ORDINE_FRAME = {"north-west": (0, 1, 2, 3, 1), "south-west": (0, 1, 2, 3, 1), "north": (0, 1, 3, 4, 1)}
+
+
+def odile_ordine(base, d, i):
+    if i == 0:
+        a, m = leggi(base, "ordine", d, 0)
+        a[:] = 0
+        a[m:m + 80, m:m + 80] = np.array(ferma("odile", d))
+        return a
+    if d == "south":  # stringeva i pugni al petto: si usa il braccio alzato della vittoria
+        a = odile_altro(base, "vittoria", "south", (0, 5, 6, 6, 5)[i])
+        m = (a.shape[0] - 80) // 2
+        a[m + 61:] = 0
+        a[m + 61:m + 80, m:m + 80] = np.array(ferma("odile", d))[61:]
+        return a
+    da = {"east": "west", "north-east": "north-west"}.get(d, d)
+    j = ORDINE_FRAME.get(da, range(5))[i]
+    a, m = leggi(base, "ordine", da, j)
+    a = togli_briciole(a)  # a nord c'erano delle scintille attorno alla testa
+    a = schiarisci(a, [(m - 14, m + 58, m + 94, m + 88)])
+    if da != d or d == "north":  # a nord si alza il braccio dalla parte opposta ad Ambrus, se no sparisce davanti al guscio
+        a = a[:, ::-1].copy()
+    v, f = a[m:m + 80, m:m + 80], np.array(ferma("odile", d))
+    if d in ("south-east", "south-west"):  # piedi e cosce fermi, come nell'Attesa
+        x0, x1, y = COSCE[d]
+        a[m + 51:] = 0
+        v[51:] = f[51:]
+        v[y:51, x0:x1] = f[y:51, x0:x1]
+    elif d == "north":
+        due_gambe(a, m, f, 18)
+    return togli_briciole(a)
 
 
 def ambrus_altro(base, nome, d, i):
@@ -396,6 +435,8 @@ def ambrus_corsa(base, d, i):
 def animazioni(ambrus, odile):
     for chi, base in (("ambrus", ambrus), ("odile", odile)):
         for nome in QUANTI:
+            if (chi, nome) == ("ambrus", "ordine"):
+                continue
             c = cartella_di(base, nome)
             fuori = os.path.join(QUI, chi, "Idle", "animations", c)
             shutil.rmtree(fuori, ignore_errors=True)
@@ -406,7 +447,7 @@ def animazioni(ambrus, odile):
                 for i in range(QUANTI[nome]):
                     prima, _ = leggi(base, nome, d, i)
                     if chi == "odile":
-                        a = odile_attesa(base, d, i) if nome == "attesa" else odile_corsa(base, d, i) if nome == "corsa" else odile_altro(base, nome, d, i)
+                        a = odile_attesa(base, d, i) if nome == "attesa" else odile_corsa(base, d, i) if nome == "corsa" else odile_ordine(base, d, i) if nome == "ordine" else odile_altro(base, nome, d, i)
                     else:
                         a = ambrus_corsa(base, d, i) if nome == "corsa" else ambrus_altro(base, nome, d, i)
                     cambiati += int(a.shape != prima.shape or (a != prima).any())
@@ -420,7 +461,7 @@ def unita(nome, d, i):
     verso, posti = (-1 if "west" in d else 1), POSTO[d.replace("west", "east")]
     cella = Image.new("RGBA", (W, W))
     for chi, (x, y) in zip(("ambrus", "odile"), posti):
-        a, m = leggi(os.path.join(QUI, chi), nome, d, i)
+        a, m = leggi(os.path.join(QUI, chi), "attesa" if (chi, nome) == ("ambrus", "ordine") else nome, d, i)
         im, sx, sy = Image.fromarray(a), W // 2 - 40 - m + x * verso, W - TERRA - 78 - m + y
         if chi == "odile" and nome == "attacco":
             sy -= ALZA.get(i, 0)
@@ -431,7 +472,8 @@ def unita(nome, d, i):
 
 
 GIRO = {"attesa": [0, 1, 2, 3, 4, 3, 2, 1], "corsa": [1, 2, 3, 4, 5, 6], "attacco": [0, 0, 0, *range(1, 9), 0, 0, 0],
-        "colpo": [0, 0, 0, 1, 2, 3, 4, 0, 0, 0], "ko": [0, 0, 0, *range(1, 7), *[6] * 12], "vittoria": [0, 0, *range(1, 7), *[6] * 8]}  # come nel gioco: 5 frame al secondo l'attesa, 11 la corsa, gli altri una volta sola
+        "colpo": [0, 0, 0, 1, 2, 3, 4, 0, 0, 0], "ordine": [0, 0, 0, 1, 2, 3, 4, 0, 0, 0],
+        "ko": [0, 0, 0, *range(1, 7), *[6] * 12], "vittoria": [0, 0, *range(1, 7), *[6] * 8]}  # come nel gioco: 5 frame al secondo l'attesa, 11 la corsa, gli altri una volta sola
 
 
 def movimento(uscita, nome="attesa"):
