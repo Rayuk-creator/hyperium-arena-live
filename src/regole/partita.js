@@ -46,7 +46,8 @@ export class Partita {
   liberi(sq = this.turno) { const { A, B } = this.scelti, ruoli = this.scelti[sq].map((id) => CAMPIONI[id].ruolo); return Object.keys(CAMPIONI).filter((id) => !A.includes(id) && !B.includes(id) && ruoli.filter((r) => r === CAMPIONI[id].ruolo).length < quantiRuolo(CAMPIONI[id].ruolo)); }
   chi(r, c) { return this.pedine.findIndex((p) => p.r === r && p.c === c && r >= 0); }
   daFare(sq) { return this.pedine.map((p, i) => i).filter((i) => this.pedine[i].sq === sq && (this.fase === 'schieramento' || this.fase === 'rientro' ? this.pedine[i].r < 0 : !this.pedine[i].fatto)); }
-  libero(k) { return this.chi(Math.floor(k / N), k % N) < 0 && !this.pianta.bloccato(Math.floor(k / N), k % N) && !this.pedine.some((p) => p.doppione === k); }
+  // io: chi guarda se può fermarcisi. Attivandosi il suo vecchio doppione sparisce, quindi prima dell'attivazione non gli occupa l'esagono
+  libero(k, io = -1) { return this.chi(Math.floor(k / N), k % N) < 0 && !this.pianta.bloccato(Math.floor(k / N), k % N) && !this.pedine.some((p, j) => p.doppione === k && !(j === io && this.attiva < 0)); }
   // un nemico di sq, o il suo doppione, sbarra l'esagono
   sbarrato(k, sq) { return this.pedine.some((p) => p.sq !== sq && ((p.r >= 0 && this.#k(p) === k) || p.doppione === k)); }
   #k(p) { return p.r * N + p.c; }
@@ -97,8 +98,9 @@ export class Partita {
   // Un passo costa 1, più 1 per ogni livello salito e 1 se si entra nelle macerie o nell'acqua; 2 o più livelli in su solo con la scala. Saltare giù da 2 o più livelli
   // fa 1 danno per ogni livello oltre il primo, scendere dalla scala no. Si passa attraverso gli alleati, non attraverso i nemici.
   // A parità di azioni si preferisce il percorso con meno danno, poi quello senza Reazioni, poi il più corto. I salti che manderebbero K.O. non si propongono.
-  // passo: quanti esagoni fa ogni mossa; un'abilità che vale come un Muovi più corto (Scia di vapore) dà il suo
-  arrivi(i, mosse = 1, passo = this.passo(i)) {
+  // passo: quanti esagoni fa ogni mossa; un'abilità che vale come un Muovi più corto (Scia di vapore) dà il suo; ordine: lo muove un alleato (Impulso, Passo a due), quindi non si attiva lui
+  arrivi(i, mosse = 1, passo = this.passo(i), ordine = false) {
+    const io = ordine ? -1 : i;
     const p = this.pedine[i], P = this.pianta, inizio = { k: chiave(p.r, p.c), m: 1, u: 0, d: 0, x: 0, da: null }, caldi = this.#caldi(i), uno = !p.radicato && (this.stretto(i) || this.sganciato(i)); // uno: chi si sgancia fa 1 esagono qualunque sia, anche in acqua o 1 livello più in alto
     const prima = (a, b) => a.m - b.m || a.d - b.d || a.x - b.x || a.u - b.u, coda = [inizio], trovati = new Map(); // coda: in ordine, la prossima è l'ultima; trovati: per esagono, le etichette non peggiori di altre
     const metti = (e) => { let a = 0, b = coda.length; while (a < b) { const m = (a + b) >> 1; if (prima(coda[m], e) > 0) a = m + 1; else b = m; } coda.splice(a, 0, e); };
@@ -114,11 +116,11 @@ export class Partita {
         const danno = e.d + this.caduta(e.k, kk), x = e.x || caldi.has(kk) ? 1 : 0, solo = uno && passo === 1 ? 1 : 1 + Math.max(0, su) + P.fatica(rr, cc), costo = solo > passo ? solo : Math.min(passo, solo + preso); // con un Muovi intero un esagono si fa sempre
         if (danno >= p.integrita || costo > passo) continue;
         if (e.u + costo <= passo) metti({ k: kk, m: e.m, u: e.u + costo, d: danno, x, da: e });
-        else if (e.m < mosse && (e.k === inizio.k || (this.libero(e.k) && !this.stretto(i, e.k)))) metti({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });
+        else if (e.m < mosse && (e.k === inizio.k || (this.libero(e.k, io) && !this.stretto(i, e.k)))) metti({ k: kk, m: e.m + 1, u: costo, d: danno, x, da: e });
       }
     }
     const fine = new Map();
-    for (const [k, l] of trovati) if (k !== inizio.k && this.libero(k)) {
+    for (const [k, l] of trovati) if (k !== inizio.k && this.libero(k, io)) {
       const e = l.sort(prima)[0], via = []; for (let x = e; x; x = x.da) via.unshift(x);
       const tappe = []; via.forEach((x, j) => { if (j === via.length - 1 || via[j + 1].m > x.m) tappe.push(x.k); });
       fine.set(k, { mosse: e.m, passi: e.u, danno: e.d, reazioni: e.x, celle: via.map((x) => x.k), tappe: tappe.filter((x) => x !== inizio.k) });
@@ -180,13 +182,19 @@ export class Partita {
     return { arma, attacco, difesa, piu, meno, copertura, distanza: d, prev, ko: almeno(prev.danni, q.integrita), scambio: q.doppione >= 0 };
   }
   // Colpire apposta una copertura: nessun dado di difesa, ogni danno toglie 1 punto di resistenza; gli effetti dell'arma non valgono
-  tiroCopertura(i, k, mosso = this.attiva === i && this.mosso) {
+  tiroCopertura(i, k, mosso = this.attiva === i && this.mosso) { return this.#daAttivo(i, () => this.#tiroCopertura(i, k, mosso)); }
+  #tiroCopertura(i, k, mosso) {
     const r = Math.floor(k / N), c = k % N, resta = this.pianta.resta(r, c), p = this.pedine[i]; if (p.r < 0 || !resta || resta === Infinity) return { no: 'Non si può rompere' };
     const t = this._mira(i, k, mosso, { cosa: true }); if (t.no) return t; const attacco = Math.max(1, t.arma.dadi + somma(t.piu)), prev = previsione(attacco, 0, t.arma.critico || 1);
     return { arma: t.arma, attacco, difesa: 0, piu: t.piu, meno: [], copertura: k, distanza: t.d, prev, ko: almeno(prev.danni, resta), resta };
   }
   // nemici che il campione i può attaccare adesso: Map da indice a tiro
-  bersagli(i) { const m = new Map(); if (this.attiva === i && (this.azioni < 1 || this.attacchi >= ATTACCHI)) return m; this.pedine.forEach((q, j) => { const t = this.tiro(i, j); if (!t.no) m.set(j, t); }); return m; }
+  bersagli(i) { const m = new Map(); if (this.attiva === i && (this.azioni < 1 || this.attacchi >= ATTACCHI)) return m; return this.#daAttivo(i, () => { this.pedine.forEach((q, j) => { const t = this.tiro(i, j); if (!t.no) m.set(j, t); }); return m; }); }
+  // f come se i si fosse già attivato: chi comincia su un Nodus acceso lo assorbe subito, quindi Vis e Risonanza contano già in quello che il gioco gli propone
+  #daAttivo(i, f) {
+    const q = this.pedine[i]; if (this.attiva >= 0 || this.fase !== 'attivazioni' || q.r < 0 || q.fatto || !this.acceso(this.cella(i))) return f();
+    const { energia, risuona } = q; Object.assign(q, { energia: Math.min(q.vis, energia + NODUS.vis), risuona: true }); try { return f(); } finally { Object.assign(q, { energia, risuona }); }
+  }
   // esagoni per lo spostamento gratis delle Lame a pinna: vicini, liberi, mai in salita, al massimo 1 livello in giù
   passiGratis(i) {
     const p = this.pedine[i], P = this.pianta; if (this.stretto(i)) return []; return DIREZIONI.map((d) => vicino(p.r, p.c, d)).filter(([r, c]) => dentro(r, c) && this.libero(chiave(r, c)) && [0, -1].includes(P.lv[r][c] - P.lv[p.r][p.c])).map(([r, c]) => chiave(r, c));
@@ -205,7 +213,7 @@ export class Partita {
 
   // Esegue un'azione e restituisce quello che è successo, in ordine; con un'azione non valida lancia un errore e non cambia nulla
   fai(a) {
-    const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
+    const no = (m) => { throw new Error(m); }, ev = [], p = this.pedine[a.i ?? this.attiva]; if ((a.r !== undefined || a.c !== undefined) && !dentro(a.r, a.c)) no("Esagono fuori dall'arena"); if (this.fase === 'reazione' && a.tipo !== 'reagisci') no('Prima si decide la Reazione'); if (this.fase === 'ritiro' && a.tipo !== 'ritira') no('Prima si decide se ritirare i dadi');
     switch (a.tipo) {
       case 'prendi': { // a turno, un campione a testa (deciso dall'utente); l'ultimo rimasto va da solo a chi manca
         if (this.fase !== 'scelta') no('Ora non si scelgono i campioni'); if (!this.liberi().includes(a.id)) no('Campione non disponibile'); let id = a.id;
@@ -238,7 +246,8 @@ export class Partita {
       }
       case 'abilita': {
         if (this.attiva < 0) no('Prima attiva un campione'); const o = this.opzioni(this.attiva, a.quale); if (o.no) no(o.no); let v = o.scelte.get(a.k); if (!v) no('Qui non si può usare'); if (v.con && a.j !== undefined) { v = v.con.get(a.j); if (!v) no('Qui non può portare questo alleato'); } // con: gli alleati che si possono portare lì
-        const x = p[a.quale], A = ABILITA[x.id]; if ((A.scatto || A.ordina) && !this._sgancia(ev, A.ordina ? v.j : this.attiva)) break; if (!x.libera) this.azioni--; this.usate[a.quale] = true; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
+        const x = p[a.quale], A = ABILITA[x.id], bis = this._bis(A); if (bis) this.usate.ballo = -1; // il secondo ordine del Passo a due: non costa niente, ma se il tiro per sganciarsi fallisce è perso
+        if ((A.scatto || A.ordina) && !this._sgancia(ev, A.ordina ? v.j : this.attiva, bis)) break; if (!x.libera && !bis) this.azioni--; this.usate[a.quale] = true; if (A.doppio && !bis) this.usate.ballo = v.j; this.gratis = false; p.energia -= x.costo || 0; ev.push({ tipo: 'abilita', i: this.attiva, quale: a.quale, id: x.id, nome: x.nome, k: a.k, ...(bis ? { bis } : {}) }); ABILITA[x.id].fai(this, this.attiva, a.k, v, ev); break;
       }
       case 'reagisci': {
         if (this.fase !== 'reazione') no('Nessuna Reazione da decidere'); const R = this.reazione, i = R.chi.shift(), j = R.i, q = this.pedine[i]; R.qui = this.cella(j); this.fase = 'attivazioni'; this.turno = p.sq;
@@ -298,9 +307,9 @@ export class Partita {
     const vis = this.visNodus(i), k = this.cella(i); p.energia += vis; p.risuona = true; this.spenti.add(k); ev.push({ tipo: 'nodus', i, k, vis });
   }
   // prima di un movimento di chi ha la bandiera ed è circondato: vero se può muoversi. Se il tiro fallisce perde l'azione, ma non la Vis né l'abilità
-  _sgancia(ev, i = this.attiva) {
+  _sgancia(ev, i = this.attiva, gratis = false) {
     if (!this.stretto(i)) return true; const { dadi, serve } = this.tiroSgancio(i), valori = lancia(dadi, this.caso), riuscito = valori.filter((d) => d > 3).length >= serve;
-    if (riuscito) { if (i === this.attiva) this.usate.sgancio = true; } else { this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito }); return riuscito;
+    if (riuscito) { if (i === this.attiva) this.usate.sgancio = true; } else { if (!gratis) this.azioni--; this.gratis = false; } ev.push({ tipo: 'sgancio', i, dadi: valori, serve, riuscito, ...(gratis ? { gratis } : {}) }); return riuscito;
   }
   puoRaccogliere(i = this.attiva) {
     if (i < 0 || this.fase !== 'attivazioni') return { no: 'Prima attiva un campione' }; const b = this.aTerra(this.cella(i)); if (!b || b.sq === this.pedine[i].sq) return { no: "Qui non c'è la bandiera" }; if (this.porta(i)) return { no: 'Ne porta già una' };
@@ -331,7 +340,7 @@ export class Partita {
       const d = (k) => casa.reduce((s, x) => s + distanza(x, k), 0); b.k = [...b.nasce].sort((x, y) => d(x) - d(y) || x - y)[0]; ev.push({ tipo: 'bandiera', cosa: 'compare', k: b.k, b: this.bandiere.indexOf(b) });
     }
   }
-  puoAncora() { return this.puoAzione() || this.puoLibera() || !this.colpo().no; }
+  puoAncora() { return this.puoAzione() || this.puoLibera() || this.puoSecondo() || !this.colpo().no; }
   // il colpo di scena della squadra di i, durante la sua attivazione (o prima, come se fosse già attivo): { no: motivo } oppure { id }
   colpo(i = this.attiva) {
     const q = this.pedine[i], S = q && this.squadre[q.sq], id = S?.sponsor; if (this.fase !== 'attivazioni' || !q || q.ko || q.fatto || (this.attiva >= 0 && this.attiva !== i)) return { no: 'Non è il momento' };
@@ -339,16 +348,20 @@ export class Partita {
   }
   // un'abilità senza azione ancora da usare (Riavvolgi)
   puoLibera() { return this.attiva >= 0 && !!this.pedine[this.attiva].tecno.libera && !this.pedine[this.attiva].ko && !this.opzioni(this.attiva, 'tecno').no; }
+  // il secondo ordine del Passo a due: usate.ballo è l'alleato che ha già avuto il primo, -1 se il secondo è già dato o perso
+  _bis(A) { return !!A.doppio && this.usate.ballo >= 0; }
+  puoSecondo() { const p = this.pedine[this.attiva]; return !!p && !p.ko && this._bis(ABILITA[p.base.id]) && !this.opzioni(this.attiva, 'base').no; }
   puoAzione() { const p = this.pedine[this.attiva]; return this.fase === 'attivazioni' && !!p && !p.ko && !this.usate.hype && this.squadre[p.sq].hype >= COSTO.azione; }
   // Un'abilità: { no: motivo } oppure { scelte: Map da esagono a dettagli }. Vale anche per un campione non ancora attivato, come se lo fosse
-  opzioni(i, quale) {
+  opzioni(i, quale) { return this.#daAttivo(i, () => this.#opzioni(i, quale)); }
+  #opzioni(i, quale) {
     const p = this.pedine[i], x = p[quale], A = ABILITA[x?.id], sua = this.attiva === i; if (!A) return { no: 'Abilità sconosciuta' };
     if (this.fase !== 'attivazioni' || p.r < 0 || p.fatto || (this.attiva >= 0 && !sua)) return { no: 'Non è il suo momento' };
-    if (sua && this.usate[quale]) return { no: `${x.nome}: già usata in questa attivazione` }; if (sua && this.azioni < 1 && !x.libera) return { no: 'Nessuna azione rimasta' };
+    const bis = sua && this._bis(A); if (sua && this.usate[quale] && !bis) return { no: `${x.nome}: già usata in questa attivazione` }; if (sua && this.azioni < 1 && !x.libera && !bis) return { no: 'Nessuna azione rimasta' };
     const vis = sua ? p.energia : Math.min(p.vis, p.energia + 1); if ((x.costo || 0) > vis) return { no: `${x.nome}: servono ${x.costo} Vis, ne ha ${vis}` };
     if (x.costo && this.aree.some((a) => a.tipo === 'ignifuga' && this.pedine[a.i].sq !== p.sq && a.celle.includes(this.cella(i)))) return { no: 'Nella Schiuma ignifuga nemica non può usare abilità tecnomagiche' };
     if (A.attacco && sua && this.attacchi >= ATTACCHI) return { no: x.libera ? `${x.nome}: prende il posto di un attacco, e ne ha già fatti ${ATTACCHI}` : `Al massimo ${ATTACCHI} attacchi per attivazione` };
-    const scelte = A.scelte(this, i); return scelte.size ? { scelte } : { no: `${x.nome}: ${A.vuoto}` };
+    const scelte = A.scelte(this, i, ...(bis ? [this.usate.ballo] : [])); return scelte.size ? { scelte } : { no: `${x.nome}: ${A.vuoto}` };
   }
   tiroReazione(i, j) { return this.tiro(i, j, true, { armi: this.pedine[i].armi.filter((w) => w.gittata === 1), reazione: true }); }
   // Cammina lungo esagoni vicini. A ogni passo: cadute, Fioritura nemica, Reazioni (se reazioni è vero la partita si ferma e decide l'altra squadra)

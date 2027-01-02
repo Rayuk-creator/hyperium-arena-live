@@ -1,4 +1,4 @@
-// Gli errori trovati nel controllo del 29 dicembre 2026, uno per uno: ognuno ha qui il caso che lo riproduce, così non torna.
+// Gli errori trovati nei controlli del 29 dicembre 2026 e del 1 gennaio 2027, uno per uno: ognuno ha qui il caso che lo riproduce, così non torna.
 // Uso: node tools/regole/prova_specchio.mjs [CARTELLA di un'altra copia del gioco, per vedere quali casi fallivano lì]
 import fs from 'node:fs'; import assert from 'node:assert/strict'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const B = process.argv[2] ? pathToFileURL(path.resolve(process.argv[2]) + '/') : new URL('../../', import.meta.url), porta = (f) => import(new URL('src/' + f, B));
@@ -91,6 +91,24 @@ const casi = {
       await buono('da solo'); for (const x of [[0, 1, 7], [0, 1, { a: 1 }], [0, 2, 5], [0, 0, 'x'], [0, 1.5, '1'], [0, 999, 'x'], [3, 4, 'x']]) { arrivati.length = 0; manda(...x); await null; await null; assert.deepEqual(arrivati, [], JSON.stringify(x)); if (x[0] === 0) { manda(1, 2, '"ok"}'); await null; await null; assert.deepEqual(arrivati, [], 'un pezzo da solo'); } await buono(`dopo ${JSON.stringify(x)}`); }
       manda(0, 2, '{"t":'); await buono('ricomincia da capo a metà');
     } finally { filo.chiudi(); for (const [k, v] of Object.entries(prima)) if (v === undefined) delete G[k]; else G[k] = v; }
+  },
+  // ---------- controllo del 1 gennaio 2027 ----------
+  'Muta con la bandiera: 1 esagono in meno, come tutte le abilità di movimento; Radicato invece non conta, se ne libera'() {
+    const B = (sq, r) => Array.from({ length: 6 }, (_, c) => m('schieramento', r, c + 5, { squadra: sq })), mappa = vuota({}, [...B('A', 0), ...B('B', 15), m('bandiera', 7, 7)]);
+    for (const [porta, radicato, max] of [[false, 0, 2], [false, 1, 2], [true, 0, 1], [true, 1, 1]]) { const p = crea([TI, OK, IL, VE], [RE, TH, NE, DU], { 0: [7, 7] }, { mappa }); p.pedine[0].energia = 2; p.pedine[0].radicato = radicato; if (porta) Object.assign(p.bandiere[0], { k: -1, chi: 0 }); attiva(p, 0); assert.equal(Math.max(...[...p.opzioni(0, 'tecno').scelte.values()].map((v) => v.passi)), max, `bandiera ${porta}, Radicato ${radicato}`); }
+  },
+  'Su un Nodus acceso: dadi, Vis e abilità mostrati prima di attivarsi sono già quelli veri'() {
+    const nuova = () => { const p = crea([R9, OK, IL, VE], [RE, TH, NE, DU], { 0: [5, 5], 4: [5, 9] }, { mappa: vuota({}, [m('nodus', 5, 5), m('cassa', 5, 7)]) }); p.pedine[0].energia = 0; p.pedine[2].energia = 0; [p.pedine[2].r, p.pedine[2].c] = [9, 9]; return p; };
+    const p = nuova(), prima = p.bersagli(0).get(4), cassa = p.tiroCopertura(0, h(5, 7)); assert.deepEqual([p.pedine[0].energia, p.pedine[0].risuona], [0, false], 'guardare non cambia niente'); p.fai({ tipo: 'attiva', i: 0 }); assert.equal(prima.attacco, p.bersagli(0).get(4).attacco); assert.equal(cassa.attacco, p.tiroCopertura(0, h(5, 7)).attacco); assert(motivi(prima.piu).includes('Risonanza'));
+    const q = crea([IL, OK, R9, VE], [RE, TH, NE, DU], { 0: [5, 5] }, { mappa: vuota({}, [m('nodus', 5, 5)]) }); q.pedine[0].energia = 0; assert(!q.opzioni(0, 'tecno').no, 'con la Vis del Nodus può usare la Lanterna'); q.spenti.add(h(5, 5)); assert(q.opzioni(0, 'tecno').no); q.spenti.clear(); q.attiva = 1; assert(q.opzioni(0, 'tecno').no, 'ma solo se si attiva lui');
+  },
+  'Il vecchio doppione di Vesna sparisce quando si attiva: può andarci anche con Muovi, ma non se la muove un alleato'() {
+    const p = crea([VE, 'colosso-innestato', IL, R9], [RE, TH, NE, DU], { 0: [5, 5], 1: [6, 5] }); p.pedine[0].doppione = h(5, 7); assert(p.arrivi(0, 1).has(h(5, 7))); assert(!p.opzioni(1, 'base').scelte.get(h(5, 7))?.con.has(0)); assert(!p.libero(h(5, 7))); attiva(p, 1); assert(!p.arrivi(0, 1, 2, true).has(h(5, 7)));
+  },
+  'Online: l\'invitato non può muovere i campioni di chi ospita, né mettersi fuori dall\'arena'() {
+    const niente = () => {}, risposte = [], x = new Incontro({ lato: 'A', invia: (y) => risposte.push(y), mappa: () => SERATA, su: { comincia: niente, mosse: niente, libera: niente, cambia: niente, ferma: niente }, caso: () => 0.4 }); x.crea({ aCaso: true }); const p = x.partita, finche = (f) => { while (!f()) x.esegui([scegli(p)]); }, chiede = (l) => { risposte.length = 0; x.arrivato({ t: 'chiedo', id: x.inizio.id, n: x.registro.length, l }); x.prossima(); return risposte.at(-1); };
+    finche(() => p.fase === 'schieramento' && p.turno === 'B'); const i = p.daFare('B')[0], k = p.posti.B.find((y) => p.libero(y)); assert.equal(chiede([{ tipo: 'schiera', i, r: Math.floor(k / N) - 1, c: k % N + N }]).t, 'no'); assert.equal(p.pedine[i].r, -1); assert.throws(() => p.fai({ tipo: 'schiera', i, r: Math.floor(k / N) - 1, c: k % N + N }), /fuori/);
+    finche(() => p.fase === 'attivazioni' && p.turno === 'B' && p.attiva < 0); const mio = p.daFare('B')[0], suo = p.daFare('A')[0]; assert.equal(chiede([{ tipo: 'attiva', i: mio }, { tipo: 'fine' }, { tipo: 'attiva', i: suo }]).t, 'no'); assert.equal(p.attiva, -1); assert.equal(p.turno, 'A'); assert(p.pedine[mio].fatto && !p.pedine[suo].fatto);
   },
 };
 const { creaCronista } = await porta('motore/telecronaca.js'), { impronta, Incontro } = await porta('rete/incontro.js'), { Filo } = await porta('rete/filo.js'), { CAMPIONI } = await porta('regole/campioni.js'), LAMA = Object.fromEntries(Object.entries(CAMPIONI).slice(0, 8).map(([id, x]) => [id, x.nome]));

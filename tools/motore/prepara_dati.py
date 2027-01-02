@@ -6,7 +6,7 @@ Scrive in dati/:
   nodus.png                    i 7 frame di attesa in fila
   bandiera.png                 i 9 frame del telo in fila
   campioni/NOME.png            celle 112 x 112: attesa, corsa, attacco, colpo subito e abilita' in 8 direzioni (righe 0-7),
-                               K.O. e vittoria solo verso sud (riga 8)
+                               K.O. e vittoria solo verso sud (riga 8). Ambrus e Odile sono due figure in una cella
   ritratti/NOME.png            la prima cella del foglio (fermo, verso sud), 112 x 112: per i riquadri di scelta e squadra.
                                Il foglio intero pesa circa 15 MB una volta aperto: con 12 campioni la scelta scattava sul tablet
   campioni.json                frame da usare per ogni direzione e punto d'appoggio
@@ -27,6 +27,8 @@ import numpy as np
 from PIL import Image
 
 RADICE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+sys.path.insert(0, os.path.join(RADICE, "tools", "arene"))
+from coppia import coppia as coppia_ferma, da_solo, unita  # noqa: E402  (Ambrus e Odile)
 ZENIT = os.path.join(RADICE, "assets", "arene", "studio-zenit")
 MERCATO = os.path.join(RADICE, "assets", "arene", "mercato-dei-canali")
 SPRITE = os.path.join(RADICE, "assets", "sprites")
@@ -109,7 +111,9 @@ CAMPIONI = [  # cartella, nome, ruolo
     ("campana-di-schiuma", "Thessa Mord", "Tecnico"), ("controcorrente", "Ren Kasuda", "Corridore"),
     ("crisalide", "Tibor Hask", "Bastione"), ("cicala", "Leander Sisk", "Lama"),
     ("occhio-cremisi", "Ysolde Kray", "Cecchino"), ("scia-dolce", "Dulcie Marr", "Corridore"),
-    ("colosso-innestato", "Ordan-13", "Stratega")]
+    ("colosso-innestato", "Ordan-13", "Stratega"), ("valzer-corazzato", "Ambrus e Odile", "Stratega")]
+# Ambrus e Odile: due personaggi PixelLab uniti sullo stesso esagono da tools/arene/coppia.py; l'abilita' e' l'Ordine di Odile, con Ambrus in Attesa
+COPPIA = "valzer-corazzato"
 # animazione -> (come riconoscere la cartella, frame, prima colonna nel foglio)
 ANIM = {"attesa": (r"idle|ready_stance_axe|^slow_heavy_breathing", 5, 0), "corsa": (r"_run_|_sprint_", 7, 5), "attacco": (r"^raises_the_(rifle|copper|brass)|^quick_(diagonal|slash)|^points_the_golden|mace_at_shoulder|^wide_horizontal|^quick_lunge|^strong_forward_kick|^pulls_his_right_fist", 9, 12), "colpo": (r"^takes_a_hit", 5, 21)}
 SUD = {"ko": (r"_to_(his|her)_knees|_to_both_knees", 7, 0), "vittoria": (r"^plants_the_mace|^spins_the_axe|^lowers_the_rifle|^curtsies|^touches_the_brim|^holds_the_(spray|fire)|^gives_a_quick|^keeps_the_greatsword|^slow_elegant|^stomps_her|^pounds_his_chest", 7, 7)}
@@ -164,6 +168,8 @@ SOLO = {("riavvolgitore", "attesa", "south-east"): [0, 3, 4], ("riavvolgitore", 
         ("colosso-innestato", "attacco", "south"): [0, 1, 2, 3, 3, 7, 7, 8, 0], ("colosso-innestato", "attacco", "south-east"): [0, 1, 2, 3, 3, 6, 6, 7, 8, 0], **{("colosso-innestato", "attacco", d): [0, 1, 2, 8, 7, 6, 6, 7, 8, 0] for d in ("east", "west")},
         ("colosso-innestato", "attacco", "north-east"): [0, 1, 2, 2, 7, 6, 6, 7, 8, 0], ("colosso-innestato", "attacco", "north"): [0, 1, 2, 3, 3, 4, 4, 3, 2, 0], ("colosso-innestato", "attacco", "north-west"): [0, 1, 2, 2, 7, 6, 6, 7, 8, 0], ("colosso-innestato", "attacco", "south-west"): [0, 1, 2, 3, 3, 5, 5, 6, 7, 8],
         ("colosso-innestato", "corsa", "south"): [5, 4, 6, 3], **{("colosso-innestato", "abilita", d): [0, 1, 2, 3, 4, 4, 4, 3, 2] for d in DIR}, ("colosso-innestato", "vittoria"): [0, 1, 2, 3, 4, 3, 2, 3, 4, 5, 6],
+        # Ambrus e Odile: attesa avanti e indietro; il braccio teso resta un po', poi si abbassa
+        **{(COPPIA, "attesa", d): [0, 1, 2, 3, 4, 3, 2, 1] for d in DIR}, **{(COPPIA, "abilita", d): [0, 1, 2, 3, 3, 3, 3, 4, 0] for d in DIR},
         **{("serra-viva", "abilita", d): [0, 1, 2, 3, 4, 5] for d in ("east", "north-east", "north", "west", "south-west")}}
 L = 112
 
@@ -180,10 +186,38 @@ def frame(base, cartella, direzione, quanti, specchia=False):
         yield im.transpose(Image.FLIP_LEFT_RIGHT) if specchia else im
 
 
+def coppia():
+    """Il foglio di Ambrus e Odile, come quello degli altri. In fondo, nella riga del sud: lui da solo con le braccia tese (colonne 14-21)
+    e lei da sola nel calcio, al centro della cella (22-29), una per direzione: servono quando vola fino al bersaglio (Presa volante)."""
+    foglio, usa = Image.new("RGBA", (COLONNE_C * L, RIGHE_C * L)), {}
+    for k, nome, n, x0 in [(k, k, n, x0) for k, (_, n, x0) in ANIM.items()] + [("abilita", "ordine", 5, 26)]:
+        usa[k] = []
+        for j, d in enumerate(DIR):
+            for i in range(n):
+                foglio.paste(unita(nome, d, i), ((x0 + i) * L, j * L))
+            usa[k].append([x0 + i for i in SOLO.get((COPPIA, k, d), range(1 if k == "corsa" else 0, n))])
+    for k, (_, n, x0) in SUD.items():
+        for i in range(n):
+            foglio.paste(unita(k, "south", i), ((x0 + i) * L, 8 * L))
+        usa[k] = [x0 + i for i in range(n)]
+    for j, d in enumerate(DIR):
+        for x0, chi in ((14, "ambrus"), (22, "odile")):
+            foglio.paste(da_solo(chi, d), ((x0 + j) * L, 8 * L))
+    riquadri = [coppia_ferma(d).getbbox() for d in DIR]
+    basso, alto = L - 14, sorted(b[1] for b in riquadri)[4]  # il centro dell'esagono sta tra i due: lui 2 pixel piu' indietro, lei 3 piu' avanti
+    return foglio, {"piede": basso, "altezza": basso - alto, "mezzo": max(max(56 - b[0], b[2] - 56) for b in riquadri) - 13, "volo": [14, 22], **usa}
+
+
 def campioni():
     os.makedirs(os.path.join(FUORI, "campioni"), exist_ok=True)
     elenco = []
     for cart, nome, ruolo in CAMPIONI:
+        if cart == COPPIA:
+            foglio, info = coppia()
+            foglio.save(os.path.join(FUORI, "campioni", cart + ".png"), optimize=True)
+            elenco.append({"id": cart, "nome": nome, "ruolo": ruolo, **info})
+            print(cart, "piede", info["piede"], "alto", info["altezza"], "mezzo", info["mezzo"])
+            continue
         base = os.path.join(SPRITE, cart, "Idle")
         anim = os.listdir(os.path.join(base, "animations"))
         def trova(regola):

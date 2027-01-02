@@ -13,7 +13,7 @@ const VALE = { zona: 10, danno: 22, ko: 22, passo: 0.3, caduta: 3, pericolo: 0.5
 // caccia: ogni esagono dal nemico che la porta; scorta: ogni esagono da un alleato che la porta; sopra: starci sopra; strappa: mandare K.O. chi la porta; folla: ogni alleato di troppo intorno; taglia: stare sulla strada di chi scappa; chiudi: circondare chi la porta, in parti di quello che perde
 export const RUBA = { consegna: 30, resta: 0.6, vicino: 0.5, caccia: 0.6, scorta: 0.25, sopra: 3, strappa: 12, folla: 1.5, taglia: 1.5, rischio: 1, chiudi: 0.5 };
 // quante partite su 100 vince ogni campione: media di 5000 partite tra computer del 26 dicembre 2026, con 11 campioni, scelti a turno (con voti diversi) e a caso; Dulcie dalle 1700 del 28 dicembre 2026, Ordan dalle 1500 del 30. La percentuale di chi viene scelto quasi sempre per primo inganna: conta la media. Differenze un po' ristrette, così anche a Difficile si vedono tutti. Da rifare se cambia l'equilibrio
-const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, 'scia-dolce': 49, 'colosso-innestato': 50, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 49 };
+const FORZA = { mastodonte: 54, 'lupo-rovente': 52, 'lanterna-palude': 51, riavvolgitore: 50, 'vedova-di-seta': 50, 'campana-di-schiuma': 47, controcorrente: 47, 'scia-dolce': 49, 'colosso-innestato': 50, 'valzer-corazzato': 48, cicala: 47, 'serra-viva': 46, 'occhio-cremisi': 46, crisalide: 49 };
 export const SCENA = { frizzalume: 8, noctelia: 6, tutelior: 5, zefirax: 1.6 }; // quanto deve rendere almeno il colpo di scena di ogni sponsor
 // errore: di quanti punti può sbagliare a valutare un posto; mira: di quanto può sbagliare il valore di un bersaglio; pericolo: quanto pesa il pericolo;
 // abilita, hype, sponsor: quante volte su 1 si ricorda di usarli; schiera: errore nello schieramento e nel rientro; scelta: errore nella scelta dei campioni
@@ -88,6 +88,7 @@ export function scegli(p, livello = 'difficile') {
   if (p.attiva >= 0) {
     if (!p.colpo().no && siRicorda(p.attiva, COLPO, L.sponsor)) { const s = scena(p, sq); if (s) return s; }
     if (p.gratis) { const i = p.attiva, k0 = p.cella(i), l = p.passiGratis(i).map((k) => [posto(p, i, k), k]).sort((a, b) => b[0] - a[0]); if (l.length && l[0][0] > posto(p, i, k0) + 0.1) return { tipo: 'passo', ...rc(l[0][1]) }; if (!p.azioni && !p.puoAncora()) return { tipo: 'fine' }; }
+    const secondo = siRicorda(p.attiva, BASE, L.abilita) && bis(p, p.attiva); if (secondo) return secondo;
     if (!p.azioni) { // finite le azioni: ne compra un'altra se rende abbastanza
       if (p.puoLibera() && siRicorda(p.attiva, TECNO, L.abilita) && posto(p, p.attiva, p.inizio) - spesa(p.pedine[p.attiva], 1.5) > posto(p, p.attiva, p.cella(p.attiva))) return { tipo: 'abilita', quale: 'tecno', k: p.inizio };
       if (!p.puoAzione() || !siRicorda(p.attiva, AZIONE, L.hype)) return { tipo: 'fine' }; p.azioni = 1; const m = piano(p, p.attiva, 1, ATTACCHI - p.attacchi, p.mosso); p.azioni = 0; return { tipo: m.v - m.fermo > soglia(p, sq, VALE.azione) ? 'azione' : 'fine' };
@@ -100,7 +101,9 @@ export function scegli(p, livello = 'difficile') {
 }
 
 // Per il «Consiglio» al giocatore: la prima mossa che farebbe il computer Difficile con i, con az azioni e att attacchi ancora da fare. Non cambia la partita
-export function pianifica(p, i, az = p.attiva === i ? p.azioni : p.azioniDi(i), att = p.attiva === i ? ATTACCHI - p.attacchi : ATTACCHI) { L = LIVELLI.difficile; return piano(p, i, az, att, p.attiva === i && p.mosso).a; }
+export function pianifica(p, i, az = p.attiva === i ? p.azioni : p.azioniDi(i), att = p.attiva === i ? ATTACCHI - p.attacchi : ATTACCHI) { L = LIVELLI.difficile; return (p.attiva === i && bis(p, i)) || piano(p, i, az, att, p.attiva === i && p.mosso).a; }
+// il secondo ordine del Passo a due, se serve a qualcosa: non costa niente, quindi si dà subito
+function bis(p, i) { if (!p.puoSecondo()) return null; const x = ordini(p, p.opzioni(i, 'base').scelte)[0]; return x ? { tipo: 'abilita', quale: 'base', k: x.k, j: x.j } : null; }
 export const forza = (id) => FORZA[id] ?? 50;
 
 // Il colpo di scena dello sponsor, se adesso rende abbastanza; se no null
@@ -192,7 +195,7 @@ function piano(p, i, az, att, mosso, da = -1, fatte = {}) {
   const prova = (guadagno, attacchi, a) => { if (guadagno <= 0) return; const v = guadagno + cerca(az - 1, att - attacchi, a.quale === 'tecno' ? false : true).v; if (v > m.v + 0.05) { m.v = v; m.a = a; } };
   const E = EFFETTI[q.base.id], T = EFFETTI[q.tecno.id];
   if (base && E) { const x = E(p, i, base, att && az > 1); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto), x.attacchi || 0, x.j === undefined ? usa('base', x.k) : { ...usa('base', x.k), j: x.j }); }
-  if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, usa('tecno', x.k)); }
+  if (tecno && T) { const x = T(p, i, tecno, att && az > 1, M); if (x) prova(x.v * (x.attacchi ? 1 : VALE.effetto) - spesa(q, q.tecno.costo - 1), x.attacchi || 0, x.j === undefined ? usa('tecno', x.k) : { ...usa('tecno', x.k), j: x.j }); }
   return m;
 }
 const alleatiVicini = (p, i, k) => amici(p, p.pedine[i].sq).filter((j) => j !== i && !p.porta(j) && distanza(k, p.cella(j)) <= BANDIERA.lancio && p.pianta.vista(k, p.cella(j)).libera);
@@ -248,6 +251,15 @@ function riparo(p, i, scelte) {
   return meglioDi(v, (k, x) => x);
 }
 const dentroA = (p, celle, j) => celle.includes(p.cella(j));
+// Impulso e Passo a due: per ogni alleato, il posto che lo migliora di più, dal migliore. Chi deve ancora giocare potrebbe andarci da solo: conta meno
+function ordini(p, l) {
+  const m = new Map(), prima = new Map(), riesce = new Map();
+  for (const [k, x] of l) for (const [j, v] of x.con) {
+    const z = p.pedine[j]; if (!prima.has(j)) { prima.set(j, posto(p, j, p.cella(j))); riesce.set(j, p.stretto(j) ? p.tiroSgancio(j).riesce : 1); }
+    const g = ((posto(p, j, k) - prima.get(j)) * (z.fatto ? 1 : 0.5) * riesce.get(j) - v.danno * VALE.caduta - (v.reazioni ? VALE.reazione * (p.porta(j) ? 2.5 : 1) : 0) - sorvegliato(p, j, v.celle)) / VALE.effetto; if (g > 0 && (!m.has(j) || g > m.get(j).v)) m.set(j, { v: g, k, j });
+  }
+  return [...m.values()].sort((a, b) => b.v - a.v);
+}
 const EFFETTI = {
   muro: (p, i, l) => { const v = amici(p, p.pedine[i].sq).filter((j) => j !== i && p.pianta.aPortata(p.cella(i), p.cella(j))).reduce((s, j) => s + Math.min(1.2, mirano(p, j).length * 0.5), 0); return { v, k: p.cella(i) }; },
   // trattiene chi deve ancora muoversi, di più se è fuori dalle zone; in una zona serve contro chi spinge o tira
@@ -261,14 +273,16 @@ const EFFETTI = {
     const q = p.pedine[i], k = p.cella(i); let v = 0;
     for (const e of nemici(p, q.sq)) { const x = p.pedine[e], d = distanza(k, p.cella(e)); if (!x.armi.some((w) => w.gittata === 1) || x.armi[0].lontano || d > p.passo(e) + 1) continue; v = Math.max(v, valore(previsione(q.armi[0].dadi + (q.armi[0].solista ? 1 : 0), x.guardia, q.armi[0].critico || 1).danni, x.integrita) * (x.fatto ? 0.15 : p.pianta.aPortata(k, p.cella(e)) ? 0.45 : 0.3) / VALE.effetto); } return { v: v + (q.inGuardia ? 0 : VALE.guardia / VALE.effetto), k };
   },
-  // quanto migliora il posto dell'alleato che si muove; chi deve ancora giocare potrebbe andarci da solo: conta meno
-  impulso: (p, i, l) => {
-    let m = null; const prima = new Map(), riesce = new Map();
-    for (const [k, x] of l) for (const [j, v] of x.con) {
-      const z = p.pedine[j]; if (!prima.has(j)) { prima.set(j, posto(p, j, p.cella(j))); riesce.set(j, p.stretto(j) ? p.tiroSgancio(j).riesce : 1); }
-      const g = ((posto(p, j, k) - prima.get(j)) * (z.fatto ? 1 : 0.5) * riesce.get(j) - v.danno * VALE.caduta - (v.reazioni ? VALE.reazione * (p.porta(j) ? 2.5 : 1) : 0) - sorvegliato(p, j, v.celle)) / VALE.effetto; if (g > 0 && (!m || g > m.v)) m = { v: g, k, j };
-    }
-    return m;
+  impulso: (p, i, l) => ordini(p, l)[0] || null,
+  // il primo ordine migliore contando anche il secondo, a un altro alleato, dopo che il primo si è spostato
+  valzer: (p, i, l) => {
+    let m = null; for (const x of ordini(p, l)) { const z = p.pedine[x.j], { r, c } = z; Object.assign(z, rc(x.k)); const y = ordini(p, ABILITA.valzer.scelte(p, i, x.j))[0]; Object.assign(z, { r, c }); const v = x.v + (y?.v || 0); if (!m || v > m.v) m = { ...x, v }; } return m;
+  },
+  // quanto migliorano i posti dei due che si scambiano
+  dama: (p, i, l) => {
+    let m = null; for (const [k, x] of l) for (const [j] of x.con) {
+      if (x.x > j) continue; const a = p.pedine[x.x], b = p.pedine[j], kb = p.cella(j), peso = (z) => (z.fatto ? 1 : 0.5), scambia = () => { [a.r, a.c, b.r, b.c] = [b.r, b.c, a.r, a.c]; }, prima = [posto(p, x.x, k), posto(p, j, kb)]; scambia(); const g = ((posto(p, x.x, kb) - prima[0]) * peso(a) + (posto(p, j, k) - prima[1]) * peso(b)) / VALE.effetto; scambia(); if (g > 0 && (!m || g > m.v)) m = { v: g, k, j };
+    } return m;
   },
   acuto: (p, i, l) => { const x = meglioDi(l, (k, v) => v.colpi.reduce((s, c) => s + valore(c.t.prev.danni, p.pedine[c.j].integrita), 0)); return x && { ...x, attacchi: 1 }; },
   rifrazione: (p, i, l) => { const x = meglioDi(l, (k, v) => (v.t.scambio ? 0.7 : valore(v.t.prev.danni, p.pedine[v.j].integrita))); return x && { ...x, attacchi: 1 }; },

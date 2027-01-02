@@ -18,7 +18,7 @@ Al Mercato non ci sono zone da controllare. Lo Studio Zenit resta com'è.
 
 - La **bandiera olografica** compare in piazza, in uno dei due esagoni al centro: quello dalla parte della squadra che comincia il round.
 - **Raccoglierla costa 1 azione**, dal suo esagono. Con questo costo nessuno riesce a prenderla dalla piazza e riportarla partendo da casa nella stessa attivazione (piazza e casa distano di solito 6–7 di movimento, al massimo 10).
-- Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1.
+- Chi la porta ha **Passo −1**, anche per le abilità di movimento; mai sotto 1. La Muta di Tibor passa quindi da 2 esagoni a 1 (corretto il 1 gennaio 2027: era l'unica a saltare la regola).
 - **Circondato: deve sganciarsi** (regola dell'utente, 28 dicembre 2026). Chi porta la bandiera e ha **almeno 2 avversari accanto**, a 1 livello di differenza al massimo, per muoversi deve prima riuscire in un tiro:
   - tira **un dado per ogni punto di Passo del campione** (quello della scheda, senza malus) e gli serve **un successo (4, 5 o 6) per ogni avversario accanto**;
   - se **fallisce** resta lì e perde l'azione; può riprovare con le azioni che restano, oppure colpire, mettersi in Guardia o passare la bandiera;
@@ -63,8 +63,8 @@ Strumento: `tools/regole/misura_bandiera.mjs`. «Mischione» = attivazioni che f
 
 | Passo | Campioni | 2 avversari | 3 avversari |
 |---|---|---|---|
-| 3 | Okoro, Tibor, Ysolde | 50% | 13% |
-| 4 | Reel-9, Vesna, Nerine, Ilka, Thessa | 69% | 31% |
+| 3 | Okoro, Ysolde | 50% | 13% |
+| 4 | Reel-9, Vesna, Nerine, Ilka, Thessa, Tibor, Ordan-13, Ambrus e Odile | 69% | 31% |
 | 5 | Varek, Leander, Dulcie | 81% | 50% |
 | 6 | Ren | 89% | 66% |
 

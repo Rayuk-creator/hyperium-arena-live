@@ -134,9 +134,9 @@ Ogni attacco ha i propri dadi (2–6) e una gittata in esagoni (1 = mischia).
 | Arcanista | Controlla il campo: spinte, barriere, portali | Passo 4, Guardia 1, Integrità 9 |
 | Tecnico | Cura, hackera console, ripara coperture | Passo 4, Guardia 2, Integrità 8 |
 | Corridore | Porta l'oggetto, raggiunge i tetti | Passo 6, Guardia 1, Integrità 8 |
-| Stratega | Muove i compagni e prende il loro posto (dal 30 dicembre 2026) | Passo 4, Guardia 2, Integrità 10 |
+| Stratega | Muove i compagni: Ordan prende il loro posto, Ambrus e Odile li dirigono da lontano (dal 30 dicembre 2026) | Passo 4, Guardia 2, Integrità 10 |
 
-I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, e 1 solo Bastione (25 dicembre 2026: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
+I profili sono punti di partenza, da ritoccare con le partite di prova. Ritocchi del 22 dicembre 2026, misurati su partite tra computer: Lama Integrità da 9 a 8, Arcanisti Integrità da 8 a 9, Corridore Guardia da 0 a 1 e Integrità da 6 a 8; armi e costi nelle schede. Una squadra può avere al massimo 2 campioni dello stesso ruolo, 1 solo Bastione, 1 sola Lama e 1 solo Stratega (25 dicembre 2026: Okoro e Tibor insieme vincevano il 60%; valore in `quantiRuolo`, `src/regole/campioni.js`).
 
 **Ritocco del 25 dicembre 2026.** Principio dell'utente: è giusto che tra i campioni ci siano differenze, ma niente power creep. Quindi un ritocco compensa: quello che si dà a chi è indietro si toglie a chi è troppo forte, e il totale di danni, K.O. e punti a partita non deve salire.
 
@@ -175,14 +175,16 @@ Terza: la **guerriera rossa**, secondo Cecchino, [Ysolde Kray, «l'Occhio Cremis
 
 **Con Ordan-13 (30 dicembre 2026).** Tredicesimo campione e primo Stratega, [Ordan-13, «il Colosso Innestato»](campioni/13-stratega-colosso-innestato.md): in 1000 partite vince il 52%; danni −2%, K.O. −3%, punti uguali.
 
+**Con Ambrus e Odile (1 gennaio 2027, pubblicati il 2 gennaio).** Quattordicesimo campione e secondo Stratega, [Ambrus e Odile Fenn, «il Valzer Corazzato»](campioni/14-stratega-valzer-corazzato.md): due figure, un campione solo. Vincono il 46-47%; danni −1%, K.O. −3%, punti −2%.
+
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa** (come Bastione).
 
 ## Scelta della squadra
 
-Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione e 1 sola Lama.
+Decisa dall'utente il 22 dicembre 2026: a turno, finché ogni squadra ha 4 campioni. Nessun campione sta in tutte e due le squadre; al massimo 2 dello stesso ruolo, e 1 solo Bastione, 1 sola Lama e 1 solo Stratega.
 
 - **Un campione a testa (deciso dall'utente dopo la prova, 22 dicembre 2026):** comincia la squadra estratta a sorte, poi si alternano. Sostituisce l'ordine 1-2-2-2-1, provato per un po'. La squadra estratta schiera anche per prima; l'altra sceglie per prima lo sponsor e apre il round 1.
-- **Ultimo campione:** con 13 campioni se ne scelgono 8 e 5 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
+- **Ultimo campione:** con 14 campioni se ne scelgono 8 e 6 restano fuori (con 8 l'ultimo andava da solo a chi mancava).
 - **A caso:** dal menu si possono ancora avere le squadre a caso, per partite veloci.
 - **Computer:** preferisce i campioni che vincono di più e ruoli diversi, con un po' di caso.
 - **Equilibrio:** a parità di semi, 720 partite tra computer Difficile, chi prende il primo campione vince il 57% con un campione a testa e il 55% con 1-2-2-2-1: differenza dentro l'incertezza (circa ±4 punti). Resta un vantaggio per chi comincia.
@@ -307,7 +309,7 @@ Una volta per round, quando un nemico entra in un esagono adiacente, un campione
 
 Regole nel gioco: `src/regole/partita.js` e `src/regole/abilita.js`. Confermati dall'utente il 22 dicembre 2026: chi reagisce e lo scambio automatico del doppione. Per il resto, dove le schede non dicevano abbastanza, ho scelto così:
 
-- **Chi reagisce (confermato):** solo chi ha un'arma da mischia (Okoro, Varek, Reel-9 con il calcio, Ren), non ancora attivato, a 1 livello di differenza al massimo.
+- **Chi reagisce (confermato):** solo chi ha un'arma da mischia (Okoro, Tibor, Varek, Leander, Reel-9 con il calcio, Ren, Dulcie, Ordan-13), non ancora attivato, a 1 livello di differenza al massimo.
 - **Quando:** a ogni passo di un Muovi o della Carica che entra in un esagono accanto, anche arrivando da un altro esagono accanto. Non la provocano spinte, trazioni e lo spostamento gratis di Ren. Balzo, Filo d'ascesa, Scivolata, Salto e Riavvolgi non la provocano, come da scheda.
 - **Come va:** il movimento si ferma e decide la squadra di chi può reagire. Se il bersaglio viene spostato, il suo movimento finisce lì; se no riprende. Chi lascia passare non viene più interpellato per quel movimento.
 - **Lame a pinna in Reazione:** niente spostamento gratis di Ren.
@@ -521,6 +523,25 @@ L'utente ha dato a un'altra IA il codice del gioco e ha portato i due elenchi di
 
 Nessun campione si sposta di più di 2 punti di vittorie (Tibor allo Studio Zenit, da 36% a 34%; tutti gli altri al massimo 1), dentro l'incertezza. Rifatte le 800 partite delle rivali della Stagione: Fonderia 57%, Zucchero 57%, Marea 51%, Giardino 43%, Nastro 39%.
 
+## Controllo di codice, meccanica e regole (1 gennaio 2027, sera)
+
+Chiesto dall'utente («Voglio che sia tutto a posto»), con Ambrus e Odile nel gioco. Fatto sul ramo `coppia` (regole 34dd0ad1b1). Gli errori qui sotto c'erano anche nel gioco pubblicato: corretti lì il 2 gennaio 2027, con la pubblicazione.
+
+| Che cosa non andava | Adesso |
+|---|---|
+| Muta di Tibor con la bandiera: 2 esagoni, mentre ogni abilità di movimento ne perde 1 | 1 esagono |
+| Chi comincia l'attivazione su un Nodus acceso: il gioco mostrava 1 dado in meno di quelli tirati davvero, dava per spente abilità con la Vis che erano possibili, e il Nodus si assorbiva senza farlo vedere | Dadi e Vis mostrati sono quelli veri (`#daAttivo` in `partita.js`), e l'assorbimento si vede |
+| Vesna non poteva scegliere con Muovi l'esagono del suo vecchio doppione, che sparisce quando si attiva | Può |
+| Online: un invitato con una pagina modificata poteva muovere i campioni di chi ospita, mettendo più azioni in una richiesta sola | Ogni azione vale solo se tocca ancora a lui (`esegui` in `incontro.js`) |
+| Online: lo stesso invitato poteva schierare fuori dall'arena | Rifiutato, dalla rete e dalle regole |
+| Guida PDF: tra chi può reagire mancava Ordan-13 | L'elenco si fa da solo dalle armi |
+
+- **Equilibrio uguale:** 500 partite per arena prima e 500 dopo, stessi semi. Studio Zenit: danni 71,3 e 71,3, K.O. 6,25 e 6,25, punti 16,3 e 16,3. Mercato: 72,0 e 71,9, 6,41 e 6,41, 13,7 e 13,7. Per questo i risultati delle rivali non sono stati rifatti.
+- **Dadi ricontati** con un modello scritto a parte dalle schede: 414.038 tiri, nessuna differenza.
+- **Prove nuove,** da rilanciare dopo ogni modifica a regole, abilità o comandi:
+  - `node tools/regole/prova_promesse.mjs 40`: ogni mossa proposta si può fare, succede quello che era annunciato (arrivo, cadute, Reazioni, dadi), e quello che si vede prima di attivare un campione vale anche dopo;
+  - `python3 tools/motore/prova_comandi.py 6`: partite giocate solo con pulsanti e tocchi, metà a caso e metà seguendo il Consiglio (aggiungere `1 en` per l'inglese).
+
 ## Tecnica
 
 Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzioni già collaudate in Smokestack Symphony.
@@ -549,9 +570,10 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ### Suoni (22 dicembre 2026, da ascoltare insieme)
 
-- **Tutti creati dal codice** (`src/motore/suoni.js`, 73 suoni, Web Audio): nessun file, nessuna licenza. La musica è a parte (vedi «Musica»).
+- **Tutti creati dal codice** (`src/motore/suoni.js`, 103 suoni, Web Audio): nessun file, nessuna licenza. La musica è a parte (vedi «Musica»).
 - **Dove:** passi (pesanti per Okoro, metallici per Reel-9), dadi e critici, un colpo diverso per ogni arma, colpito, parato, mancato, coperture per materiale (metallo, pietra, vetro, foglie, schiuma), abilità, stati, K.O., Vis e Nodus, Hype, sponsor, sigla di round, pubblico, vittoria e sconfitta. Contro il computer e online un segnale avvisa quando tocca a te.
 - **Volume:** Alti, Medi (di partenza), Bassi, Spenti, nel menu e in cima a «Regola»; ogni dispositivo lo ricorda. Da PC il tasto M spegne e riaccende suoni e musica insieme. Partono dal primo tocco (regola dei browser) e si fermano con la pagina nascosta.
+- **Audio interrotto dal dispositivo (2 gennaio 2027):** l'utente non sentiva i suoni sulla pagina privata. I 103 suoni e la musica escono tutti, al volume giusto. Trovato però un difetto che c'era da sempre: se il dispositivo chiudeva l'audio o lo lasciava fermo (chiamata, un'altra app, cuffie), il gioco restava muto fino alla ricarica, anche con «Medi». Lo stesso se il programma che mostra la pagina la dichiara nascosta mentre la si tocca. Ora al primo tocco il gioco se ne accorge, apre un audio nuovo e ci riporta anche la musica. Causa sul dispositivo dell'utente: la più probabile, non verificata. Prova, dopo ogni modifica a `suoni.js` o `musica.js`: `python3 tools/motore/prova_suoni.py`.
 - **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
 
