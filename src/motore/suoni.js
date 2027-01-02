@@ -185,12 +185,23 @@ export function cambiaVolume(v) { livello = v; try { localStorage.setItem('hyper
 const servono = [() => livello !== 'spenti'], avvisa = []; let ascolta = null;
 export const servePer = (f) => servono.push(f), quandoParte = (f) => avvisa.push(f), quandoSuona = (f) => { ascolta = f; }, audio = () => (c && u ? { c, limite: u.limite } : null);
 // il browser permette i suoni solo dopo un tocco o un tasto: si parte dal primo
-export function sveglia() {
-  if (!servono.some((f) => f()) || document.hidden) return; try { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); u = uscita(c, VOLUMI[livello][1]); c.onstatechange = () => { if (c?.state === 'running') avvisa.forEach((f) => f()); }; } if (c.state !== 'running') c.resume().catch(() => {}); } catch { c = null; }
+let segno = null; // [tempo dell'audio, ora vera] all'ultimo tocco: se l'ora passa e l'audio resta fermo, il dispositivo l'ha interrotto
+// una chiamata, un'altra app o le cuffie possono chiudere l'audio o lasciarlo fermo per sempre, anche se dice «running»: allora al tocco se ne apre uno nuovo
+const bloccato = () => c.state === 'closed' || (!!segno && performance.now() - segno[1] > 1200 && c.currentTime === segno[0]);
+function butta() { const x = c; c = u = segno = null; ultimo.clear(); if (x) { x.onstatechange = null; try { x.close()?.catch(() => {}); } catch { /* era già chiuso */ } } }
+// e: il tocco o il tasto. Chi tocca la pagina la vede, anche se qualche programma che la mostra la dichiara nascosta
+export function sveglia(e) {
+  const tocco = !!e?.isTrusted; if (!servono.some((f) => f()) || (document.hidden && !tocco)) return;
+  try {
+    if (c && tocco && bloccato()) butta();
+    if (!c) { const x = c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); u = uscita(x, VOLUMI[livello][1]); x.onstatechange = () => { if (c !== x) return; if (x.state === 'running') avvisa.forEach((f) => f()); else if (!document.hidden) sveglia(); }; }
+    if (c.state !== 'running' && c.state !== 'closed') c.resume().catch(() => {});
+    if (tocco && (!segno || c.currentTime !== segno[0])) segno = [c.currentTime, performance.now()];
+  } catch { butta(); }
 }
 if (typeof document !== 'undefined') {
   for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, sveglia, { capture: true, passive: true });
-  document.addEventListener('visibilitychange', () => { if (!c) return; if (document.hidden) c.suspend().catch(() => {}); else sveglia(); });
+  document.addEventListener('visibilitychange', () => { segno = null; if (!c) return; if (document.hidden) c.suspend().catch(() => {}); else sveglia(); });
 }
 export const suonati = []; // gli ultimi suoni chiesti, per le prove
 export function suona(nome, { forza = 1, fisso = false, ogni = 0.04 } = {}) {

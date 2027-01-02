@@ -1,6 +1,6 @@
 # Ambrus e Odile Fenn, «il Valzer Corazzato»
 
-> 31 dicembre 2026. CONFERMATI dall'utente («va benissimo»): animali, nome, frase, abilità, e una coppia che è un campione solo su un esagono. Chiesto da lui: un altro Stratega, da un'immagine di riferimento, «Loro sono una coppia e così deve essere». Dopo le misure Claude ha cambiato due valori e glielo ha detto: Integrità 10 invece di 9 e ordini fino a 6 esagoni invece di 3 e 4. Dal 1 gennaio 2027 sono NEL GIOCO, sul ramo `coppia` e sulla pagina privata: da provare dall'utente, NON pubblicati.
+> 31 dicembre 2026. CONFERMATI dall'utente («va benissimo»): animali, nome, frase, abilità, e una coppia che è un campione solo su un esagono. Chiesto da lui: un altro Stratega, da un'immagine di riferimento, «Loro sono una coppia e così deve essere». Dopo le misure Claude ha cambiato due valori e glielo ha detto: Integrità 10 invece di 9 e ordini fino a 6 esagoni invece di 3 e 4. Dal 1 gennaio 2027 sono NEL GIOCO: PUBBLICATI il 2 gennaio 2027, provati dall'utente («va bene, pubblica tutto»).
 
 - **Ruolo:** Stratega (il secondo, con Ordan-13). Al massimo 1 Stratega per squadra: è già così in `quantiRuolo`.
 - **Una coppia, un campione solo:** due figure sullo stesso esagono, con un'Integrità sola, un'attivazione sola e un solo posto in squadra. Nelle zone contano 1, come tutti. Vanno K.O. insieme e insieme rientrano.
@@ -134,7 +134,6 @@ Si fanno sugli stessi due personaggi di PixelLab, senza importarli di nuovo. Pri
 
 ## A che punto siamo
 
-1. FATTO: regole, computer, prove, equilibrio, figure, animazioni, schermo, testi, inglese, guida. Tutto sul ramo `coppia`. NON unirlo a main finché non lo chiede l'utente: cambia l'impronta delle regole.
+1. FATTO: regole, computer, prove, equilibrio, figure, animazioni, schermo, testi, inglese, guida. Ramo `coppia` unito a main (non serve più).
 2. CONTROLLATI il 1 gennaio 2027, sera, con tutto il gioco: nessun errore nelle loro regole né nei loro comandi (docs/design.md, «Controllo di codice, meccanica e regole»).
-3. DA FARE ADESSO: l'utente li prova sulla pagina privata. Da approvare anche l'animazione dell'Ordine.
-4. Quando dice di pubblicare: unire a main, controllare il sito, rifare itch.io (descrizione «cast of 14», immagine 5-draft, zip).
+3. PUBBLICATI il 2 gennaio 2027, su richiesta dell'utente dopo averli provati: «va bene, pubblica tutto».

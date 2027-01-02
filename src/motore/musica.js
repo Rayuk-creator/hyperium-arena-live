@@ -121,10 +121,10 @@ const accesa = () => livello !== 'spenta' && !!voluto; servePer(() => livello !=
 export const volumeMusica = () => livello;
 function catena() { const { c, limite } = audio(); if (nodi?.c === c) return nodi; const velo = c.createBiquadFilter(), giu = c.createGain(), g = c.createGain(); velo.type = 'lowpass'; velo.frequency.value = 20000; velo.Q.value = 0.3; g.gain.value = LIVELLO * VOLUMI_MUSICA[livello][1]; velo.connect(giu).connect(g).connect(limite); return (nodi = { c, velo, giu, g }); }
 async function rivedi() {
-  const a = audio(); if (guasta || !a || a.c.state !== 'running') return; const mio = ++prova;
+  const a = audio(); if (guasta || !a || a.c.state !== 'running') return; const mio = ++prova; if (suona && suona.c !== a.c) suona = null; // l'audio è stato riaperto: il tema ricomincia su quello nuovo
   if (!accesa()) { suona?.s.spegni(0.4); suona = null; return; } if (suona?.nome === voluto) return;
   suona?.s.spegni(0.7); suona = null; const nome = voluto, parte = a.c.currentTime + dopo;
-  try { const S = await prepara(nome); if (mio !== prova || voluto !== nome || !accesa()) return; const n = catena(); suona = { nome, s: sequencer(n.c, n.velo, nome, S, Math.max(parte, n.c.currentTime + 0.12)) }; batti(); } catch (e) { guasta = true; console.warn('Musica non riuscita:', e); }
+  try { const S = await prepara(nome); if (mio !== prova || voluto !== nome || !accesa()) return; const n = catena(); suona = { nome, c: n.c, s: sequencer(n.c, n.velo, nome, S, Math.max(parte, n.c.currentTime + 0.12)) }; batti(); } catch (e) { guasta = true; console.warn('Musica non riuscita:', e); }
 }
 function batti() { const a = audio(); if (suona && a?.c.state === 'running') suona.s.avanti(a.c.currentTime + ANTICIPO, forza); }
 if (typeof document !== 'undefined') setInterval(batti, 250);

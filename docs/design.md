@@ -175,7 +175,7 @@ Terza: la **guerriera rossa**, secondo Cecchino, [Ysolde Kray, «l'Occhio Cremis
 
 **Con Ordan-13 (30 dicembre 2026).** Tredicesimo campione e primo Stratega, [Ordan-13, «il Colosso Innestato»](campioni/13-stratega-colosso-innestato.md): in 1000 partite vince il 52%; danni −2%, K.O. −3%, punti uguali.
 
-**Con Ambrus e Odile (1 gennaio 2027, ramo `coppia`, non pubblicati).** Quattordicesimo campione e secondo Stratega, [Ambrus e Odile Fenn, «il Valzer Corazzato»](campioni/14-stratega-valzer-corazzato.md): due figure, un campione solo. Vincono il 46-47%; danni −1%, K.O. −3%, punti −2%.
+**Con Ambrus e Odile (1 gennaio 2027, pubblicati il 2 gennaio).** Quattordicesimo campione e secondo Stratega, [Ambrus e Odile Fenn, «il Valzer Corazzato»](campioni/14-stratega-valzer-corazzato.md): due figure, un campione solo. Vincono il 46-47%; danni −1%, K.O. −3%, punti −2%.
 
 Campioni per gli aggiornamenti: il **samurai-armatura** (sprite PixelLab 96 × 96 già fatto, con camminata in 8 direzioni) e il **mietitore d'ossa** (come Bastione).
 
@@ -525,7 +525,7 @@ Nessun campione si sposta di più di 2 punti di vittorie (Tibor allo Studio Zeni
 
 ## Controllo di codice, meccanica e regole (1 gennaio 2027, sera)
 
-Chiesto dall'utente («Voglio che sia tutto a posto»), con Ambrus e Odile nel gioco. Fatto sul ramo `coppia` (regole 34dd0ad1b1). Gli errori qui sotto c'erano anche nel gioco pubblicato: lì si correggono quando si pubblica il ramo.
+Chiesto dall'utente («Voglio che sia tutto a posto»), con Ambrus e Odile nel gioco. Fatto sul ramo `coppia` (regole 34dd0ad1b1). Gli errori qui sotto c'erano anche nel gioco pubblicato: corretti lì il 2 gennaio 2027, con la pubblicazione.
 
 | Che cosa non andava | Adesso |
 |---|---|
@@ -570,9 +570,10 @@ Il gioco gira nel browser con Three.js, come app installabile, e riusa le soluzi
 
 ### Suoni (22 dicembre 2026, da ascoltare insieme)
 
-- **Tutti creati dal codice** (`src/motore/suoni.js`, 73 suoni, Web Audio): nessun file, nessuna licenza. La musica è a parte (vedi «Musica»).
+- **Tutti creati dal codice** (`src/motore/suoni.js`, 103 suoni, Web Audio): nessun file, nessuna licenza. La musica è a parte (vedi «Musica»).
 - **Dove:** passi (pesanti per Okoro, metallici per Reel-9), dadi e critici, un colpo diverso per ogni arma, colpito, parato, mancato, coperture per materiale (metallo, pietra, vetro, foglie, schiuma), abilità, stati, K.O., Vis e Nodus, Hype, sponsor, sigla di round, pubblico, vittoria e sconfitta. Contro il computer e online un segnale avvisa quando tocca a te.
 - **Volume:** Alti, Medi (di partenza), Bassi, Spenti, nel menu e in cima a «Regola»; ogni dispositivo lo ricorda. Da PC il tasto M spegne e riaccende suoni e musica insieme. Partono dal primo tocco (regola dei browser) e si fermano con la pagina nascosta.
+- **Audio interrotto dal dispositivo (2 gennaio 2027):** l'utente non sentiva i suoni sulla pagina privata. I 103 suoni e la musica escono tutti, al volume giusto. Trovato però un difetto che c'era da sempre: se il dispositivo chiudeva l'audio o lo lasciava fermo (chiamata, un'altra app, cuffie), il gioco restava muto fino alla ricarica, anche con «Medi». Lo stesso se il programma che mostra la pagina la dichiara nascosta mentre la si tocca. Ora al primo tocco il gioco se ne accorge, apre un audio nuovo e ci riporta anche la musica. Causa sul dispositivo dell'utente: la più probabile, non verificata. Prova, dopo ogni modifica a `suoni.js` o `musica.js`: `python3 tools/motore/prova_suoni.py`.
 - **Applausi rifatti (l'utente: «sembrano popcorn»):** ora 260 persone col proprio ritmo e il riverbero della sala; prima i battiti erano pochi e staccati.
 - **Volumi pareggiati** per categoria con `tools/motore/misura_suoni.mjs --scrivi` (da rilanciare dopo ogni modifica a un suono): misura il pezzo più forte sopra i 250 Hz, quello che si sente dal telefono, e controlla che niente distorca. Il timbro non si può controllare così: lo giudica l'utente.
 
